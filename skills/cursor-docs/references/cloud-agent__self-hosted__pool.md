@@ -475,11 +475,11 @@ A worker reads Cursor config from the home folder of the account it runs as on t
 - **Hooks** in `~/.cursor/hooks.json`. See [Hooks](https://cursor.com/docs/cloud-agent/self-hosted/pool.md#hooks).
 - **Local plugins** in `~/.cursor/plugins/local/`, with their skills, rules, subagents, and command (stdio) MCP servers. URL MCP servers and hooks in local plugins don't load. Workers load local plugins only if your team allows [local plugin imports](https://cursor.com/docs/plugins.md#test-plugins-locally), which are off by default on Enterprise. When a local plugin has the same name as a plugin installed for your account or team, the local plugin wins.
 
-Home rules, subagents, local plugins, and the `/` menu entries for home skills and commands need agent CLI `2026.11.19` or later on the worker. A running worker doesn't update itself, so run `agent update` and restart the worker.
+To load everything in this list, the worker needs agent CLI `2026.11.19` or later. A running worker doesn't update itself, so run `agent update` and restart the worker.
 
 For MCP servers, see [MCP servers](https://cursor.com/docs/cloud-agent/self-hosted/pool.md#mcp-servers). See also [What each surface reads from your home folder](https://cursor.com/docs/customize-cursor.md#what-each-surface-reads-from-your-home-folder).
 
-The worker decides whether to load home rules, subagents, and local plugins once, when a claim starts, and it reads local plugins then. A change to a local plugin, or to the local plugin imports setting, applies from the next claim. The worker loads none of the three when it can't write its config folder (`CURSOR_CONFIG_DIR`, else `$XDG_CONFIG_HOME/cursor`, else `~/.cursor`), or when it hasn't saved fresh settings from Cursor in the last few minutes.
+The worker reads local plugins once, when a claim starts. A change to a local plugin, or to the local plugin imports setting, applies from the next claim. If home rules, subagents, or local plugins don't load, make sure the worker can write its config folder (`CURSOR_CONFIG_DIR`, else `$XDG_CONFIG_HOME/cursor`, else `~/.cursor`) and can reach Cursor to refresh its settings.
 
 A worker's home folder persists across claims, and its contents are trusted the same way as the rest of your team's worker setup. Anything an agent in one claim writes to `~/.cursor` on that machine, such as skills, commands, subagents, rules, hooks, or local plugins, applies to later claims the same machine serves. Local plugins can bundle command (stdio) MCP servers, so a plugin written in one claim can run commands in later claims. To keep claims apart, start a fresh worker for each claim with the [worker controller](https://cursor.com/docs/cloud-agent/self-hosted/pool.md#worker-controller).
 
