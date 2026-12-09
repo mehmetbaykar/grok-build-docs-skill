@@ -1,16 +1,16 @@
 {
-  "name": "cursor-docs-skill",
+  "name": "grok-build-docs-skill",
   "owner": {
     "name": "Community contributors"
   },
   "metadata": {
-    "description": "Unofficial Cursor documentation mirror packaged as an Agent Skill."
+    "description": "Unofficial Grok Build documentation mirror packaged as an Agent Skill."
   },
   "plugins": [
     {
-      "name": "cursor-docs",
+      "name": "grok-build-docs",
       "source": "./",
-      "description": "Unofficial: answers Cursor questions from a local mirror of its documentation, workflows, and guides, refreshed every 3 hours."
+      "description": "Unofficial: answers Grok Build questions from a local mirror of its documentation, refreshed every 3 hours."
     }
   ]
 }

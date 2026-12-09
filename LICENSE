@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Cursor Docs Skill contributors
+Copyright (c) 2026 Grok Build Docs Skill contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -24,5 +24,5 @@ SOFTWARE.
 
 Note: This license applies to the mirroring tool, scripts, skill metadata, and
 repository-specific code in this repository. The mirrored documentation content
-under cursor-docs/references/ belongs to Cursor and is subject to Cursor's
-applicable terms and policies.
+under skills/grok-build-docs/references/ belongs to its respective owner and is subject
+to the owner's applicable terms and policies.

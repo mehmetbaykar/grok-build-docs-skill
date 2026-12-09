@@ -1,0 +1,3662 @@
+{
+  "description": "Grok Build documentation mirror manifest. Files live beside this manifest in references/.",
+  "excluded": [],
+  "fetch_metadata": {
+    "failed_pages": [],
+    "fetch_tool_version": "3.0",
+    "pages_excluded": 0,
+    "pages_failed": 0,
+    "pages_fetched_successfully": 362,
+    "pages_skipped": 0,
+    "pages_stale": 0,
+    "raw_fallback_pages": 0,
+    "stale_pages": [],
+    "total_pages_discovered": 362
+  },
+  "files": {
+    "account__organizations__organization-admin-api.md": {
+      "hash": "a2ffef0a78d46a45b0d43bcad53a18ff69bed118595682bf80390dc859122313",
+      "last_updated": "2026-12-09T23:29:54+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api",
+      "path": "/build/agents-window/account/organizations/organization-admin-api",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api",
+      "status": "live",
+      "title": "Organization API"
+    },
+    "account__pricing__legacy-cursor-plans.md": {
+      "hash": "e7e7e7c12b6d65c91d9d6ebb8ffb82e6468e1ed1a143d2bd113d0eb86903b1a0",
+      "last_updated": "2026-12-09T23:29:55+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans",
+      "path": "/build/agents-window/account/pricing/legacy-cursor-plans",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans",
+      "status": "live",
+      "title": "Legacy Grok Build plans"
+    },
+    "account__pricing__request-based-legacy.md": {
+      "hash": "a5e7447a0dd2da17c23454c164fa771fba14ca420bfb68fe802471aa18d5e369",
+      "last_updated": "2026-12-09T23:29:55+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/pricing/request-based-legacy",
+      "path": "/build/agents-window/account/pricing/request-based-legacy",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/pricing/request-based-legacy",
+      "status": "live",
+      "title": "Request-based pricing (legacy)"
+    },
+    "account__teams__admin-api.md": {
+      "hash": "fce14ab7469c1d4901a676e2221ab338940722900c7c6d8ccc809c2272a72ca1",
+      "last_updated": "2026-12-09T23:29:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/admin-api",
+      "path": "/build/agents-window/account/teams/admin-api",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/admin-api",
+      "status": "live",
+      "title": "Admin API"
+    },
+    "account__teams__ai-code-tracking-api.md": {
+      "hash": "f29f0fe195360a5075c24fab8c4ac3cd6172d6372c1c635120d904bebd300ef2",
+      "last_updated": "2026-12-09T23:29:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/ai-code-tracking-api",
+      "path": "/build/agents-window/account/teams/ai-code-tracking-api",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/ai-code-tracking-api",
+      "status": "live",
+      "title": "AI Code Tracking API"
+    },
+    "account__teams__analytics-api.md": {
+      "hash": "934a30358a85ec0df4c0ae6589e4c72cadc998d746b6b618c5b7549db08eb9fc",
+      "last_updated": "2026-12-09T23:29:57+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/analytics-api",
+      "path": "/build/agents-window/account/teams/analytics-api",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/analytics-api",
+      "status": "live",
+      "title": "Analytics API"
+    },
+    "account__teams__analytics.md": {
+      "hash": "b937c7dcc8b5d93208926e4224fb8b42a0bc3aa91f8383a892982aab6b3380e8",
+      "last_updated": "2026-12-09T23:29:57+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/analytics",
+      "path": "/build/agents-window/account/teams/analytics",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/analytics",
+      "status": "live",
+      "title": "Usage analytics"
+    },
+    "account__teams__dashboard.md": {
+      "hash": "ed01774d3dd5925ac87267711e24fc87cc433b5be84403071683f8fd13db699d",
+      "last_updated": "2026-12-09T23:29:58+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/dashboard",
+      "path": "/build/agents-window/account/teams/dashboard",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/dashboard",
+      "status": "live",
+      "title": "Dashboard"
+    },
+    "account__teams__members.md": {
+      "hash": "a048933e84fb6340f3811614692251353299b8541aa396cb4978688054b74b93",
+      "last_updated": "2026-12-09T23:29:59+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/members",
+      "path": "/build/agents-window/account/teams/members",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/members",
+      "status": "live",
+      "title": "Members, roles, and seat types"
+    },
+    "account__teams__pricing.md": {
+      "hash": "37520f86978d3f44b6388464bdd71b92daa0b3d590c24b97c661fcdb70102674",
+      "last_updated": "2026-12-09T23:29:59+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/pricing",
+      "path": "/build/agents-window/account/teams/pricing",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/pricing",
+      "status": "live",
+      "title": "Team pricing"
+    },
+    "account__teams__scim.md": {
+      "hash": "7f45ecef57a5a2eb5373dd8f7d1d55597041d111f2f108c7fbd414c3f4717d08",
+      "last_updated": "2026-12-09T23:30:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/scim",
+      "path": "/build/agents-window/account/teams/scim",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/scim",
+      "status": "live",
+      "title": "SCIM"
+    },
+    "account__teams__setup.md": {
+      "hash": "d63a944800c6f3b98b82769a1132297aff60cbed5dd29a3b27adfbcb6232fc4c",
+      "last_updated": "2026-12-09T23:30:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/setup",
+      "path": "/build/agents-window/account/teams/setup",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/setup",
+      "status": "live",
+      "title": "Get started"
+    },
+    "account__teams__sso.md": {
+      "hash": "c64a9d86dccf432ce770c3f981924d7ad5bbddc75304c0ce4da25049476582a3",
+      "last_updated": "2026-12-09T23:30:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/sso",
+      "path": "/build/agents-window/account/teams/sso",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/sso",
+      "status": "live",
+      "title": "SSO"
+    },
+    "account__update-access.md": {
+      "hash": "f66c21a27edc4593432a8a9d18083faf4eef72928f77cbd81cf54720dc09aa29",
+      "last_updated": "2026-12-09T23:30:01+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/update-access",
+      "path": "/build/agents-window/account/update-access",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/update-access",
+      "status": "live",
+      "title": "Update access"
+    },
+    "agent-sdk.md": {
+      "hash": "402389d1f3927948f7c2b5272001f19ec99f642c5bc3362133acd45393b3ce2e",
+      "last_updated": "2026-12-09T23:30:01+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk",
+      "path": "/build/agents-window/agent-sdk",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk",
+      "status": "live",
+      "title": "Agent SDK"
+    },
+    "agent-sdk__building-with-agents.md": {
+      "hash": "a30bbcb7a7dab0f969f086e6ae06df91b9baded73a166caa733025ce2e952f30",
+      "last_updated": "2026-12-09T23:30:01+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/building-with-agents",
+      "path": "/build/agents-window/agent-sdk/building-with-agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/building-with-agents",
+      "status": "live",
+      "title": "Build with a coding agent"
+    },
+    "agent-sdk__changelog.md": {
+      "hash": "0d11ed52acc7d967e86ac6f877a082e5693145d8635d3bf0cff1f32965846dc4",
+      "last_updated": "2026-12-09T23:30:02+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
+      "path": "/build/agents-window/agent-sdk/changelog",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
+      "status": "live",
+      "title": "Changelog"
+    },
+    "agent-sdk__deployment.md": {
+      "hash": "112e8d87bf92862dcdbf516acd2c22a19e8e7ba689bcfe7de6f4317016dc6b4a",
+      "last_updated": "2026-12-09T23:30:02+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/deployment",
+      "path": "/build/agents-window/agent-sdk/deployment",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/deployment",
+      "status": "live",
+      "title": "Deploy an Agent SDK project"
+    },
+    "agent-sdk__evals.md": {
+      "hash": "c0ced5933f2b3d8442dc0c0dad36f76cbf427ba047348c5c4dfd41b63a49d8e0",
+      "last_updated": "2026-12-09T23:30:02+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/evals",
+      "path": "/build/agents-window/agent-sdk/evals",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/evals",
+      "status": "live",
+      "title": "Evals"
+    },
+    "agent-sdk__guides__agent-to-agent.md": {
+      "hash": "05077787717e87e4a2c444d01d5aedf919f1ff06f5c8df7148c2348bc3f7df4c",
+      "last_updated": "2026-12-09T23:30:03+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/agent-to-agent",
+      "path": "/build/agents-window/agent-sdk/guides/agent-to-agent",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/agent-to-agent",
+      "status": "live",
+      "title": "Peer agents"
+    },
+    "agent-sdk__guides__bitbucket.md": {
+      "hash": "e4dc1dc8303ce308084746a5fd178ed31a25b5e09daa5f5c9c046d9501bf9450",
+      "last_updated": "2026-12-09T23:30:05+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/bitbucket",
+      "path": "/build/agents-window/agent-sdk/guides/bitbucket",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/bitbucket",
+      "status": "live",
+      "title": "Bitbucket agents"
+    },
+    "agent-sdk__guides__cloud-agents.md": {
+      "hash": "2e5825cc41ebf6846415672fb96714405f938b800796513da7487ddbbf409cfb",
+      "last_updated": "2026-12-09T23:30:05+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents",
+      "path": "/build/agents-window/agent-sdk/guides/cloud-agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents",
+      "status": "live",
+      "title": "Cloud Agents"
+    },
+    "agent-sdk__guides__convert-automation.md": {
+      "hash": "c76a6fef440c024fd32e7e358f70f3a5276eab0b3119702a13033d58e7674e88",
+      "last_updated": "2026-12-09T23:30:05+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/convert-automation",
+      "path": "/build/agents-window/agent-sdk/guides/convert-automation",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/convert-automation",
+      "status": "live",
+      "title": "Convert a Grok Build automation"
+    },
+    "agent-sdk__guides__github.md": {
+      "hash": "566cbc4f7f2bed259f8678843caace9b25bc6e8927130cc394bad63309b53e0d",
+      "last_updated": "2026-12-09T23:30:06+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/github",
+      "path": "/build/agents-window/agent-sdk/guides/github",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/github",
+      "status": "live",
+      "title": "GitHub agents"
+    },
+    "agent-sdk__guides__gitlab.md": {
+      "hash": "c1f4dedc92d6dd6b6eda290d7a567f77868c086b89d5c148c125eac8daca85a4",
+      "last_updated": "2026-12-09T23:30:06+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/gitlab",
+      "path": "/build/agents-window/agent-sdk/guides/gitlab",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/gitlab",
+      "status": "live",
+      "title": "GitLab agents"
+    },
+    "agent-sdk__guides__improve.md": {
+      "hash": "ef4339392ffe93d709555a3d9c0eecdd24f86d9c3ad6057c18acbb9de1827942",
+      "last_updated": "2026-12-09T23:30:07+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/improve",
+      "path": "/build/agents-window/agent-sdk/guides/improve",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/improve",
+      "status": "live",
+      "title": "Self-improvement"
+    },
+    "agent-sdk__guides__jev.md": {
+      "hash": "714a91114f72c06ed1fb7f9d982f35a38829493a9a50d26a15ba1653e54fdf34",
+      "last_updated": "2026-12-09T23:30:09+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/jev",
+      "path": "/build/agents-window/agent-sdk/guides/jev",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/jev",
+      "status": "live",
+      "title": "Use Jev in review tools"
+    },
+    "agent-sdk__guides__mcp-oauth.md": {
+      "hash": "6b47515f16f06a46a209eb7490de24878ff14912664045af813ecb0e2a557ac6",
+      "last_updated": "2026-12-09T23:30:09+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/mcp-oauth",
+      "path": "/build/agents-window/agent-sdk/guides/mcp-oauth",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/mcp-oauth",
+      "status": "live",
+      "title": "Connect a private MCP server with OAuth"
+    },
+    "agent-sdk__guides__migrate.md": {
+      "hash": "46728e98e0ee3c4e36cd24c3368fa35453981b115f54558013ec5801bcb8fc1c",
+      "last_updated": "2026-12-09T23:30:10+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/migrate",
+      "path": "/build/agents-window/agent-sdk/guides/migrate",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/migrate",
+      "status": "live",
+      "title": "Migrate an early-alpha project to architecture v2"
+    },
+    "agent-sdk__guides__opentelemetry.md": {
+      "hash": "f93b295f94d6a50d6fcafdd613f82f2ab768ad60beabbb20c4eb067be7aec560",
+      "last_updated": "2026-12-09T23:30:11+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/opentelemetry",
+      "path": "/build/agents-window/agent-sdk/guides/opentelemetry",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/opentelemetry",
+      "status": "live",
+      "title": "OpenTelemetry"
+    },
+    "agent-sdk__guides__pagerduty.md": {
+      "hash": "0cf8b72cad10d35952bbb8882e94626618cdf77565ff9f683ec0d541e19601c7",
+      "last_updated": "2026-12-09T23:30:11+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/pagerduty",
+      "path": "/build/agents-window/agent-sdk/guides/pagerduty",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/pagerduty",
+      "status": "live",
+      "title": "PagerDuty agents"
+    },
+    "agent-sdk__guides__per-user-connections.md": {
+      "hash": "988e85d2e9094eaf9652df03c9b56a48291cf534a1a05ea0fc682af8360e62be",
+      "last_updated": "2026-12-09T23:30:11+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/per-user-connections",
+      "path": "/build/agents-window/agent-sdk/guides/per-user-connections",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/per-user-connections",
+      "status": "live",
+      "title": "Run MCP connectors as the signed-in user"
+    },
+    "agent-sdk__guides__slack.md": {
+      "hash": "d47c6ec11fae9ce89892ebc3049c54880f744cbe4cdb0217c97286c6fa52fac6",
+      "last_updated": "2026-12-09T23:30:12+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/slack",
+      "path": "/build/agents-window/agent-sdk/guides/slack",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/slack",
+      "status": "live",
+      "title": "Slack agents"
+    },
+    "agent-sdk__guides__teams.md": {
+      "hash": "2dfcc99e28ce724d3d598f4ec920016968fc74609a4686c35ca6a82a7e89ba3c",
+      "last_updated": "2026-12-09T23:30:13+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/teams",
+      "path": "/build/agents-window/agent-sdk/guides/teams",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/teams",
+      "status": "live",
+      "title": "Microsoft Teams agents"
+    },
+    "agent-sdk__guides__webhooks.md": {
+      "hash": "e3da71c9d3b995dfbece88ff288c66148eb519ae0ee591f50684a5a15976c85a",
+      "last_updated": "2026-12-09T23:30:13+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/webhooks",
+      "path": "/build/agents-window/agent-sdk/guides/webhooks",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/webhooks",
+      "status": "live",
+      "title": "Webhook agents"
+    },
+    "agent-sdk__guides__workload-identity.md": {
+      "hash": "e8c5f9adcb47a7d24fe8c276fb4e19165ffb1fa7395d1c0d958f7a6a0dc7c3c4",
+      "last_updated": "2026-12-09T23:30:14+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/workload-identity",
+      "path": "/build/agents-window/agent-sdk/guides/workload-identity",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/workload-identity",
+      "status": "live",
+      "title": "Authenticate deployed agents with OIDC"
+    },
+    "agent-sdk__hillclimbing.md": {
+      "hash": "97b8d1278c3739945f3714e61036df4037c38995a94078ead856993831bc6ea7",
+      "last_updated": "2026-12-09T23:30:15+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/hillclimbing",
+      "path": "/build/agents-window/agent-sdk/hillclimbing",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/hillclimbing",
+      "status": "live",
+      "title": "Hillclimbing"
+    },
+    "agent-sdk__quickstart.md": {
+      "hash": "189484db71a7206f05f4190f9ffc960f505659d0fa0824e9dc01f5b209e6d272",
+      "last_updated": "2026-12-09T23:30:15+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/quickstart",
+      "path": "/build/agents-window/agent-sdk/quickstart",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/quickstart",
+      "status": "live",
+      "title": "Build a PR reviewer with Agent SDK"
+    },
+    "agent-sdk__reference__access.md": {
+      "hash": "c1120793c13f6bf18a78f067bcf0c0d605819a2a77442b46a550283dec0e5c67",
+      "last_updated": "2026-12-09T23:30:16+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/access",
+      "path": "/build/agents-window/agent-sdk/reference/access",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/access",
+      "status": "live",
+      "title": "Access"
+    },
+    "agent-sdk__reference__agent-config.md": {
+      "hash": "a8cdf2be6825c0d2e6976b212dc4e904492de613be109e5b69ee747b5fe8cd1e",
+      "last_updated": "2026-12-09T23:30:16+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config",
+      "path": "/build/agents-window/agent-sdk/reference/agent-config",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config",
+      "status": "live",
+      "title": "Agent config"
+    },
+    "agent-sdk__reference__artifacts.md": {
+      "hash": "8c16b740cec47a862f3c1ae8f01b7c2dc35997990bcbc763e8b51a747d55188f",
+      "last_updated": "2026-12-09T23:30:17+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/artifacts",
+      "path": "/build/agents-window/agent-sdk/reference/artifacts",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/artifacts",
+      "status": "live",
+      "title": "Artifacts"
+    },
+    "agent-sdk__reference__channels.md": {
+      "hash": "814940bc3a47d059d0600c6b3434539cd00e66274cceebad19bbb5cb7389d2b7",
+      "last_updated": "2026-12-09T23:30:18+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/channels",
+      "path": "/build/agents-window/agent-sdk/reference/channels",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/channels",
+      "status": "live",
+      "title": "Channels"
+    },
+    "agent-sdk__reference__cli.md": {
+      "hash": "df9946e4468dd91abd5ebaef5e469a3b2b259221d6b44218c85a934b540d08d0",
+      "last_updated": "2026-12-09T23:30:18+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/cli",
+      "path": "/build/agents-window/agent-sdk/reference/cli",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/cli",
+      "status": "live",
+      "title": "Agent SDK CLI"
+    },
+    "agent-sdk__reference__connections.md": {
+      "hash": "851f872e5d7fa1622b99cf6f5f60d85f0665d08e24961c24e255cbcdfe2a7751",
+      "last_updated": "2026-12-09T23:30:19+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/connections",
+      "path": "/build/agents-window/agent-sdk/reference/connections",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/connections",
+      "status": "live",
+      "title": "MCP connections"
+    },
+    "agent-sdk__reference__evals.md": {
+      "hash": "3fada075a2a0d92067a43900c6ed51580b47d6f891d25f71a565abf7ec07a5e1",
+      "last_updated": "2026-12-09T23:30:19+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/evals",
+      "path": "/build/agents-window/agent-sdk/reference/evals",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/evals",
+      "status": "live",
+      "title": "Evals"
+    },
+    "agent-sdk__reference__extensions.md": {
+      "hash": "c70491289a7a4fb9f697ecf2e8f24dfe20607c694aec38b3ec4ace165f0b3163",
+      "last_updated": "2026-12-09T23:30:19+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/extensions",
+      "path": "/build/agents-window/agent-sdk/reference/extensions",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/extensions",
+      "status": "live",
+      "title": "Extensions"
+    },
+    "agent-sdk__reference__hooks.md": {
+      "hash": "77940a7fff5d902a30acea8af9ee8cfc633b1cb30c7aa3529437a579a18d1d21",
+      "last_updated": "2026-12-09T23:30:23+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/hooks",
+      "path": "/build/agents-window/agent-sdk/reference/hooks",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/hooks",
+      "status": "live",
+      "title": "Hooks"
+    },
+    "agent-sdk__reference__http-api.md": {
+      "hash": "fc9387b9d813cbdd91a1a7c48a9b024e9ec1f1ac7dc34eeb1c1b3f410857ac55",
+      "last_updated": "2026-12-09T23:30:23+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/http-api",
+      "path": "/build/agents-window/agent-sdk/reference/http-api",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/http-api",
+      "status": "live",
+      "title": "HTTP API"
+    },
+    "agent-sdk__reference__instructions.md": {
+      "hash": "c5a9b72f33b8cb080c44b026daff08a8994da6a57c8897a5d656e649be0ac5c6",
+      "last_updated": "2026-12-09T23:30:23+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/instructions",
+      "path": "/build/agents-window/agent-sdk/reference/instructions",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/instructions",
+      "status": "live",
+      "title": "Instructions"
+    },
+    "agent-sdk__reference__limits.md": {
+      "hash": "5c987e34242f49599ef17f530f516073c7152f76d9908fa178d4dd83926bc310",
+      "last_updated": "2026-12-09T23:30:25+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/limits",
+      "path": "/build/agents-window/agent-sdk/reference/limits",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/limits",
+      "status": "live",
+      "title": "Limits"
+    },
+    "agent-sdk__reference__memory.md": {
+      "hash": "7ef0a9101391bfa44993b03eee2f5f6724c71f7a8b9a101b47cddf71c76c885f",
+      "last_updated": "2026-12-09T23:30:25+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/memory",
+      "path": "/build/agents-window/agent-sdk/reference/memory",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/memory",
+      "status": "live",
+      "title": "Memory"
+    },
+    "agent-sdk__reference__playground.md": {
+      "hash": "bcdef35a40b6a1888cd983037cbedf8e1f2325437ea765e3866993e599151645",
+      "last_updated": "2026-12-09T23:30:26+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/playground",
+      "path": "/build/agents-window/agent-sdk/reference/playground",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/playground",
+      "status": "live",
+      "title": "Playground"
+    },
+    "agent-sdk__reference__project-layout.md": {
+      "hash": "86bd6858f09bf00b5c14dd887dd0098d2424123d324cb4432520269c70feb081",
+      "last_updated": "2026-12-09T23:30:26+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/project-layout",
+      "path": "/build/agents-window/agent-sdk/reference/project-layout",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/project-layout",
+      "status": "live",
+      "title": "Project layout"
+    },
+    "agent-sdk__reference__schedules.md": {
+      "hash": "a152a830098bb78399287d1393a2d4990b59d500c7b0b7a2dad31cca55d6fafd",
+      "last_updated": "2026-12-09T23:30:27+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/schedules",
+      "path": "/build/agents-window/agent-sdk/reference/schedules",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/schedules",
+      "status": "live",
+      "title": "Schedules and reminders"
+    },
+    "agent-sdk__reference__sessions.md": {
+      "hash": "860f184d68c07c45259eab49908dab3b8d60d47b201f9a0011ee66714d5781c3",
+      "last_updated": "2026-12-09T23:30:27+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions",
+      "path": "/build/agents-window/agent-sdk/reference/sessions",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions",
+      "status": "live",
+      "title": "Sessions, events, and streaming"
+    },
+    "agent-sdk__reference__skills.md": {
+      "hash": "034100a12fe117fdda3567abfeb5ebd9d8dbf4c95cb92743cfb79eafa9817cc9",
+      "last_updated": "2026-12-09T23:30:27+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/skills",
+      "path": "/build/agents-window/agent-sdk/reference/skills",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/skills",
+      "status": "live",
+      "title": "Skills"
+    },
+    "agent-sdk__reference__subagents.md": {
+      "hash": "dff5243ac7758240881be0ba3adfd601213e431b2a15eaa3dc67795576350bca",
+      "last_updated": "2026-12-09T23:30:28+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/subagents",
+      "path": "/build/agents-window/agent-sdk/reference/subagents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/subagents",
+      "status": "live",
+      "title": "Subagents"
+    },
+    "agent-sdk__reference__tools.md": {
+      "hash": "7006ea871331166249e43286a4101515441014226e40af7a4f309fe3f2906335",
+      "last_updated": "2026-12-09T23:30:28+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/tools",
+      "path": "/build/agents-window/agent-sdk/reference/tools",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/tools",
+      "status": "live",
+      "title": "Tools"
+    },
+    "agent-sdk__templates__agentic-owners.md": {
+      "hash": "bab881b64a436fd29cdebee611734098ee9f28eda392c5bd20cc1ea41813a3a4",
+      "last_updated": "2026-12-09T23:30:29+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/templates/agentic-owners",
+      "path": "/build/agents-window/agent-sdk/templates/agentic-owners",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/templates/agentic-owners",
+      "status": "live",
+      "title": "Review pull requests with owners policies"
+    },
+    "agent-sdk__templates__reviews.md": {
+      "hash": "b4961fe2b8174891243a21a4a276b472c46dd655bebded6368e7b330d5ded583",
+      "last_updated": "2026-12-09T23:30:29+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/templates/reviews",
+      "path": "/build/agents-window/agent-sdk/templates/reviews",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/templates/reviews",
+      "status": "live",
+      "title": "Review and triage templates"
+    },
+    "agent-sdk__troubleshooting.md": {
+      "hash": "efb61c8021c1137a43bc2be04012d5ef0231bd73b17a4a00465dc142ef79115a",
+      "last_updated": "2026-12-09T23:30:29+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/troubleshooting",
+      "path": "/build/agents-window/agent-sdk/troubleshooting",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/troubleshooting",
+      "status": "live",
+      "title": "Fix common agent problems"
+    },
+    "agent__agent-review.md": {
+      "hash": "f34e5d3c65f6fe3c4eb8f179c3a0c1cfa4ec64684343da2b6880366977b1dde3",
+      "last_updated": "2026-12-09T23:30:30+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/agent-review",
+      "path": "/build/agents-window/agent/agent-review",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/agent-review",
+      "status": "live",
+      "title": "Agent review"
+    },
+    "agent__agents-window.md": {
+      "hash": "a89d9512e4a26f9c28214d4c3df702afa56f7f72dad9e11260de6a836deae738",
+      "last_updated": "2026-12-09T23:30:30+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/agents-window",
+      "path": "/build/agents-window/agent/agents-window",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/agents-window",
+      "status": "live",
+      "title": "Agents Window"
+    },
+    "agent__debug-mode.md": {
+      "hash": "7356fe79b266c761943250d97fbb9e119a0fcb7f1f09c28c4bba9fd0699de149",
+      "last_updated": "2026-12-09T23:30:31+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/debug-mode",
+      "path": "/build/agents-window/agent/debug-mode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/debug-mode",
+      "status": "live",
+      "title": "Debug mode"
+    },
+    "agent__design-mode.md": {
+      "hash": "4d54d2946141e767e52bd8c39354bce4dbebbaf76abdd7a3ca773b4e808a7203",
+      "last_updated": "2026-12-09T23:30:31+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/design-mode",
+      "path": "/build/agents-window/agent/design-mode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/design-mode",
+      "status": "live",
+      "title": "Design mode"
+    },
+    "agent__overview.md": {
+      "hash": "9245a4b626fead4185d4d8b07664a207b1a1fbf24aef2d6dc646d89da5dbab2c",
+      "last_updated": "2026-12-09T23:30:32+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/overview",
+      "path": "/build/agents-window/agent/overview",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/overview",
+      "status": "live",
+      "title": "Grok Build agent"
+    },
+    "agent__plan-mode.md": {
+      "hash": "eed8da102f39831d595eca01687edb585aba4d1221f9218e813eb98fbd605014",
+      "last_updated": "2026-12-09T23:30:32+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/plan-mode",
+      "path": "/build/agents-window/agent/plan-mode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/plan-mode",
+      "status": "live",
+      "title": "Agents Window plan mode"
+    },
+    "agent__projects.md": {
+      "hash": "d0ddd09ebc0f5a1044fbc4e20a719f040b1bf545ccd3239645bfb9449b086f80",
+      "last_updated": "2026-12-09T23:30:32+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/projects",
+      "path": "/build/agents-window/agent/projects",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/projects",
+      "status": "live",
+      "title": "Projects"
+    },
+    "agent__prompting.md": {
+      "hash": "0092faba03e107045514e129519bd40b2910049fdc011c3054fe9d2e248d1294",
+      "last_updated": "2026-12-09T23:30:33+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/prompting",
+      "path": "/build/agents-window/agent/prompting",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/prompting",
+      "status": "live",
+      "title": "Prompting agents"
+    },
+    "agent__security.md": {
+      "hash": "c2577e38fb21cd4b808c4419e12e04a8a10a4b804242033f9f0eaa73a50be393",
+      "last_updated": "2026-12-09T23:30:34+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/security",
+      "path": "/build/agents-window/agent/security",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/security",
+      "status": "live",
+      "title": "Agent security"
+    },
+    "agent__security__run-modes.md": {
+      "hash": "f9232c592266640af45f3c50106d7cc909f9f397f0b1bd3f650cbed7f5bab032",
+      "last_updated": "2026-12-09T23:30:34+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/security/run-modes",
+      "path": "/build/agents-window/agent/security/run-modes",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/security/run-modes",
+      "status": "live",
+      "title": "Run modes"
+    },
+    "agent__tools__browser.md": {
+      "hash": "7bb21aa7aadc675b0e33c52ed51e125e7dfc9787d75bad40388b58381265960e",
+      "last_updated": "2026-12-09T23:30:35+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/tools/browser",
+      "path": "/build/agents-window/agent/tools/browser",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/tools/browser",
+      "status": "live",
+      "title": "Browser"
+    },
+    "agent__tools__canvas.md": {
+      "hash": "290922490cf52332c4e894527e7d3c7600e1adea81da0ff3d39d6c26d9409a77",
+      "last_updated": "2026-12-09T23:30:35+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/tools/canvas",
+      "path": "/build/agents-window/agent/tools/canvas",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/tools/canvas",
+      "status": "live",
+      "title": "Canvases"
+    },
+    "agent__tools__search.md": {
+      "hash": "5644f13159402322244e57ebb0b8ee3e5796ecf924b6c9ef11a82b286798319b",
+      "last_updated": "2026-12-09T23:30:36+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/tools/search",
+      "path": "/build/agents-window/agent/tools/search",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/tools/search",
+      "status": "live",
+      "title": "Search"
+    },
+    "agent__tools__terminal.md": {
+      "hash": "a61c7b61402fc3d2628d64f5f814a591ff3cc6f26a486d1ee02a6d7f153a7026",
+      "last_updated": "2026-12-09T23:30:36+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/tools/terminal",
+      "path": "/build/agents-window/agent/tools/terminal",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/tools/terminal",
+      "status": "live",
+      "title": "Terminal"
+    },
+    "agent__voice-chat.md": {
+      "hash": "2d115f4193e47df389929efb25b256df8c881ad096051e8bfb570c5ee86c81ce",
+      "last_updated": "2026-12-09T23:30:36+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent/voice-chat",
+      "path": "/build/agents-window/agent/voice-chat",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent/voice-chat",
+      "status": "live",
+      "title": "Voice chat"
+    },
+    "api.md": {
+      "hash": "d645542e2f24d39aa33f3573912d5b36dbedcefa7bd17cb57a44010d795eab58",
+      "last_updated": "2026-12-09T23:30:37+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/api",
+      "path": "/build/agents-window/api",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/api",
+      "status": "live",
+      "title": "Grok Build API overview"
+    },
+    "api__origin.md": {
+      "hash": "aa0d2099a4c182137bff8e98024d14244560f148729f6879eef8ccf749227d21",
+      "last_updated": "2026-12-09T23:30:37+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/api/origin",
+      "path": "/build/agents-window/api/origin",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/api/origin",
+      "status": "live",
+      "title": "Origin API"
+    },
+    "api__origin__acting-as-users.md": {
+      "hash": "34989350ceb60ce257bd03ca270b62fd6b9c3086ce80ff167573d9b280f339e9",
+      "last_updated": "2026-12-09T23:30:40+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/api/origin/acting-as-users",
+      "path": "/build/agents-window/api/origin/acting-as-users",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/api/origin/acting-as-users",
+      "status": "live",
+      "title": "Acting on behalf of users"
+    },
+    "api__origin__changelog.md": {
+      "hash": "883cd68970d4d763805cd60d700c39b0858dfbf5b40dbf0c82c03f74bd118311",
+      "last_updated": "2026-12-09T23:30:41+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/api/origin/changelog",
+      "path": "/build/agents-window/api/origin/changelog",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/api/origin/changelog",
+      "status": "live",
+      "title": "Origin API changelog"
+    },
+    "api__origin__grants-api.md": {
+      "hash": "01b55535cdd076a1d66fdea395f725e8fa15ecd25b8513d6da04545e1feeee31",
+      "last_updated": "2026-12-09T23:30:41+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/api/origin/grants-api",
+      "path": "/build/agents-window/api/origin/grants-api",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/api/origin/grants-api",
+      "status": "live",
+      "title": "Origin Grants API"
+    },
+    "api__origin__mcp.md": {
+      "hash": "3578382e1f736da0f3df6d998cad2e8d17eaaf781a9a0967b3d7b4a1b7cfc648",
+      "last_updated": "2026-12-09T23:30:41+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/api/origin/mcp",
+      "path": "/build/agents-window/api/origin/mcp",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/api/origin/mcp",
+      "status": "live",
+      "title": "Origin MCP"
+    },
+    "api__origin__mcp__tools.md": {
+      "hash": "e6c02369b6d4eee05d7189b0b533218bcbcbdb1d5c603304efc2538aa7af44c9",
+      "last_updated": "2026-12-09T23:30:42+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/api/origin/mcp/tools",
+      "path": "/build/agents-window/api/origin/mcp/tools",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/api/origin/mcp/tools",
+      "status": "live",
+      "title": "Origin MCP tool reference"
+    },
+    "api__origin__migrations.md": {
+      "hash": "119dbb4f4acc12cab0b6d659f601050c986792f6930035f854e4e824321d487c",
+      "last_updated": "2026-12-09T23:30:42+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/api/origin/migrations",
+      "path": "/build/agents-window/api/origin/migrations",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/api/origin/migrations",
+      "status": "live",
+      "title": "Origin Migration API"
+    },
+    "approval-agents.md": {
+      "hash": "28b9193d6cb3c9bf1cdd3a8fefad84ee1723e619e28aabc21f4ed94ab950e0ed",
+      "last_updated": "2026-12-09T23:30:43+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/approval-agents",
+      "path": "/build/agents-window/approval-agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/approval-agents",
+      "status": "live",
+      "title": "PR routing & approval"
+    },
+    "bugbot.md": {
+      "hash": "2e4002b60d8a6a9549058c6c5608783c4f67abd8dd8e85945803d5b55b23e54f",
+      "last_updated": "2026-12-09T23:30:43+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/bugbot",
+      "path": "/build/agents-window/bugbot",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/bugbot",
+      "status": "live",
+      "title": "Bugbot"
+    },
+    "bugbot__legacy-pricing.md": {
+      "hash": "b019cf1c62492180605dcede1b419441425f560f12093bd115877141552eb1d5",
+      "last_updated": "2026-12-09T23:30:43+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/bugbot/legacy-pricing",
+      "path": "/build/agents-window/bugbot/legacy-pricing",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/bugbot/legacy-pricing",
+      "status": "live",
+      "title": "Legacy Bugbot pricing"
+    },
+    "cli__headless-scripting.md": {
+      "hash": "66226942a3c0a5c29dd30f124fb7505ee0827adfc748f7f32937c8a3d20a34c7",
+      "last_updated": "2026-12-09T23:32:19+00:00",
+      "original_url": "https://docs.grok.com/build/cli/headless-scripting",
+      "path": "/build/cli/headless-scripting",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/cli/headless-scripting",
+      "status": "live",
+      "title": "Headless & scripting"
+    },
+    "cli__reference.md": {
+      "hash": "ef5a0ae4ad53a3b4d16693c6c1f6aec5561c15198ca16f203a1274fc721ed707",
+      "last_updated": "2026-12-09T23:32:20+00:00",
+      "original_url": "https://docs.grok.com/build/cli/reference",
+      "path": "/build/cli/reference",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/cli/reference",
+      "status": "live",
+      "title": "CLI reference"
+    },
+    "cli__terminal-support.md": {
+      "hash": "76f8b480bb378f2aabfb37f776588d3aa4f5706e8ba1ce0631fd04447cd2886e",
+      "last_updated": "2026-12-09T23:32:20+00:00",
+      "original_url": "https://docs.grok.com/build/cli/terminal-support",
+      "path": "/build/cli/terminal-support",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/cli/terminal-support",
+      "status": "live",
+      "title": "Terminal support"
+    },
+    "cloud-agent.md": {
+      "hash": "0ad0e676612980c7334dcad7a225075c17d2e31e2eeacbbb3c1124b89eef5637",
+      "last_updated": "2026-12-09T23:30:44+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent",
+      "path": "/build/agents-window/cloud-agent",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent",
+      "status": "live",
+      "title": "Cloud Agents"
+    },
+    "cloud-agent__api__endpoints.md": {
+      "hash": "19a3dc5eb766cfd3d0bc3b440de0477d9fbf9ad4ac7cab99c22afc7a5ed70e24",
+      "last_updated": "2026-12-09T23:30:44+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
+      "path": "/build/agents-window/cloud-agent/api/endpoints",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
+      "status": "live",
+      "title": "Cloud Agents API"
+    },
+    "cloud-agent__api__v0.md": {
+      "hash": "4e237a7180c19ec2f790f9ad33e0f4bdbe95bf380ace7c816b678197a322aafc",
+      "last_updated": "2026-12-09T23:30:45+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/v0",
+      "path": "/build/agents-window/cloud-agent/api/v0",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/v0",
+      "status": "live",
+      "title": "Cloud Agents API v0 (legacy)"
+    },
+    "cloud-agent__api__webhooks.md": {
+      "hash": "bcece7e079458a97914897f1e867949df72996ae86d5a432242a66e45b094773",
+      "last_updated": "2026-12-09T23:30:45+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/webhooks",
+      "path": "/build/agents-window/cloud-agent/api/webhooks",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/webhooks",
+      "status": "live",
+      "title": "Webhooks"
+    },
+    "cloud-agent__apps.md": {
+      "hash": "57a349100f824ecc77d06f1c5b6a414047e0f193db4823c3446531145a765335",
+      "last_updated": "2026-12-09T23:30:45+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/apps",
+      "path": "/build/agents-window/cloud-agent/apps",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/apps",
+      "status": "live",
+      "title": "Apps"
+    },
+    "cloud-agent__automations.md": {
+      "hash": "5a13d9c3a52b0a79a8a156b4e6a0d70665ed7a6d97614d75b5d126cbc875826e",
+      "last_updated": "2026-12-09T23:30:46+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/automations",
+      "path": "/build/agents-window/cloud-agent/automations",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/automations",
+      "status": "live",
+      "title": "Automations"
+    },
+    "cloud-agent__base-configuration.md": {
+      "hash": "12b9f0058d2f6eff5450074b9c156e1d2f24290cae5615c65dad258c7c0d5270",
+      "last_updated": "2026-12-09T23:30:46+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/base-configuration",
+      "path": "/build/agents-window/cloud-agent/base-configuration",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/base-configuration",
+      "status": "live",
+      "title": "Team and organization base configuration"
+    },
+    "cloud-agent__best-practices.md": {
+      "hash": "413c0ce24edc6f607602ab46d4609ea7486836f13a2943895176b4bb0a0ce33c",
+      "last_updated": "2026-12-09T23:30:47+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/best-practices",
+      "path": "/build/agents-window/cloud-agent/best-practices",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/best-practices",
+      "status": "live",
+      "title": "Best practices"
+    },
+    "cloud-agent__builds.md": {
+      "hash": "9753da0ef0e5f5a21ab161ed47f5d7d59ca867d14117c17ce17969fb456698dd",
+      "last_updated": "2026-12-09T23:30:47+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/builds",
+      "path": "/build/agents-window/cloud-agent/builds",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/builds",
+      "status": "live",
+      "title": "Cloud Agent builds"
+    },
+    "cloud-agent__builds__incremental.md": {
+      "hash": "d718479bc1db184bdaf7a208e984aad0615633c50c9a73d10b4c39088111644d",
+      "last_updated": "2026-12-09T23:30:48+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental",
+      "path": "/build/agents-window/cloud-agent/builds/incremental",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental",
+      "status": "live",
+      "title": "Incremental builds"
+    },
+    "cloud-agent__capabilities.md": {
+      "hash": "82f25050b26e24c9fe91c97c92cec561e92e99f86628509fe206eaff018bcc42",
+      "last_updated": "2026-12-09T23:30:48+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/capabilities",
+      "path": "/build/agents-window/cloud-agent/capabilities",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/capabilities",
+      "status": "live",
+      "title": "Capabilities"
+    },
+    "cloud-agent__configuration-in-code.md": {
+      "hash": "8060704e442833ee2e429ba9d40b1e7d752c456795f83c32ccd5508a2a9cd6a5",
+      "last_updated": "2026-12-09T23:30:49+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code",
+      "path": "/build/agents-window/cloud-agent/configuration-in-code",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code",
+      "status": "live",
+      "title": "Configuration in code"
+    },
+    "cloud-agent__docker-image.md": {
+      "hash": "b9ebcc5943ec01416af653b8c9ffca8cbd51d23d764432b2e5bf67e0f24ced73",
+      "last_updated": "2026-12-09T23:30:49+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/docker-image",
+      "path": "/build/agents-window/cloud-agent/docker-image",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/docker-image",
+      "status": "live",
+      "title": "Docker image"
+    },
+    "cloud-agent__http-secrets.md": {
+      "hash": "a60c92101c4c25fef0c20ca12567747ba78e69464bbd543a27c941358a601069",
+      "last_updated": "2026-12-09T23:30:49+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/http-secrets",
+      "path": "/build/agents-window/cloud-agent/http-secrets",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/http-secrets",
+      "status": "live",
+      "title": "HTTP secrets"
+    },
+    "cloud-agent__identity.md": {
+      "hash": "705c8f9962ee7b040934aaf13f8d4c2018bb3b3e6ddbc391e54452a36aff2d68",
+      "last_updated": "2026-12-09T23:30:50+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/identity",
+      "path": "/build/agents-window/cloud-agent/identity",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/identity",
+      "status": "live",
+      "title": "OIDC tokens"
+    },
+    "cloud-agent__metadata.md": {
+      "hash": "1d4ea64fc9f22d337abc95138c1f0cefa15a44eb5ec516a9702609c60b7d5e1b",
+      "last_updated": "2026-12-09T23:30:50+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/metadata",
+      "path": "/build/agents-window/cloud-agent/metadata",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/metadata",
+      "status": "live",
+      "title": "Agent metadata"
+    },
+    "cloud-agent__mobile.md": {
+      "hash": "fe20096a5bcf1c7e908135d005574d7de1b896a9fc6f0aafd7800fdbf22d2f99",
+      "last_updated": "2026-12-09T23:30:51+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/mobile",
+      "path": "/build/agents-window/cloud-agent/mobile",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/mobile",
+      "status": "live",
+      "title": "Grok Build for iOS"
+    },
+    "cloud-agent__private-connectivity.md": {
+      "hash": "e0a539cd15d92946513166779e79ac11a31a92baac7ecf7437ceaecbd676e757",
+      "last_updated": "2026-12-09T23:30:51+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/private-connectivity",
+      "path": "/build/agents-window/cloud-agent/private-connectivity",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/private-connectivity",
+      "status": "live",
+      "title": "Private connectivity"
+    },
+    "cloud-agent__repo-access.md": {
+      "hash": "d93c7293d4da896a8601806609de8c0d008f8b631266c3f8684c2f6e6c5c88fc",
+      "last_updated": "2026-12-09T23:30:51+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/repo-access",
+      "path": "/build/agents-window/cloud-agent/repo-access",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/repo-access",
+      "status": "live",
+      "title": "Access other repositories"
+    },
+    "cloud-agent__security-network.md": {
+      "hash": "31db981240f802b8ac4f53f63311bc989528442c68b084a95d0a91437ff49d29",
+      "last_updated": "2026-12-09T23:30:52+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network",
+      "path": "/build/agents-window/cloud-agent/security-network",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/security-network",
+      "status": "live",
+      "title": "Secrets & network"
+    },
+    "cloud-agent__security.md": {
+      "hash": "61733f5bc75b084f337853c0dff9143e62dc2b6696b3e0810853c3f0e070762d",
+      "last_updated": "2026-12-09T23:30:52+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/security",
+      "path": "/build/agents-window/cloud-agent/security",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/security",
+      "status": "live",
+      "title": "Security overview"
+    },
+    "cloud-agent__self-hosted.md": {
+      "hash": "d43c71c161c3831d579577bc0d86fd68acd0caa0a80c31f88897cba402026b7a",
+      "last_updated": "2026-12-09T23:30:52+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted",
+      "path": "/build/agents-window/cloud-agent/self-hosted",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted",
+      "status": "live",
+      "title": "Self-hosted machines"
+    },
+    "cloud-agent__self-hosted__choose-runtime.md": {
+      "hash": "157f973c23e09125469e5925429ee3753f5f8b03f0fee86fff4cd7e201256339",
+      "last_updated": "2026-12-09T23:30:53+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/choose-runtime",
+      "path": "/build/agents-window/cloud-agent/self-hosted/choose-runtime",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/choose-runtime",
+      "status": "live",
+      "title": "Choose where Cloud Agents run"
+    },
+    "cloud-agent__self-hosted__computer-use.md": {
+      "hash": "5595375a6e973955d99fda3e240cc1334d77f4f538e8033b40dc5ff6465a3573",
+      "last_updated": "2026-12-09T23:30:53+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/computer-use",
+      "path": "/build/agents-window/cloud-agent/self-hosted/computer-use",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/computer-use",
+      "status": "live",
+      "title": "Computer use and desktop sharing"
+    },
+    "cloud-agent__self-hosted__integrations.md": {
+      "hash": "94df5630079dbdfd2634c2631c6532aee0a7b2aa350dea44556967c7c622b12d",
+      "last_updated": "2026-12-09T23:30:54+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/integrations",
+      "path": "/build/agents-window/cloud-agent/self-hosted/integrations",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/integrations",
+      "status": "live",
+      "title": "Integrations"
+    },
+    "cloud-agent__self-hosted__kubernetes.md": {
+      "hash": "e532f2cc862f9b3fd5f027c9dbdca414d7ae6225eeb48f4affd55835a4051ca5",
+      "last_updated": "2026-12-09T23:30:54+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/kubernetes",
+      "path": "/build/agents-window/cloud-agent/self-hosted/kubernetes",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/kubernetes",
+      "status": "live",
+      "title": "Deploy pools on Kubernetes (operator, deprecated)"
+    },
+    "cloud-agent__self-hosted__my-machines.md": {
+      "hash": "4f26ff4f03f87c5cc796cadad2fc75b4bcd64048d510e09c5082c59051a4c139",
+      "last_updated": "2026-12-09T23:30:54+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/my-machines",
+      "path": "/build/agents-window/cloud-agent/self-hosted/my-machines",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/my-machines",
+      "status": "live",
+      "title": "My machines"
+    },
+    "cloud-agent__self-hosted__pool.md": {
+      "hash": "989ae01eae1361e8fcc457988b4571ad9f018e2198ca16d623faba309714e365",
+      "last_updated": "2026-12-09T23:30:55+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool",
+      "path": "/build/agents-window/cloud-agent/self-hosted/pool",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool",
+      "status": "live",
+      "title": "Pools"
+    },
+    "cloud-agent__self-hosted__worker-reference.md": {
+      "hash": "6f1cd605c4a15b4bdc69ec97c0c10ca1cfed3c35f1de417484428b638a73ec82",
+      "last_updated": "2026-12-09T23:30:55+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/worker-reference",
+      "path": "/build/agents-window/cloud-agent/self-hosted/worker-reference",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/worker-reference",
+      "status": "live",
+      "title": "Worker command reference"
+    },
+    "cloud-agent__settings.md": {
+      "hash": "b0540b867cf4ca40183fc2bc7948ea43cc1cd94bc32e7dc6ad293dc390db260e",
+      "last_updated": "2026-12-09T23:30:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/settings",
+      "path": "/build/agents-window/cloud-agent/settings",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/settings",
+      "status": "live",
+      "title": "Cloud Agents settings"
+    },
+    "cloud-agent__setup.md": {
+      "hash": "3d069189e0ccde2d424eb946d05455be242521dbc4cbdc5e33c3cd24adfa4c13",
+      "last_updated": "2026-12-09T23:30:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/setup",
+      "path": "/build/agents-window/cloud-agent/setup",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/setup",
+      "status": "live",
+      "title": "Cloud environment setup"
+    },
+    "cloud-agent__vpn.md": {
+      "hash": "e87fc002a942c76371aa4d60af9c3b9c66829023ad5d98e96ac585466943b3cb",
+      "last_updated": "2026-12-09T23:30:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/vpn",
+      "path": "/build/agents-window/cloud-agent/vpn",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/vpn",
+      "status": "live",
+      "title": "VPN configuration"
+    },
+    "cloud-agent__windows.md": {
+      "hash": "74220ad845165321c564f4edf89bfaa9b2c7142aaef115c477fc9a3f4580df00",
+      "last_updated": "2026-12-09T23:30:57+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/windows",
+      "path": "/build/agents-window/cloud-agent/windows",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/windows",
+      "status": "live",
+      "title": "Windows Cloud Agents"
+    },
+    "configuration__migrations__vscode.md": {
+      "hash": "86ae7b65f6f9bb4a78a01ceebceeccf3e6628bcffc482a455f351bb7c692e2be",
+      "last_updated": "2026-12-09T23:30:57+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/configuration/migrations/vscode",
+      "path": "/build/agents-window/configuration/migrations/vscode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/configuration/migrations/vscode",
+      "status": "live",
+      "title": "VS Code migration"
+    },
+    "configuration__worktrees.md": {
+      "hash": "1d9b0e0a3e274aed52c1ddea32efdddc335c632dbb95236a6932fe22751cfcf7",
+      "last_updated": "2026-12-09T23:30:58+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/configuration/worktrees",
+      "path": "/build/agents-window/configuration/worktrees",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/configuration/worktrees",
+      "status": "live",
+      "title": "Agents Window worktrees"
+    },
+    "cursor-router.md": {
+      "hash": "779e4a378762b6a6ea4bbb64fe1b995245f168f7f7f7aa924c0b9516e2e187ed",
+      "last_updated": "2026-12-09T23:30:58+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cursor-router",
+      "path": "/build/agents-window/cursor-router",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cursor-router",
+      "status": "live",
+      "title": "Grok Build Router"
+    },
+    "customize-cursor.md": {
+      "hash": "a0e04497c075289c78041d991496b2a8b03ce9026d276791a4555c1247ff1f84",
+      "last_updated": "2026-12-09T23:30:59+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/customize-cursor",
+      "path": "/build/agents-window/customize-cursor",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/customize-cursor",
+      "status": "live",
+      "title": "Customize Grok Build"
+    },
+    "customizing__aws-bedrock.md": {
+      "hash": "68cd29756fc31b69ae77381c3ca604de56b5dd1fb9946efd57a44f21056c934d",
+      "last_updated": "2026-12-09T23:30:59+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/customizing/aws-bedrock",
+      "path": "/build/agents-window/customizing/aws-bedrock",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/customizing/aws-bedrock",
+      "status": "live",
+      "title": "AWS Bedrock"
+    },
+    "enterprise.md": {
+      "hash": "a0bd00d731beb212d2181c3f19128de5bfa85166426cbfa542a368ca5c0fd494",
+      "last_updated": "2026-12-09T23:41:13+00:00",
+      "original_url": "https://docs.grok.com/build/enterprise",
+      "path": "/build/enterprise",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/enterprise",
+      "status": "live",
+      "title": "Enterprise deployments"
+    },
+    "evals.md": {
+      "hash": "636bbe10313ca01d04ade7833abfdad4b23eade5e84ec5cc47286d6e13534a8f",
+      "last_updated": "2026-12-09T23:31:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/evals",
+      "path": "/build/agents-window/evals",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/evals",
+      "status": "live",
+      "title": "Run Grok Build in your evals"
+    },
+    "extension-api.md": {
+      "hash": "9f6dab475c8374f1ab8d765aa81d8b23fa939785f1ccbf767371a23b86a7679f",
+      "last_updated": "2026-12-09T23:31:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/extension-api",
+      "path": "/build/agents-window/extension-api",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/extension-api",
+      "status": "live",
+      "title": "Extension API reference"
+    },
+    "features__agent-messaging.md": {
+      "hash": "5ae3f10463692be8cff9fd7524f392dddeb3639ae7978b91385dbb0743ffa8a5",
+      "last_updated": "2026-12-09T23:32:20+00:00",
+      "original_url": "https://docs.grok.com/build/features/agent-messaging",
+      "path": "/build/features/agent-messaging",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/agent-messaging",
+      "status": "live",
+      "title": "Agent messaging"
+    },
+    "features__background-tasks.md": {
+      "hash": "575c6d0ea3a036f6f97eb876cfcfba27c4d5e4d42605435afb04259b0e5664dc",
+      "last_updated": "2026-12-09T23:32:21+00:00",
+      "original_url": "https://docs.grok.com/build/features/background-tasks",
+      "path": "/build/features/background-tasks",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/background-tasks",
+      "status": "live",
+      "title": "Background tasks"
+    },
+    "features__cloud-send.md": {
+      "hash": "1e7c1cfbf0f3bd846b06990471ef07635827e595187bbb503fec07321fc20304",
+      "last_updated": "2026-12-09T23:32:21+00:00",
+      "original_url": "https://docs.grok.com/build/features/cloud-send",
+      "path": "/build/features/cloud-send",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/cloud-send",
+      "status": "live",
+      "title": "Cloud send"
+    },
+    "features__dashboard.md": {
+      "hash": "ee7089730e29a3e062833f84f8c377ff64e121fadb7d4c60b84c0d201de22eff",
+      "last_updated": "2026-12-09T23:32:21+00:00",
+      "original_url": "https://docs.grok.com/build/features/dashboard",
+      "path": "/build/features/dashboard",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/dashboard",
+      "status": "live",
+      "title": "Agent dashboard"
+    },
+    "features__hooks.md": {
+      "hash": "ab2f3ef248d016f2f876f936997c60fab194a00775a0836f0d0a4c5a0da00844",
+      "last_updated": "2026-12-09T23:32:22+00:00",
+      "original_url": "https://docs.grok.com/build/features/hooks",
+      "path": "/build/features/hooks",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/hooks",
+      "status": "live",
+      "title": "Terminal UI hooks"
+    },
+    "features__mcp-servers.md": {
+      "hash": "b17145e65214b28645ac86db2afbe2b480dafce85e39ec29c04d08ff1251ef32",
+      "last_updated": "2026-12-09T23:32:22+00:00",
+      "original_url": "https://docs.grok.com/build/features/mcp-servers",
+      "path": "/build/features/mcp-servers",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/mcp-servers",
+      "status": "live",
+      "title": "MCP servers"
+    },
+    "features__permissions.md": {
+      "hash": "e58fb609adf4f3b625e01384be11d7800c415491f0d0c3bc950a1a2b1a9155d6",
+      "last_updated": "2026-12-09T23:32:23+00:00",
+      "original_url": "https://docs.grok.com/build/features/permissions",
+      "path": "/build/features/permissions",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/permissions",
+      "status": "live",
+      "title": "Permissions"
+    },
+    "features__plan-mode.md": {
+      "hash": "c022f845e1cfa977a260292228518db346480675e5234c3d027ce29a63bc25b3",
+      "last_updated": "2026-12-09T23:32:23+00:00",
+      "original_url": "https://docs.grok.com/build/features/plan-mode",
+      "path": "/build/features/plan-mode",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/plan-mode",
+      "status": "live",
+      "title": "Terminal UI plan mode"
+    },
+    "features__project-rules.md": {
+      "hash": "8c01ede86274c5fe21bb50a663e778f89a3ad06b328263be37d811907d7450c6",
+      "last_updated": "2026-12-09T23:32:23+00:00",
+      "original_url": "https://docs.grok.com/build/features/project-rules",
+      "path": "/build/features/project-rules",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/project-rules",
+      "status": "live",
+      "title": "AGENTS.md"
+    },
+    "features__remote-control.md": {
+      "hash": "8af987aaf9bc02354124cff6651da1e8554cce483b6f2c9f0d1ceafcc5f1f16d",
+      "last_updated": "2026-12-09T23:32:24+00:00",
+      "original_url": "https://docs.grok.com/build/features/remote-control",
+      "path": "/build/features/remote-control",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/remote-control",
+      "status": "live",
+      "title": "Remote control"
+    },
+    "features__sandbox.md": {
+      "hash": "9b5a8613d3e3f457f358bee9b313388a44fb70015936954b89a6ff3ef068bdda",
+      "last_updated": "2026-12-09T23:32:24+00:00",
+      "original_url": "https://docs.grok.com/build/features/sandbox",
+      "path": "/build/features/sandbox",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/sandbox",
+      "status": "live",
+      "title": "Sandbox"
+    },
+    "features__sessions.md": {
+      "hash": "433c50061cb4ed880329ff0e45bd353095c2060081f27afc83eb3fd4253549cd",
+      "last_updated": "2026-12-09T23:32:24+00:00",
+      "original_url": "https://docs.grok.com/build/features/sessions",
+      "path": "/build/features/sessions",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/sessions",
+      "status": "live",
+      "title": "Sessions"
+    },
+    "features__skills-plugins-marketplaces.md": {
+      "hash": "4f74d9100b67f64f04b065d35d6721018a6c91dbcdf9d3ec73182c5bf47b3159",
+      "last_updated": "2026-12-09T23:32:25+00:00",
+      "original_url": "https://docs.grok.com/build/features/skills-plugins-marketplaces",
+      "path": "/build/features/skills-plugins-marketplaces",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/skills-plugins-marketplaces",
+      "status": "live",
+      "title": "Skills, plugins & marketplaces"
+    },
+    "features__status-line.md": {
+      "hash": "5d6d802c92cc7e0eef6c42de6110c0684b7d3ba39eab530f138d14c2098c0fdf",
+      "last_updated": "2026-12-09T23:32:25+00:00",
+      "original_url": "https://docs.grok.com/build/features/status-line",
+      "path": "/build/features/status-line",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/status-line",
+      "status": "live",
+      "title": "Status line"
+    },
+    "features__subagents.md": {
+      "hash": "e6892023e6ac6cf0a55e9ae4f67bcdc1e23d19a2d6c2eec56cfbd440fafafd1b",
+      "last_updated": "2026-12-09T23:32:25+00:00",
+      "original_url": "https://docs.grok.com/build/features/subagents",
+      "path": "/build/features/subagents",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/subagents",
+      "status": "live",
+      "title": "Terminal UI subagents"
+    },
+    "features__theming.md": {
+      "hash": "5e3ab49f126c28dadef4a3570976e23cfab0f4e44917f5ccd5f7904e5f4438b6",
+      "last_updated": "2026-12-09T23:32:26+00:00",
+      "original_url": "https://docs.grok.com/build/features/theming",
+      "path": "/build/features/theming",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/theming",
+      "status": "live",
+      "title": "Theming"
+    },
+    "features__workflows.md": {
+      "hash": "890a0d4333ecd88cde28561576346d71eac01bb43cf6482634aba0ae9c5ef617",
+      "last_updated": "2026-12-09T23:32:26+00:00",
+      "original_url": "https://docs.grok.com/build/features/workflows",
+      "path": "/build/features/workflows",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/workflows",
+      "status": "live",
+      "title": "Workflows"
+    },
+    "features__worktrees.md": {
+      "hash": "c30c12545015c1051a21aa3494f0464901b487990e1ac7ef0f4e2fb568aab137",
+      "last_updated": "2026-12-09T23:32:26+00:00",
+      "original_url": "https://docs.grok.com/build/features/worktrees",
+      "path": "/build/features/worktrees",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/features/worktrees",
+      "status": "live",
+      "title": "Terminal UI worktrees"
+    },
+    "get-started__quickstart.md": {
+      "hash": "d8757c40dedcdf19b9668cee7e4f7af69e34bf046d8890ae8da1dc76d835af4f",
+      "last_updated": "2026-12-09T23:31:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/get-started/quickstart",
+      "path": "/build/agents-window/get-started/quickstart",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/get-started/quickstart",
+      "status": "live",
+      "title": "Quickstart"
+    },
+    "grok-build.md": {
+      "hash": "3852542d098f392734df020a9741884437e6098cac89e10a019f10a87bb0c391",
+      "last_updated": "2026-12-09T23:29:54+00:00",
+      "original_url": "https://docs.grok.com/build",
+      "path": "/build",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build",
+      "status": "live",
+      "title": "Agents Window"
+    },
+    "guides__cloud-agents.md": {
+      "hash": "dfc32b657677f6afbb6f8d3affb44852383ca09641cfff36a4414637b4aa8e83",
+      "last_updated": "2026-12-09T23:31:01+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/cloud-agents",
+      "path": "/build/agents-window/guides/cloud-agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/cloud-agents",
+      "status": "live",
+      "title": "Setting up Cloud Agents"
+    },
+    "guides__code-modernization.md": {
+      "hash": "0c51870660fa82faf3c28445b6997b92356c9caeb97137a661f36df0c40bfd6a",
+      "last_updated": "2026-12-09T23:31:01+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/code-modernization",
+      "path": "/build/agents-window/guides/code-modernization",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/code-modernization",
+      "status": "live",
+      "title": "Modernizing legacy code with Grok Build"
+    },
+    "guides__code-review.md": {
+      "hash": "a30a2d779a64b077396d5469d1fea356aed9a8dbfd59a32164a766000dbd9187",
+      "last_updated": "2026-12-09T23:31:02+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/code-review",
+      "path": "/build/agents-window/guides/code-review",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/code-review",
+      "status": "live",
+      "title": "Reviewing code with Grok Build"
+    },
+    "guides__code-understanding.md": {
+      "hash": "75e1f04c1a3bf3c09e10f9c8e17dae6ecfc7094cc167ebadbc2585d31f780ea3",
+      "last_updated": "2026-12-09T23:31:02+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/code-understanding",
+      "path": "/build/agents-window/guides/code-understanding",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/code-understanding",
+      "status": "live",
+      "title": "Understanding unfamiliar code with Grok Build"
+    },
+    "guides__csharp.md": {
+      "hash": "dd88c4b6384395b6e7a1d0c6d4511d851c036d22964f7cb327eaf78658739025",
+      "last_updated": "2026-12-09T23:31:02+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/csharp",
+      "path": "/build/agents-window/guides/csharp",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/csharp",
+      "status": "live",
+      "title": "C\\#"
+    },
+    "guides__data-science.md": {
+      "hash": "658ce4bb0271308121e3a1c0436968f18ac163daf495699778cd7d37db9b2063",
+      "last_updated": "2026-12-09T23:31:03+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/data-science",
+      "path": "/build/agents-window/guides/data-science",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/data-science",
+      "status": "live",
+      "title": "Data science"
+    },
+    "guides__debugging.md": {
+      "hash": "682d089eaae2b7505128f1198d16fb6e2576861f979a1ecc2aeaca6c6346fec4",
+      "last_updated": "2026-12-09T23:31:03+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/debugging",
+      "path": "/build/agents-window/guides/debugging",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/debugging",
+      "status": "live",
+      "title": "Debugging with Grok Build"
+    },
+    "guides__designers.md": {
+      "hash": "519e34a29db59d28d9b99a15db290987b802534ef582b82df4e3f0e59178ea6b",
+      "last_updated": "2026-12-09T23:31:03+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/designers",
+      "path": "/build/agents-window/guides/designers",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/designers",
+      "status": "live",
+      "title": "Grok Build for designers"
+    },
+    "guides__documentation.md": {
+      "hash": "594f694a8a5d7f2f14c7b4dd40fe64da97310990a44b71121c95aa8fe6460451",
+      "last_updated": "2026-12-09T23:31:04+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/documentation",
+      "path": "/build/agents-window/guides/documentation",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/documentation",
+      "status": "live",
+      "title": "Generating documentation with Grok Build"
+    },
+    "guides__ios-macos-swift.md": {
+      "hash": "d410bcd1efff9b65ed5f52ed0d37dada8b78defeef21434e47e06904ea57c792",
+      "last_updated": "2026-12-09T23:31:04+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/ios-macos-swift",
+      "path": "/build/agents-window/guides/ios-macos-swift",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/ios-macos-swift",
+      "status": "live",
+      "title": "iOS & macOS (Swift)"
+    },
+    "guides__java.md": {
+      "hash": "06360e1a0959fb575cc762db5fc1136a46dcec244382ba3ad5cd420a3c142f9a",
+      "last_updated": "2026-12-09T23:31:04+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/java",
+      "path": "/build/agents-window/guides/java",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/java",
+      "status": "live",
+      "title": "Java"
+    },
+    "guides__javascript-typescript.md": {
+      "hash": "42cf7c9f99c18e7a19d873cf00c475e4254b4743996c3bf3f437b3111d0e6986",
+      "last_updated": "2026-12-09T23:31:05+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/javascript-typescript",
+      "path": "/build/agents-window/guides/javascript-typescript",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/javascript-typescript",
+      "status": "live",
+      "title": "JavaScript & TypeScript"
+    },
+    "guides__product-managers.md": {
+      "hash": "cf70f78eee53a12e6bdaeb32e20bb10723ef65530534aefaf0d702286ddb48fe",
+      "last_updated": "2026-12-09T23:31:05+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/product-managers",
+      "path": "/build/agents-window/guides/product-managers",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/product-managers",
+      "status": "live",
+      "title": "Grok Build for product managers"
+    },
+    "guides__prototyping.md": {
+      "hash": "0e4b2efee7bd70d91747661fd0fbf9fc1871b8d27bd8bdf7a28ab53e550112f5",
+      "last_updated": "2026-12-09T23:31:05+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/prototyping",
+      "path": "/build/agents-window/guides/prototyping",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/prototyping",
+      "status": "live",
+      "title": "Rapid prototyping with Grok Build"
+    },
+    "guides__python.md": {
+      "hash": "f80b729af56a33ddd3bf63724c566e28b35b067c0e50c9ff6a3f8883516fd52d",
+      "last_updated": "2026-12-09T23:31:06+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/python",
+      "path": "/build/agents-window/guides/python",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/python",
+      "status": "live",
+      "title": "Python"
+    },
+    "guides__sales-engineers.md": {
+      "hash": "c21b11f74d98a963e17c3661611ae8b1faa6352151601c33d1766083c6e63829",
+      "last_updated": "2026-12-09T23:31:06+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/sales-engineers",
+      "path": "/build/agents-window/guides/sales-engineers",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/sales-engineers",
+      "status": "live",
+      "title": "Grok Build for sales engineers"
+    },
+    "guides__support.md": {
+      "hash": "9b8c7a30cc8a70701761137d88bda5dab8cad271b75629ca3884b8ec59351798",
+      "last_updated": "2026-12-09T23:31:06+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/support",
+      "path": "/build/agents-window/guides/support",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/support",
+      "status": "live",
+      "title": "Grok Build for support"
+    },
+    "guides__test-generation.md": {
+      "hash": "c2b2cf4010544ae124d90bd29c1396b9183750230ef452aa68ed580ad2131965",
+      "last_updated": "2026-12-09T23:31:07+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/test-generation",
+      "path": "/build/agents-window/guides/test-generation",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/test-generation",
+      "status": "live",
+      "title": "Generating tests with Grok Build"
+    },
+    "guides__web-development.md": {
+      "hash": "cd9c54662198ace1ed3a7bf24ecd15bbf3ba5c4ce029507316c09001b5b9e68c",
+      "last_updated": "2026-12-09T23:31:07+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/guides/web-development",
+      "path": "/build/agents-window/guides/web-development",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/guides/web-development",
+      "status": "live",
+      "title": "Web development"
+    },
+    "help.md": {
+      "hash": "64735781ffb859a89f55a9b377cc2f5dbd737605f3454f248773db96e04b9b36",
+      "last_updated": "2026-12-09T23:31:07+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help",
+      "path": "/build/agents-window/help",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help",
+      "status": "live",
+      "title": "Agents Window help"
+    },
+    "help__account-and-billing__billing.md": {
+      "hash": "f0c5e0fe4b874821729295156f5edec886b64c12402ac5d0b304637712705e21",
+      "last_updated": "2026-12-09T23:31:08+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/billing",
+      "path": "/build/agents-window/help/account-and-billing/billing",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/billing",
+      "status": "live",
+      "title": "Billing and payments"
+    },
+    "help__account-and-billing__bugbot-usage-based-billing.md": {
+      "hash": "af0f2033dfa51a23f5ca1e451443bc89c858056cea67906b2f609ce1a3d4dc9d",
+      "last_updated": "2026-12-09T23:31:08+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/bugbot-usage-based-billing",
+      "path": "/build/agents-window/help/account-and-billing/bugbot-usage-based-billing",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/bugbot-usage-based-billing",
+      "status": "live",
+      "title": "Bugbot usage-based billing"
+    },
+    "help__account-and-billing__change-email.md": {
+      "hash": "faf7c1aedf1b59aa1b20bb055bf1c52cfb48e7b9f27544ac69143dca3b7b3bab",
+      "last_updated": "2026-12-09T23:31:09+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/change-email",
+      "path": "/build/agents-window/help/account-and-billing/change-email",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/change-email",
+      "status": "live",
+      "title": "Change your email address"
+    },
+    "help__account-and-billing__cursor-start.md": {
+      "hash": "bb006e24df2013a3fcec3378181e8eb54f9fff6e32289d45504cf326295eecf9",
+      "last_updated": "2026-12-09T23:31:09+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/cursor-start",
+      "path": "/build/agents-window/help/account-and-billing/cursor-start",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/cursor-start",
+      "status": "live",
+      "title": "Grok Build Start"
+    },
+    "help__account-and-billing__delete-account.md": {
+      "hash": "ef67409df1cdd70ae12861df57de44e3cf54c95d46b015dbafc31990da790abf",
+      "last_updated": "2026-12-09T23:31:09+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/delete-account",
+      "path": "/build/agents-window/help/account-and-billing/delete-account",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/delete-account",
+      "status": "live",
+      "title": "Delete your account"
+    },
+    "help__account-and-billing__enterprise.md": {
+      "hash": "f1104c03ba6e71fd9c42c3eaeefaedd3019b8cd2693155fa190067e2708bfeaf",
+      "last_updated": "2026-12-09T23:31:10+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/enterprise",
+      "path": "/build/agents-window/help/account-and-billing/enterprise",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/enterprise",
+      "status": "live",
+      "title": "Enterprise billing"
+    },
+    "help__account-and-billing__on-demand-usage-for-mobile-subscriptions.md": {
+      "hash": "f13938c09c340fb5b68740f149156463e48316e7d0fabffdf6519e0a23ad1acd",
+      "last_updated": "2026-12-09T23:31:10+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/on-demand-usage-for-mobile-subscriptions",
+      "path": "/build/agents-window/help/account-and-billing/on-demand-usage-for-mobile-subscriptions",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/on-demand-usage-for-mobile-subscriptions",
+      "status": "live",
+      "title": "On-demand usage for mobile subscriptions"
+    },
+    "help__account-and-billing__overages.md": {
+      "hash": "24191d9510497f2b51fc92c8c0814ae7f94a0fb7e27c07828696ab7ccd5068e0",
+      "last_updated": "2026-12-09T23:31:10+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/overages",
+      "path": "/build/agents-window/help/account-and-billing/overages",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/overages",
+      "status": "live",
+      "title": "Usage-based charges"
+    },
+    "help__account-and-billing__payment-issues.md": {
+      "hash": "66fd1dace8209ddfe90e97f1cc410b30b5fe7d39d7379c7db535fc299534c866",
+      "last_updated": "2026-12-09T23:31:11+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/payment-issues",
+      "path": "/build/agents-window/help/account-and-billing/payment-issues",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/payment-issues",
+      "status": "live",
+      "title": "Payment issues"
+    },
+    "help__account-and-billing__payment-not-applied.md": {
+      "hash": "8e7900152267d30bb80f7c7f4d0cfcff13d478ef89d59a51847ed2e86c6c682e",
+      "last_updated": "2026-12-09T23:31:11+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/payment-not-applied",
+      "path": "/build/agents-window/help/account-and-billing/payment-not-applied",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/payment-not-applied",
+      "status": "live",
+      "title": "Payment completed but plan not updated"
+    },
+    "help__account-and-billing__pricing.md": {
+      "hash": "24ff5a57410a20b189a8b21cd0a41c947eefa844b3264ba471d0a15f23b5c03f",
+      "last_updated": "2026-12-09T23:31:11+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing",
+      "path": "/build/agents-window/help/account-and-billing/pricing",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing",
+      "status": "live",
+      "title": "Pricing and plans"
+    },
+    "help__account-and-billing__profiles.md": {
+      "hash": "54d4aa386d63f2ba956c5d1fb9f304c1cc2fc89203d865972122b6dd9581f4a2",
+      "last_updated": "2026-12-09T23:31:12+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/profiles",
+      "path": "/build/agents-window/help/account-and-billing/profiles",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/profiles",
+      "status": "live",
+      "title": "Profiles"
+    },
+    "help__account-and-billing__teams-management.md": {
+      "hash": "11d3878902a810883dc0ae832992958d96456771b69df16965a8d1d908239225",
+      "last_updated": "2026-12-09T23:31:12+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/teams-management",
+      "path": "/build/agents-window/help/account-and-billing/teams-management",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/teams-management",
+      "status": "live",
+      "title": "Manage your team"
+    },
+    "help__account-and-billing__teams-setup.md": {
+      "hash": "99cf330a42c1b471118ddd76d9853d51678851e4b208e26dfe137aed53e9cf1a",
+      "last_updated": "2026-12-09T23:31:13+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/teams-setup",
+      "path": "/build/agents-window/help/account-and-billing/teams-setup",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/account-and-billing/teams-setup",
+      "status": "live",
+      "title": "Set up a team"
+    },
+    "help__ai-features__agent.md": {
+      "hash": "2b8dba3095a9320f08baadfe41f9757cff1c55f5738539b444b2fd0a1fca93f3",
+      "last_updated": "2026-12-09T23:31:13+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/agent",
+      "path": "/build/agents-window/help/ai-features/agent",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/agent",
+      "status": "live",
+      "title": "Agent mode"
+    },
+    "help__ai-features__agentic-coding.md": {
+      "hash": "415cc2b0c774a5354e1d743b4af9742f1991f2e0b3bc900dcaee0ae2d3ba95b2",
+      "last_updated": "2026-12-09T23:31:13+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/agentic-coding",
+      "path": "/build/agents-window/help/ai-features/agentic-coding",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/agentic-coding",
+      "status": "live",
+      "title": "What is agentic coding?"
+    },
+    "help__ai-features__ai-pair-programming.md": {
+      "hash": "f81ca8c431678bd4f9edd75d7b8cc89b546c46430ae73422a5bf562da4a8674f",
+      "last_updated": "2026-12-09T23:31:14+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/ai-pair-programming",
+      "path": "/build/agents-window/help/ai-features/ai-pair-programming",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/ai-pair-programming",
+      "status": "live",
+      "title": "How does AI pair programming work in Grok Build?"
+    },
+    "help__ai-features__ask-mode.md": {
+      "hash": "9de83259ac8c5ee03db97980973624f0c07add578ab783ac698599ff6e57f111",
+      "last_updated": "2026-12-09T23:31:14+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/ask-mode",
+      "path": "/build/agents-window/help/ai-features/ask-mode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/ask-mode",
+      "status": "live",
+      "title": "Ask mode"
+    },
+    "help__ai-features__automations.md": {
+      "hash": "2ed8b5692368f4a398b9da2e4b69823760584883e20eb999f39a9bd8f6b82ba8",
+      "last_updated": "2026-12-09T23:31:15+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/automations",
+      "path": "/build/agents-window/help/ai-features/automations",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/automations",
+      "status": "live",
+      "title": "How do automations work?"
+    },
+    "help__ai-features__background-agents.md": {
+      "hash": "1abb1bfe4c59685a8dbd5325df65971dbd7a77ab6b8b475691902df4d5524e4e",
+      "last_updated": "2026-12-09T23:31:15+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/background-agents",
+      "path": "/build/agents-window/help/ai-features/background-agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/background-agents",
+      "status": "live",
+      "title": "What are background agents?"
+    },
+    "help__ai-features__browser.md": {
+      "hash": "1b3424deb004b0e281740f65a08a7c462cab5b2b99fa2bc6646020c974c61187",
+      "last_updated": "2026-12-09T23:31:15+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/browser",
+      "path": "/build/agents-window/help/ai-features/browser",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/browser",
+      "status": "live",
+      "title": "Browser use"
+    },
+    "help__ai-features__bugbot.md": {
+      "hash": "e9f5c9d4c2161cbd3a98a0695af6d3934bfdaa772cffc2355414e110c5603ba3",
+      "last_updated": "2026-12-09T23:31:16+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/bugbot",
+      "path": "/build/agents-window/help/ai-features/bugbot",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/bugbot",
+      "status": "live",
+      "title": "How do I set up and customize Bugbot?"
+    },
+    "help__ai-features__cloud-agents.md": {
+      "hash": "03ac6a2c5a76ae766c7a52a3d6811220be1bfb72fe58eabb9a419793635b0ca2",
+      "last_updated": "2026-12-09T23:31:16+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents",
+      "path": "/build/agents-window/help/ai-features/cloud-agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents",
+      "status": "live",
+      "title": "What can Cloud Agents do?"
+    },
+    "help__ai-features__coding-agents.md": {
+      "hash": "3f356849b17e0e5c76302df89278ed0fdb7dfed83f98e8386d6fa3cb29dd0de4",
+      "last_updated": "2026-12-09T23:31:16+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/coding-agents",
+      "path": "/build/agents-window/help/ai-features/coding-agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/coding-agents",
+      "status": "live",
+      "title": "What are coding agents?"
+    },
+    "help__ai-features__conversation-search.md": {
+      "hash": "bc72280d6eef0edfcb39d68043828029ed0cbda67ac36117b66a0fed1e63661f",
+      "last_updated": "2026-12-09T23:31:17+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/conversation-search",
+      "path": "/build/agents-window/help/ai-features/conversation-search",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/conversation-search",
+      "status": "live",
+      "title": "Conversation search"
+    },
+    "help__ai-features__debug-mode.md": {
+      "hash": "93bd37ac4912bffa60d355af22e5bde99fab88f3e250e2b81a0346113b888958",
+      "last_updated": "2026-12-09T23:31:17+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/debug-mode",
+      "path": "/build/agents-window/help/ai-features/debug-mode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/debug-mode",
+      "status": "live",
+      "title": "How does debug mode find bugs?"
+    },
+    "help__ai-features__max-mode.md": {
+      "hash": "155191e9d048fd95640d20ad1c0b83e983be81295b4bed2d3973ba350a72b51f",
+      "last_updated": "2026-12-09T23:31:17+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/max-mode",
+      "path": "/build/agents-window/help/ai-features/max-mode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/max-mode",
+      "status": "live",
+      "title": "Max mode on legacy plans"
+    },
+    "help__ai-features__mobile-app.md": {
+      "hash": "76caefc11c0193a314d7e7ef6145d03ffbde9dc025065f2306b2550faf20c3f7",
+      "last_updated": "2026-12-09T23:31:18+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/mobile-app",
+      "path": "/build/agents-window/help/ai-features/mobile-app",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/mobile-app",
+      "status": "live",
+      "title": "How do I use Grok Build for iOS?"
+    },
+    "help__ai-features__multi-agent.md": {
+      "hash": "d7f9ccabf0050061d79411b31574cbbfa1337aebc8aed9f71120d505f91957bd",
+      "last_updated": "2026-12-09T23:31:18+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/multi-agent",
+      "path": "/build/agents-window/help/ai-features/multi-agent",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/multi-agent",
+      "status": "live",
+      "title": "What is multi-agent coding?"
+    },
+    "help__ai-features__plan-mode.md": {
+      "hash": "789da17caeb1c359f5270a0eff2dd5931004a666d12f4ad9e7cfe6cdc5f4ba86",
+      "last_updated": "2026-12-09T23:31:18+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/plan-mode",
+      "path": "/build/agents-window/help/ai-features/plan-mode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/plan-mode",
+      "status": "live",
+      "title": "How does plan mode work?"
+    },
+    "help__ai-features__projects.md": {
+      "hash": "dbf3a5bdb44e3846fc8f7b0fab65f1fe6f628f5479523956dcdc61d551782420",
+      "last_updated": "2026-12-09T23:31:19+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/projects",
+      "path": "/build/agents-window/help/ai-features/projects",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/projects",
+      "status": "live",
+      "title": "What is a Grok Build project?"
+    },
+    "help__ai-features__self-hosted-machines.md": {
+      "hash": "d2fd1161cfa41db313e4f72bf380e6dc4ae5a6fc56e85f9070941dea498f8306",
+      "last_updated": "2026-12-09T23:31:19+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/self-hosted-machines",
+      "path": "/build/agents-window/help/ai-features/self-hosted-machines",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/self-hosted-machines",
+      "status": "live",
+      "title": "How do I run Cloud Agents on my own machines?"
+    },
+    "help__ai-features__shared-transcripts.md": {
+      "hash": "8bb0309fc10c456853af32b497d8ad63498e48ea6b8ddb18f0c51affb3551573",
+      "last_updated": "2026-12-09T23:31:19+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/shared-transcripts",
+      "path": "/build/agents-window/help/ai-features/shared-transcripts",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/shared-transcripts",
+      "status": "live",
+      "title": "Shared transcripts"
+    },
+    "help__ai-features__side-chats.md": {
+      "hash": "cde42bf27d4b57cfd69bba3b9b0a35fe8ffeefa8ebdfbaa5b0718ddda93d88a5",
+      "last_updated": "2026-12-09T23:31:20+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/side-chats",
+      "path": "/build/agents-window/help/ai-features/side-chats",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/side-chats",
+      "status": "live",
+      "title": "Side chats"
+    },
+    "help__ai-features__tab.md": {
+      "hash": "c977cb78b2ee6d83d7146185ba0f89bf18588681a654bc70767984aea72b5fc8",
+      "last_updated": "2026-12-09T23:31:20+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/tab",
+      "path": "/build/agents-window/help/ai-features/tab",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/tab",
+      "status": "live",
+      "title": "Tab completion"
+    },
+    "help__ai-features__terminal.md": {
+      "hash": "0bffdbaeaa70578f8b61909183f04716127c5913be3555e1ff587a2600e72aee",
+      "last_updated": "2026-12-09T23:31:21+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/terminal",
+      "path": "/build/agents-window/help/ai-features/terminal",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/terminal",
+      "status": "live",
+      "title": "Terminal integration"
+    },
+    "help__ai-features__vibe-coding.md": {
+      "hash": "b334e95f5602c66fdbc657de8fc3265e8b02679eba68211ad92c87cf79449dd5",
+      "last_updated": "2026-12-09T23:31:21+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/vibe-coding",
+      "path": "/build/agents-window/help/ai-features/vibe-coding",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/vibe-coding",
+      "status": "live",
+      "title": "What is vibe coding?"
+    },
+    "help__customization__context.md": {
+      "hash": "94f0530a211824e9ad4345a9bf548f5d6b16eacffd8ff63073ba8b9715f8f97e",
+      "last_updated": "2026-12-09T23:31:21+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/customization/context",
+      "path": "/build/agents-window/help/customization/context",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/customization/context",
+      "status": "live",
+      "title": "@ mentions and context"
+    },
+    "help__customization__extensions.md": {
+      "hash": "7d1d9735037a4c27c5e108f3a9153209b7ead0551e7cba9581faf6ef09878285",
+      "last_updated": "2026-12-09T23:31:22+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/customization/extensions",
+      "path": "/build/agents-window/help/customization/extensions",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/customization/extensions",
+      "status": "live",
+      "title": "Extensions"
+    },
+    "help__customization__ignore-files.md": {
+      "hash": "599e4543a530d5344dcc4ce979abcd92f9dd44161857d94be84285f49e089570",
+      "last_updated": "2026-12-09T23:31:22+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/customization/ignore-files",
+      "path": "/build/agents-window/help/customization/ignore-files",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/customization/ignore-files",
+      "status": "live",
+      "title": "Ignore files"
+    },
+    "help__customization__keyboard-shortcuts.md": {
+      "hash": "7e4c608b4b0a590de745326ac81ef1c1eced29c7dc9489b064cdc1c901330b69",
+      "last_updated": "2026-12-09T23:31:22+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/customization/keyboard-shortcuts",
+      "path": "/build/agents-window/help/customization/keyboard-shortcuts",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/customization/keyboard-shortcuts",
+      "status": "live",
+      "title": "Keyboard shortcuts"
+    },
+    "help__customization__mcp.md": {
+      "hash": "75a566ed303e68b1fb29e67152b787f12b19af83aeaa9202723079db536c823f",
+      "last_updated": "2026-12-09T23:31:23+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+      "path": "/build/agents-window/help/customization/mcp",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/customization/mcp",
+      "status": "live",
+      "title": "MCP integrations"
+    },
+    "help__customization__plugins.md": {
+      "hash": "b02ecd973e64b0fa2b99b0bb496f6534384fe2fbc47fa34e0856b33c5295a200",
+      "last_updated": "2026-12-09T23:31:23+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/customization/plugins",
+      "path": "/build/agents-window/help/customization/plugins",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/customization/plugins",
+      "status": "live",
+      "title": "How do I install and publish plugins?"
+    },
+    "help__customization__rules.md": {
+      "hash": "ac66b11ca914bcbf4b6fd0f947f103c88e7f39a9dbce8b2ea5d3e5e4b3edd37c",
+      "last_updated": "2026-12-09T23:31:23+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/customization/rules",
+      "path": "/build/agents-window/help/customization/rules",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/customization/rules",
+      "status": "live",
+      "title": "How do I write rules for agent?"
+    },
+    "help__customization__skills.md": {
+      "hash": "10b6816ede6540d1646ba622056f79ec7f71e554bdf059339d79954cc37a2437",
+      "last_updated": "2026-12-09T23:31:24+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/customization/skills",
+      "path": "/build/agents-window/help/customization/skills",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/customization/skills",
+      "status": "live",
+      "title": "Skills"
+    },
+    "help__customization__themes.md": {
+      "hash": "eed854c4afad20e11b635158888a5da1e124f18a2ceb7d8982d1180158711072",
+      "last_updated": "2026-12-09T23:31:24+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/customization/themes",
+      "path": "/build/agents-window/help/customization/themes",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/customization/themes",
+      "status": "live",
+      "title": "Themes and appearance"
+    },
+    "help__getting-started__build-ai-coding-agent.md": {
+      "hash": "38f642185af608e8de7084ffaa4a218226a9b413c87cec6354e5d07932f46b4f",
+      "last_updated": "2026-12-09T23:31:24+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/getting-started/build-ai-coding-agent",
+      "path": "/build/agents-window/help/getting-started/build-ai-coding-agent",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/getting-started/build-ai-coding-agent",
+      "status": "live",
+      "title": "How do I build an AI coding agent?"
+    },
+    "help__getting-started__first-project.md": {
+      "hash": "0889ae6579074b8687ca474513f9f8feacafc9ecd59af14ed68f172d9873d747",
+      "last_updated": "2026-12-09T23:31:25+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/getting-started/first-project",
+      "path": "/build/agents-window/help/getting-started/first-project",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/getting-started/first-project",
+      "status": "live",
+      "title": "Your first project"
+    },
+    "help__getting-started__install.md": {
+      "hash": "0e5f5a002973de7ed12494671b2e9447a6614700e24c1ebb9012c48648d224f4",
+      "last_updated": "2026-12-09T23:31:25+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/getting-started/install",
+      "path": "/build/agents-window/help/getting-started/install",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/getting-started/install",
+      "status": "live",
+      "title": "Download and install Grok Build"
+    },
+    "help__getting-started__migrate-jetbrains.md": {
+      "hash": "aaf90725b2aed30f47efe531545dd8ebb680755ec0f0627c5b953ca6ee0bd90e",
+      "last_updated": "2026-12-09T23:31:26+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/getting-started/migrate-jetbrains",
+      "path": "/build/agents-window/help/getting-started/migrate-jetbrains",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/getting-started/migrate-jetbrains",
+      "status": "live",
+      "title": "Migrate from JetBrains"
+    },
+    "help__getting-started__migrate-vscode.md": {
+      "hash": "458757c619a1cc911b13ddfb42ce9a2891bd6b4082b96ab3bade2b12c2670d5e",
+      "last_updated": "2026-12-09T23:31:26+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/getting-started/migrate-vscode",
+      "path": "/build/agents-window/help/getting-started/migrate-vscode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/getting-started/migrate-vscode",
+      "status": "live",
+      "title": "Migrate from VS Code"
+    },
+    "help__integrations__git.md": {
+      "hash": "7987e26ae646a92e9ebacd718f6339b0416c335fbca56c710d4a5b007df7b047",
+      "last_updated": "2026-12-09T23:31:26+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/integrations/git",
+      "path": "/build/agents-window/help/integrations/git",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/integrations/git",
+      "status": "live",
+      "title": "Git"
+    },
+    "help__integrations__github-gitlab.md": {
+      "hash": "f4c59478fa43bbe8a0d87313100d6017d6bded42275a4846706c6d1815695164",
+      "last_updated": "2026-12-09T23:31:27+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/integrations/github-gitlab",
+      "path": "/build/agents-window/help/integrations/github-gitlab",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/integrations/github-gitlab",
+      "status": "live",
+      "title": "GitHub, GitLab, Azure DevOps, and Bitbucket"
+    },
+    "help__integrations__third-party.md": {
+      "hash": "ddb9c30628e7c4be1ad4641853465ce85147cf1d44d6ac0b7c376296a70a7490",
+      "last_updated": "2026-12-09T23:31:27+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/integrations/third-party",
+      "path": "/build/agents-window/help/integrations/third-party",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/integrations/third-party",
+      "status": "live",
+      "title": "Linear, Slack, Notion, and other tools"
+    },
+    "help__models-and-usage__api-keys.md": {
+      "hash": "a77cd00511c2c2a3f2d5e5dfd5368c937ea6b1249f3aa4051e9bb5b98fa5f407",
+      "last_updated": "2026-12-09T23:31:27+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/api-keys",
+      "path": "/build/agents-window/help/models-and-usage/api-keys",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/api-keys",
+      "status": "live",
+      "title": "Bring your own API key"
+    },
+    "help__models-and-usage__available-models.md": {
+      "hash": "4c322634e66e2b95c3148de539351f70a0cf895f1e791abb4e650183ed349257",
+      "last_updated": "2026-12-09T23:31:28+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/available-models",
+      "path": "/build/agents-window/help/models-and-usage/available-models",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/available-models",
+      "status": "live",
+      "title": "Available models"
+    },
+    "help__models-and-usage__cursor-router.md": {
+      "hash": "f3bb94d4ff52fdd81b6f4acfe1fd382119ba66392d2ec8f705201b09521b6cc7",
+      "last_updated": "2026-12-09T23:31:28+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/cursor-router",
+      "path": "/build/agents-window/help/models-and-usage/cursor-router",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/cursor-router",
+      "status": "live",
+      "title": "How does Grok Build Router choose a model?"
+    },
+    "help__models-and-usage__grok-4-5.md": {
+      "hash": "faeeef771d216085e929da3c1eeedf6d7b5e42f4d2008d730e45b97f70c8c1f9",
+      "last_updated": "2026-12-09T23:31:28+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-5",
+      "path": "/build/agents-window/help/models-and-usage/grok-4-5",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-5",
+      "status": "live",
+      "title": "When should I use Grok 4.5?"
+    },
+    "help__models-and-usage__grok-4-6.md": {
+      "hash": "1da1880f68f3421eba6c406de97a9e790c6bb99d886738938345063b0a89e86a",
+      "last_updated": "2026-12-09T23:31:29+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-6",
+      "path": "/build/agents-window/help/models-and-usage/grok-4-6",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-6",
+      "status": "live",
+      "title": "When should I use Grok 4.6?"
+    },
+    "help__models-and-usage__grok-4-7.md": {
+      "hash": "e9d3f782c3aa5e7804e1c184c59b27bc4e6107d6533c95e62eabf7386cbd5db8",
+      "last_updated": "2026-12-09T23:31:29+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-7",
+      "path": "/build/agents-window/help/models-and-usage/grok-4-7",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-7",
+      "status": "live",
+      "title": "When should I use Grok 4.7?"
+    },
+    "help__models-and-usage__usage-limits.md": {
+      "hash": "bedc167b4e012fa56704cd2c6a39c267fc53f5d6cf6ccc3bb4dbab7360e3f094",
+      "last_updated": "2026-12-09T23:31:29+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/usage-limits",
+      "path": "/build/agents-window/help/models-and-usage/usage-limits",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/usage-limits",
+      "status": "live",
+      "title": "Usage and limits"
+    },
+    "help__security-and-privacy__account-compromised.md": {
+      "hash": "a375df61b9b41eee472432c7aec0d3edb563f9460d0041beb7529d067d214075",
+      "last_updated": "2026-12-09T23:31:30+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/account-compromised",
+      "path": "/build/agents-window/help/security-and-privacy/account-compromised",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/account-compromised",
+      "status": "live",
+      "title": "Compromised account"
+    },
+    "help__security-and-privacy__compliance.md": {
+      "hash": "d711c6361f845ea48e2bb9eab35ac1dc672aa7f58ce0beefaac093ef50b6ce72",
+      "last_updated": "2026-12-09T23:31:30+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/compliance",
+      "path": "/build/agents-window/help/security-and-privacy/compliance",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/compliance",
+      "status": "live",
+      "title": "Security and compliance documents"
+    },
+    "help__security-and-privacy__marketplace-security.md": {
+      "hash": "7d5be0dabe35a5e4de8d999215374acc36ba192b6564a331db16e5505ef3f638",
+      "last_updated": "2026-12-09T23:31:31+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/marketplace-security",
+      "path": "/build/agents-window/help/security-and-privacy/marketplace-security",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/marketplace-security",
+      "status": "live",
+      "title": "Marketplace security"
+    },
+    "help__security-and-privacy__privacy.md": {
+      "hash": "b54f872ace54007e4b086f61a545d572743788ef56d01440fd65a273012c9063",
+      "last_updated": "2026-12-09T23:31:31+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy",
+      "path": "/build/agents-window/help/security-and-privacy/privacy",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy",
+      "status": "live",
+      "title": "Privacy and data"
+    },
+    "help__security-and-privacy__regions.md": {
+      "hash": "2ce59ba934916f2d708675791ec229e6a216ce04083fc507d9a721e07702f2e1",
+      "last_updated": "2026-12-09T23:31:31+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/regions",
+      "path": "/build/agents-window/help/security-and-privacy/regions",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/regions",
+      "status": "live",
+      "title": "Regions and model availability"
+    },
+    "help__security-and-privacy__sso.md": {
+      "hash": "8408af337514e090b145822337ef350b1167bd4d9f739f77aec477065a1e9798",
+      "last_updated": "2026-12-09T23:31:32+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/sso",
+      "path": "/build/agents-window/help/security-and-privacy/sso",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/sso",
+      "status": "live",
+      "title": "SSO and authentication"
+    },
+    "help__troubleshooting__agent-issues.md": {
+      "hash": "00503099ad0920445ac72db26b63a2ea165ba1da9d51597024472ac96ba194e8",
+      "last_updated": "2026-12-09T23:31:32+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/agent-issues",
+      "path": "/build/agents-window/help/troubleshooting/agent-issues",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/agent-issues",
+      "status": "live",
+      "title": "Agent troubleshooting"
+    },
+    "help__troubleshooting__extensions.md": {
+      "hash": "09ae0ca1a03243008cd50e5d85e3d95d913377f22ea6ed77c53b17ea0e2b863f",
+      "last_updated": "2026-12-09T23:31:32+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/extensions",
+      "path": "/build/agents-window/help/troubleshooting/extensions",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/extensions",
+      "status": "live",
+      "title": "Extension conflicts"
+    },
+    "help__troubleshooting__install-issues.md": {
+      "hash": "7e7c91ce1322849b1f8bfc2b5081a48e730cf3834e5f65e3a46468fc2d230fbe",
+      "last_updated": "2026-12-09T23:31:33+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/install-issues",
+      "path": "/build/agents-window/help/troubleshooting/install-issues",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/install-issues",
+      "status": "live",
+      "title": "Installation and startup"
+    },
+    "help__troubleshooting__minimum-version.md": {
+      "hash": "3e49e0c1364eb110b6bb7daa1652f04ad64e0e3fa28ea7afbb4ba6395e78a3dc",
+      "last_updated": "2026-12-09T23:31:33+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version",
+      "path": "/build/agents-window/help/troubleshooting/minimum-version",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version",
+      "status": "live",
+      "title": "Minimum version policy"
+    },
+    "help__troubleshooting__network.md": {
+      "hash": "7203678c247496c5c11c24572b0006b781eaf6c3be5fc696b85d2b5706ae522a",
+      "last_updated": "2026-12-09T23:31:33+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/network",
+      "path": "/build/agents-window/help/troubleshooting/network",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/network",
+      "status": "live",
+      "title": "Network, proxy, and remote connections"
+    },
+    "help__troubleshooting__performance.md": {
+      "hash": "afea8ca8e1f4112c6ddaa7f667502d30ff57bb928cb56dec52201b26d817916b",
+      "last_updated": "2026-12-09T23:31:34+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/performance",
+      "path": "/build/agents-window/help/troubleshooting/performance",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/performance",
+      "status": "live",
+      "title": "Performance"
+    },
+    "help__troubleshooting__reporting-bugs.md": {
+      "hash": "faf7199aaef253d8a98774f807e9e4ae318b66969e268643794741bef989682d",
+      "last_updated": "2026-12-09T23:31:34+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/reporting-bugs",
+      "path": "/build/agents-window/help/troubleshooting/reporting-bugs",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/reporting-bugs",
+      "status": "live",
+      "title": "Reporting a bug"
+    },
+    "help__troubleshooting__tab-issues.md": {
+      "hash": "b27ff7c109fc9ddc48140b7fa3785de013b12f24fb59629fb58baee2b10ed62c",
+      "last_updated": "2026-12-09T23:31:35+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/tab-issues",
+      "path": "/build/agents-window/help/troubleshooting/tab-issues",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/tab-issues",
+      "status": "live",
+      "title": "Tab completions"
+    },
+    "hooks.md": {
+      "hash": "f00886c2df74d6af0ae19b7885ad21700698ee1041cf13d951db3be365837403",
+      "last_updated": "2026-12-09T23:31:35+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/hooks",
+      "path": "/build/agents-window/hooks",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/hooks",
+      "status": "live",
+      "title": "Agents Window hooks"
+    },
+    "integrations__azure-devops.md": {
+      "hash": "e6ee2a85f34de758f252d3273e95f3a84437de8190aa3f2b17e5f5e047cae874",
+      "last_updated": "2026-12-09T23:31:35+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/azure-devops",
+      "path": "/build/agents-window/integrations/azure-devops",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/azure-devops",
+      "status": "live",
+      "title": "Azure DevOps"
+    },
+    "integrations__bitbucket.md": {
+      "hash": "342dbd5044b81a4ed5bf98d7162d1359d60e5341193e750e2b348bb8fc730bdd",
+      "last_updated": "2026-12-09T23:31:36+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/bitbucket",
+      "path": "/build/agents-window/integrations/bitbucket",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/bitbucket",
+      "status": "live",
+      "title": "Bitbucket"
+    },
+    "integrations__cursor-blame.md": {
+      "hash": "ef9e39bf596e944292130ba95af6586010434b6c184d73ecd4f57b394e729381",
+      "last_updated": "2026-12-09T23:31:36+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/cursor-blame",
+      "path": "/build/agents-window/integrations/cursor-blame",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/cursor-blame",
+      "status": "live",
+      "title": "Grok Build Blame"
+    },
+    "integrations__github.md": {
+      "hash": "7c81b18b1c49e0a17e73442254091438fabfde66046cc47dab2fed849ac650e1",
+      "last_updated": "2026-12-09T23:31:37+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/github",
+      "path": "/build/agents-window/integrations/github",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/github",
+      "status": "live",
+      "title": "GitHub"
+    },
+    "integrations__gitlab.md": {
+      "hash": "9aa051c7bf3693963fc9a13f04b184c0d1ec742e6e08cd128e919d0d527ae797",
+      "last_updated": "2026-12-09T23:31:37+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/gitlab",
+      "path": "/build/agents-window/integrations/gitlab",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/gitlab",
+      "status": "live",
+      "title": "GitLab"
+    },
+    "integrations__jetbrains.md": {
+      "hash": "f7a93dcd05e61685d8d592b9e7b0321d36cc488c6838d2767b82b274759d1ffa",
+      "last_updated": "2026-12-09T23:31:37+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/jetbrains",
+      "path": "/build/agents-window/integrations/jetbrains",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/jetbrains",
+      "status": "live",
+      "title": "JetBrains"
+    },
+    "integrations__jira.md": {
+      "hash": "5d321d05aadee27c499e74d943ecd9ed1334b046223cdb83eca99eb71753b6c0",
+      "last_updated": "2026-12-09T23:31:38+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/jira",
+      "path": "/build/agents-window/integrations/jira",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/jira",
+      "status": "live",
+      "title": "Jira"
+    },
+    "integrations__linear.md": {
+      "hash": "7baca3780dd1cb91a212267cf32b06a971e98a216ff644831e01c04b5a96338d",
+      "last_updated": "2026-12-09T23:31:38+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/linear",
+      "path": "/build/agents-window/integrations/linear",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/linear",
+      "status": "live",
+      "title": "Linear"
+    },
+    "integrations__microsoft-teams.md": {
+      "hash": "b26900ad92b3ff9917ecfa782e0eca811736ae9ac411481a4b124f35c00c978c",
+      "last_updated": "2026-12-09T23:31:38+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/microsoft-teams",
+      "path": "/build/agents-window/integrations/microsoft-teams",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/microsoft-teams",
+      "status": "live",
+      "title": "Microsoft Teams"
+    },
+    "integrations__notion.md": {
+      "hash": "de6801eb7a4c753a4cf93b2b4ff97dd748d5f7ab237194099eb96e7795873b30",
+      "last_updated": "2026-12-09T23:31:39+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/notion",
+      "path": "/build/agents-window/integrations/notion",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/notion",
+      "status": "live",
+      "title": "Notion"
+    },
+    "integrations__slack.md": {
+      "hash": "f57478a56269d68ff3c38c4890a9ec43c981f38e38b0250c9b914ee9e930897d",
+      "last_updated": "2026-12-09T23:31:39+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/slack",
+      "path": "/build/agents-window/integrations/slack",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/slack",
+      "status": "live",
+      "title": "Slack"
+    },
+    "integrations__tailscale.md": {
+      "hash": "61bac1439b6855c9f58fe5ab7f4586d85f91ce94ecf00f6d0e20d7909c9a1236",
+      "last_updated": "2026-12-09T23:31:39+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/tailscale",
+      "path": "/build/agents-window/integrations/tailscale",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/tailscale",
+      "status": "live",
+      "title": "Tailscale"
+    },
+    "integrations__xcode.md": {
+      "hash": "1dfb0eeb7ce0fd5698f74467511d1ad0665cdc2ca7c31aab650a131fde7cefc9",
+      "last_updated": "2026-12-09T23:31:40+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/integrations/xcode",
+      "path": "/build/agents-window/integrations/xcode",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/integrations/xcode",
+      "status": "live",
+      "title": "Xcode"
+    },
+    "keyboard-shortcuts.md": {
+      "hash": "8eb1de3461df11bf46fad27645d3b56b5f567deb3e145080694f53dbe1378a4f",
+      "last_updated": "2026-12-09T23:32:27+00:00",
+      "original_url": "https://docs.grok.com/build/keyboard-shortcuts",
+      "path": "/build/keyboard-shortcuts",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/keyboard-shortcuts",
+      "status": "live",
+      "title": "Terminal UI keyboard shortcuts"
+    },
+    "learn.md": {
+      "hash": "e0bb01dbbf7a4ef1485d005f7ec8ed8e68e94428ce6aa1ff0b9dd49c62a78378",
+      "last_updated": "2026-12-09T23:31:40+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn",
+      "path": "/build/agents-window/learn",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn",
+      "status": "live",
+      "title": "Learn Grok Build"
+    },
+    "learn__agents.md": {
+      "hash": "0914c79d89df76c253b6ab4d03d6ca884b5317a38cabe830db719e667d2bf609",
+      "last_updated": "2026-12-09T23:31:40+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/agents",
+      "path": "/build/agents-window/learn/agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/agents",
+      "status": "live",
+      "title": "Agents"
+    },
+    "learn__context.md": {
+      "hash": "938245e8fd9222f056a23e3f9ae3177128bd2fb1c63cdf5333dda10fa477fdd7",
+      "last_updated": "2026-12-09T23:31:41+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/context",
+      "path": "/build/agents-window/learn/context",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/context",
+      "status": "live",
+      "title": "Context"
+    },
+    "learn__creating-features.md": {
+      "hash": "5e5149a0553cfc3f1bc7b1f0986cd1fc2028b813e68ceca89edd0eac7f33b940",
+      "last_updated": "2026-12-09T23:31:41+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/creating-features",
+      "path": "/build/agents-window/learn/creating-features",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/creating-features",
+      "status": "live",
+      "title": "Developing features"
+    },
+    "learn__customizing-agents.md": {
+      "hash": "9eda3f7dfd933e590e8bf7b0360bfe9bf6498faea51416ed61d7583bf43ee579",
+      "last_updated": "2026-12-09T23:31:42+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/customizing-agents",
+      "path": "/build/agents-window/learn/customizing-agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/customizing-agents",
+      "status": "live",
+      "title": "Customizing agents"
+    },
+    "learn__finding-fixing-bugs.md": {
+      "hash": "92648dc7ad2e12a2979636623ca37d340b902ccb41e97ce9b3e9cf620ec11941",
+      "last_updated": "2026-12-09T23:31:42+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/finding-fixing-bugs",
+      "path": "/build/agents-window/learn/finding-fixing-bugs",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/finding-fixing-bugs",
+      "status": "live",
+      "title": "Finding and fixing bugs"
+    },
+    "learn__hallucination-limitations.md": {
+      "hash": "25fd80b2b39e7c96aefa46e28c4a53ca1b6d027a2ec0cbde1be7b07232ba37c1",
+      "last_updated": "2026-12-09T23:31:42+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/hallucination-limitations",
+      "path": "/build/agents-window/learn/hallucination-limitations",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/hallucination-limitations",
+      "status": "live",
+      "title": "Hallucinations"
+    },
+    "learn__how-ai-models-work.md": {
+      "hash": "c461ac0e4a9095b403ae9fd268b6b6cdf0f5cd671bc3f2b958803b11615fc2c6",
+      "last_updated": "2026-12-09T23:31:43+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/how-ai-models-work",
+      "path": "/build/agents-window/learn/how-ai-models-work",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/how-ai-models-work",
+      "status": "live",
+      "title": "How AI models work"
+    },
+    "learn__putting-it-together.md": {
+      "hash": "2f452ec03e4a09dd0b3fe5a77081e4a8567ad84bbfb6e2581892cbaa9d9d50ae",
+      "last_updated": "2026-12-09T23:31:43+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/putting-it-together",
+      "path": "/build/agents-window/learn/putting-it-together",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/putting-it-together",
+      "status": "live",
+      "title": "Putting it all together"
+    },
+    "learn__reviewing-testing.md": {
+      "hash": "d8e966a329a175878e5fce37f1f22b505f7ada762e58d4462d259f8915ab8ef0",
+      "last_updated": "2026-12-09T23:31:43+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/reviewing-testing",
+      "path": "/build/agents-window/learn/reviewing-testing",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/reviewing-testing",
+      "status": "live",
+      "title": "Reviewing and testing code"
+    },
+    "learn__tokens-pricing.md": {
+      "hash": "a8b896dc2385081d54debceb652d490a2a99a1c1cd8d7d58cb115dc40ff37d1e",
+      "last_updated": "2026-12-09T23:31:44+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/tokens-pricing",
+      "path": "/build/agents-window/learn/tokens-pricing",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/tokens-pricing",
+      "status": "live",
+      "title": "Tokens and pricing"
+    },
+    "learn__tool-calling.md": {
+      "hash": "74bacae902da16ef11f5415284e1bf7c6b7d1634aa60b8903bb3330b12784d88",
+      "last_updated": "2026-12-09T23:31:44+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/tool-calling",
+      "path": "/build/agents-window/learn/tool-calling",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/tool-calling",
+      "status": "live",
+      "title": "Tool calling"
+    },
+    "learn__understanding-your-codebase.md": {
+      "hash": "efa351bbc1cbc0aa6114611d52c95770e9d1d5eab3378501fd633477c6ef3797",
+      "last_updated": "2026-12-09T23:31:44+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/understanding-your-codebase",
+      "path": "/build/agents-window/learn/understanding-your-codebase",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/understanding-your-codebase",
+      "status": "live",
+      "title": "Understanding your codebase"
+    },
+    "learn__working-with-agents.md": {
+      "hash": "0e0ec5d28f9b7aee4a14ab31444d3934d5debf53730fddc3154deac8504bba92",
+      "last_updated": "2026-12-09T23:31:45+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/learn/working-with-agents",
+      "path": "/build/agents-window/learn/working-with-agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/learn/working-with-agents",
+      "status": "live",
+      "title": "Working with agents"
+    },
+    "mcp.md": {
+      "hash": "6cb1666441ed6b652900f4ff89e5bb89746326afc518f2a5fe351ecd2deeb4c9",
+      "last_updated": "2026-12-09T23:31:45+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/mcp",
+      "path": "/build/agents-window/mcp",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/mcp",
+      "status": "live",
+      "title": "Model context protocol (MCP)"
+    },
+    "mcp__install-links.md": {
+      "hash": "04b5d1ffe4d2a0fb2974713b68fe81e6ea948d2d9b77ad49183795ee9c8427d5",
+      "last_updated": "2026-12-09T23:31:46+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/mcp/install-links",
+      "path": "/build/agents-window/mcp/install-links",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/mcp/install-links",
+      "status": "live",
+      "title": "MCP install links"
+    },
+    "models-and-pricing.md": {
+      "hash": "fae4ed84e2010717bea2bd9e4897b7e73c0f047dc5295ad33f1e357b5e2f453d",
+      "last_updated": "2026-12-09T23:31:46+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
+      "path": "/build/agents-window/models-and-pricing",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
+      "status": "live",
+      "title": "Models & pricing"
+    },
+    "models__claude-4-5-haiku.md": {
+      "hash": "1310e2a57f4694f1a3e33d27ad4eecf6457c1d775a43b16263b0e39d3cc834c3",
+      "last_updated": "2026-12-09T23:31:46+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-4-5-haiku",
+      "path": "/build/agents-window/models/claude-4-5-haiku",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-4-5-haiku",
+      "status": "live",
+      "title": "Claude 4.5 Haiku"
+    },
+    "models__claude-fable-5-1.md": {
+      "hash": "1fec21374bb3823a82ad9b45e2ca1b15ce35760aab3344cce1acf9d1c6700df9",
+      "last_updated": "2026-12-09T23:31:47+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-fable-5-1",
+      "path": "/build/agents-window/models/claude-fable-5-1",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-fable-5-1",
+      "status": "live",
+      "title": "Claude Fable 5.1"
+    },
+    "models__claude-fable-5-2.md": {
+      "hash": "e2980f540b25f645dcd03ab2c5e45488b27bf41fa02be06abcc7b89e2afa29c1",
+      "last_updated": "2026-12-09T23:31:47+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-fable-5-2",
+      "path": "/build/agents-window/models/claude-fable-5-2",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-fable-5-2",
+      "status": "live",
+      "title": "Claude Fable 5.2"
+    },
+    "models__claude-fable-5.md": {
+      "hash": "20ff441fa0e0a6d60e40e1a646714b1b29d12c74dbf24a9b2c18098eab4505ae",
+      "last_updated": "2026-12-09T23:31:47+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-fable-5",
+      "path": "/build/agents-window/models/claude-fable-5",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-fable-5",
+      "status": "live",
+      "title": "Claude Fable 5"
+    },
+    "models__claude-haiku-5-5.md": {
+      "hash": "f7afdf71072689dca067c382bc3f25cb836b32df86412b58e183d31ddf12de1b",
+      "last_updated": "2026-12-09T23:31:48+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-haiku-5-5",
+      "path": "/build/agents-window/models/claude-haiku-5-5",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-haiku-5-5",
+      "status": "live",
+      "title": "Claude Haiku 5.5"
+    },
+    "models__claude-opus-4-8.md": {
+      "hash": "0c559441d1cbd247169d28e25d4d2953f427d2b1bfaad9ebaddf590ad886622f",
+      "last_updated": "2026-12-09T23:31:48+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-opus-4-8",
+      "path": "/build/agents-window/models/claude-opus-4-8",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-opus-4-8",
+      "status": "live",
+      "title": "Claude Opus 4.8"
+    },
+    "models__claude-opus-5-5.md": {
+      "hash": "60968b78c2532381913717ceabbfb4f1c6c89ab0daa208d1ec420e29f423f002",
+      "last_updated": "2026-12-09T23:31:49+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-opus-5-5",
+      "path": "/build/agents-window/models/claude-opus-5-5",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-opus-5-5",
+      "status": "live",
+      "title": "Claude Opus 5.5"
+    },
+    "models__claude-opus-5.md": {
+      "hash": "9c01082702c3e639c285159a7e4c6c6e1f3289c47102af85ba483849f77f1090",
+      "last_updated": "2026-12-09T23:31:48+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-opus-5",
+      "path": "/build/agents-window/models/claude-opus-5",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-opus-5",
+      "status": "live",
+      "title": "Claude Opus 5"
+    },
+    "models__claude-sonnet-5-5.md": {
+      "hash": "6e2d2268527757378a53eeb1b560ea5ded6444364cd70b84ef158190eeac608e",
+      "last_updated": "2026-12-09T23:31:50+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-sonnet-5-5",
+      "path": "/build/agents-window/models/claude-sonnet-5-5",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-sonnet-5-5",
+      "status": "live",
+      "title": "Claude Sonnet 5.5"
+    },
+    "models__claude-sonnet-5.md": {
+      "hash": "409c88f8f708d31a3b8c2cc1f4961c6147b0139be82b5b65a44f90246fd7095f",
+      "last_updated": "2026-12-09T23:31:49+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-sonnet-5",
+      "path": "/build/agents-window/models/claude-sonnet-5",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-sonnet-5",
+      "status": "live",
+      "title": "Claude Sonnet 5"
+    },
+    "models__cursor-composer-2-5.md": {
+      "hash": "9ef940e17f89e54e1eba83a70e8f33fe7d54582f5d8402598526daea970b3c4d",
+      "last_updated": "2026-12-09T23:31:50+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/cursor-composer-2-5",
+      "path": "/build/agents-window/models/cursor-composer-2-5",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/cursor-composer-2-5",
+      "status": "live",
+      "title": "Composer 2.5"
+    },
+    "models__gemini-3-1-pro.md": {
+      "hash": "b92fddb87ce1c1655de7df65e48293db9f8f8f662e556724280a0133a9e8053c",
+      "last_updated": "2026-12-09T23:31:50+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gemini-3-1-pro",
+      "path": "/build/agents-window/models/gemini-3-1-pro",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gemini-3-1-pro",
+      "status": "live",
+      "title": "Gemini 3.1 Pro"
+    },
+    "models__gemini-3-5-flash-lite.md": {
+      "hash": "e79a2df7b298083c8a2d74e8d75684141891e3de35899ccb338dd43b7964d4ec",
+      "last_updated": "2026-12-09T23:31:51+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gemini-3-5-flash-lite",
+      "path": "/build/agents-window/models/gemini-3-5-flash-lite",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gemini-3-5-flash-lite",
+      "status": "live",
+      "title": "Gemini 3.5 Flash Lite"
+    },
+    "models__gemini-3-8-flash.md": {
+      "hash": "1da9838598f8d514c291fe8a87b7ea2561ea459e224b6c5bb602a2db1ad60319",
+      "last_updated": "2026-12-09T23:31:51+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gemini-3-8-flash",
+      "path": "/build/agents-window/models/gemini-3-8-flash",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gemini-3-8-flash",
+      "status": "live",
+      "title": "Gemini 3.8 Flash"
+    },
+    "models__gemini-3-flash.md": {
+      "hash": "88babbc9c116d1eb904d99ae2633529826608d6c5b2006aba96da72088e1ce17",
+      "last_updated": "2026-12-09T23:31:51+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gemini-3-flash",
+      "path": "/build/agents-window/models/gemini-3-flash",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gemini-3-flash",
+      "status": "live",
+      "title": "Gemini 3 Flash"
+    },
+    "models__gemini-4-argon.md": {
+      "hash": "d127d1bd1f538da386927e58a48dccc2cf63e87e8a2b40e2f16669cdadfba39a",
+      "last_updated": "2026-12-09T23:31:52+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gemini-4-argon",
+      "path": "/build/agents-window/models/gemini-4-argon",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gemini-4-argon",
+      "status": "live",
+      "title": "Gemini 4 Argon"
+    },
+    "models__gemini-4-carbon.md": {
+      "hash": "35f047d8bde6728746bf9884c77342e49241469e462a8950cd6e6e43708e9113",
+      "last_updated": "2026-12-09T23:31:52+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gemini-4-carbon",
+      "path": "/build/agents-window/models/gemini-4-carbon",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gemini-4-carbon",
+      "status": "live",
+      "title": "Gemini 4 Carbon"
+    },
+    "models__gemini-4-hydrogen.md": {
+      "hash": "c7d13c4c7913d8a220f14d8996b3abd91b40cba5fd4b88b59f0d984da3342036",
+      "last_updated": "2026-12-09T23:31:53+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gemini-4-hydrogen",
+      "path": "/build/agents-window/models/gemini-4-hydrogen",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gemini-4-hydrogen",
+      "status": "live",
+      "title": "Gemini 4 Hydrogen"
+    },
+    "models__gemini-4-neon.md": {
+      "hash": "e3400e5eefe9675cb93a3707c42746233ec65389f9f9255ff09c1dba75678205",
+      "last_updated": "2026-12-09T23:31:53+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gemini-4-neon",
+      "path": "/build/agents-window/models/gemini-4-neon",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gemini-4-neon",
+      "status": "live",
+      "title": "Gemini 4 Neon"
+    },
+    "models__glm-5-3-flash.md": {
+      "hash": "b5e9cc2fa82d9a25dab4aa1461f3a6fea38e9397e291c898a99855dd72b4459b",
+      "last_updated": "2026-12-09T23:31:54+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/glm-5-3-flash",
+      "path": "/build/agents-window/models/glm-5-3-flash",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/glm-5-3-flash",
+      "status": "live",
+      "title": "GLM 5.3 Flash"
+    },
+    "models__glm-5-3.md": {
+      "hash": "e0b72b01f1ff64da0483b58f9b7d26ae86a8cead7f95d37840c0e5a7425eccd8",
+      "last_updated": "2026-12-09T23:31:53+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/glm-5-3",
+      "path": "/build/agents-window/models/glm-5-3",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/glm-5-3",
+      "status": "live",
+      "title": "GLM 5.3"
+    },
+    "models__gpt-6-1-sol.md": {
+      "hash": "d5cb34b00a2dc0f7c43b2676df0d000921745cf9e45b7b15ba215d1455e23415",
+      "last_updated": "2026-12-09T23:31:54+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gpt-6-1-sol",
+      "path": "/build/agents-window/models/gpt-6-1-sol",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gpt-6-1-sol",
+      "status": "live",
+      "title": "GPT-6.1 Sol"
+    },
+    "models__gpt-6-1-terra.md": {
+      "hash": "695266c2a8d583ff287a6bd4b864ddfed5f5553985466ee018dd3b45c290ec13",
+      "last_updated": "2026-12-09T23:31:54+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gpt-6-1-terra",
+      "path": "/build/agents-window/models/gpt-6-1-terra",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gpt-6-1-terra",
+      "status": "live",
+      "title": "GPT-6.1 Terra"
+    },
+    "models__gpt-6-2-astra.md": {
+      "hash": "9ae76c496479b232ff36e5666101b629625516421d02be2b99836e891b49d4a4",
+      "last_updated": "2026-12-09T23:31:55+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gpt-6-2-astra",
+      "path": "/build/agents-window/models/gpt-6-2-astra",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gpt-6-2-astra",
+      "status": "live",
+      "title": "GPT-6.2 Astra"
+    },
+    "models__gpt-6-2-sol.md": {
+      "hash": "36d6447a58566d34281ea5541215865f0816a8c0fb23aad681cdb3010003ddb7",
+      "last_updated": "2026-12-09T23:31:55+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gpt-6-2-sol",
+      "path": "/build/agents-window/models/gpt-6-2-sol",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gpt-6-2-sol",
+      "status": "live",
+      "title": "GPT-6.2 Sol"
+    },
+    "models__gpt-6-astra.md": {
+      "hash": "d61a674e4612a160df6a7111db4336cf1e8519b57e1311d8475a00ca6082679a",
+      "last_updated": "2026-12-09T23:31:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gpt-6-astra",
+      "path": "/build/agents-window/models/gpt-6-astra",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gpt-6-astra",
+      "status": "live",
+      "title": "GPT-6 Astra"
+    },
+    "models__gpt-6-luna.md": {
+      "hash": "de4c9ef7043654c3bc3d3eccf438ff0c0df85835f90f0ea9ce4ae0b290f06b8b",
+      "last_updated": "2026-12-09T23:31:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gpt-6-luna",
+      "path": "/build/agents-window/models/gpt-6-luna",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gpt-6-luna",
+      "status": "live",
+      "title": "GPT-6 Luna"
+    },
+    "models__gpt-6-sol.md": {
+      "hash": "d112bf601f04b015b15cc250e6f9a5a2dafa407a3e662ba46b056501dffdc5e8",
+      "last_updated": "2026-12-09T23:31:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gpt-6-sol",
+      "path": "/build/agents-window/models/gpt-6-sol",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gpt-6-sol",
+      "status": "live",
+      "title": "GPT-6 Sol"
+    },
+    "models__grok-4-5.md": {
+      "hash": "b1520960039c39a45828f2284cd15fa1cdbea0de4487fbd3aad20aaf1c7c6c45",
+      "last_updated": "2026-12-09T23:31:59+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/grok-4-5",
+      "path": "/build/agents-window/models/grok-4-5",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/grok-4-5",
+      "status": "live",
+      "title": "Grok 4.5"
+    },
+    "models__grok-4-6.md": {
+      "hash": "9977efc47fd30c3d1abcab2c56fc26fc884f1a367fdf773a06f14dd109620f55",
+      "last_updated": "2026-12-09T23:32:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/grok-4-6",
+      "path": "/build/agents-window/models/grok-4-6",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/grok-4-6",
+      "status": "live",
+      "title": "Grok 4.6"
+    },
+    "models__grok-4-7.md": {
+      "hash": "2800fc8f2a20bca58785ccdad622585b5998f5eebb81bee153b53240a38ab087",
+      "last_updated": "2026-12-09T23:32:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/grok-4-7",
+      "path": "/build/agents-window/models/grok-4-7",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/grok-4-7",
+      "status": "live",
+      "title": "Grok 4.7"
+    },
+    "models__muse-spark-1-3.md": {
+      "hash": "3cf300a4db3ae58bb5b585b4ce1217992770c74f89e9a992fe9af0c435224bb2",
+      "last_updated": "2026-12-09T23:32:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/muse-spark-1-3",
+      "path": "/build/agents-window/models/muse-spark-1-3",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/muse-spark-1-3",
+      "status": "live",
+      "title": "Muse Spark 1.3"
+    },
+    "models__muse-wonder.md": {
+      "hash": "8c61b87e0d2afa5c3d04a05fc37ee5c4cca69a66967a14d2b4893e64e51a0bc6",
+      "last_updated": "2026-12-09T23:32:01+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/muse-wonder",
+      "path": "/build/agents-window/models/muse-wonder",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/muse-wonder",
+      "status": "live",
+      "title": "Muse Wonder"
+    },
+    "modes-and-commands.md": {
+      "hash": "d9bb37f01567331e7ce03945ae97e99d538e1c0247bcb4f9cfc9798b8e5a9314",
+      "last_updated": "2026-12-09T23:32:27+00:00",
+      "original_url": "https://docs.grok.com/build/modes-and-commands",
+      "path": "/build/modes-and-commands",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/modes-and-commands",
+      "status": "live",
+      "title": "Modes and commands"
+    },
+    "origin.md": {
+      "hash": "82407ff346cea54b80c161dd6a6e838c28b9e7b71fc4cbb1f2845c278f31643d",
+      "last_updated": "2026-12-09T23:32:01+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin",
+      "path": "/build/agents-window/origin",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin",
+      "status": "live",
+      "title": "Origin"
+    },
+    "origin__access-policies.md": {
+      "hash": "79c374073b13d57bebe16f85c1e3e0eaf1fd38a416af23b8c38191bcb3eb3ffd",
+      "last_updated": "2026-12-09T23:32:01+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/access-policies",
+      "path": "/build/agents-window/origin/access-policies",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/access-policies",
+      "status": "live",
+      "title": "Custom access policies"
+    },
+    "origin__agents.md": {
+      "hash": "0b51fda18f805847ea94f4a3ff9fd34c72dbdd4fa828310ac29264837d8d03da",
+      "last_updated": "2026-12-09T23:32:02+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/agents",
+      "path": "/build/agents-window/origin/agents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/agents",
+      "status": "live",
+      "title": "Agents and automations"
+    },
+    "origin__apps.md": {
+      "hash": "bfe0558e2799e81ed0a57c17b1c6e38942e44a62ce6b8f4d2b2d7f92083b66ce",
+      "last_updated": "2026-12-09T23:32:02+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/apps",
+      "path": "/build/agents-window/origin/apps",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/apps",
+      "status": "live",
+      "title": "Origin apps"
+    },
+    "origin__apps__build-app.md": {
+      "hash": "c1223aeb287d08b8e4f2ab94f30f9a8f88ae4b51fd112fc0e60cecb161535244",
+      "last_updated": "2026-12-09T23:32:03+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/apps/build-app",
+      "path": "/build/agents-window/origin/apps/build-app",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/apps/build-app",
+      "status": "live",
+      "title": "Build an Origin app"
+    },
+    "origin__apps__publish.md": {
+      "hash": "50b289cf84a2fa3740d6b68f49f5aac2b07a3bc5c4f05f673fc4720699b354ef",
+      "last_updated": "2026-12-09T23:32:04+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/apps/publish",
+      "path": "/build/agents-window/origin/apps/publish",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/apps/publish",
+      "status": "live",
+      "title": "Publish to the app marketplace"
+    },
+    "origin__browse.md": {
+      "hash": "6fcff5c37f9caa429d418452d3801d97fd05f7c1d89a4adc8beb210d0672bde8",
+      "last_updated": "2026-12-09T23:32:05+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/browse",
+      "path": "/build/agents-window/origin/browse",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/browse",
+      "status": "live",
+      "title": "Browse & search"
+    },
+    "origin__cli.md": {
+      "hash": "aeddec1b8ca935c094fdd167ede4f9fda9c4793eb9917847051fb5f8066fa2b3",
+      "last_updated": "2026-12-09T23:32:05+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/cli",
+      "path": "/build/agents-window/origin/cli",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/cli",
+      "status": "live",
+      "title": "Install the CLI"
+    },
+    "origin__cli__reference__commands.md": {
+      "hash": "2369fdcd8410a27a9f43d0e0dad3d12b5a636046d14009a3fb010f52dbd2538d",
+      "last_updated": "2026-12-09T23:32:06+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/commands",
+      "path": "/build/agents-window/origin/cli/reference/commands",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/commands",
+      "status": "live",
+      "title": "Commands"
+    },
+    "origin__cli__reference__pull-requests.md": {
+      "hash": "20316cf3b18d95541822f057827939cf1ddc8359083c66abacdc18193e266df1",
+      "last_updated": "2026-12-09T23:32:06+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests",
+      "path": "/build/agents-window/origin/cli/reference/pull-requests",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests",
+      "status": "live",
+      "title": "Pull request commands"
+    },
+    "origin__cli__reference__stacks.md": {
+      "hash": "24007ae15cc620aa3756048fdecd7399b321ac81f0444f4711087e20d030a9f4",
+      "last_updated": "2026-12-09T23:32:07+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/stacks",
+      "path": "/build/agents-window/origin/cli/reference/stacks",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/stacks",
+      "status": "live",
+      "title": "Stack commands"
+    },
+    "origin__clonekit-ci.md": {
+      "hash": "49a57a3070d96667ee7a2358e788d23a05d6b52efa980f6a513c97a9bb994674",
+      "last_updated": "2026-12-09T23:32:07+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/clonekit-ci",
+      "path": "/build/agents-window/origin/clonekit-ci",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/clonekit-ci",
+      "status": "live",
+      "title": "Set up CloneKit in CI with `origin repo clone-fast`"
+    },
+    "origin__code-tours.md": {
+      "hash": "878383d9c4454c31b00f5300324f086326ca2262da0f9349e85bbc3878a62574",
+      "last_updated": "2026-12-09T23:32:07+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/code-tours",
+      "path": "/build/agents-window/origin/code-tours",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/code-tours",
+      "status": "live",
+      "title": "Code tours"
+    },
+    "origin__create-repository.md": {
+      "hash": "4987a445918ffecd1df76840686546065a834fdbe579f324a89f7e8f920139c4",
+      "last_updated": "2026-12-09T23:32:08+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/create-repository",
+      "path": "/build/agents-window/origin/create-repository",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/create-repository",
+      "status": "live",
+      "title": "Create an Origin repository"
+    },
+    "origin__git.md": {
+      "hash": "3068f143b28ad3e34d9ff3f9fecf54ecd0b04589ddb33c7e841f8bd638152c1b",
+      "last_updated": "2026-12-09T23:32:08+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/git",
+      "path": "/build/agents-window/origin/git",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/git",
+      "status": "live",
+      "title": "Clone, push & pull"
+    },
+    "origin__mirror-github.md": {
+      "hash": "85ad53468971207be36f6e7bad46074699a2ad1a4b8e37d9c83a1435c3a12e33",
+      "last_updated": "2026-12-09T23:32:08+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/mirror-github",
+      "path": "/build/agents-window/origin/mirror-github",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/mirror-github",
+      "status": "live",
+      "title": "Mirror a GitHub repository"
+    },
+    "origin__pull-requests.md": {
+      "hash": "b69ae7396b97ebb9213d1c7e14d2fa1411ec75ffabc235cb47eafce5d978efda",
+      "last_updated": "2026-12-09T23:32:09+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/pull-requests",
+      "path": "/build/agents-window/origin/pull-requests",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/pull-requests",
+      "status": "live",
+      "title": "Pull requests"
+    },
+    "origin__settings.md": {
+      "hash": "48059b2c6b3d195017a21f0c9c999293ea3a277e081b11ecb6b03bd62aef2cd6",
+      "last_updated": "2026-12-09T23:32:09+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/settings",
+      "path": "/build/agents-window/origin/settings",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/settings",
+      "status": "live",
+      "title": "Settings"
+    },
+    "overview.md": {
+      "hash": "464845a79f54f787c224569bd0704bc64240cb33de4969bb30e0d5ac19ccad4d",
+      "last_updated": "2026-12-09T23:32:28+00:00",
+      "original_url": "https://docs.grok.com/build/overview",
+      "path": "/build/overview",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/overview",
+      "status": "live",
+      "title": "Terminal UI"
+    },
+    "plugins.md": {
+      "hash": "f2a3da3732684c3f6c5fe77d6bba3759249fb1cc8ac02cbee50de232316cd0cc",
+      "last_updated": "2026-12-09T23:32:09+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/plugins",
+      "path": "/build/agents-window/plugins",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/plugins",
+      "status": "live",
+      "title": "Plugins"
+    },
+    "reference__deeplinks.md": {
+      "hash": "4faddddaf466d4e38b9ac8ac3155da9818c4d623044c37f9e27ebf46569bd73d",
+      "last_updated": "2026-12-09T23:32:10+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/reference/deeplinks",
+      "path": "/build/agents-window/reference/deeplinks",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/reference/deeplinks",
+      "status": "live",
+      "title": "Deeplinks"
+    },
+    "reference__ignore-file.md": {
+      "hash": "f829ffcee17d87b96a094fd9f878d852587ac7432d64d3ec51de407bd0ebe87e",
+      "last_updated": "2026-12-09T23:32:10+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/reference/ignore-file",
+      "path": "/build/agents-window/reference/ignore-file",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/reference/ignore-file",
+      "status": "live",
+      "title": "Ignore file"
+    },
+    "reference__keyboard-shortcuts.md": {
+      "hash": "b6a5bb7bd7a665da563005fd1b69e12eab36f0325264ea1f01ab1f81f38e1759",
+      "last_updated": "2026-12-09T23:32:10+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts",
+      "path": "/build/agents-window/reference/keyboard-shortcuts",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts",
+      "status": "live",
+      "title": "Agents Window keyboard shortcuts"
+    },
+    "reference__permissions.md": {
+      "hash": "e8a3ccffcc46155045326dcda129265c8a0e934a830a92c1a47585bc8bce8572",
+      "last_updated": "2026-12-09T23:32:11+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/reference/permissions",
+      "path": "/build/agents-window/reference/permissions",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/reference/permissions",
+      "status": "live",
+      "title": "permissions.json reference"
+    },
+    "reference__plugins.md": {
+      "hash": "96157eddb726657922ef5dbbc4882ed510e5de30ceb7df6f0b0a9aedac776852",
+      "last_updated": "2026-12-09T23:32:11+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/reference/plugins",
+      "path": "/build/agents-window/reference/plugins",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/reference/plugins",
+      "status": "live",
+      "title": "Plugins reference"
+    },
+    "reference__sandbox.md": {
+      "hash": "38cd3e7d46b73d6768e9caa6a2083075d49c99bd797a62ad87c615d91d68427b",
+      "last_updated": "2026-12-09T23:32:11+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/reference/sandbox",
+      "path": "/build/agents-window/reference/sandbox",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/reference/sandbox",
+      "status": "live",
+      "title": "sandbox.json reference"
+    },
+    "reference__third-party-hooks.md": {
+      "hash": "c8bd450b908d99577b078d7d24f52aa0152e89b2cec96ab092704730077c1432",
+      "last_updated": "2026-12-09T23:32:12+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/reference/third-party-hooks",
+      "path": "/build/agents-window/reference/third-party-hooks",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/reference/third-party-hooks",
+      "status": "live",
+      "title": "Third party hooks"
+    },
+    "rollouts.md": {
+      "hash": "fccc5cbcdb8ced2469f932182d62db66b1122e6025066b298d12b23f24ca605d",
+      "last_updated": "2026-12-09T23:32:12+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/rollouts",
+      "path": "/build/agents-window/rollouts",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/rollouts",
+      "status": "live",
+      "title": "Rollouts"
+    },
+    "rules.md": {
+      "hash": "579b081201630f31f8468b6b99e6ea338b597a0bdac1e9992abf06eb77736b5a",
+      "last_updated": "2026-12-09T23:32:12+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/rules",
+      "path": "/build/agents-window/rules",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/rules",
+      "status": "live",
+      "title": "Rules"
+    },
+    "sdk__bridge.md": {
+      "hash": "4194d72fe661e27db736d81ba5038cf7f52cd5f63d7c0920a5b6234b643d5554",
+      "last_updated": "2026-12-09T23:32:13+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/sdk/bridge",
+      "path": "/build/agents-window/sdk/bridge",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/sdk/bridge",
+      "status": "live",
+      "title": "Grok Build SDK Bridge"
+    },
+    "sdk__changelog.md": {
+      "hash": "56b07316568c43035578e87f1e822158e7a2036885df5629e0ee5b768df5ca05",
+      "last_updated": "2026-12-09T23:32:13+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/sdk/changelog",
+      "path": "/build/agents-window/sdk/changelog",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/sdk/changelog",
+      "status": "live",
+      "title": "Grok Build SDK changelog"
+    },
+    "sdk__python.md": {
+      "hash": "766e9554104047dd341b1b44ba2578219a770f3adf42d2141f0eb28a196b6545",
+      "last_updated": "2026-12-09T23:32:14+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/sdk/python",
+      "path": "/build/agents-window/sdk/python",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/sdk/python",
+      "status": "live",
+      "title": "Grok Build Python SDK"
+    },
+    "sdk__typescript.md": {
+      "hash": "e19d8fb33c9a188d5ac2c8826b86dc5591564a09a85db90692abfb9d531e4d27",
+      "last_updated": "2026-12-09T23:32:14+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/sdk/typescript",
+      "path": "/build/agents-window/sdk/typescript",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/sdk/typescript",
+      "status": "live",
+      "title": "Grok Build TypeScript SDK"
+    },
+    "security-review.md": {
+      "hash": "b868f703f786921b306ec4cee692f07260e7a4d7bae637351e8b92fbcf7e3640",
+      "last_updated": "2026-12-09T23:32:15+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security-review",
+      "path": "/build/agents-window/security-review",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security-review",
+      "status": "live",
+      "title": "Security review"
+    },
+    "security.md": {
+      "hash": "e61f02e3641793ff5994745b4c1923c234c287b245af2f9bb0364af51ea63cee",
+      "last_updated": "2026-12-09T23:32:14+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security",
+      "path": "/build/agents-window/security",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security",
+      "status": "live",
+      "title": "Security overview"
+    },
+    "security__api-keys.md": {
+      "hash": "56cbd04ad7033f66dda7abdc6f902fed382c46c29af0d33534a749595714714d",
+      "last_updated": "2026-12-09T23:32:16+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security/api-keys",
+      "path": "/build/agents-window/security/api-keys",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security/api-keys",
+      "status": "live",
+      "title": "API keys and service tokens"
+    },
+    "security__network-controls.md": {
+      "hash": "44be5d087a83fde93239e6feee38d020beb396b7cb1907e99393e47e4d8fb01a",
+      "last_updated": "2026-12-09T23:32:16+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security/network-controls",
+      "path": "/build/agents-window/security/network-controls",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security/network-controls",
+      "status": "live",
+      "title": "Network controls"
+    },
+    "security__oauth-applications.md": {
+      "hash": "ba4eb7abcfb80f234dac3bc1f8b74f326a8f3d9b691434e7dda1509533ead1b5",
+      "last_updated": "2026-12-09T23:32:16+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security/oauth-applications",
+      "path": "/build/agents-window/security/oauth-applications",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security/oauth-applications",
+      "status": "live",
+      "title": "OAuth applications"
+    },
+    "security__sessions.md": {
+      "hash": "aed414a2bf03f7e1a1f6a9730926ba1298ca809fcd638e843a3843cc5d3e7dfb",
+      "last_updated": "2026-12-09T23:32:17+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security/sessions",
+      "path": "/build/agents-window/security/sessions",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security/sessions",
+      "status": "live",
+      "title": "Session management"
+    },
+    "security__trusted-issuers.md": {
+      "hash": "d82c8390e04c310d854ca385969fa49661067d09cf673dadb9c903913987fd54",
+      "last_updated": "2026-12-09T23:32:17+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security/trusted-issuers",
+      "path": "/build/agents-window/security/trusted-issuers",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security/trusted-issuers",
+      "status": "live",
+      "title": "Trusted issuers"
+    },
+    "security__trusted-issuers__cli.md": {
+      "hash": "d91e7bf5374cf5ed82a3e5472276ffa0bd631730b21df407161cecbaa78370a0",
+      "last_updated": "2026-12-09T23:32:17+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security/trusted-issuers/cli",
+      "path": "/build/agents-window/security/trusted-issuers/cli",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security/trusted-issuers/cli",
+      "status": "live",
+      "title": "Sign in to the CLI with a trusted issuer"
+    },
+    "security__trusted-issuers__token-exchange.md": {
+      "hash": "571ac3becbd03b23050e356a6f88cee4cab3a058208b0d9c3292f67b0833b208",
+      "last_updated": "2026-12-09T23:32:18+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security/trusted-issuers/token-exchange",
+      "path": "/build/agents-window/security/trusted-issuers/token-exchange",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security/trusted-issuers/token-exchange",
+      "status": "live",
+      "title": "Trusted issuer token exchange"
+    },
+    "security__workload-identity.md": {
+      "hash": "f1b94247d408d664fb62a4fb5120ac251b8abc8db9450e0f24e7230cecddd2fb",
+      "last_updated": "2026-12-09T23:32:18+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/security/workload-identity",
+      "path": "/build/agents-window/security/workload-identity",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/security/workload-identity",
+      "status": "live",
+      "title": "Workload identity"
+    },
+    "settings.md": {
+      "hash": "907ee0b145b10a13b073ce0af3676d476e009faba042bbbc7e472a81754e752c",
+      "last_updated": "2026-12-09T23:32:28+00:00",
+      "original_url": "https://docs.grok.com/build/settings",
+      "path": "/build/settings",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/settings",
+      "status": "live",
+      "title": "Settings"
+    },
+    "settings__reference.md": {
+      "hash": "8a563da0d255f5a038cb111dd4e8999c476bebf3ece15dddb47f982c492dd32f",
+      "last_updated": "2026-12-09T23:32:28+00:00",
+      "original_url": "https://docs.grok.com/build/settings/reference",
+      "path": "/build/settings/reference",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/settings/reference",
+      "status": "live",
+      "title": "Reference"
+    },
+    "settings__zdr-video-storage.md": {
+      "hash": "979230209244413d5942a5fd7be2ac27ccc5ff72568654e13e4cb8a702ffa809",
+      "last_updated": "2026-12-09T23:32:29+00:00",
+      "original_url": "https://docs.grok.com/build/settings/zdr-video-storage",
+      "path": "/build/settings/zdr-video-storage",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/settings/zdr-video-storage",
+      "status": "live",
+      "title": "Video output storage under ZDR"
+    },
+    "skills.md": {
+      "hash": "0344067672e96d77e1a10843707c379c18665ddfee3109d96fdb8dd9935ea373",
+      "last_updated": "2026-12-09T23:32:18+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/skills",
+      "path": "/build/agents-window/skills",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/skills",
+      "status": "live",
+      "title": "Agent skills"
+    },
+    "subagents.md": {
+      "hash": "71177157df402dd1d3ece02f2b1a72f60af72a3592c190b4a02a4e17272f40d5",
+      "last_updated": "2026-12-09T23:32:19+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/subagents",
+      "path": "/build/agents-window/subagents",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/subagents",
+      "status": "live",
+      "title": "Agents Window subagents"
+    },
+    "vulnerability-remediation.md": {
+      "hash": "6d2df080beb06f175d1239f0bb73c715b33cbe95fe0ce32fb396fcbc5db4080f",
+      "last_updated": "2026-12-09T23:32:19+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/vulnerability-remediation",
+      "path": "/build/agents-window/vulnerability-remediation",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/vulnerability-remediation",
+      "status": "live",
+      "title": "Vulnerability remediation"
+    },
+    "whats-new.md": {
+      "hash": "a1a31f55ddec4b9ade79a0329b0b33e0f2377690c9c274b6ad0d57bbda6963c1",
+      "last_updated": "2026-12-09T23:32:29+00:00",
+      "original_url": "https://docs.grok.com/build/whats-new",
+      "path": "/build/whats-new",
+      "section": "terminal",
+      "source_url": "https://docs.grok.com/build/whats-new",
+      "status": "live",
+      "title": "The new Grok Build CLI"
+    }
+  },
+  "filters": {
+    "exclude_cross_domain": true,
+    "exclude_exact_paths": [
+      "/build/agents-window/account/enterprise",
+      "/build/agents-window/enterprise"
+    ],
+    "exclude_prefixes": [
+      "/build/agents-window/account/enterprise/",
+      "/build/agents-window/enterprise/"
+    ],
+    "include": [
+      "/build/agents-window/*",
+      "/build/*"
+    ]
+  },
+  "last_updated": "2026-12-09T23:41:23+00:00",
+  "skipped": [],
+  "source": {
+    "base_url": "https://docs.grok.com",
+    "llms_txt_url": "https://docs.grok.com/llms.txt",
+    "sitemap_urls": [
+      "https://docs.grok.com/sitemap.xml"
+    ]
+  }
+}

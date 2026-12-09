@@ -1,0 +1,6 @@
+interface:
+  display_name: "Grok Build Docs"
+  short_description: "Answer Grok Build questions from a local docs mirror"
+  default_prompt: "Use $grok-build-docs to answer my question about Grok Build."
+policy:
+  allow_implicit_invocation: true

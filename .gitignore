@@ -13,4 +13,4 @@ venv/
 .pytest_cache/
 
 # Local fetch scratch space.
-.cursor-docs-cache/
+.grok-build-docs-cache/

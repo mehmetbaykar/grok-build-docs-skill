@@ -1,89 +1,90 @@
-"""Offline tests for the Cursor product settings in fetch_docs.py."""
+"""Offline tests for the Grok Build product settings in fetch_docs.py."""
 
 from __future__ import annotations
 
-import pytest
-
 import docs_mirror as dm
-import fetch_docs
+import pytest
+from fetch_docs import PRODUCT
 
 
-PRODUCT = fetch_docs.PRODUCT
-BASE = fetch_docs.BASE_URL
-
-
-def page_for(path: str) -> dm.Page:
-    return dm.pages_from_paths(PRODUCT, {path})[0]
+def page_path(url: str) -> str | None:
+    return dm.page_path(PRODUCT, url)
 
 
 @pytest.mark.parametrize(
     "url",
     [
-        f"{BASE}/docs/hooks",
-        f"{BASE}/docs/agent/overview",
-        f"{BASE}/docs/models/claude-opus-5",
-        f"{BASE}/docs/hooks.md",
-        f"{BASE}/docs/hooks/",
-        f"{BASE}/docs/account/teams/sso",
-        f"{BASE}/workflows/autonomous-agents/ci-autofix",
-        f"{BASE}/guides/model-routing",
-        f"{BASE}/guides",
+        "https://docs.grok.com/build",
+        "https://docs.grok.com/build/overview",
+        "https://docs.grok.com/build/agents-window/agent/overview",
+        "https://docs.grok.com/build/agents-window/models/grok-4-7",
+        "https://docs.grok.com/build/agents-window/account/teams/sso",
+        "https://docs.grok.com/build/features/hooks",
+        "https://docs.grok.com/build/cli/reference",
+        "https://docs.grok.com/build/settings/reference",
+        "https://docs.grok.com/build/enterprise",
     ],
 )
-def test_keeps_cursor_pages(url: str) -> None:
-    assert dm.page_path(PRODUCT, url) is not None
+def test_keeps_grok_build_pages(url: str) -> None:
+    assert page_path(url) is not None
 
 
 @pytest.mark.parametrize(
     "url",
     [
-        f"{BASE}/learn/agents",
-        f"{BASE}/help/account-and-billing/billing",
-        f"{BASE}/blog/whatever",
-        f"{BASE}/docs/api/origin/openapi.yaml",
-        "https://example.com/docs/hooks",
-        "ftp://cursor.com/docs/hooks",
-        f"{BASE}/docs/enterprise",
-        f"{BASE}/docs/enterprise/security-hardening",
-        f"{BASE}/docs/account/enterprise/billing-groups",
+        "https://docs.grok.com/developers/overview",
+        "https://docs.grok.com/cookbook/examples",
+        "https://docs.grok.com/grok-bot/overview",
+        "https://docs.grok.com/build/agents-window/enterprise",
+        "https://docs.grok.com/build/agents-window/enterprise/admin-api",
+        "https://docs.grok.com/build/agents-window/account/enterprise",
+        "https://docs.grok.com/build/agents-window/account/enterprise/audit-logs",
+        "https://docs.grok.com/build/agents-window/agent/overview?theme=dark",
+        "https://docs.grok.com/build/llms.txt",
+        "https://example.com/build/agents-window/agent/overview",
+        "ftp://docs.grok.com/build/agents-window/agent/overview",
     ],
 )
-def test_drops_out_of_scope_urls(url: str) -> None:
-    assert dm.page_path(PRODUCT, url) is None
+def test_drops_out_of_scope_pages(url: str) -> None:
+    assert page_path(url) is None
 
 
 @pytest.mark.parametrize(
     ("path", "expected"),
     [
-        ("/docs/hooks", "hooks.md"),
-        ("/docs/agent/overview", "agent__overview.md"),
-        ("/docs/models/claude-opus-5", "models__claude-opus-5.md"),
-        ("/docs", "cursor.md"),
-        ("/workflows/autonomous-agents/ci-autofix", "workflows__autonomous-agents__ci-autofix.md"),
-        ("/guides", "guides.md"),
-        ("/guides/model-routing", "guides__model-routing.md"),
+        ("/build", "grok-build.md"),
+        ("/build/overview", "overview.md"),
+        ("/build/features/hooks", "features__hooks.md"),
+        ("/build/cli/reference", "cli__reference.md"),
+        ("/build/agents-window/agent/overview", "agent__overview.md"),
+        ("/build/agents-window/models/grok-4-7", "models__grok-4-7.md"),
     ],
 )
-def test_filenames(path: str, expected: str) -> None:
-    assert page_for(path).filename == expected
+def test_filename_for(path: str, expected: str) -> None:
+    section = dm.section_for(PRODUCT, path)
+    assert section is not None
+    assert dm.filename_for(section, path) == expected
 
 
-def test_title_fallback_is_readable() -> None:
-    assert page_for("/docs/agent/plan-mode").title == "Agent Plan Mode"
+def test_title_from_terminal_path() -> None:
+    section = dm.section_for(PRODUCT, "/build/features/hooks")
+    assert section is not None
+    assert dm.title_from_path(section, "/build/features/hooks") == "Features Hooks"
 
 
-def test_clean_strips_media_and_sitemap_footer() -> None:
-    raw = (
-        "# Hooks\n\nIntro paragraph.\n\n[Media](/docs-static/images/agent/hooks.mp4)\n\nBody text.\n\n"
-        "---\n\n## Sitemap\n\n[Overview of all docs pages](/llms.txt)\n"
-    )
-    cleaned = fetch_docs.clean(page_for("/docs/hooks"), raw)
+def test_clean_removes_footer_and_media_placeholder() -> None:
+    page = dm.pages_from_paths(PRODUCT, {"/build"})[0]
+    dirty = "# Page\n\nContent.\n\n[Media](/video.mp4)\n\nVisible.\n\n---\n\n## Sitemap\n\n[Overview](/llms.txt)\n"
+    assert PRODUCT.clean is not None
+    cleaned = PRODUCT.clean(page, dirty)
     assert "[Media]" not in cleaned
     assert "## Sitemap" not in cleaned
-    assert cleaned.startswith("# Hooks")
-    assert cleaned.rstrip().endswith("Body text.")
+    assert cleaned.startswith("# Page")
+    assert cleaned.rstrip().endswith("Visible.")
 
 
 def test_clean_keeps_media_markers_inside_code() -> None:
-    raw = "# Hooks\n\n```bash\ncurl /docs/hooks\n[Media](/x.mp4)\n```\n"
-    assert "[Media](/x.mp4)" in fetch_docs.clean(page_for("/docs/hooks"), raw)
+    page = dm.pages_from_paths(PRODUCT, {"/build"})[0]
+    raw = "# Page\n\n```bash\n[Media](/video.mp4)\n```\n"
+    assert PRODUCT.clean is not None
+    assert "[Media](/video.mp4)" in PRODUCT.clean(page, raw)

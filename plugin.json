@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "cursor-docs",
-  "version": "2026.1103.1958",
-  "description": "Unofficial: answers Cursor questions from a local mirror of its documentation, workflows, and guides, refreshed every 3 hours.",
+  "name": "grok-build-docs",
+  "version": "2026.1209.2341",
+  "description": "Unofficial: answers Grok Build questions from a local mirror of its documentation, refreshed every 3 hours.",
   "author": {
     "name": "Community contributors"
   },
   "keywords": [
-    "cursor",
+    "grok-build",
     "documentation",
     "agent-skills"
   ]

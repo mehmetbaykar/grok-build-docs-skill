@@ -1,0 +1,78 @@
+---
+title: "Origin"
+source: https://docs.grok.com/build/agents-window/origin
+path: /build/agents-window/origin
+---
+
+#### Origin
+
+# Origin
+
+> [!NOTE]
+>
+> Origin is currently released in early beta. You can create repos, push and pull with git, mirror from GitHub, browse and search code, open and merge pull requests, and share with your Grok Build team.
+
+Origin is Grok Build's git forge for storing and sharing code. Use it to host repositories, sync projects from GitHub, and browse your team's Origin repos in the browser.
+
+[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-origin-create-and-push-3e1687e6.mp4)
+
+## What you can do
+
+In early beta you can:
+
+* [Create Origin repositories](https://docs.grok.com/build/agents-window/origin/create-repository), including from Grok Build agents
+* [Clone, push, and pull](https://docs.grok.com/build/agents-window/origin/git) with standard git
+* [Mirror a GitHub repository](https://docs.grok.com/build/agents-window/origin/mirror-github) into Origin
+* [Open, review, and merge pull requests](https://docs.grok.com/build/agents-window/origin/pull-requests), with [Code Tours](https://docs.grok.com/build/agents-window/origin/code-tours) to walk reviewers through each one
+* [Browse and search](https://docs.grok.com/build/agents-window/origin/browse) code at [cursor.com/codebase](https://cursor.com/codebase)
+* Manage [repository settings](https://docs.grok.com/build/agents-window/origin/settings#repository-settings) and [codebase settings](https://docs.grok.com/build/agents-window/origin/settings#codebase-settings)
+* Install [Origin Apps](https://docs.grok.com/build/agents-window/origin/apps) from codebase settings
+* Create [private Origin Apps](https://docs.grok.com/build/agents-window/origin/apps/build-app) to build integrations on Origin through the [Public API](https://docs.grok.com/build/agents-window/api/origin)
+* Review pull requests with [Bugbot](https://docs.grok.com/build/agents-window/origin/agents#bugbot)
+* Connect [automations and cloud agents](https://docs.grok.com/build/agents-window/origin/agents) to Origin repos
+* [Install the Origin CLI](https://docs.grok.com/build/agents-window/origin/cli) for terminal workflows
+
+## Who can access
+
+Origin code storage is available on Premium, Super, Ultra, Teams, and Enterprise, and on the legacy Start, Pro, Pro Student, Pro+, and Ultra plans. It is not available on Free or Plus.
+
+## Use Origin with other coding agents
+
+Origin isn't limited to Grok Build agents. Coding agents such as Claude Code and Codex can clone, push, and pull with [standard git](https://docs.grok.com/build/agents-window/origin/git), and open, review, and merge pull requests with the [Origin CLI](https://docs.grok.com/build/agents-window/origin/cli). See [Other coding agents](https://docs.grok.com/build/agents-window/origin/agents#other-coding-agents) to set one up.
+
+## Privacy
+
+Origin follows the [Privacy Mode](https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy) of the namespace owner: the team or the individual who owns the repo.
+
+## Enable Origin
+
+Before your team can use Origin, someone has to claim a codebase name. The codebase name is the namespace your repositories live under, the `{owner}` in `https://cursor.com/codebase/{owner}/{repo}`.
+
+During the beta, you can't change or update your namespace after it's claimed. Choose your codebase name carefully.
+
+* Any team member can claim the codebase name: open [cursor.com/codebase](https://cursor.com/codebase), select **Get Started**, and follow the setup flow
+* Admins can disable Origin for the team at any time from the dashboard
+* Teams on legacy privacy mode cannot enable Origin, so switch to [Privacy Mode](https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy#how-do-i-enable-privacy-mode) first if you want access
+
+Once the codebase name is claimed, admins can create repositories and grant repository access to the rest of the team from [codebase settings](https://docs.grok.com/build/agents-window/origin/settings#permissions).
+
+## Repo list
+
+After Origin is enabled, [cursor.com/codebase](https://cursor.com/codebase) shows your team's repositories.
+
+* Search with **Find repo...**
+* Create a repo with **New**, or bring one over with **Sync from GitHub**
+* Open a repo to browse code, pull requests, and settings
+
+Repo icons show how each repo is hosted: Origin-hosted repos, and repos synced from GitHub. For Origin-hosted repos, Origin is the source of truth. For [synced repos](https://docs.grok.com/build/agents-window/origin/mirror-github), GitHub stays the source of truth and Origin is the mirror.
+
+## Next steps
+
+* [Install the Origin CLI](https://docs.grok.com/build/agents-window/origin/cli)
+* [Create a repository](https://docs.grok.com/build/agents-window/origin/create-repository)
+* [Mirror a GitHub repo](https://docs.grok.com/build/agents-window/origin/mirror-github)
+* [Pull requests](https://docs.grok.com/build/agents-window/origin/pull-requests)
+* [Browse & Search](https://docs.grok.com/build/agents-window/origin/browse)
+* [Repository settings](https://docs.grok.com/build/agents-window/origin/settings#repository-settings)
+* [Codebase settings](https://docs.grok.com/build/agents-window/origin/settings#codebase-settings)
+* [Agents and automations](https://docs.grok.com/build/agents-window/origin/agents)
