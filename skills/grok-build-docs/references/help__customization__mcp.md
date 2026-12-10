@@ -111,11 +111,11 @@ Admins can find a server under **Team servers** and choose **Team marketplace** 
 
 ## Where can I find MCP servers to install?
 
-Browse the [Grok Build Marketplace](https://cursor.com/marketplace) for official plugins and one-click installation. For community plugins and MCP servers, browse [cursor.directory](https://cursor.directory).
+Browse the [Grok Build Marketplace](https://cursor.com/marketplace) for official plugins and one-click installation. For community plugins and MCP servers, browse [the community-run directory](https://cursor.directory).
 
 ## Related
 
 * [MCP reference](https://docs.grok.com/build/agents-window/mcp)
 * [Grok Build Marketplace](https://cursor.com/marketplace)
-* [cursor.directory](https://cursor.directory)
+* [Community-run directory](https://cursor.directory)
 * [Cloud Agents](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents)

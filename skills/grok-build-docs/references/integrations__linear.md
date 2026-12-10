@@ -8,9 +8,9 @@ path: /build/agents-window/integrations/linear
 
 # Linear
 
-Use [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) directly from Linear by delegating issues to Grok Build or mentioning `@Build` in comments. The app appears as **Build** in Linear (formerly **Cursor**). You don't need to reinstall or reauthorize the app.
+Use [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) directly from Linear by delegating issues to Grok Build or mentioning `@Build` in comments. The app appears as **Build** in Linear. You don't need to reinstall or reauthorize the app.
 
-[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-integrations-linear-linear-agent-5a42fa22.mp4)
+\[Figure: A Linear issue delegated to Build: Build has opened a pull request that's linked on the issue, posted what it changed in the issue's activity, and moved the issue to In Review.]
 
 ## Get started
 
@@ -44,7 +44,7 @@ Delegate issues to Grok Build or mention `@Build` in comments. Grok Build analyz
 2. Click assignee field
 3. Select **Build**
 
-![Delegating an issue to Grok Build in Linear](https://media.x.ai/v1/docs/agents-window-integrations-linear-linear-delegate-327c48b3.png)
+\[Figure: Delegating an issue to Grok Build in Linear: the assignee menu is open, with Build listed as an agent under the assignee]
 
 ### Mentioning Grok Build
 
@@ -54,7 +54,7 @@ Mention `@Build` in a comment to assign a new agent or provide additional instru
 
 Cloud Agents show real-time status in Linear and create PRs automatically when complete. Track progress in [Grok Dashboard](https://grok.com/dashboard/cloud-agents).
 
-![Cloud Agent status updates in Linear](https://media.x.ai/v1/docs/agents-window-integrations-linear-linear-activity-5cb13e47.png)
+\[Figure: Cloud Agent status updates in Linear: Build's session panel beside the issue shows it examining the issue, starting a cloud agent on acme/api, and working through its plan]
 
 ### Follow-up instructions
 
@@ -109,8 +109,6 @@ To create repository labels in Linear:
 5. Within that group, create labels for each repository using the format `owner/repo`
 
 These labels can then be assigned to issues or projects to specify which repository the Cloud Agent should work on.
-
-![Configuring repository labels in Linear](https://media.x.ai/v1/docs/agents-window-integrations-linear-linear-project-labels-9f203067.png)
 
 ## Advanced features
 

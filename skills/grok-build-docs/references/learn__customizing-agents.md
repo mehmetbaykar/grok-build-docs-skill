@@ -8,8 +8,6 @@ path: /build/agents-window/learn/customizing-agents
 
 # Customizing agents
 
-[Video: Customizing agents](https://stream.mux.com/Ng6xPtNXdh3zDLOV0058YTfPOPCQmlWkpLsPi8IXk7HY.m3u8)
-
 Coding agents are extremely intelligent without any customization. They have a great understanding of software engineering proven approaches and generally make correct decisions.
 
 However, they don't know how your team likes to write software, your preferred tools, or the context of your business. This is where customization comes in. You can modify agents to help them be more effective and produce higher quality output.

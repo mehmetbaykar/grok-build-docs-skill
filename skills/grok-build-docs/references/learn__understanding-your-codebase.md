@@ -8,8 +8,6 @@ path: /build/agents-window/learn/understanding-your-codebase
 
 # Understanding your codebase
 
-[Video: Understanding your codebase](https://stream.mux.com/Qd4HOPoW018byI6froV6iiMH900mm00D802ywLjMueEZWQM.m3u8)
-
 One of the most important jobs of a software engineer is building a mental map of a codebase and deeply understanding how the system works. As a project grows, it gets harder and harder to find the right code.
 
 In the past, going through a large codebase meant memorizing regex patterns or learning specialized tools to search effectively. With coding agents, you can describe what you're looking for in natural language and let the agent use tools to find it for you.
@@ -24,7 +22,7 @@ Agents can use `grep`, a tool for finding exact strings, and they're able to cre
 
 Both of these tools work great. However, Grok Build has improved grep even further with [Instant Grep](https://cursor.com/changelog/2-1#instant-grep-beta), which can speed up agentic searches on large codebases by a significant amount over `ripgrep`.
 
-[Video: Instant grep returning matches across a large codebase](https://media.x.ai/v1/docs/agents-window-blob-changelog-changelog-2-1-2-528e1576.mp4)
+\[Figure: Agentic search with Instant Grep: asked where failed payments are retried, the agent runs two searches that return in milliseconds, opens the matches, reads the file and answers.]
 
 You don't need to configure anything or change your behavior to use these tools. Grok Build provides them automatically, and when you chat with an agent, it uses them under the hood.
 

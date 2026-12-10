@@ -116,6 +116,8 @@ Grok rescans both folders when you open `/workflows`, so open it after you add a
 
 While a run is going, the dock above the prompt lists it under **Workflows**. Press `Tab` until the dock has focus, `↓` to select the run's row, then `Enter`, to open the run view. `/workflow runs` lists the session's runs, finished ones included, and `Enter` opens one. The run view lists the phases from the front matter, with each agent under the phase its label names. Without the dock, the same rows are in the tasks pane (`Ctrl+G`), under **Workflows**, with the same keys.
 
+\[Figure: The Workflow Runs view for a survey run with the Explore phase selected: angle-1 and angle-2 finished, and the Report phase running]
+
 To stop a run, press `x` in the run view or on its dock row. A stopped run can't be resumed, you can't pause a run, and Grok can't stop one for you. Quitting Grok stops every unfinished run, so the first quit press warns you.
 
 ## Scripts Grok writes for you

@@ -1538,7 +1538,7 @@ MCP servers, subagents, and hooks all resolve from a mix of inline options and o
 
 | Feature | Inline option | Local file (project) | Local file (user) | Cloud / dashboard | Precedence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **MCP servers** | `mcpServers` on `Agent.create()` and `agent.send()` | `.cursor/mcp.json` (gated by `local.settingSources` including `"project"`) | `~/.cursor/mcp.json` (gated by `"user"`) | Servers configured at [cursor.com/agents](https://cursor.com/agents) (cloud only) | Send > create > plugins > project > user (local); Send > create > dashboard (cloud) |
+| **MCP servers** | `mcpServers` on `Agent.create()` and `agent.send()` | `.cursor/mcp.json` (gated by `local.settingSources` including `"project"`) | `~/.cursor/mcp.json` (gated by `"user"`) | Servers configured in [the Grok Build web app](https://cursor.com/agents) (cloud only) | Send > create > plugins > project > user (local); Send > create > dashboard (cloud) |
 | **Subagents** | `agents` on `Agent.create()` | `.cursor/agents/*.md` (frontmatter: `name`, `description`, `model?`) | n/a | Cloud picks up the same project files when the agent runs against the cloned repo | Inline overrides file-based with the same name |
 | **Hooks** | None (file-based only) | `.cursor/hooks.json` (+ scripts) | `~/.cursor/hooks.json` | Cloud runs project hooks. On Enterprise plans, also team and enterprise-managed hooks. | File-based; project layered with user / team / enterprise per [Hooks](https://docs.grok.com/build/agents-window/hooks) |
 | **Settings sources** | `local.settingSources` selects which on-disk layers to load | `.cursor/` | `~/.cursor/` | n/a | Cloud always loads `project` / `team` / `plugins` and ignores `local.settingSources`. |
@@ -1565,9 +1565,9 @@ Without `local.settingSources`, only inline servers are loaded. If a local MCP s
 
 1. `mcpServers` on `agent.send()`. Fully replaces creation-time servers for that run (not merged).
 2. `mcpServers` on `Agent.create()`. Used when no per-send override is provided.
-3. Your user and team MCP servers from [cursor.com/agents](https://cursor.com/agents).
+3. Your user and team MCP servers from [the web app](https://cursor.com/agents).
 
-If an inline server doesn't include `auth` or `headers` and you've previously authorized that server URL on cursor.com/agents, runs authenticated with a personal API token reuse those OAuth tokens automatically. Service account API keys cannot fall back to user auth as they are not associated with a user.
+If an inline server doesn't include `auth` or `headers` and you've previously authorized that server URL in [the web app](https://cursor.com/agents), runs authenticated with a personal API token reuse those OAuth tokens automatically. Service account API keys cannot fall back to user auth as they are not associated with a user.
 
 `local.settingSources` does not apply to cloud agents.
 
@@ -1641,7 +1641,7 @@ Use `headers` for static API keys or Bearer tokens. Grok Build passes them throu
 
 * HTTP `headers` and `auth` are handled by Grok Build's backend. Sensitive fields are redacted and do not enter the VM.
 * Stdio `env` values are passed into the VM because the server runs there. Treat them like any other runtime secret.
-* OAuth for MCP servers configured on cursor.com/agents stays per-user, even for team-level servers.
+* OAuth for MCP servers configured in [the web app](https://cursor.com/agents) stays per-user, even for team-level servers.
 
 See [MCP](https://docs.grok.com/build/agents-window/mcp) for the full config format and [Cloud Agent capabilities](https://docs.grok.com/build/agents-window/cloud-agent/capabilities#mcp-tools) for cloud-specific behavior.
 

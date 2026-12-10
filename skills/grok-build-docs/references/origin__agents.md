@@ -32,7 +32,7 @@ Origin works with Bugbot, Grok Build Automations, and cloud agents so agents can
 
 On a team's codebase, repositories start off. Members who can't change Bugbot settings see **Request access**, which asks a team admin to turn the repository on. On a personal codebase, repositories you haven't changed are on once Bugbot is on for your account, so turn off the ones you don't want reviewed.
 
-Bugbot posts a check named **Cursor / Cursor Bugbot** on each pull request it reviews. To start a review by hand, comment `bugbot run` on the pull request.
+Bugbot posts a check named **Grok Build / Grok Build Bugbot** on each pull request it reviews. To start a review by hand, comment `bugbot run` on the pull request.
 
 Repositories [mirrored from GitHub](https://docs.grok.com/build/agents-window/origin/mirror-github) aren't listed, because their pull requests stay on GitHub. Set Bugbot up for them through the [GitHub integration](https://docs.grok.com/build/agents-window/integrations/github).
 
@@ -46,7 +46,7 @@ Common triggers for Origin repos:
 * **Pull request opened**, **Pull request pushed**, and related PR events
 * **Label change**, when a label is added to or removed from a pull request
 
-Create automations from [cursor.com/automations](https://cursor.com/automations), the Agents Window, or the `/automate` skill. Choose the Origin repository (or a multi-repo environment that includes it), set the trigger and prompt, then save and activate.
+Create automations from [Automations in the web app](https://cursor.com/automations), the Agents Window, or the `/automate` skill. Choose the Origin repository (or a multi-repo environment that includes it), set the trigger and prompt, then save and activate.
 
 See [Automations](https://docs.grok.com/build/agents-window/cloud-agent/automations) for [billing](https://docs.grok.com/build/agents-window/cloud-agent/automations#billing), [sharing](https://docs.grok.com/build/agents-window/cloud-agent/automations#share), and the full trigger list.
 

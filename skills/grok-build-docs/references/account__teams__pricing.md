@@ -95,7 +95,7 @@ Contact [support@x.ai](mailto:support@x.ai) for volume discounts on larger teams
 
 Teams created before The X Subscription have two paid seat types, Standard ($40/user/mo) and Premium ($120/user/mo, with 5x the Standard allowance), plus a free Unpaid Admin seat. Each paid seat includes monthly usage across two pools, first-party models and other models, and keeps working with on-demand usage after included usage is consumed. On-demand usage is on by default, billed in arrears, and capped with a team-wide spend limit.
 
-Existing teams can keep adding seats and changing seat types without switching. A team owner or admin can move the team to The X Subscription at [cursor.com/unify/team](https://cursor.com/unify/team). See [Legacy Grok Build plans](https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans) for the full comparison and [Team plans on The X Subscription](https://docs.grok.com/x-subscription/overview) for what happens when a team switches.
+Existing teams can keep adding seats and changing seat types without switching. A team owner or admin can move the team to The X Subscription from [the team Unify page](https://cursor.com/unify/team). See [Legacy Grok Build plans](https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans) for the full comparison and [Team plans on The X Subscription](https://docs.grok.com/x-subscription/overview) for what happens when a team switches.
 
 ## Model pricing
 

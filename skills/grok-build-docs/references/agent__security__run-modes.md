@@ -31,7 +31,7 @@ In the desktop application, go to **Settings > Agents > Approvals & Execution**.
 
 Auto-review applies to shell, MCP, and Fetch tool calls. Grok Build checks each call in this order:
 
-![The execution lifecycle of agent actions on Auto-review mode. On your local machine, allowlisted shell, Fetch, and MCP calls run outside the sandbox. Other shell commands run in the sandbox when they can. Shell commands that can't use the sandbox, sandboxed commands that fail, and other calls go to an LLM classifier on the Grok Build backend. The classifier can run read-only ReadFile, Grep, Glob, and ListDir calls on your machine. Allowed calls run outside the sandbox. For blocked calls, the agent chooses a different approach or asks you to approve the action.](https://docs.grok.com/assets/docs/build/agents-window/agent/security/run-modes/auto-review-lifecycle-light.svg)
+\[Figure: The execution lifecycle of agent actions on Auto-review mode. On your local machine, allowlisted shell, Fetch, and MCP calls run outside the sandbox. Other shell commands run in the sandbox when they can. Shell commands that can't use the sandbox, sandboxed commands that fail, and other calls go to an LLM classifier on the Grok Build backend. The classifier can run read-only ReadFile, Grep, Glob, and ListDir calls on your machine. Allowed calls run outside the sandbox. For blocked calls, the agent chooses a different approach or asks you to approve the action.]
 
 A shell command "can run in the sandbox" when it works under the sandbox's file and network limits. Commands that need more access, like full network access, writes outside the workspace, or privileged operations, can't use the sandbox, so they go to the classifier instead.
 
@@ -125,7 +125,7 @@ Customize sandbox behavior with a `sandbox.json` file:
 | `~/.cursor/sandbox.json` | Applies to all project directories on your machine. |
 | `<project-dir>/.cursor/sandbox.json` | Applies to one project directory. Commit it when the project should share the same sandbox rules. |
 
-Grok Build Nightly reads the per-user file from `~/.cursor-nightly/sandbox.json` instead. The legacy Cursor CLI (`cursor-agent`) always reads `~/.cursor/sandbox.json`. The project-level file works in every build. For the Grok Build Terminal UI (`grok`), configure sandboxing under `[sandbox]` in [`config.toml`](https://docs.grok.com/build/settings/reference#sandbox-configtoml).
+Grok Build Nightly reads the per-user file from `~/.cursor-nightly/sandbox.json` instead. The legacy CLI (`cursor-agent`) always reads `~/.cursor/sandbox.json`. The project-level file works in every build. For the Grok Build Terminal UI (`grok`), configure sandboxing under `[sandbox]` in [`config.toml`](https://docs.grok.com/build/settings/reference#sandbox-configtoml).
 
 If both files exist, Grok Build merges them with the project-level file taking priority. Team-admin policies and Grok Build's hardcoded security rules layer on top, so local files cannot weaken those protections.
 
@@ -177,7 +177,7 @@ Set `readBoundary` and `additionalReadPaths` in `sandbox.json` to configure read
 
 A value in `sandbox.json` replaces the one in Grok Build settings, and the project file wins over the per-user file. Settings show which file controls the value.
 
-In the legacy Cursor CLI (`cursor-agent`), set `sandbox.readBoundary` in `cli-config.json` and add `Read(...)` entries to `permissions.allow` for the allowlist; `sandbox.json` overrides both. For the Grok Build Terminal UI (`grok`), configure sandboxing under `[sandbox]` in [`config.toml`](https://docs.grok.com/build/settings/reference#sandbox-configtoml) and see [Permissions in the Terminal UI](https://docs.grok.com/build/features/permissions).
+In the legacy CLI (`cursor-agent`), set `sandbox.readBoundary` in `cli-config.json` and add `Read(...)` entries to `permissions.allow` for the allowlist; `sandbox.json` overrides both. For the Grok Build Terminal UI (`grok`), configure sandboxing under `[sandbox]` in [`config.toml`](https://docs.grok.com/build/settings/reference#sandbox-configtoml) and see [Permissions in the Terminal UI](https://docs.grok.com/build/features/permissions).
 
 #### Team read policy
 
@@ -210,11 +210,11 @@ Grok Build uses Landlock and seccomp. Landlock applies filesystem restrictions. 
 
 If your kernel does not meet these requirements, Grok Build falls back to asking for approval before running commands.
 
-**AppArmor setup (remote environments and legacy Cursor CLI only)**
+**AppArmor setup (remote environments and legacy CLI only)**
 
 Local desktop installations need no setup. The Grok Build desktop package ships with the required AppArmor profile.
 
-Some distributions restrict user namespaces through AppArmor, and remote environments and the standalone legacy Cursor CLI (`cursor-agent`) do not ship the profile. If sandbox creation fails there with a user-namespace permissions error, install the AppArmor package for your distribution.
+Some distributions restrict user namespaces through AppArmor, and remote environments and the standalone legacy CLI (`cursor-agent`) do not ship the profile. If sandbox creation fails there with a user-namespace permissions error, install the AppArmor package for your distribution.
 
 Debian / Ubuntu:
 

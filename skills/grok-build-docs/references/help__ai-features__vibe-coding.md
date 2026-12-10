@@ -18,7 +18,7 @@ Designers can build working prototypes of an idea. Product managers can stand up
 
 For example, with [Design Mode](https://docs.grok.com/build/agents-window/agent/tools/canvas), you can point directly at part of an interface and guide the agent's edits, no code required.
 
-[Video: watch the walkthrough](https://stream.mux.com/FS02MILQIBWsxh6E3lxAJnIYX36D7pSm00VFS24vpPXq00.m3u8)
+\[Figure: Design Mode on a running site: a loop is drawn round two stacked buttons, the change is said aloud into the note and sent, and the agent edits the component so the buttons sit side by side, with no code written by hand.]
 
 ## Is vibe coding good for production?
 

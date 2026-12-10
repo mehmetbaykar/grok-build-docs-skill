@@ -30,7 +30,7 @@ There are three ways to start a review:
 * **Slash command**: Type `/agent-review` in the agent window input to trigger a review on demand.
 * **Source Control tab**: Open the Source Control tab and run Agent Review to compare all local changes against your main branch. This catches issues across your full set of changes, not only the latest edit.
 
-[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-blob-changelog-changelog-2-1-1-419d3d6a.mp4)
+\[Figure: Agent Review on a finished change: Review then Find Issues reads the diff line by line, a comment lands under the line that retries every failed response, and Fix has the agent add a check so only server errors are retried.]
 
 ## Review depth
 

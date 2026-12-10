@@ -17,7 +17,7 @@ A plugin packages one or more components:
 * **Skills** and **MCP servers**, supported by Agent Plugins and Grok Build Plugins
 * **Rules**, **commands**, and **hooks**, available in Grok Build Plugins
 
-Plugins work across the desktop app and the web. Grok Build also supports [Agent Plugins](https://agent-plugins.org), the open standard for packaging skills and MCP servers, so spec-conformant plugins load in Grok Build without changes. Browse official plugins in the [Grok Build Marketplace](https://cursor.com/marketplace). For community plugins and MCP servers, browse [cursor.directory](https://cursor.directory). You can also [build your own](https://docs.grok.com/build/agents-window/reference/plugins).
+Plugins work across the desktop app and the web. Grok Build also supports [Agent Plugins](https://agent-plugins.org), the open standard for packaging skills and MCP servers, so spec-conformant plugins load in Grok Build without changes. Browse official plugins in the [Grok Build Marketplace](https://cursor.com/marketplace). For community plugins and MCP servers, browse [the community-run directory](https://cursor.directory). You can also [build your own](https://docs.grok.com/build/agents-window/reference/plugins).
 
 ## How do I install a plugin?
 

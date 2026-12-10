@@ -65,11 +65,11 @@ Keep this process running while you use the machine. By default, a My Machines w
 
 ### 4. Run an agent
 
-1. Go to [cursor.com/agents](https://cursor.com/agents).
+1. Open [the Grok Build web app](https://cursor.com/agents).
 2. In the menu that sets where the agent runs, select the machine under **My Machines**.
 3. Send a task.
 
-![Grok Build's Run on menu with my-devbox highlighted under My Machines](https://media.x.ai/v1/docs/agents-window-cloud-agent-my-machines-picker-66eee878.png)
+\[Figure: A new agent's Run in menu open under the composer: This Mac, New worktree and Cloud, then the machines under My Machines, with my-devbox highlighted.]
 
 ## Common options
 
@@ -264,9 +264,9 @@ MCP servers are routed by transport type:
 
 If your MCP server needs to reach endpoints on your private network, use the command (stdio) transport. The process runs directly on your machine and shares its network. For HTTP-based MCP servers, Grok Build manages the connection from its backend.
 
-Configure MCP servers for the worker at cursor.com/agents, the same as for hosted Cloud Agents. Command servers bundled in your local plugins in `~/.cursor/plugins/local/` run on your machine, and URL servers in those plugins don't load. The worker also starts command and loopback URL servers from your `~/.cursor/mcp.json` when it starts. A My Machines worker reads the same home folder config as a pool worker. See [Home folder config](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#home-folder-config).
+Configure MCP servers for the worker in [the web app](https://cursor.com/agents), the same as for hosted Cloud Agents. Command servers bundled in your local plugins in `~/.cursor/plugins/local/` run on your machine, and URL servers in those plugins don't load. The worker also starts command and loopback URL servers from your `~/.cursor/mcp.json` when it starts. A My Machines worker reads the same home folder config as a pool worker. See [Home folder config](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#home-folder-config).
 
-**Authenticate** (browser sign-in) works only for HTTP servers. Give a command server its credentials as environment variables in the server's [`env`](https://docs.grok.com/build/agents-window/mcp#stdio-server-configuration) config. Edit personal servers from the MCP dropdown in cursor.com/agents, and team servers under **Dashboard > Plugins & MCPs**. See [MCP tools](https://docs.grok.com/build/agents-window/cloud-agent/capabilities#mcp-tools).
+**Authenticate** (browser sign-in) works only for HTTP servers. Give a command server its credentials as environment variables in the server's [`env`](https://docs.grok.com/build/agents-window/mcp#stdio-server-configuration) config. Edit personal servers from the MCP dropdown in [the web app](https://cursor.com/agents), and team servers under **Dashboard > Plugins & MCPs**. See [MCP tools](https://docs.grok.com/build/agents-window/cloud-agent/capabilities#mcp-tools).
 
 ## Troubleshooting
 

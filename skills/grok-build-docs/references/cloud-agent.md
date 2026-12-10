@@ -8,7 +8,7 @@ path: /build/agents-window/cloud-agent
 
 # Cloud Agents
 
-[Video: watch the walkthrough](https://stream.mux.com/8mLzOme7z023leEyvXELSwngipHZR65vqjU6yuQPN6ok.m3u8)
+\[Figure: Cloud Agents in the Agents Window: several agents work on their own machines down the sidebar, their rings filling, while the open one deploys to staging, hands back a walkthrough and a screenshot, and opens the pull request.]
 
 Cloud agents use the same [agent fundamentals](https://docs.grok.com/build/agents-window/learn/agents) but run in isolated VMs in the cloud with full development environments instead of on your local machine. The development environment is similar to the setup on your laptop: cloned repos, installed dependencies, secrets, startup commands, and network access.
 
@@ -31,7 +31,7 @@ Cloud agents can also run in multi-repo environments. Use one when a task spans 
 You can kick off cloud agents from wherever you work:
 
 1. **Grok Build for iOS**: Start and manage agents from the [Grok Build iOS app](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
-2. **the Grok Build web app**: Start and manage agents from [cursor.com/agents](https://cursor.com/agents) on any device
+2. **Web**: Start and manage agents in [the Grok Build web app](https://cursor.com/agents) on any device
 3. **Grok Build Desktop**: Select **Cloud** in the dropdown under the agent input
 4. **Slack**: Use the `@Build` command to kick off an agent
 5. **GitHub or Bitbucket**: Comment `@cursor` on a GitHub PR or issue, or `@build` on a Bitbucket PR, to kick off an agent
@@ -40,7 +40,7 @@ You can kick off cloud agents from wherever you work:
 
 > [!TIP]
 >
-> On **Android**, use [cursor.com/agents](https://cursor.com/agents) in Chrome
+> On **Android**, open [the web app](https://cursor.com/agents) in Chrome
 > and tap **Install App** for a Progressive Web App (PWA). See [Grok Build for
 > iOS](https://docs.grok.com/build/agents-window/cloud-agent/mobile) for the native iPhone and iPad app and more mobile
 > options.
@@ -78,7 +78,7 @@ Cloud Agents use a curated selection of models. You can select the context windo
 
 ## MCP support
 
-Cloud agents can use [MCP (Model Context Protocol)](https://docs.grok.com/build/agents-window/mcp) servers configured for your team. Add and manage MCP servers through the MCP dropdown in [cursor.com/agents](https://cursor.com/agents).
+Cloud agents can use [MCP (Model Context Protocol)](https://docs.grok.com/build/agents-window/mcp) servers configured for your team. Add and manage MCP servers through the MCP dropdown in [the web app](https://cursor.com/agents).
 
 Both HTTP and stdio transports are supported. OAuth is supported for MCP servers that need it. See [Cloud Agent capabilities](https://docs.grok.com/build/agents-window/cloud-agent/capabilities) for setup details.
 

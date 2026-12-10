@@ -12,7 +12,7 @@ Design Mode lets you direct agents by leaving notes on your running app. Open th
 
 UI work tends to be spatial. Instead of describing a change in a sentence, you point at it. Each note includes the details of what you picked and a screenshot, so the agent can find the right code.
 
-[Video: watch the walkthrough](https://stream.mux.com/O00c003tiRobLfPECXONLxNmNEdQGIP3ddJb24dNTOTDA.m3u8)
+\[Figure: Design Mode selecting an element: the pointer passes over the subheading and clicks the heading, a note opens on it, the change is typed and sent, and the agent edits the component so the heading reads Get paid without chasing.]
 
 Click an element in the running app, prompt against that selected element, and let the agent edit the code.
 
@@ -40,7 +40,7 @@ Click any element to select it and open a note, then type the change. Before you
 
 Hold `Shift` and click more elements to add them to the same note. Multi-select helps when the change depends on a relationship between elements. Reference two components and ask the agent to make one match the other, remove repeated content, or adjust a group together.
 
-[Video: watch the walkthrough](https://stream.mux.com/Nt3PRe02XuixxdxNpiISlZVyNIf00CdsY00qBgrtVo43NQ.m3u8)
+\[Figure: Design Mode with two elements in one note: the primary button is clicked, Sign in in the nav is Shift-clicked, the note asks for Sign in to match the button and is sent, and the agent edits the nav so Sign in becomes a small primary button.]
 
 Select multiple elements and describe how they should change together.
 
@@ -62,7 +62,7 @@ On a note for a single element, click **Edit CSS properties** to open a CSS insp
 
 Speak a note instead of typing it. Once a note has text or CSS edits, it shows a **Dictate** button. Click it, or hold it while you talk.
 
-[Video: watch the walkthrough](https://stream.mux.com/rUjpbB00jg00fKieNpUF00BnOIek01KFSBE00zbxg4yJsLYo.m3u8)
+\[Figure: Design Mode in the Agents Window: a loop is drawn round two stacked buttons on the running site, the change is dictated into the note and sent, and the agent edits the component so the buttons sit side by side.]
 
 Use voice input and drawing together to describe a change.
 

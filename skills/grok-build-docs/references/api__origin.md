@@ -49,8 +49,8 @@ Some surface is published in preview. It appears in this reference and the spec,
 
 ### Origin access
 
-* Browse Origin at [cursor.com/codebase](https://cursor.com/codebase).
-* Manage app settings at [cursor.com/codebase/settings/apps](https://cursor.com/codebase/settings/apps).
+* Browse [Origin on the web](https://cursor.com/codebase).
+* Manage apps in [Origin's app settings](https://cursor.com/codebase/settings/apps).
 * [Generate an app signing key](#generate-an-app-signing-key) and register only the public key.
 
 ### Origin CLI
@@ -175,7 +175,7 @@ curl --request GET \
 
 ### Generate an app signing key
 
-Origin Apps authenticate with an Ed25519 key pair. Generate the pair locally, then register only the public key at [cursor.com/codebase/settings/apps](https://cursor.com/codebase/settings/apps). An app can hold up to 10 active signing keys.
+Origin Apps authenticate with an Ed25519 key pair. Generate the pair locally, then register only the public key in [Origin's app settings](https://cursor.com/codebase/settings/apps). An app can hold up to 10 active signing keys.
 
 > [!WARNING]
 >

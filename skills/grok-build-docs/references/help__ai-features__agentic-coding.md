@@ -24,7 +24,9 @@ Agentic coding arrived in three steps:
 
 The [Developer Habits Report](https://cursor.com/insights/developer-habits) tracks how agentic coding is changing across millions of developer sessions.
 
-![Three eras of programming, from writing every line to directing agents](https://media.x.ai/v1/docs/agents-window-blob-blog-third-era-chart-r5-04ed2324.png)
+\[Figure: Line chart of agent requests per Tab accept from January 2025 to February 2026. The ratio climbs from about 0.2 to 0.6 by mid-2025, passes 1 in December 2025, when agent requests overtook Tab accepts, and reaches about 1.6 by February 2026.]
+
+Agents become mainstream and then the default. January to April 2025: models become usable and agent adoption scales. October 2025 to January 2026: models get smarter and agents become the default.
 
 From here, agents are starting to run for hours and coordinate with each other. Developers use them to build larger software systems, and even [self-driving codebases](https://cursor.com/blog/self-driving-codebases) that keep improving with little intervention.
 

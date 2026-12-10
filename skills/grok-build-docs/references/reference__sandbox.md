@@ -26,7 +26,7 @@ Place `sandbox.json` in either or both of these locations:
 
 Both files are optional. When both exist, they are merged with per-repo settings taking priority. Enterprise team-admin policies and Grok Build's hardcoded security rules layer on top and cannot be weakened by either file.
 
-Grok Build Nightly reads the per-user file from `~/.cursor-nightly/sandbox.json` instead of `~/.cursor/sandbox.json`. The legacy Cursor CLI (`cursor-agent`) always reads `~/.cursor/sandbox.json`. The per-repo `<workspace>/.cursor/sandbox.json` works in every build. For the Grok Build Terminal UI (`grok`), use [the `[sandbox]` section of `config.toml`](https://docs.grok.com/build/settings/reference#sandbox-configtoml).
+Grok Build Nightly reads the per-user file from `~/.cursor-nightly/sandbox.json` instead of `~/.cursor/sandbox.json`. The legacy CLI (`cursor-agent`) always reads `~/.cursor/sandbox.json`. The per-repo `<workspace>/.cursor/sandbox.json` works in every build. For the Grok Build Terminal UI (`grok`), use [the `[sandbox]` section of `config.toml`](https://docs.grok.com/build/settings/reference#sandbox-configtoml).
 
 ## Top-level fields
 
@@ -40,7 +40,7 @@ All fields are optional. Missing fields use the defaults shown below.
 | `readBoundary` | `"system"` | `"workspace"` | `"system"` | [Read access](https://docs.grok.com/build/agents-window/agent/security/run-modes#read-access) mode. `"workspace"` asks before the agent reads files outside the workspace and limits what sandboxed commands can read. Requires Grok Build 3.23 or later. |
 | `additionalReadPaths` | `string[]` | `[]` | Read Allowlist paths and globs the agent can read outside the workspace. Only applies when `readBoundary` is `"workspace"`. |
 | `disableTmpWrite` | `boolean` | `false` | When `true`, removes default write access to `/tmp` and system temp directories. |
-| `privateTmp` | `boolean` | `false` | Linux only. When `true`, `/tmp` inside sandboxed commands becomes the workspace's own [temporary folder](#temporary-files). Only applies when `readBoundary` is `"workspace"` and `disableTmpWrite` is off. Requires the legacy Cursor CLI (`cursor-agent`) v2026.11.17 or later, or Grok Build 3.32 or later in the Agents Window (first available on the [Nightly channel](https://docs.grok.com/build/agents-window/account/update-access)). |
+| `privateTmp` | `boolean` | `false` | Linux only. When `true`, `/tmp` inside sandboxed commands becomes the workspace's own [temporary folder](#temporary-files). Only applies when `readBoundary` is `"workspace"` and `disableTmpWrite` is off. Requires the legacy CLI (`cursor-agent`) v2026.11.17 or later, or Grok Build 3.32 or later in the Agents Window (first available on the [Nightly channel](https://docs.grok.com/build/agents-window/account/update-access)). |
 | `enableSharedBuildCache` | `boolean` | `false` | Redirects build-tool caches (npm, cargo, pip, etc.) to a shared tmpdir so sandboxed and unsandboxed commands share the same caches. |
 
 ## `networkPolicy` object
@@ -109,7 +109,7 @@ With `readBoundary` set to `"workspace"` and `disableTmpWrite` off, Grok Build k
 
 The scratch folder lives in `$TMPDIR`, or in `/tmp` when `TMPDIR` is unset. Inside sandboxed commands, `$TMPDIR` points to its `tmp/` subfolder. With `privateTmp` on, sandboxed commands see that same `tmp/` folder at `/tmp`.
 
-Under the workspace boundary, to keep temporary files off a small `/tmp`, set `TMPDIR` to a folder on a larger disk in the shell that starts Grok Build or the legacy Cursor CLI (`cursor-agent`). With `TMPDIR=/data/tmp`, sandboxed commands use `/data/tmp/cursor-sandbox-<workspace>/tmp`.
+Under the workspace boundary, to keep temporary files off a small `/tmp`, set `TMPDIR` to a folder on a larger disk in the shell that starts Grok Build or the legacy CLI (`cursor-agent`). With `TMPDIR=/data/tmp`, sandboxed commands use `/data/tmp/cursor-sandbox-<workspace>/tmp`.
 
 * **Ownership.** The scratch folder and its `tmp/` subfolder must be real folders, owned by you, and not writable by group or others. Otherwise Grok Build uses no scratch folder: `privateTmp` isn't applied and `$TMPDIR` isn't redirected. The `TMPDIR` folder itself can be shared, for example with mode `1777`.
 * **Location.** Leave `TMPDIR` unset, set it to `/tmp`, or put it outside `/tmp`. When `TMPDIR` is any folder inside `/tmp`, such as `/tmp/me` or `/tmp/user/1000`, Grok Build skips `privateTmp` and each command prints `sandbox: privateTmp not applied: the scratch dir of this sandbox is under /tmp but not directly in it`. Writes to `/tmp` then fail under `readBoundary: "workspace"`, while `$TMPDIR` keeps working.

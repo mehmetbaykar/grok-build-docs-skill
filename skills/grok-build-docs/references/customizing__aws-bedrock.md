@@ -10,7 +10,7 @@ path: /build/agents-window/customizing/aws-bedrock
 
 Route AI requests through your AWS Bedrock account instead of Grok Build's model providers. This lets your team use existing AWS credits and keep requests within your AWS infrastructure.
 
-![AWS Bedrock settings in Grok Build](https://media.x.ai/v1/docs/agents-window-settings-aws-bedrock-settings-e58e7e72.png)
+\[Figure: AWS Bedrock settings in Grok Build: the IAM role ARN, AWS region and test model ID with Validate and save, then the External ID to add to the role's trust policy, with Copy]
 
 ## IAM role setup (recommended)
 

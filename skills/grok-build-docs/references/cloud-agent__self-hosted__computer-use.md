@@ -83,7 +83,7 @@ On macOS, computer use runs through **Cursor Computer Use**, a small helper app 
    cursor-agent worker debug
    ```
 
-   The report confirms Cursor Computer Use is installed. It doesn't report permission state, so test that too: start the worker and send a task from [cursor.com/agents](https://cursor.com/agents) that asks the agent to open a browser, visit a page, and take a screenshot. The screenshot shows up in the chat when both permissions are in place.
+   The report confirms Cursor Computer Use is installed. It doesn't report permission state, so test that too: start the worker and send a task from [the Grok Build web app](https://cursor.com/agents) that asks the agent to open a browser, visit a page, and take a screenshot. The screenshot shows up in the chat when both permissions are in place.
 
 > [!NOTE]
 >
@@ -215,7 +215,7 @@ cursor-agent worker --computer-use --share-desktop start
 
 Pixels leave the machine only through the worker's existing outbound connection. No inbound ports open.
 
-![Grok Build showing a worker's shared desktop with Take control](https://media.x.ai/v1/docs/agents-window-cloud-agent-private-worker-desktop-share-5b78a2a6.png)
+\[Figure: A worker's desktop shared in Grok Build beside the agent's thread: the agent fills in a signup form in the worker's browser while you watch, with Take control to drive it yourself.]
 
 ## Windows
 
@@ -266,7 +266,7 @@ Locked-down machines can block the worker or the helper:
 
 4. **Test with a real task**
 
-   From [cursor.com/agents](https://cursor.com/agents), ask the agent to open Notepad, type a line, and take a screenshot. If it doesn't work, see [Verify the setup](#verify-the-setup).
+   From [the web app](https://cursor.com/agents), ask the agent to open Notepad, type a line, and take a screenshot. If it doesn't work, see [Verify the setup](#verify-the-setup).
 
 To turn computer use off, restart the worker without `--computer-use`.
 

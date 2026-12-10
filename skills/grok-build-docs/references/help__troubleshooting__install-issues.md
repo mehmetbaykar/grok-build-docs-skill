@@ -13,7 +13,7 @@ Common problems when installing, launching, or updating Grok Build.
 ## What if I see a blank screen on startup?
 
 * Quit and restart Grok Build
-* On Mac, drag Grok Build to Trash and reinstall from [cursor.com/download](https://cursor.com/download)
+* On Mac, drag Grok Build to Trash and reinstall from [the download page](https://cursor.com/download)
 * On Windows, run Grok Build as administrator
 * Fully quit Grok Build (Cmd+Q on Mac, or exit from the tray on Windows and Linux) and reopen it
 
@@ -36,7 +36,7 @@ First, quit Grok Build and force-quit any remaining processes in Activity Monito
 
 If the warning persists:
 
-1. Move Grok Build to Trash and empty the Trash. Re-download from [cursor.com/download](https://cursor.com/download)
+1. Move Grok Build to Trash and empty the Trash. Re-download from [the download page](https://cursor.com/download)
 2. If it still appears, restart your Mac and try again
 
 ## How do I free up disk space used by Grok Build?

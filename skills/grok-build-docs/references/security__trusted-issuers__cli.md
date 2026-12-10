@@ -8,7 +8,7 @@ path: /build/agents-window/security/trusted-issuers/cli
 
 # Sign in to the CLI with a trusted issuer
 
-A [trusted issuer](https://docs.grok.com/build/agents-window/security/trusted-issuers) can sign a member in to the legacy Cursor CLI (`cursor-agent`) on a machine you run, with no browser login and no stored API key. The CLI uses the issuer's access token as its API key and acts as that member, in the team that owns the issuer.
+A [trusted issuer](https://docs.grok.com/build/agents-window/security/trusted-issuers) can sign a member in to the legacy CLI (`cursor-agent`) on a machine you run, with no browser login and no stored API key. The CLI uses the issuer's access token as its API key and acts as that member, in the team that owns the issuer.
 
 Access tokens last an hour at most, so a long session needs a way to get the next one. This page shows three ways to supply tokens.
 

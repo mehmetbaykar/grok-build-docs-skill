@@ -99,7 +99,7 @@ Focus the prompt queue with `Ctrl+;`, or with `↑` on an empty prompt, then act
 
 ## Terminal differences
 
-* VS Code-family terminals (VS Code, Cursor, Windsurf, Zed):
+* VS Code-family terminals (VS Code, the Grok Build editor, Windsurf, Zed):
   * Quit is `Ctrl+D` only.
   * Send now is `Ctrl+L`.
   * `Ctrl+L` does not open extensions; use `/plugins`.

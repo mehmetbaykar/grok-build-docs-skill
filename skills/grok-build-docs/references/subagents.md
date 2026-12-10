@@ -15,7 +15,7 @@ path: /build/agents-window/subagents
 
 Subagents are specialized AI assistants that Grok Build's agent can delegate tasks to. Each subagent operates in its own context window, handles specific types of work, and returns its result to the parent agent. Use subagents to break down complex tasks, do work in parallel, and preserve context in the main conversation.
 
-Built-in subagents and project subagents in `.cursor/agents/` work in the editor, the legacy Cursor CLI (`cursor-agent`), and [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent). User subagents in `~/.cursor/agents/` load in the editor and on self-hosted workers, from the worker machine's home folder. See [File locations](#file-locations).
+Built-in subagents and project subagents in `.cursor/agents/` work in the editor, the legacy CLI (`cursor-agent`), and [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent). User subagents in `~/.cursor/agents/` load in the editor and on self-hosted workers, from the worker machine's home folder. See [File locations](#file-locations).
 
 **Context isolation** — Each subagent has its own context window. Long research or exploration tasks don't consume space in your main conversation.
 
@@ -102,14 +102,14 @@ Define custom subagents to encode specialized knowledge, enforce team standards,
 
 | Type                  | Location              | Where it loads                |
 | :-------------------- | :-------------------- | :---------------------------- |
-| **Project subagents** | `.cursor/agents/`     | Editor, legacy Cursor CLI (`cursor-agent`), and Cloud Agents, for the current project |
+| **Project subagents** | `.cursor/agents/`     | Editor, legacy CLI (`cursor-agent`), and Cloud Agents, for the current project |
 |                       | `.claude/agents/`     | Current project only (Claude compatibility)  |
 |                       | `.grok/agents/`       | Same as `.cursor/agents/` (Grok compatibility) |
 | **User subagents**    | `~/.cursor/agents/`   | Editor, for every project you open, and self-hosted workers |
 |                       | `~/.claude/agents/`   | All projects for current user (Claude compatibility) |
 |                       | `~/.grok/agents/`     | Editor only (Grok compatibility) |
 
-The `.grok/` folders load when **Include Third-Party Plugins, Skills, and Other Configs** is on in Grok Build Settings → Agents → Third-Party Imports. The legacy Cursor CLI (`cursor-agent`) and hosted Cloud Agents don't read subagents from your home folder; commit subagents to the repository's `.cursor/agents/` to use them there. The Grok Build Terminal UI (`grok`) reads `.grok/agents/` and `~/.grok/agents/` (see [Subagents in the Terminal UI](https://docs.grok.com/build/features/subagents)). A [self-hosted worker](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#home-folder-config) reads `~/.cursor/agents/` in its own home folder.
+The `.grok/` folders load when **Include Third-Party Plugins, Skills, and Other Configs** is on in Grok Build Settings → Agents → Third-Party Imports. The legacy CLI (`cursor-agent`) and hosted Cloud Agents don't read subagents from your home folder; commit subagents to the repository's `.cursor/agents/` to use them there. The Grok Build Terminal UI (`grok`) reads `.grok/agents/` and `~/.grok/agents/` (see [Subagents in the Terminal UI](https://docs.grok.com/build/features/subagents)). A [self-hosted worker](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#home-folder-config) reads `~/.cursor/agents/` in its own home folder.
 
 Project subagents take precedence when names conflict. When multiple locations contain subagents with the same name, `.cursor/` takes precedence over `.claude/` or `.grok/`.
 
@@ -294,7 +294,7 @@ This is subagent-level isolation within one session. To isolate a whole agent in
 
 From a local agent session, you can hand off work to a cloud subagent that runs on its own VM and branch. Your local workspace stays clean and responsive while long-running or parallel work happens in the cloud. The parent agent keeps running locally or in the cloud without interruption. Cloud subagents run from the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window) in the Grok Build desktop app.
 
-[Video: watch the walkthrough](https://stream.mux.com/4ZTyAo008b68KOgo6OijUvPmBHdHLN9d02n8wqlZMRekI.m3u8)
+\[Figure: A cloud subagent started from a local agent: /in-cloud hands off fixing a flaky test, the cloud subagent appears in the sidebar and works on its own VM and branch while the local agent keeps going, then opens a pull request.]
 
 ### Start a cloud subagent with /in-cloud
 
@@ -306,7 +306,7 @@ This is useful for isolating long-running or parallel work, such as fixing CI, i
 
 Ask a cloud subagent to take over a pull request with `/autopilot` or by clicking the quick-action pill. The cloud agent iterates remotely to prepare the PR for merge without tying up your local session.
 
-Cloud subagents use the [environment](https://docs.grok.com/build/agents-window/cloud-agent/setup) configured for your repo and follow the same model and capability rules as other [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent). Because they run on a cloud VM, their [MCP servers](https://docs.grok.com/build/agents-window/cloud-agent/capabilities#mcp-tools) come from your team's configuration at [cursor.com/agents](https://cursor.com/agents), not from your local session.
+Cloud subagents use the [environment](https://docs.grok.com/build/agents-window/cloud-agent/setup) configured for your repo and follow the same model and capability rules as other [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent). Because they run on a cloud VM, their [MCP servers](https://docs.grok.com/build/agents-window/cloud-agent/capabilities#mcp-tools) come from your team's configuration in [the Grok Build web app](https://cursor.com/agents), not from your local session.
 
 ## Resuming subagents
 
@@ -511,7 +511,7 @@ The subagent returns an error status to the parent agent. The parent can retry, 
 
 **Can I use MCP tools in subagents?**
 
-Yes. Subagents inherit all tools from the parent, including MCP tools from configured servers. [Cloud subagents](#cloud-subagents) are the exception: they run on a cloud VM and use the MCP servers configured for your team at [cursor.com/agents](https://cursor.com/agents), not the servers from your local session.
+Yes. Subagents inherit all tools from the parent, including MCP tools from configured servers. [Cloud subagents](#cloud-subagents) are the exception: they run on a cloud VM and use the MCP servers configured for your team in [the web app](https://cursor.com/agents), not the servers from your local session.
 
 **How do I debug a misbehaving subagent?**
 

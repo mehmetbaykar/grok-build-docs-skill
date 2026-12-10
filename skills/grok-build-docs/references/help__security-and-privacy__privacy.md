@@ -52,7 +52,7 @@ Like other models, Grok 4.5 is hosted by the model provider, a trusted partner, 
 
 Grok Build's [Data Processing Agreement](https://cursor.com/terms/dpa) governs how Grok Build processes personal data under enterprise contracts. For Teams and Enterprise customers, the DPA and [privacy and data governance](https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance) docs describe processor commitments and sub-processor coverage.
 
-Current sub-processors are listed at [trust.cursor.com/subprocessors](https://trust.cursor.com/subprocessors). If you are on an individual plan, the DPA does not apply; your data handling follows the [Privacy Policy](https://cursor.com/privacy).
+For current sub-processors, see [the sub-processor list](https://trust.cursor.com/subprocessors). If you are on an individual plan, the DPA does not apply; your data handling follows the [Privacy Policy](https://cursor.com/privacy).
 
 ## Does privacy mode prevent SpaceXSI from training on my Grok Bot data?
 

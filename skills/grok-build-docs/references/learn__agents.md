@@ -8,11 +8,13 @@ path: /build/agents-window/learn/agents
 
 # Agents
 
-[Video: Agents](https://stream.mux.com/00kQO29X01QAx7UMwzWnkhfF9Vy9fl3HRE1N01iJwZCLF00.m3u8)
-
 So far, you've learned that AI models can call tools to extend their capabilities. But what if they could call multiple tools, make decisions about which tools to use, and even learn from the results? That's where **agents** come in.
 
 At its core, an agent is simply **tools in a loop**.
+
+\[Figure: An agent working through its tools in a loop: given the ask, it reads the brief, searches the code, edits three files and runs the tests, deciding each step from the last one's result, then hands back the files it changed.]
+
+Tools in a loop: each step's result decides the next.
 
 Think of it like this: instead of you having to tell the AI what to do step by step, you give it a goal and let it figure out the steps itself. It's the difference between giving someone turn-by-turn directions versus telling them the destination and letting them use GPS.
 

@@ -14,7 +14,7 @@ Learn more about [how agents work](https://docs.grok.com/build/agents-window/lea
 
 For a larger body of work, such as a feature or a migration, create a [Project](https://docs.grok.com/build/agents-window/agent/projects): a coordinator agent plans the work and delegates it to other agents.
 
-[Video: watch the walkthrough](https://stream.mux.com/2Tll00oTmUywowbXaV00C0002gprnGJxXFHFdiSRrJkKBZY.m3u8)
+\[Figure: Agent beside the open files: asked for a rate limiter, it reads the code, says its plan, edits the middleware, writes the limiter in a new tab line by line, runs the tests and leaves its changes tinted for review.]
 
 ## How agent works
 
@@ -92,7 +92,7 @@ Checkpoints are useful for exploratory work, complex refactoring, and iterative 
 
 You have two ways to talk to an agent while it works. Queue a message and it waits for the current task to finish. [Send a follow-up now](#steer-a-running-agent) and it steers the active turn at the agent's next tool call.
 
-[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-agent-planning-agent-queue-d4b0fcde.mp4)
+\[Figure: Queued messages while the agent works: two follow-ups are typed and queued over the composer, the agent finishes its current task, then takes each queued message in order and works on it.]
 
 ### Using the queue
 
@@ -121,7 +121,7 @@ When you use `Cmd+Enter` / `Ctrl+Enter` to send immediately, your message is app
 
 You can send a follow-up to steer the agent while it's working, without interrupting it. Type a follow-up and hit **Send now**, or press `Enter` twice. The message is delivered at the agent's next tool call instead of cutting off work mid-action, which preserves in-flight work and keeps the agent on task.
 
-This is available on [cursor.com/agents](https://cursor.com/agents) now and rolling out in the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window). Press `Tab` to queue the message for after the turn instead.
+This is available in [the Grok Build web app](https://cursor.com/agents) now and rolling out in the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window). Press `Tab` to queue the message for after the turn instead.
 
 In the [Grok Build TUI](https://docs.grok.com/build/overview), pressing `Enter` while the agent works steers the active run at a safe boundary, and pressing `Enter` again interrupts the turn.
 

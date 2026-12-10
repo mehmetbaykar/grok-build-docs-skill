@@ -8,8 +8,6 @@ path: /build/agents-window/learn/tokens-pricing
 
 # Tokens and pricing
 
-[Video: Tokens and pricing](https://stream.mux.com/cn2X5ZT3WN3WDEQGex02yXArr02U0002hw2oCA7oFwuhL4c.m3u8)
-
 Now that you understand how AI models work at a high level, here is something that will help you understand both **how these models think** and **how much they cost to use**: tokens.
 
 You can think of tokens like the "words" that AI models understand. But here's the thing, they're not the same as the words people use.

@@ -40,7 +40,7 @@ Cost mode bills as a Grok Build-model request and draws from the weekly pool, wi
 
 Admins configure Grok Build Router from the [team dashboard](https://docs.grok.com/build/agents-window/account/teams/dashboard).
 
-* **Enable Cursor Router**: Turn routing on or off. When enabled, team members using Auto are routed by Grok Build Router. Enterprise teams must enable the router manually as it's off by default. On Enterprise plans, the router can also be configured per [organization group](https://docs.grok.com/build/agents-window/enterprise/organization-groups).
+* **Enable Grok Build Router**: Turn routing on or off. When enabled, team members using Auto are routed by Grok Build Router. Enterprise teams must enable the router manually as it's off by default. On Enterprise plans, the router can also be configured per [organization group](https://docs.grok.com/build/agents-window/enterprise/organization-groups).
 * **Routing preferences**: Choose which optimization modes team members can select from Auto. You can disable up to 2 modes.
 * **Underlying model**: Display which model Auto routed to at the start of each response, or keep it hidden. Hidden is the default and recommended, so results are judged on their own merit rather than by model name. Applies to Balance and Intelligence modes.
 * **Impose Auto**: Make Auto the default model for everyone on the team. **Soft** defaults each new chat to Auto; members can still switch models. **Hard** locks the model picker to Auto. Both are off by default.

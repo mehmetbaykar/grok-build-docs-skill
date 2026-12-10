@@ -83,7 +83,7 @@ Origin has its own inbound allowlist, which limits the addresses that can reach 
 
 ## Agent network access
 
-Agents run commands that make network requests. Network access settings decide which destinations those commands can reach. They apply in two places: the sandbox that runs agent commands in Grok Build and the legacy Cursor CLI (`cursor-agent`), and the egress proxy in front of Grok Build-hosted Cloud Agents. They don't configure the Grok Build Terminal UI (`grok`), which uses `[sandbox]` in [`config.toml`](https://docs.grok.com/build/settings/reference#sandbox-configtoml).
+Agents run commands that make network requests. Network access settings decide which destinations those commands can reach. They apply in two places: the sandbox that runs agent commands in Grok Build and the legacy CLI (`cursor-agent`), and the egress proxy in front of Grok Build-hosted Cloud Agents. They don't configure the Grok Build Terminal UI (`grok`), which uses `[sandbox]` in [`config.toml`](https://docs.grok.com/build/settings/reference#sandbox-configtoml).
 
 ### Team lists
 
@@ -91,7 +91,7 @@ Enterprise team admins manage these lists under **Network access control** on th
 
 | List | Applies to | Effect |
 | :--- | :--- | :--- |
-| **Sandbox allowed destinations** | Commands agents run in Grok Build and the legacy Cursor CLI (`cursor-agent`) | If you add any, agents can reach only these destinations, instead of Grok Build's default list and members' own lists. |
+| **Sandbox allowed destinations** | Commands agents run in Grok Build and the legacy CLI (`cursor-agent`) | If you add any, agents can reach only these destinations, instead of Grok Build's default list and members' own lists. |
 | **Blocked domains and IPs** | The sandbox | Always blocked, even if allowed elsewhere. Cloud Agents don't use this list. |
 | **Cloud agent allowed destinations** | Grok Build-hosted Cloud Agents | Applied at the Cloud Agent's egress proxy. An entry can allow a public IPv4 address or range on one port. |
 

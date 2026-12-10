@@ -12,7 +12,7 @@ Plugins, skills, and MCPs let you customize Grok Build for your workflows. The *
 
 Open **Customize** from the sidebar in Grok Build to add and manage extensions at the user, team, or workspace level. You can install official and community plugins, connect MCP servers (including your own), and control which rules, skills, subagents, commands, and hooks are active for each scope.
 
-[Video: watch the walkthrough](https://stream.mux.com/SPk00uJSqNa302UdQY5oYqYLI00TEptBbob9zuZAopaEn00.m3u8)
+\[Figure: The Customize page, opened from the sidebar: what's installed for you, a plugin, an MCP server, a rule, a skill, a command, a hook and a subagent, each with its switch, and the plugins popular on your team.]
 
 ## What you can do from customize
 
@@ -44,7 +44,7 @@ For MCP servers that connect Grok Build to external tools and data sources, see 
 
 ## What each surface reads from your home folder
 
-Config in your home folder applies only on the machine where it lives. The editor and the legacy Cursor CLI (`cursor-agent`) read your own machine's home folder. The Grok Build Terminal UI (`grok`) reads `~/.grok/` and optional `[compat.cursor]` paths in `config.toml` (see [Settings reference](https://docs.grok.com/build/settings/reference)). A [self-hosted worker](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted) reads the home folder of the account it runs as on the worker machine. A hosted Cloud Agent runs on a Grok Build VM whose home folder doesn't hold your files, so it uses synced skills, dashboard MCP servers, and plugins installed for your account and team instead.
+Config in your home folder applies only on the machine where it lives. The editor and the legacy CLI (`cursor-agent`) read your own machine's home folder. The Grok Build Terminal UI (`grok`) reads `~/.grok/` and optional `[compat.cursor]` paths in `config.toml` (see [Settings reference](https://docs.grok.com/build/settings/reference)). A [self-hosted worker](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted) reads the home folder of the account it runs as on the worker machine. A hosted Cloud Agent runs on a Grok Build VM whose home folder doesn't hold your files, so it uses synced skills, dashboard MCP servers, and plugins installed for your account and team instead.
 
 | Home path | Editor | Legacy CLI (`cursor-agent`) | Hosted Cloud Agent | Self-hosted worker |
 | :-- | :-- | :-- | :-- | :-- |
@@ -60,7 +60,7 @@ Config in your home folder applies only on the machine where it lives. The edito
 
 A self-hosted worker also loads the `.mdc` rule files in its own `~/.cursor/rules/`. To set rules for every project in the editor, use [User Rules](https://docs.grok.com/build/agents-window/rules#user-rules).
 
-MCP servers for self-hosted workers are configured at [cursor.com/agents](https://cursor.com/agents), the same as for hosted Cloud Agents. A worker also runs command (stdio) servers bundled in its local plugins, and command and loopback URL servers in its own `~/.cursor/mcp.json`. See [MCP servers on self-hosted workers](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#mcp-servers).
+MCP servers for self-hosted workers are configured in [the Grok Build web app](https://cursor.com/agents), the same as for hosted Cloud Agents. A worker also runs command (stdio) servers bundled in its local plugins, and command and loopback URL servers in its own `~/.cursor/mcp.json`. See [MCP servers on self-hosted workers](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#mcp-servers).
 
 ## Marketplace leaderboard
 
@@ -68,7 +68,7 @@ Grok Build shows a leaderboard of the most popular plugins, skills, and MCPs acr
 
 Add any entry to your setup with one click from the Customize page and extend Grok Build for your workflow. The leaderboard helps you discover what teammates and the community use most, so you can adopt proven setups quickly.
 
-Browse the full catalog in the [Grok Build Marketplace](https://cursor.com/marketplace). For community plugins and MCP servers, see [cursor.directory](https://cursor.directory).
+Browse the full catalog in the [Grok Build Marketplace](https://cursor.com/marketplace). For community plugins and MCP servers, see [the community-run directory](https://cursor.directory).
 
 ## Learn more
 

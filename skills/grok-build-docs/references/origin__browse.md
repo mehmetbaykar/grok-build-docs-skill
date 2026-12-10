@@ -12,19 +12,19 @@ path: /build/agents-window/origin/browse
 >
 > Origin is currently released in early beta. You can create repos, push and pull with git, mirror from GitHub, browse and search code, open and merge pull requests, and share with your Grok Build team.
 
-Open a repository at [cursor.com/codebase](https://cursor.com/codebase) to browse files, search code, and inspect commit history on the **Code** tab.
+Open a repository in [Origin on the web](https://cursor.com/codebase) to browse files, search code, and inspect commit history on the **Code** tab.
 
 ## Folders and files
 
 On **Code**, browse directories and open files in the tree. Switch branches from the branch control in the header. The green **Code** button shows clone commands for the Origin CLI, HTTPS, and SSH.
 
-![Origin repository Code tab with file tree and file contents](https://media.x.ai/v1/docs/agents-window-origin-browse-files-5878da28.png)
+\[Figure: An Origin repository's Code tab: the branch control, the green Code button, the file tree with src/billing open, and retry.ts shown beside it.]
 
 ## Search
 
 Use **Go to file** (shortcut `T`) or the search field in the repository header to find files and code matches.
 
-![Origin repository search for files and code](https://media.x.ai/v1/docs/agents-window-origin-browse-search-a12ff306.png)
+\[Figure: Searching an Origin repository for PaymentFailedError: file and code result counts, then each matching file with its matching lines and the match marked.]
 
 ## Branch history and commits
 

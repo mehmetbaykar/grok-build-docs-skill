@@ -28,8 +28,8 @@ The Cloud Agents API lets you programmatically launch and manage cloud agents th
 
 > [!NOTE]
 >
-> The 15 MB image limit below applies to API image inputs. Web attachments at
-> [cursor.com/agents](https://cursor.com/agents) use separate limits. See
+> The 15 MB image limit below applies to API image inputs. Web attachments in
+> [the Grok Build web app](https://cursor.com/agents) use separate limits. See
 > [Cloud Agent web attachment limits](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents#what-are-the-attachment-limits-for-cloud-agents-on-the-web).
 
 ## Endpoints
@@ -62,7 +62,7 @@ Repositories can come from any source control provider Grok Build supports: GitH
 
 `env.type` string (required if \`env\` provided) — Execution environment type. cloud uses managed VMs; pool and machine route to your own workers.
 
-`env.name` string (optional) — Named managed environment, pool, or machine name. For env.type: "pool", this is the pool name (defaults to default when omitted). An unknown pool name returns 400 instead of queueing forever. Name an any-repo pool to send more than one entry in repos.
+`env.name` string (optional) — Named managed environment, pool, or machine name. For env.type: "pool", this is the pool name (defaults to default when omitted). An unknown pool name returns 400 instead of queueing forever. A restricted pool also returns 400 when the caller isn't on its list, or when Grok Build can't confirm the caller's access. Name an any-repo pool to send more than one entry in repos.
 
 `repos` array (optional) — Repository configuration. Mutually exclusive with a named cloud environment. Omit both repos and env to start a no-repo agent. You can also omit repos when env.type is pool to target an any-repo pool. Maximum 500 repositories.
 
@@ -3810,6 +3810,8 @@ curl --request GET \
 **GET /v0/private-workers/pools**
 
 List durable pools for the authenticated service account's team. Pools remain registered after the last worker disconnects, so you can monitor scale-to-zero fleets and decide when to provision capacity.
+
+A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access) appears only for callers on its list, team admins, and service account API keys with the `agent` scope.
 
 #### Query parameters
 

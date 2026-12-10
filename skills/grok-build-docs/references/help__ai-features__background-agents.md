@@ -22,14 +22,14 @@ The VM is sandboxed and isolated from your local machine, so the agent's command
 
 Background agents produce artifacts to demo their changes. As an agent works, it tests its changes and attaches videos, screenshots, and logs to the pull request, so you can validate the work without checking out the branch. You can also take control of the agent's remote desktop to use the software it built and make edits yourself.
 
-[Video: watch the walkthrough](https://stream.mux.com/MbzkSlxi00401DojnK02hRv5KvvG02gefbAVqlyXPrq02dUY.m3u8)
+\[Figure: A Cloud Agent showing its work: it edits the dashboard, runs the tests, deploys to staging and records a walkthrough, then hands back the recording and a screenshot and opens the pull request, while other Cloud Agents keep working down the sidebar.]
 
 See the [announcement blog post](https://cursor.com/blog/agent-computer-use) for real examples of agents demoing their work.
 
 ## How do I start a background agent?
 
 * In Grok Build, select **Cloud** by the agent input
-* On the web or mobile, go to [cursor.com/agents](https://cursor.com/agents)
+* On the web or mobile, open [the Grok Build web app](https://cursor.com/agents)
 * In Slack or Linear, mention `@Build`. In GitHub, mention `@cursor`
 
 You can also run them on a schedule or from events with [Automations](https://docs.grok.com/build/agents-window/help/ai-features/automations).

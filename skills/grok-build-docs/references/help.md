@@ -127,4 +127,4 @@ Common questions and fixes.
 
 ## Contact support
 
-If an article doesn't answer your question, email [support@x.ai](mailto:support@x.ai) from the address on your Grok Build account. Check [status.cursor.com](https://status.cursor.com) first if something stopped working for everyone.
+If an article doesn't answer your question, email [support@x.ai](mailto:support@x.ai) from the address on your Grok Build account. Check [the status page](https://status.cursor.com) first if something stopped working for everyone.

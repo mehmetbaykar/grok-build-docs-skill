@@ -10,7 +10,7 @@ path: /build/agents-window/integrations/microsoft-teams
 
 With Grok Build's integration for Microsoft Teams, you and your teammates can collaboratively work on tasks and steer multiplayer [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) directly from Microsoft Teams by mentioning `@Build` with a prompt. The app is still named **Cursor** in Microsoft Teams.
 
-[Video: watch the walkthrough](https://stream.mux.com/TfyuhEPVOHhiRWgSJhsxVoEqW1Q5pLq01VeBShOx2S6s.m3u8)
+\[Figure: A Microsoft Teams channel thread: a teammate mentions Build with the task, and Build replies in the thread with what it changed, how it checked the change, the repository and lines changed, and buttons to view the pull request or open the agent on the web or desktop.]
 
 ## Get started
 
@@ -35,7 +35,7 @@ With Grok Build's integration for Microsoft Teams, you and your teammates can co
 Each person links their own Microsoft Teams account to a Grok Build account. Cloud Agents and Team Bots in your Microsoft organization share that link.
 
 1. Message the bot in Microsoft Teams. If your account isn't linked, it sends you a **Link Account** card in a 1:1 chat
-2. Sign in to cursor.com as the Grok Build account you want to link. If cursor.com shows a different account, click **Not you? Switch account**
+2. Sign in to [Grok Build on the web](https://cursor.com) with the account you want to link. If the web app shows a different account, click **Not you? Switch account**
 3. Click **Link Account** on the card
 
 If the bot can't send you the card, it tells you to open a 1:1 chat with it. If your Grok Build team admin hasn't connected Microsoft Teams yet, ask them to connect it in the Grok Dashboard, then message the bot again.

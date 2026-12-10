@@ -14,11 +14,11 @@ The dashboard lets you access billing, set up usage-based pricing, and manage yo
 
 Get a quick summary of your team's activity, usage statistics, and recent changes. The overview page provides at-a-glance insights into your workspace.
 
-![Team dashboard](https://media.x.ai/v1/docs/agents-window-account-team-dashboard-c8cc3b50.png)
+\[Figure: The dashboard's Overview: included usage used up for the cycle and on-demand usage against the team limit, then the week's active members, agent lines, Tabs accepted and chats, with active members charted day by day.]
 
 ## Settings
 
-![Team settings](https://media.x.ai/v1/docs/agents-window-account-team-settings-fb58aa80.png)
+\[Figure: Team settings: privacy settings enforced for the team, usage-based pricing switched on with a $5,000 monthly team limit, and more settings, such as Grok Build Router and SSO, collapsed below.]
 
 Configure team-wide preferences and security settings. The settings page includes:
 
@@ -172,13 +172,13 @@ View tamper-proof records of security events and administrative actions. Track a
 
 Manage your team members, invite new users, and control access permissions. Set role-based permissions and monitor member activity.
 
-![Team members](https://media.x.ai/v1/docs/agents-window-account-team-members-b5951476.png)
+\[Figure: Members & Groups on its Members tab: each member with their email, role and spend this month, a search field, and Invite.]
 
 ## Audit log
 
 Track security events, administrative actions, and team changes with audit logs. View detailed records of who did what, when, and from where. Audit logs capture authentication events, membership changes, permission updates, API key actions, settings modifications, and more. Filter by application. CSV export includes the application.
 
-![Audit Log](https://media.x.ai/v1/docs/agents-window-account-team-audit-log-c296fb75.png)
+\[Figure: The audit log: events newest first, each with its time, the user and what happened, such as a member removed or an admin API key created, with search, an event filter and a date range.]
 
 > [!NOTE]
 >
@@ -186,7 +186,7 @@ Track security events, administrative actions, and team changes with audit logs.
 
 ## Integrations
 
-![Integrations](https://media.x.ai/v1/docs/agents-window-account-team-integrations-8785126a.png)
+\[Figure: Integrations: GitHub and Slack connected with Manage, and Linear, Microsoft Teams and GitLab ready to connect.]
 
 Connect Grok Build with your favorite tools and services. Configure integrations with version control systems, project management tools, and other developer services.
 
@@ -211,10 +211,10 @@ For enterprise teams, manage user authentication and access through Active Direc
 
 Track detailed usage metrics including AI requests, model usage, and resource consumption. Monitor usage across team members and projects.
 
-![Usage](https://media.x.ai/v1/docs/agents-window-account-team-usage-9d9ee1e3.png)
+\[Figure: Usage for the week: each request with its date, whether it was included, on-demand or errored and not charged, the model it ran on, and its cost.]
 
 ## Billing & invoices
 
 Manage your subscription, update payment methods, and access billing history. Download invoices and manage usage-based pricing settings.
 
-![Billing](https://media.x.ai/v1/docs/agents-window-account-team-billing-22b96d52.png)
+\[Figure: Billing & invoices: the upcoming December invoice line by line against the $5,000 spending limit, and past invoices marked paid.]

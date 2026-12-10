@@ -147,7 +147,7 @@ curl -X GET "https://api.cursor.com/analytics/team/tabs" \
 Get daily active user counts for your team. DAU is the number of unique users who have used Grok Build in a given day.
 An active user is a user who has used at least one AI feature in Grok Build.
 
-Response includes DAU breakdown metrics for the legacy Cursor CLI (`cursor-agent`), Cloud Agents, and Bugbot.
+Response includes DAU breakdown metrics for the legacy CLI (`cursor-agent`), Cloud Agents, and Bugbot.
 
 #### Parameters
 
@@ -2124,7 +2124,7 @@ curl "https://api.cursor.com/analytics/team/agent-edits"
 # Using shortcuts for last 14 days
 ?startDate=14d&endDate=now
 
-# ❌ Don't use timestamps - prevents caching and time is ignored anyway
+# Don't use timestamps: they prevent caching, and the time is ignored anyway
 ?startDate=2025-01-15T14:30:00Z&endDate=2025-01-31T23:59:59Z
 ```
 

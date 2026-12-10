@@ -8,8 +8,6 @@ path: /build/agents-window/learn/hallucination-limitations
 
 # Hallucinations
 
-[Video: Hallucinations and limitations](https://stream.mux.com/02wh02ooZ7rYVqi00SiwdyNh00Z8EcsY02q00ibGgfgMpXZHc.m3u8)
-
 Now that you understand how AI models work, here is something that trips up many developers when they first start using AI tools: **hallucination**.
 
 Hallucination is when an AI model confidently generates information that seems plausible but is incorrect. It's like when someone tries to bluff their way through a conversation about a topic they don't know.

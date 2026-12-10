@@ -16,9 +16,7 @@ This guide covers how to set up Grok Build to support web development and tighte
 
 **Chat** is great for bootstrapping changes. Once the major pieces are in place, switching to **Tab** and sending selected code to Agent with `Cmd L` / `Ctrl L` or `Cmd K` / `Ctrl K` helps maintain your flow state.
 
-After setting up Grok Build, you'll be able to orchestrate workflows across different tools. Below is a demonstration of what's possible: a snake game created by combining Linear, Figma, and browser tools. While real-world projects are typically more complex, this example showcases the potential of these integrated workflows.
-
-[Video: A snake game built by an agent from a single prompt](https://media.x.ai/v1/docs/agents-window-guides-tutorials-web-development-snake-c8d8e4f4.mp4)
+After setting up Grok Build, you'll be able to orchestrate workflows across different tools. The sections below connect Linear for planning, Figma for designs, and the integrated browser for testing.
 
 ## Connect to your project management tools
 
@@ -56,7 +54,7 @@ Linear MCP servers expose different tools that Grok Build can use to read and ma
 list all issues related to this project
 ```
 
-![An agent reading a Linear issue through MCP](https://media.x.ai/v1/docs/agents-window-guides-tutorials-web-development-linear-d8ed072e.png)
+\[Figure: MCP settings with the Linear server connected and the tools it gives the agent listed, such as list\_issues, get\_issue and create\_issue]
 
 It should return a list of issues if the integration is set up properly.
 
@@ -82,7 +80,7 @@ Add the Figma MCP server to `mcp.json`:
 
 The server exposes multiple tools you can use in your prompts. For example, ask for the designs of the current selection in Figma. Read more in the [documentation](https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Dev-Mode-MCP-Server).
 
-![An agent reading a Figma design through MCP](https://media.x.ai/v1/docs/agents-window-guides-tutorials-web-development-figma-58f9b415.png)
+\[Figure: MCP settings with the Figma server connected and its four tools listed: get\_code, get\_variable\_defs, get\_code\_connect\_map and get\_image]
 
 ## Keep your code scaffolding consistent
 
@@ -103,7 +101,7 @@ description: Implementing designs and building UI
 
 As your component library grows, add new rules accordingly. When there are too many rules, consider splitting them into more specific categories, such as "only apply when working with user inputs."
 
-![UI components the agent built from a design](https://media.x.ai/v1/docs/agents-window-guides-tutorials-web-development-components-b699476a.png)
+\[Figure: A prompt that points the agent at the design system: dropdown-menu.tsx and the ui-components.mdc rule mentioned as chips, and @avat opening the files that match.]
 
 ## Use the integrated browser for testing
 

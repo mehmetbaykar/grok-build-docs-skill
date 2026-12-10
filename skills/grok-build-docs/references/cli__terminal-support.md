@@ -34,7 +34,7 @@ Grok writes to the native OS clipboard, to the tmux paste buffer inside tmux, an
 ## Keyboard chords do not work
 
 * WezTerm: add `config.enable_kitty_keyboard = true` to `wezterm.lua`, then restart; this fixes `Ctrl+Enter` (send now) and `Shift+Enter` (newline).
-* VS Code, Cursor, Windsurf, and Zed terminals cannot distinguish `Shift+Enter` from `Enter`; use `Alt+Enter` for newlines. The same applies to VS Code over SSH.
+* Terminals in VS Code, the Grok Build editor, Windsurf, and Zed cannot distinguish `Shift+Enter` from `Enter`; use `Alt+Enter` for newlines. The same applies to VS Code over SSH.
 * Zellij intercepts many Ctrl chords. On Zellij 0.41+, switch to the "Unlock-First (non-colliding)" preset (`Ctrl+O` → `c` → Change Mode Behavior), then `Ctrl+G` temporarily unlocks Zellij when you need it.
 * Apple Terminal lacks the Kitty keyboard protocol, so it cannot send `Ctrl+Enter` or `Ctrl+I` as distinct keys. For its send-now chord, see [Terminal differences](https://docs.grok.com/build/keyboard-shortcuts#terminal-differences).
 

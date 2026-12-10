@@ -91,9 +91,9 @@ Legacy Teams seats come in two types. Standard ($40/user/mo) includes the standa
 * Your usage moves from two monthly pools to one weekly pool for first-party models, shared with Grok.
 * Third-party models stop being included. They stay available in Grok Build on Premium and above, billed at API list price from your prepaid credit.
 * On-demand usage and its spend limit are replaced by top-ups and a monthly additional usage limit.
-* Billing moves from cursor.com to [grok.com/dashboard/billing](https://grok.com/dashboard/billing).
+* Billing moves from [Grok Build on the web](https://cursor.com) to [grok.com/dashboard/billing](https://grok.com/dashboard/billing).
 
-Start with [What is The X Subscription?](https://docs.grok.com/x-subscription/overview), then [cursor.com/unify](https://cursor.com/unify) for individual plans or [cursor.com/unify/team](https://cursor.com/unify/team) for teams.
+Start with [What is The X Subscription?](https://docs.grok.com/x-subscription/overview), then [the Grok Build Unify page](https://cursor.com/unify) for individual plans or [the team Unify page](https://cursor.com/unify/team) for teams.
 
 ## Related
 

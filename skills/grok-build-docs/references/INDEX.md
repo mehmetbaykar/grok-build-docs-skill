@@ -291,6 +291,7 @@ Invoke this skill with a topic: `/grok-build-docs hooks` in Claude Code or Grok 
 - `models__grok-4-5` - [Grok 4.5](https://docs.grok.com/build/agents-window/models/grok-4-5)
 - `models__grok-4-6` - [Grok 4.6](https://docs.grok.com/build/agents-window/models/grok-4-6)
 - `models__grok-4-7` - [Grok 4.7](https://docs.grok.com/build/agents-window/models/grok-4-7)
+- `models__muse-ember-1-1` - [Muse Ember 1.1](https://docs.grok.com/build/agents-window/models/muse-ember-1-1)
 - `models__muse-spark-1-3` - [Muse Spark 1.3](https://docs.grok.com/build/agents-window/models/muse-spark-1-3)
 - `models__muse-wonder` - [Muse Wonder](https://docs.grok.com/build/agents-window/models/muse-wonder)
 - `origin` - [Origin](https://docs.grok.com/build/agents-window/origin)

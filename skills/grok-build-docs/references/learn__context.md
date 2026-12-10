@@ -8,8 +8,6 @@ path: /build/agents-window/learn/context
 
 # Context
 
-[Video: Context](https://stream.mux.com/ecriU3JRk4stxv4g1jf6sZ7w501krfJAtqWQgy4ywiJM.m3u8)
-
 Now that you understand how AI models work, here is how to improve the quality of their output.
 
 You might think to improve the model output you need to write better prompts. And that will certainly help, but it's missing the bigger point: **working with AI models is all about managing the context you provide them**.
@@ -54,7 +52,9 @@ As the conversation goes on for a while, it gets harder to remember things peopl
 
 Every AI model also has a different context limit, where it will no longer accept further messages in the conversation, so many AI tools give the user feedback on how close they are to those limits or provide ways to compress and summarize the current conversation to stay under the limit.
 
-![How adding more turns grows the context window of a conversation](https://media.x.ai/v1/docs/agents-window-turns-light-3f1cb3b2.png)
+\[Figure: How adding more turns grows the context window of a conversation]
+
+The first turn holds the user message and the model response. Each later turn takes the previous turn as its input and adds a new model response, so the conversation grows toward the context window's limit, 200K tokens here.
 
 Later chapters show how to manage context in Grok Build. So far, this chapter has covered context you control, like text or images. What if the model could retrieve context itself?
 

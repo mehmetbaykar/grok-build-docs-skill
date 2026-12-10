@@ -10,7 +10,7 @@ path: /build/agents-window/integrations/slack
 
 With Grok Build's integration for Slack, you and your teammates can collaboratively work on tasks and steer multiplayer [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) directly from Slack by mentioning `@Build` with a prompt. The app appears in Slack as **Build (fka Cursor)**. You don't need to reinstall or reauthorize the app.
 
-[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-cloud-agent-slack-slack-agent-d3b6fc54.mp4)
+\[Figure: Grok Build in a Slack channel: a teammate mentions @Build with a bug, the app replies with its plan and an Open in Grok Build button, a short status runs under the thread while the Cloud Agent reads, edits and tests, and the app comes back with the pull request and its passing checks.]
 
 ## Get started
 
@@ -161,13 +161,13 @@ While the agent works, Grok Build shows its status under the thread, such as whe
 
 Before Grok Build starts changing code, it posts a short plan in the thread when you are fixing a bug or when implementation details would help you follow along. Straightforward requests skip that note. While it works, Grok Build updates a short status under the thread.
 
-When Cloud Agent runs, you first get an option to Open in Cursor.
+When Cloud Agent runs, you first get an option to Open in Grok Build.
 
-![Open in the Agents Window button in Slack](https://media.x.ai/v1/docs/agents-window-cloud-agent-slack-slack-open-in-cursor-30d51847.png)
+\[Figure: Grok Build's reply in Slack while its Cloud Agent runs: the plan, an Open in Grok Build button, and the status Reading code under the thread.]
 
 When Cloud Agent completes, you get a notification in Slack and an option to view the created PR in GitHub.
 
-![View PR in GitHub in Slack](https://media.x.ai/v1/docs/agents-window-cloud-agent-slack-slack-view-pr-449337e2.png)
+\[Figure: Grok Build's message in Slack when its Cloud Agent finishes: what changed, the pull request with its passing checks, and View PR and Open in Grok Build buttons.]
 
 ### Managing agents
 
@@ -175,7 +175,7 @@ To see all running agents, run `@Build list my agents`.
 
 Manage Cloud Agents using the context menu by clicking the three dots (⋯) on any agent message.
 
-![Slack agent context menu](https://media.x.ai/v1/docs/agents-window-cloud-agent-slack-slack-context-menu-707017ea.png)
+\[Figure: The menu on a Grok Build message in Slack, opened from the message's three dots: Add follow-up, Switch repository and Delete.]
 
 Available options:
 
@@ -214,7 +214,7 @@ Starting branch for Cloud Agent. Leave blank to use the repository's default bra
 
 #### Team for Slack agents
 
-If you're on more than one paid Grok Build team, choose which team your Slack agents run under. Agents you start from Slack run, bill, and use settings under that team. Pick it under **Cursor Team** when you link your Slack account, or change it later with **Team for Slack Agents** in [Grok Dashboard → Cloud Agents](https://grok.com/dashboard/cloud-agents). If your Slack workspace is restricted to one Grok Build team, Slack agents always run under that team.
+If you're on more than one paid Grok Build team, choose which team your Slack agents run under. Agents you start from Slack run, bill, and use settings under that team. Pick it under **Grok Build Team** when you link your Slack account, or change it later with **Team for Slack Agents** in [Grok Dashboard → Cloud Agents](https://grok.com/dashboard/cloud-agents). If your Slack workspace is restricted to one Grok Build team, Slack agents always run under that team.
 
 #### Reply mode
 
@@ -326,7 +326,7 @@ Run these in the channel you want to change:
 @Build pool unset channel
 ```
 
-`@Build pool` shows the channel's pool next to the team default. To pick from a list instead, run `@Build settings`, click **Set Pool for Channel**, and choose one of your team's pools. Choose **Use the team default (no channel pool)** to clear it. Once cleared, mentions in the channel go back to the team default.
+`@Build pool` shows the channel's pool next to the team default. To pick from a list instead, run `@Build settings`, click **Set Pool for Channel**, and choose one of your team's pools. The list shows the pools you can use. Choose **Use the team default (no channel pool)** to clear it. Once cleared, mentions in the channel go back to the team default.
 
 Grok Build announces pool changes the same way as other [channel settings](#channel-settings). The reply names who set, changed, or removed the pool, in a thread under your `@Build pool` command or under the `@Build settings` message when you pick from the list.
 
@@ -338,6 +338,8 @@ Options in your message always win. Grok Build resolves the target in this order
 2. **Your default My Machines worker.** If you have a default worker of your own for the repository, it outranks both default pools.
 3. **Channel default pool.** Used when the channel you mention Grok Build in has a pool of its own.
 4. **Team default pool.** Used when your message has none of the options above and the channel has no pool of its own.
+
+When a mention targets a [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access) and you aren't on its list, Slack rejects it with an ephemeral reply that says why. This applies whether the pool came from your message or from a default, and Slack doesn't fall back to another pool.
 
 #### Repositories and default pools
 

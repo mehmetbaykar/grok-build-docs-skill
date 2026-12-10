@@ -18,7 +18,7 @@ The owner decides whose access a key uses and who can manage it.
 
 | Owner | Who creates it | Acts as | Use it for |
 | :--- | :--- | :--- | :--- |
-| **Personal** | Any member, for themselves | The member | Your own scripts, the legacy Cursor CLI (`cursor-agent`), and the SDK |
+| **Personal** | Any member, for themselves | The member | Your own scripts, the legacy CLI (`cursor-agent`), and the SDK |
 | **Team** | Team admins | The team | Admin API automation, reporting, and team-owned Cloud Agents |
 | **Organization** | Organization admins | The organization | Automation that spans every team in the organization |
 | **Service account** | Team admins, on Enterprise | A [service account](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts) | CI pipelines and shared automation that shouldn't depend on one person |
@@ -31,7 +31,7 @@ You choose a key's permissions when you create it. The permissions offered depen
 
 | Owner | Permission areas |
 | :--- | :--- |
-| **Personal** | Run agents. Sign in to the Cursor CLI and SDK. |
+| **Personal** | Run agents. Sign in to the legacy CLI and the SDK. |
 | **Team** | Members, member sign-ins, usage and spend, groups, analytics, audit logs, settings, repositories, Bugbot, security findings, automations, Cloud Agents, and Grok Bot. |
 | **Organization** | Members, member sign-ins, groups, usage, audit logs, and models. |
 | **Service account** | Team permission areas, except automations. **Run Cloud Agents** is selected by default. You can also limit the repositories the key can reach. |
@@ -43,7 +43,7 @@ Most areas split into a view permission and a manage permission. A manage permis
 A few permissions grant more than one route:
 
 * **Run Cloud Agents.** Launches and manages Cloud Agents as the team. Usage is billed to the team.
-* **Sign in to the Cursor CLI and SDK.** Lets the legacy Cursor CLI (`cursor-agent`) and the SDK sign in as you with the key, with the same access as a CLI login. This key does not authenticate the Grok Build Terminal UI (`grok`), which signs in with `grok login` or `XAI_API_KEY`.
+* **Sign in to the Grok Build CLI and SDK.** Lets the legacy CLI (`cursor-agent`) and the SDK sign in as you with the key, with the same access as a CLI login. This key does not authenticate the Grok Build Terminal UI (`grok`), which signs in with `grok login` or `XAI_API_KEY`.
 * **Sign members out.** Ends a member's session on one client or everywhere. See [Session management](https://docs.grok.com/build/agents-window/security/sessions#automate-member-sign-out).
 
 API reference pages name the scope each route requires. See the [Admin API](https://docs.grok.com/build/agents-window/account/teams/admin-api) and the [Organization API](https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api#scopes).
@@ -66,7 +66,7 @@ A legacy key is an older key without custom permissions. It keeps working until 
 The dashboard labels each type:
 
 * On the **Team** tab, team keys with selected permissions are listed under **Fine-grained API Keys**. Older team keys are listed under **Legacy API Keys**.
-* Under **Type**, a legacy key shows **Cursor (legacy)**.
+* Under **Type**, a legacy key shows **Grok Build (legacy)**.
 * On the **Members** tab, a legacy personal key shows **Full access**.
 
 Where to create a fine-grained key:

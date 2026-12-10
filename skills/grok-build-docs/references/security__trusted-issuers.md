@@ -8,7 +8,7 @@ path: /build/agents-window/security/trusted-issuers
 
 # Trusted issuers
 
-A trusted issuer is your own identity provider or backend, registered with Grok Build by an admin. Use one to sign your members in to the legacy Cursor CLI (`cursor-agent`) and the SDK on machines you run, such as self-hosted VMs, without storing an API key on them.
+A trusted issuer is your own identity provider or backend, registered with Grok Build by an admin. Use one to sign your members in to the legacy CLI (`cursor-agent`) and the SDK on machines you run, such as self-hosted VMs, without storing an API key on them.
 
 For each access token, your issuer signs one JWT with its private key, and Grok Build exchanges it for a short-lived access token. The assertion proves the request comes from your issuer and names who the token is for (`sub`), the scopes, and the mint mode. It lasts at most 60 seconds.
 

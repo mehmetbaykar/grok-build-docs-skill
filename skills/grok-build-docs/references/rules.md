@@ -312,11 +312,11 @@ Team Rules work alongside other rule types and take precedence to ensure organiz
 
 Team administrators can create and manage rules directly from the Grok Dashboard:
 
-![Empty team rules dashboard where team administrators can add new rules](https://media.x.ai/v1/docs/agents-window-context-rules-team-rules-empty-770d2d2e.png)
+\[Figure: Empty team rules dashboard where team administrators can add new rules]
 
 Once team rules are created, they automatically apply to all team members and are visible in the dashboard:
 
-![Team rules dashboard showing a single team rule that will be enforced for all team members](https://media.x.ai/v1/docs/agents-window-context-rules-team-rules-1-2882cd04.png)
+\[Figure: Team rules dashboard showing a single team rule, React + GraphQL, enforced for all team members]
 
 ### Activation and enforcement
 

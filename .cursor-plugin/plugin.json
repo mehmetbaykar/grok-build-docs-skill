@@ -1,6 +1,6 @@
 {
   "name": "grok-build-docs",
-  "version": "2026.1209.2341",
+  "version": "2026.1210.2336",
   "description": "Unofficial: answers Grok Build questions from a local mirror of its documentation, refreshed every 3 hours.",
   "author": {
     "name": "Community contributors"

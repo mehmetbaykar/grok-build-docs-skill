@@ -540,7 +540,7 @@ Plugins are reviewed by the Grok Build team. To submit:
 
 3. **Submit your plugin**
 
-   Go to [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish) and submit your repository link.
+   Go to [the Marketplace's publish page](https://cursor.com/marketplace/publish) and submit your repository link.
 
 ### Submission checklist
 

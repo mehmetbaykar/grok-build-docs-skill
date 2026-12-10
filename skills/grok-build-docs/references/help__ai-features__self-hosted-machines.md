@@ -100,7 +100,7 @@ See [Do Self-Hosted Machines require inbound network access or a VPN?](#do-self-
 | **Who uses it** | Shared team fleet | One person's machine |
 | **Authentication** | Service account API key | `cursor-agent login` or personal API key |
 | **CLI** | `cursor-agent worker --pool start` | `cursor-agent worker start --name "…"` |
-| **Routing** | Any team member's request can route to an available worker | Sessions route to machines on your account |
+| **Routing** | Requests from team members who can [use the pool](#who-can-use-a-self-hosted-pool) route to an available worker | Sessions route to machines on your account |
 | **Typical use** | Company-wide capacity, Kubernetes, GPU fleets | Personal devbox, Mac, or remote VM |
 
 A pool is a named routing target. Chats wait in the pool until a worker claims them. One agent claims each pool worker at a time.
@@ -110,6 +110,14 @@ My Machines (also called Remote Control) connects one machine you own. Multiple 
 For Kubernetes fleets, start from the [anysphere/k8s-workers](https://github.com/anysphere/k8s-workers) template, which runs `cursor-agent worker controller --spawn` in your cluster without a CRD. The older `WorkerDeployment` operator is deprecated; its [reference](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/kubernetes) stays available for clusters that already run it.
 
 Pools require an Enterprise plan and a [service account API key](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts). [My Machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/my-machines) uses a personal credential.
+
+## Who can use a self-hosted pool?
+
+Everyone on the team, until a team admin or a Pool Admin restricts the pool. A restricted pool admits only the people, groups, and service accounts on its list. Team admins need an entry too.
+
+If you aren't on the list, the pool is missing from pool pickers. Grok Build refuses runs and follow-ups you send to it with a message like "You're not on the gpu pool's list, so you can't use it." Ask a Pool Admin or a team admin to add you.
+
+See [Pool access](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access) for the settings, roles, and limits.
 
 ## How do admins enable or require self-hosted machines?
 
@@ -282,6 +290,7 @@ Common reasons an agent run does not start:
 * **All workers busy**: requests wait in the pool queue until a worker is free
 * **Private worker limit exceeded**: your team hit the connected worker cap (200 per user, 1000 per team). Disconnect unused workers or [contact sales](https://cursor.com/contact-sales?source=docs-help-self-hosted) to discuss higher limits
 * **Repository mismatch**: start the worker from the correct checkout or use an [any-repo pool](#can-i-use-a-pool-for-any-repository-without-specifying-one)
+* **Not on the pool's list**: the pool is restricted and you aren't on its list. See [Who can use a self-hosted pool?](#who-can-use-a-self-hosted-pool)
 
 Workers send heartbeats while connected. A worker drops from the registry after it stops heartbeating. See [pools](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool) for scaling and controller setup.
 

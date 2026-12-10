@@ -14,7 +14,7 @@ path: /build/agents-window/origin
 
 Origin is Grok Build's git forge for storing and sharing code. Use it to host repositories, sync projects from GitHub, and browse your team's Origin repos in the browser.
 
-[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-origin-create-and-push-3e1687e6.mp4)
+\[Figure: Putting a project on Origin from the shell: origin repo create makes the repository, origin repo doctor points the checkout's origin remote at it, and git push -u origin main uploads the branch and sets it to track.]
 
 ## What you can do
 
@@ -24,7 +24,7 @@ In early beta you can:
 * [Clone, push, and pull](https://docs.grok.com/build/agents-window/origin/git) with standard git
 * [Mirror a GitHub repository](https://docs.grok.com/build/agents-window/origin/mirror-github) into Origin
 * [Open, review, and merge pull requests](https://docs.grok.com/build/agents-window/origin/pull-requests), with [Code Tours](https://docs.grok.com/build/agents-window/origin/code-tours) to walk reviewers through each one
-* [Browse and search](https://docs.grok.com/build/agents-window/origin/browse) code at [cursor.com/codebase](https://cursor.com/codebase)
+* [Browse and search](https://docs.grok.com/build/agents-window/origin/browse) code in [Origin on the web](https://cursor.com/codebase)
 * Manage [repository settings](https://docs.grok.com/build/agents-window/origin/settings#repository-settings) and [codebase settings](https://docs.grok.com/build/agents-window/origin/settings#codebase-settings)
 * Install [Origin Apps](https://docs.grok.com/build/agents-window/origin/apps) from codebase settings
 * Create [private Origin Apps](https://docs.grok.com/build/agents-window/origin/apps/build-app) to build integrations on Origin through the [Public API](https://docs.grok.com/build/agents-window/api/origin)
@@ -48,9 +48,9 @@ Origin follows the [Privacy Mode](https://docs.grok.com/build/agents-window/help
 
 Before your team can use Origin, someone has to claim a codebase name. The codebase name is the namespace your repositories live under, the `{owner}` in `https://cursor.com/codebase/{owner}/{repo}`.
 
-During the beta, you can't change or update your namespace after it's claimed. Choose your codebase name carefully.
+You can [rename the codebase](https://docs.grok.com/build/agents-window/origin/settings#rename-the-codebase) after it's claimed; old repository links and clones keep redirecting, and the old name stays reserved for it.
 
-* Any team member can claim the codebase name: open [cursor.com/codebase](https://cursor.com/codebase), select **Get Started**, and follow the setup flow
+* Any team member can claim the codebase name: open [Origin on the web](https://cursor.com/codebase), select **Get Started**, and follow the setup flow
 * Admins can disable Origin for the team at any time from the dashboard
 * Teams on legacy privacy mode cannot enable Origin, so switch to [Privacy Mode](https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy#how-do-i-enable-privacy-mode) first if you want access
 
@@ -58,7 +58,7 @@ Once the codebase name is claimed, admins can create repositories and grant repo
 
 ## Repo list
 
-After Origin is enabled, [cursor.com/codebase](https://cursor.com/codebase) shows your team's repositories.
+After Origin is enabled, your team's repositories appear in [Origin on the web](https://cursor.com/codebase).
 
 * Search with **Find repo...**
 * Create a repo with **New**, or bring one over with **Sync from GitHub**

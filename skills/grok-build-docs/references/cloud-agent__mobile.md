@@ -8,9 +8,9 @@ path: /build/agents-window/cloud-agent/mobile
 
 # Grok Build for iOS
 
-Grok Build for iOS is a native mobile app for controlling agents running [in the cloud](https://docs.grok.com/build/agents-window/cloud-agent) and on your local computer. Start agents, follow their work in real time, and review and merge their pull requests from your iPhone or iPad. It runs on the same backend as [cursor.com/agents](https://cursor.com/agents) and the desktop Agents Window, so the agents you start on mobile show up everywhere you work.
+Grok Build for iOS is a native mobile app for controlling agents running [in the cloud](https://docs.grok.com/build/agents-window/cloud-agent) and on your local computer. Start agents, follow their work in real time, and review and merge their pull requests from your iPhone or iPad. It runs on the same backend as [the Grok Build web app](https://cursor.com/agents) and the desktop Agents Window, so the agents you start on mobile show up everywhere you work.
 
-Search the App Store for **Grok Build**. Versions before 1.21.0 were listed as **Cursor**, and the app keeps your sign-in and agents when it updates.
+Search the App Store for **Grok Build**. Updating the app keeps your sign-in and agents.
 
 [Download on the App Store](https://apps.apple.com/app/cursor/id6767085653)
 
@@ -78,7 +78,7 @@ The iPad app uses the larger screen to keep more of an agent's work visible:
 
 ## What lives on the web
 
-The app focuses on directing and reviewing agents. It isn't an IDE, and it isn't an admin console. A few things stay on [cursor.com/agents](https://cursor.com/agents) or the [Grok Dashboard](https://grok.com/dashboard):
+The app focuses on directing and reviewing agents. It isn't an IDE, and it isn't an admin console. A few things stay in [the web app](https://cursor.com/agents) or the [Grok Dashboard](https://grok.com/dashboard):
 
 * **Editor, terminal, and file browser.** On mobile you see changed files in the diff view, not a full workspace.
 * **Secrets and environments.** Configure [cloud agent environments](https://docs.grok.com/build/agents-window/cloud-agent/setup) and secrets on the web. Agents on mobile use what's already set up.
@@ -92,7 +92,7 @@ The app focuses on directing and reviewing agents. It isn't an IDE, and it isn't
 Agents follow you across surfaces:
 
 * **Desktop or web to mobile.** Agents you start anywhere appear in the mobile inbox automatically. From a local IDE session, push your work to a cloud agent first with Move to Cloud, or keep it on your computer and direct it from your phone with [Remote Control](#remote-control).
-* **Mobile to desktop.** Any agent you start on mobile shows up in the desktop Cloud Agents panel and at [cursor.com/agents](https://cursor.com/agents). Open it and keep going.
+* **Mobile to desktop.** Any agent you start on mobile shows up in the desktop Cloud Agents panel and in [the web app](https://cursor.com/agents). Open it and keep going.
 * **Direct your computer from your phone.** Hand a session running on your computer to the cloud with [Remote Control](#remote-control), then keep directing it from your phone. The agent loop runs in the cloud while terminal commands, file edits, and tests run on your computer.
 
 Agents started on mobile are tagged with `source: iosApp` so you can tell where they came from.

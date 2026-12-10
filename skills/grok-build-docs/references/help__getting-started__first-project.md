@@ -24,7 +24,7 @@ Agent is Grok Build's AI assistant. It can search your codebase, edit files, and
 2. Type a request. For example: "Add a dark mode toggle to the settings page."
 3. Hit send. Agent will explore your codebase, edit files, and show its changes.
 
-You can also run agents from the browser at [cursor.com/agents](https://cursor.com/agents) using Cloud Agents.
+You can also run agents from the browser in [the Grok Build web app](https://cursor.com/agents) using Cloud Agents.
 
 ## How do I review agent changes?
 

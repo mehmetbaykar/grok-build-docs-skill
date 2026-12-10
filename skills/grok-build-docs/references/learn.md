@@ -8,8 +8,6 @@ path: /build/agents-window/learn
 
 # Learn Grok Build
 
-[Video: An introduction to the Learn course](https://stream.mux.com/01sJQnuk01QuuCTAvXlmhKigjUC8SQjqG01nPo6GdSSxIk.m3u8)
-
 This course teaches you how to use AI to be a more effective programmer. It is not a course on machine learning or training your own models. It is about writing software with AI models and coding agents.
 
 To use AI tools well, you need a working model of how they behave: the kinds of models, what they cost, and where they fail.

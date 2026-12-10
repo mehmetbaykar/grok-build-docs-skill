@@ -74,3 +74,7 @@ agent-sdk dev
   [Access](https://docs.grok.com/build/agents-window/agent-sdk/reference/access).
 
 ## Architecture
+
+\[Figure: Agent SDK architecture]
+
+You bring the agent as code: prompts as .md or .ts files, and deterministic code hooks. Grok Build-managed hosting or your infrastructure provides source control, issue tracker, and Slack triggers; model routing; evals; MCP connections; sessions, model loops, subagents, and tool calls; secret management; sandboxing; deployment; and storage and artifacts.

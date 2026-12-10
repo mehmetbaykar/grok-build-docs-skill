@@ -10,7 +10,7 @@ path: /build/agents-window/reference/deeplinks
 
 Deeplinks allow you to share prompts, commands, and rules with others, enabling collaboration and knowledge sharing across teams and communities.
 
-Links can also be opened via [cursor.com](https://cursor.com). Append the path and url params to the end of the url, for example: [cursor.com/link/prompt?text=...](https://cursor.com/link/prompt?text=Research+and+find+one+bug+in+this+codebase)
+Links can also be opened through [Grok Build on the web](https://cursor.com). Append the path and URL parameters to the end of the web address, for example: [`cursor.com/link/prompt?text=...`](https://cursor.com/link/prompt?text=Research+and+find+one+bug+in+this+codebase)
 
 > [!NOTE]
 >
@@ -176,4 +176,4 @@ cursor://anysphere.cursor-deeplink/prompt?text=Hello%20world
 https://cursor.com/link/prompt?text=Hello%20world
 ```
 
-Web links will redirect users to cursor.com where they can open the deeplink in their browser or copy it to use in Grok Build.
+Web links will redirect users to [the web app](https://cursor.com), where they can open the deeplink in their browser or copy it to use in Grok Build.

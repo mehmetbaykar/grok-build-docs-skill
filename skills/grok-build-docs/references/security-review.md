@@ -33,7 +33,7 @@ Security Reviewer supports repositories on Origin, GitHub, GitLab, and Bitbucket
 
 Security Reviewer agents support Git-based Automations triggers, including pull request and merge request events. Use these triggers to run security checks when code changes.
 
-![Security Reviewer Git-based trigger configuration](https://media.x.ai/v1/docs/agents-window-security-review-triggers-0bdc18ff.png)
+\[Figure: Security Reviewer Git-based trigger configuration: pull request opened and pull request pushed, each in 4 repositories by anyone, with Add trigger below]
 
 ### Security checks
 
@@ -78,11 +78,11 @@ Use the `/review-security` or `/review` skills to run Security Review from your 
 
 **Against which branch:** `/review-security` compares against your default base branch. When your base branch isn't the default (such as `main`), tell the agent which branch to compare against or let it infer from the context.
 
-![Running the /review-security skill from the agent input](https://media.x.ai/v1/docs/agents-window-security-review-review-security-skill-852e74b4.png)
+\[Figure: Running a review skill from the agent input: /review typed, and /review-security picked from the review skills.]
 
 > [!NOTE]
 >
-> `/review` and `/review-security` are available in Grok Build 3.7+, at [cursor.com/agents](https://cursor.com/agents), and in the legacy Cursor CLI (`cursor-agent`).
+> `/review` and `/review-security` are available in Grok Build 3.7+, in [the Grok Build web app](https://cursor.com/agents), and in the legacy CLI (`cursor-agent`).
 
 ## Billing
 
@@ -107,7 +107,7 @@ The Security Review page in Automations lists **Recent Runs** for your Security 
 
 Open a run to inspect the underlying Cloud Agent for more detail about what the agent did. A review that ran on Grok Build-managed hosting has no Cloud Agent; opening it shows a read-only view of the review session.
 
-![Security Reviewer run history in Automations](https://media.x.ai/v1/docs/agents-window-security-review-recent-runs-142dc4e0.png)
+\[Figure: Security Reviewer run history in Automations: recent runs with when each was triggered, the tools it used, whether it's running or succeeded, and how long it took]
 
 ## Related pages
 

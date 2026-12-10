@@ -18,7 +18,7 @@ On [Self-Hosted Machines](https://docs.grok.com/build/agents-window/cloud-agent/
 
 ## Demos and artifacts
 
-[Video: watch the walkthrough](https://stream.mux.com/MbzkSlxi00401DojnK02hRv5KvvG02gefbAVqlyXPrq02dUY.m3u8)
+\[Figure: A Cloud Agent finishing its run: it edits the dashboard, runs the tests, deploys to staging and records a walkthrough, then hands back the recording and a screenshot and opens the pull request, while other Cloud Agents work in the sidebar.]
 
 Agents create artifacts such as screenshots, videos, and log references to demonstrate their work. These artifacts are attached to the PR so you can quickly validate changes without checking out the branch locally.
 
@@ -40,7 +40,7 @@ Cloud agents run in a remote VM that can be fully onboarded with your repo, depe
 
 Cloud agents can use [MCP (Model Context Protocol)](https://docs.grok.com/build/agents-window/mcp) servers configured for your team. This gives agents access to external tools and data sources like databases, APIs, and third-party services during their runs.
 
-Add and enable personal MCP servers through the MCP dropdown in [cursor.com/agents](https://cursor.com/agents). Team admins configure shared servers under **Dashboard -> Plugins & MCPs**.
+Add and enable personal MCP servers through the MCP dropdown in [the Grok Build web app](https://cursor.com/agents). Team admins configure shared servers under **Dashboard -> Plugins & MCPs**.
 
 Admins can link shared Team MCP servers to the [Default team marketplace](https://docs.grok.com/build/agents-window/plugins#migrate-existing-team-mcps). Linking keeps the servers available to Cloud Agents and also makes them available for teammates to install and configure in the Agents Window, IDE, and CLI.
 

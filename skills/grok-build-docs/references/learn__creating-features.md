@@ -8,11 +8,11 @@ path: /build/agents-window/learn/creating-features
 
 # Developing features
 
-[Video: Developing features](https://stream.mux.com/lV01vHZrA4Y8JWAbiRnCF95GhgqwQcw1H7T7bXCRFrAY.m3u8)
-
 Now that you understand the codebase, it's time to build something new.
 
 The key to shipping features with agents is to break the work into steps the agent can verify on its own. Start every major feature with a plan, then set up the right guardrails so the agent can catch and fix its own mistakes.
+
+\[Figure: An agent building a feature in the editor: asked for a rate limiter, it reads the code, says its plan, edits the middleware, writes the limiter in a new file, runs the tests it wrote and leaves its changes for review.]
 
 ## Start with a plan
 

@@ -20,7 +20,7 @@ Create a team by following these steps:
 
    To create a Team, follow these steps:
 
-   1. **For new users**: Visit [cursor.com/team/new-team](https://cursor.com/team/new-team) to create a new account and team
+   1. **For new users**: [Create a new account and team](https://cursor.com/team/new-team)
    2. **For existing users**: Go to your [dashboard](https://docs.grok.com/build/agents-window/account/teams/dashboard) and click "Upgrade to Teams"
 
 2. **Enter Team details**
@@ -61,7 +61,7 @@ Set yourself as an [Unpaid Admin](https://docs.grok.com/build/agents-window/acco
 
 **How can I add Grok Build to my company's MDM?**
 
-Download links for all platforms are available at [cursor.com/downloads](https://cursor.com/downloads).
+Download links for all platforms are on [the download page](https://cursor.com/downloads).
 
 MDM instructions:
 

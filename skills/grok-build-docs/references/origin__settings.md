@@ -14,7 +14,7 @@ path: /build/agents-window/origin/settings
 
 ## Repository settings
 
-Open a repository at [cursor.com/codebase](https://cursor.com/codebase) and select the **Settings** tab. These settings apply to one repository. For team-wide Origin settings, see [Codebase settings](#codebase-settings).
+Open a repository in [Origin on the web](https://cursor.com/codebase) and select the **Settings** tab. These settings apply to one repository. For team-wide Origin settings, see [Codebase settings](#codebase-settings).
 
 The tabs under **Settings** depend on who owns the repository. Repo visibility and the **Access** tab only appear on team-owned repos; personal repos manage sharing under **Collaborators** instead.
 
@@ -43,7 +43,7 @@ Team-wide Origin access (who can enable Origin, create repositories, or disable 
 
 To grant a set of permissions the built-in policies don't cover, see [Custom access policies](https://docs.grok.com/build/agents-window/origin/access-policies).
 
-![Origin repository Settings Access tab](https://media.x.ai/v1/docs/agents-window-origin-settings-permissions-7b5ab874.png)
+\[Figure: An Origin repository's Settings Access tab: the repository is Internal, and teams and the codebase are listed with their roles, from Admin to Read.]
 
 ### Collaborators
 
@@ -81,7 +81,7 @@ Under **Danger Zone**, **Detach from GitHub** stops syncing with GitHub and make
 
 ## Codebase settings
 
-Codebase settings apply across your team's Origin repos at [cursor.com/codebase](https://cursor.com/codebase), not to a single repository. Open codebase settings from the codebase home (separate from a repo's **Settings** tab).
+Codebase settings apply across your team's Origin repos, not to a single repository. Open codebase settings from the codebase home in [Origin on the web](https://cursor.com/codebase), separate from a repo's **Settings** tab.
 
 ### Permissions
 
@@ -106,3 +106,17 @@ To open these settings from Slack, select **Manage notifications** in a DM's men
 **Channel subscriptions** post pull request activity from the codebase's repos in a Slack channel. Invite `@Build` to the channel first. Only members of a channel can manage its subscriptions. Select **Add subscription**, choose the channel and a repository, then pick the events to post: **Pull requests**, **Reviews**, or **Comments**. Add **Labels** to post only when a pull request has every label. For a private or internal repo, anyone in the channel, including people added later, sees its activity.
 
 Grok Build doesn't post a private or internal repo's activity to a channel shared with another organization through Slack Connect, including a channel with a pending invite. Saving a subscription for such a repo in a shared channel fails with "This channel is shared with another organization, so it can't get updates from a private repository." (or "an internal repository"). An existing subscription stays saved and starts posting again once the channel is no longer shared.
+
+### Rename the codebase
+
+To rename a codebase, you need to be a [codebase admin](https://docs.grok.com/build/agents-window/origin/access-policies#who-can-use-custom-policies).
+
+On your codebase's page, go to **Advanced** and select **Rename**. Enter the new name, then select **Rename**.
+
+After a rename:
+
+* Every repository moves to the new path.
+* Old repository links and clones keep redirecting to the new name. Nobody else can claim the old name.
+* You can rename back to the old name.
+* SSH certificates keep working with the old path.
+* Automations that use the old name need updating by hand.

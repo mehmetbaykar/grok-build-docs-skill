@@ -14,7 +14,7 @@ A hook is a shell command or HTTP endpoint that Grok calls when a lifecycle even
 
 ## Configuration
 
-Hooks are JSON files. Personal hooks live in `~/.grok/hooks/*.json`; project hooks live in `<project>/.grok/hooks/*.json`. Claude Code (`.claude/settings.json`) and Cursor (`.cursor/hooks.json`) hook files are read as well, including Cursor's camelCase event names.
+Hooks are JSON files. Personal hooks live in `~/.grok/hooks/*.json`; project hooks live in `<project>/.grok/hooks/*.json`. Hook files from Claude Code (`.claude/settings.json`) and the Grok Build desktop app (`.cursor/hooks.json`) are read as well, including the desktop app's camelCase event names.
 
 ```json
 {
@@ -70,6 +70,6 @@ A `PreToolUse` hook decides by writing JSON to stdout:
 
 Exit code 0 allows, exit code 2 denies. Everything else—timeouts, crashes, malformed output—is fail-open: the failure is recorded in the session but the tool call proceeds. Only an explicit `deny` blocks.
 
-To block on failure instead, set `"failClosed": true` on the hook, and a run that times out, crashes, or returns output Grok cannot read denies the action. It applies to the two events that gate what happens next, `PreToolUse` and `UserPromptSubmit`; on any other event it is ignored and logged. A Claude settings file spells the same thing as `"onFailure": "block"`. Hooks read from a Cursor `.cursor/hooks.json` file follow these rules too, so set `failClosed` there as well if you want a malformed response to deny.
+To block on failure instead, set `"failClosed": true` on the hook, and a run that times out, crashes, or returns output Grok cannot read denies the action. It applies to the two events that gate what happens next, `PreToolUse` and `UserPromptSubmit`; on any other event it is ignored and logged. A Claude settings file spells the same thing as `"onFailure": "block"`. Hooks read from a `.cursor/hooks.json` file follow these rules too, so set `failClosed` there as well if you want a malformed response to deny.
 
 A `UserPromptSubmit` hook gates the prompt rather than a tool call, and stops it before the model sees it. Exit code 2 blocks, as does `{ "decision": "block", "reason": "..." }` on stdout; the reason is shown to you and is not added to the model's context. For passive events, stdout is ignored; exit 0 on success.

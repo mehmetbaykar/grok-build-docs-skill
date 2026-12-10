@@ -23,7 +23,7 @@ Browse templates in the [Automations marketplace](https://cursor.com/marketplace
 
 ## How do I create an automation?
 
-Create a new automation in the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window), at [cursor.com/automations/new](https://cursor.com/automations/new), or from a template in the [Grok Build Marketplace](https://cursor.com/marketplace/automations).
+Create [a new automation in the web app](https://cursor.com/automations/new) or in the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window), or start from a template in the [Grok Build Marketplace](https://cursor.com/marketplace/automations).
 
 1. Choose a trigger (e.g. every hour, when a PR is opened, or when a Slack message arrives)
 2. Write a prompt telling the agent what to do

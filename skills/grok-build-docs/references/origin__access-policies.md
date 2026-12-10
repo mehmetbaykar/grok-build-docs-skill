@@ -33,7 +33,7 @@ Codebase admins create custom policies. A codebase admin is anyone with the buil
 ## Where to find them
 
 * **Codebase policies.** In the [Grok Dashboard](https://grok.com/dashboard), select **Codebase**, then **Access**. Policies are listed under **Codebase Policies**, below **Who Has Access**.
-* **Repository policies.** Open a repository at [cursor.com/codebase](https://cursor.com/codebase), select **Settings**, then **Access**. Policies are listed under **Access Policies**, below **Repo Access**.
+* **Repository policies.** Open a repository in [Origin on the web](https://cursor.com/codebase), select **Settings**, then **Access**. Policies are listed under **Access Policies**, below **Repo Access**.
 
 Each list shows the built-in policies first, then your custom ones with a **Custom** badge. Select a policy to see its permissions.
 

@@ -38,7 +38,7 @@ Project skills in the repo are always available. To share a skill with teammates
 
 ## Can Cloud Agents use MCP tools?
 
-Yes. Add and manage MCP servers through the MCP dropdown at [cursor.com/agents](https://cursor.com/agents). This gives agents access to databases, APIs, and third-party services during their runs.
+Yes. Add and manage MCP servers through the MCP dropdown in [the Grok Build web app](https://cursor.com/agents). This gives agents access to databases, APIs, and third-party services during their runs.
 
 Cloud agents support HTTP and stdio servers, plus OAuth for servers that need it. See the [Cloud Agent capabilities page](https://docs.grok.com/build/agents-window/cloud-agent/capabilities) for setup details.
 
@@ -98,7 +98,7 @@ Remote Machines are consolidated in the same picker flow so you can open local, 
 ## How do I start a Cloud Agent task?
 
 * **In Grok Build**: Select **Cloud** in the dropdown under the agent input
-* **On the web**: Go to [cursor.com/agents](https://cursor.com/agents)
+* **On the web**: Open [the web app](https://cursor.com/agents)
 * **Via Slack**: Use `@Build`
 * **On GitHub**: Comment `@cursor` on a PR or issue
 * **On Bitbucket Cloud**: Comment `@build` on a PR
@@ -107,7 +107,7 @@ Remote Machines are consolidated in the same picker flow so you can open local, 
 
 ## What are the attachment limits for Cloud Agents on the web?
 
-At [cursor.com/agents](https://cursor.com/agents), documents and images have a 4 MB per-file limit. Videos have a separate 15 MB per-file limit. The browser rejects files over these limits before upload, so changing the model's context window or enabling Max Mode does not increase the attachment limit.
+In [the web app](https://cursor.com/agents), documents and images have a 4 MB per-file limit. Videos have a separate 15 MB per-file limit. The browser rejects files over these limits before upload, so changing the model's context window or enabling Max Mode does not increase the attachment limit.
 
 Supported document formats include PDF, Markdown (`.md` and `.markdown`), plain text (`.txt`), CSV, JSON, HAR, XML, YAML (`.yaml` and `.yml`), TOML, INI, and log files (`.log`).
 
@@ -126,7 +126,7 @@ Cloud Agents use the same plan usage as Agent in the editor and the CLI, at the 
 
 ## Can I run Cloud Agents automatically or on a cron?
 
-Yes. Use [Automations](https://docs.grok.com/build/agents-window/help/ai-features/automations) to run Cloud Agents on a schedule or from events in GitHub, Slack, Linear, PagerDuty, or webhooks. Set them up at [cursor.com/automations](https://cursor.com/automations). See the [automations docs](https://docs.grok.com/build/agents-window/cloud-agent/automations) for trigger types and templates.
+Yes. Use [Automations](https://docs.grok.com/build/agents-window/help/ai-features/automations) to run Cloud Agents on a schedule or from events in GitHub, Slack, Linear, PagerDuty, or webhooks. Set them up under [Automations in the web app](https://cursor.com/automations). See the [automations docs](https://docs.grok.com/build/agents-window/cloud-agent/automations) for trigger types and templates.
 
 ## Does privacy mode work with Cloud Agents?
 

@@ -18,8 +18,6 @@ Every coding agent needs a harness, which combines the model the user selects, t
 
 Yes. If you want to automate work or repeat a workflow without managing code, use [Automations](https://docs.grok.com/build/agents-window/help/ai-features/automations). You pick a model, provide instructions, and run your agent on a schedule or from events in GitHub, Slack, Linear, and more.
 
-[Video: watch the walkthrough](https://stream.mux.com/00QMZHDmPVrg00wxQglgnYXlXZ639VpcYzMR1g314vvvs.m3u8)
-
 ## How do I build a coding agent with the Grok Build SDK?
 
 The [Grok Build SDK](https://docs.grok.com/build/agents-window/sdk/typescript) lets you launch agents with the same harness, runtime, and models that power Grok Build. Install it, create an agent, send it a prompt, and stream the results. You build custom workflows on top of Grok Build's agent instead of rebuilding the agent stack yourself.

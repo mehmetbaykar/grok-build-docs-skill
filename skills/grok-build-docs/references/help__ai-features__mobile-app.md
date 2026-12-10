@@ -28,7 +28,7 @@ The app is available in all App Store regions except mainland China. The interfa
 
 ## Who can use the app?
 
-The app directs agents running [in the cloud](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents) and on your own computer (using Remote Control). Cloud agents need a plan that includes them (Premium and higher, Teams, Enterprise, or a legacy paid plan, but not Plus), and Remote Control needs a paid plan. There's no separate invite or mobile entitlement beyond that: anyone who can sign in and reach [cursor.com/agents](https://cursor.com/agents) can use the app. Free accounts can sign in, but won't be able to start agents. If your organization requires SSO, you sign in through it first.
+The app directs agents running [in the cloud](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents) and on your own computer (using Remote Control). Cloud agents need a plan that includes them (Premium and higher, Teams, Enterprise, or a legacy paid plan, but not Plus), and Remote Control needs a paid plan. There's no separate invite or mobile entitlement beyond that: anyone who can sign in to [the Grok Build web app](https://cursor.com/agents) can use the app. Free accounts can sign in, but won't be able to start agents. If your organization requires SSO, you sign in through it first.
 
 ## Why don't I see any repositories?
 
@@ -36,18 +36,18 @@ The repository picker pulls from the source control you've connected on the web.
 
 To fix it:
 
-1. Go to [cursor.com/agents](https://cursor.com/agents) and connect [GitHub or GitLab](https://docs.grok.com/build/agents-window/help/integrations/github-gitlab) in your settings.
+1. Open [the web app](https://cursor.com/agents) and connect [GitHub or GitLab](https://docs.grok.com/build/agents-window/help/integrations/github-gitlab) in your settings.
 2. Back in the app, pull down on the inbox to refresh. Your repositories appear once the connection syncs.
 
-If the picker is also empty on cursor.com/agents, the integration isn't connected yet. If repos show on the web but not in the app, sign out and back in to re-sync.
+If the picker is also empty in [the web app](https://cursor.com/agents), the integration isn't connected yet. If repos show on the web but not in the app, sign out and back in to re-sync.
 
 ## Can I edit code or use a terminal in the app?
 
-No. The app is built for directing and reviewing agents, not for editing. There's no editor, terminal, or file browser. You see an agent's changed files in the diff view, then review and merge from there. For full editing, use the desktop app or [cursor.com/agents](https://cursor.com/agents).
+No. The app is built for directing and reviewing agents, not for editing. There's no editor, terminal, or file browser. You see an agent's changed files in the diff view, then review and merge from there. For full editing, use the desktop app or [the web app](https://cursor.com/agents).
 
 ## Where do agents I start on mobile show up?
 
-Everywhere. Agents you start in the app appear at [cursor.com/agents](https://cursor.com/agents), in the desktop [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window), and in the app itself. Start an agent on your phone and pick it up on your laptop later. Each surface lets you filter for the agents you started on mobile.
+Everywhere. Agents you start in the app appear in [the web app](https://cursor.com/agents), in the desktop [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window), and in the app itself. Start an agent on your phone and pick it up on your laptop later. Each surface lets you filter for the agents you started on mobile.
 
 ## Can I direct agents running on my own computer?
 
@@ -59,7 +59,7 @@ Keep your computer awake, connected, and with the workspace open while a session
 
 ## Why do my agents feel slow on mobile?
 
-Cloud Agents take time to start. Each run sets up an environment, installs dependencies, and runs updates before it does the work. This is normal, and it's the same whether you start the agent on mobile or the web. If the same agent is as slow on cursor.com/agents, it's cloud-agent setup time, not a mobile issue.
+Cloud Agents take time to start. Each run sets up an environment, installs dependencies, and runs updates before it does the work. This is normal, and it's the same whether you start the agent on mobile or the web. If the same agent is as slow in [the web app](https://cursor.com/agents), it's cloud-agent setup time, not a mobile issue.
 
 If an agent is clearly further along on the web than in the app, check your connection. The chat stream reconnects after network changes and pauses while the app is in the background, then catches up when you return. Pull down on the inbox to refresh.
 
@@ -81,7 +81,7 @@ Include these details so support can help fast:
 
 * Your device and iOS version, from **Settings > General > About**.
 * Your app version, from the app's settings (tap your profile in the upper left and scroll to the version footer).
-* If a Cloud Agent is involved, its background composer ID, which you can find for that agent at [cursor.com/agents](https://cursor.com/agents).
+* If a Cloud Agent is involved, its background composer ID, which you can find for that agent in [the web app](https://cursor.com/agents).
 * A screenshot or screen recording of the problem, if you can capture one.
 
 ## Related

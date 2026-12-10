@@ -62,7 +62,7 @@ This guide gets you from install to your first useful change in Grok Build. You'
 
    **AppImage (portable)**
 
-   Download the `.AppImage` file from [cursor.com/downloads](https://cursor.com/downloads), then:
+   Download the `.AppImage` file from [the download page](https://cursor.com/downloads), then:
 
    ```bash
    chmod +x Cursor-*.AppImage

@@ -109,7 +109,7 @@ For designers who want more control, the full Agents Window provides the integra
 
 2. **Build a prototype.** Pick something you would normally mock in Figma and build it as a functional prototype instead.
 
-3. **Connect Figma.** Install the [Figma plugin](https://cursor.com/marketplace/figma) to pull designs directly into Grok Build. Browse the [Agents Window marketplace](https://cursor.com/marketplace) for more plugins. For community MCP servers, browse [cursor.directory](https://cursor.directory).
+3. **Connect Figma.** Install the [Figma plugin](https://cursor.com/marketplace/figma) to pull designs directly into Grok Build. Browse the [Agents Window marketplace](https://cursor.com/marketplace) for more plugins. For community MCP servers, browse [the community-run directory](https://cursor.directory).
 
 4. **Create design system rules.** Add a `.cursor/rules/design-system.mdc` file that encodes your components, tokens, and patterns.
 

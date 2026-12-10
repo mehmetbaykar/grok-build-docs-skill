@@ -10,7 +10,7 @@ path: /build/agents-window/agent/tools/browser
 
 Agent can control a web browser to test applications, audit accessibility, convert designs into code, and more. With full access to console logs and network traffic, Agent can debug issues and automate comprehensive testing workflows.
 
-[Video: watch the walkthrough](https://stream.mux.com/SUtXsaFq4FV5xh5014P5wAU163tGojX4zoHQH009jWAbI.m3u8)
+\[Figure: Agent driving the browser in the Agents Window: it opens the app, clicks through to sign up, types an email and submits, reads the error in the console, fixes the signup code, and submits again successfully.]
 
 > [!NOTE]
 >
@@ -200,7 +200,7 @@ To configure the origin allowlist:
 >
 > Leave the allowlist empty to allow all origins. Enter one origin per line.
 
-![MCP Configuration showing Browser Origin Allowlist settings with Add Origin button](https://media.x.ai/v1/docs/agents-window-agent-browser-origin-allowlist-59e077b8.png)
+\[Figure: MCP configuration showing browser access control set to all members, and the browser origin allowlist with three origins entered one per line]
 
 #### Behavior
 

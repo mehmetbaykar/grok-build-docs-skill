@@ -16,7 +16,7 @@ Create an empty Origin repository from the web UI, or ask a Grok Build agent to 
 
 ## Create in the UI
 
-From [cursor.com/codebase](https://cursor.com/codebase):
+From [Origin on the web](https://cursor.com/codebase):
 
 1. Select **New**
 2. In the **New Repo** dialog, enter a **Repo Name**. If the repo will be owned by a team codebase, also choose **Internal** or **Private** visibility. Repos owned by a personal account are always created as private, so the visibility chooser is not shown.

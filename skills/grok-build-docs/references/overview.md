@@ -8,7 +8,10 @@ path: /build/overview
 
 # Terminal UI
 
-The Grok Build TUI runs Grok Build in your terminal as the `grok` command. Use it interactively, headlessly in scripts or bots, or through the Agent Client Protocol (ACP) in other apps. For the desktop app, see the [Agents Window](https://docs.grok.com/build).
+**The Grok Build TUI runs Grok Build in your terminal as the `grok` command.** Use it interactively, headlessly in scripts or bots, or through the Agent Client Protocol (ACP) in other apps. For the desktop app, see the [Agents Window](https://docs.grok.com/build).
+
+* [Install](#install)
+* [CLI reference](https://docs.grok.com/build/cli/reference)
 
 ## Install
 
@@ -61,6 +64,14 @@ Then point it at a file with `@`:
 
 In a session, `/usage` shows your credit usage.
 
+## Features
+
+* [Modes](https://docs.grok.com/build/modes-and-commands) — Shift+Tab cycles modes; in Plan, Grok edits only Markdown until you approve.
+* [Agent Dashboard](https://docs.grok.com/build/features/dashboard) — Sessions grouped by state, with prompts answered inline from the number keys.
+* [Plugins and MCP](https://docs.grok.com/build/features/skills-plugins-marketplaces) — Add an MCP server with one command, and its tools sit beside the built-in ones.
+
+In depth: [CLI reference](https://docs.grok.com/build/cli/reference) · [Headless and scripting](https://docs.grok.com/build/cli/headless-scripting) · [MCP servers](https://docs.grok.com/build/features/mcp-servers) · [Custom models](https://docs.grok.com/build/settings/reference#modelid) · [Enterprise deployments](https://docs.grok.com/build/enterprise) · [Grok 4.7 on the API](https://docs.grok.com/developers/grok-4-7#using-the-api) · [Grok Bot](https://docs.grok.com/grok-bot/overview)
+
 ## Run headlessly
 
 Headless mode is ideal for scripts, automations, or integration into other apps:
@@ -88,16 +99,55 @@ To see what each release changed, read the [Changelog](https://grok.com/product/
 * A terminal, and a project folder to run Grok in.
 * A SpaceXSI account to sign in with, or an API key.
 
-## Features
+## Explore the Terminal UI documentation
 
-* [Plugins, skills](https://docs.grok.com/build/features/skills-plugins-marketplaces) and [MCP servers](https://docs.grok.com/build/features/mcp-servers). Extend what Grok can do.
-* [Agent Dashboard](https://docs.grok.com/build/features/dashboard). Every session at a glance, and which agents need input.
-* [Modes and Commands](https://docs.grok.com/build/modes-and-commands). Switch modes with Shift+Tab and use slash commands.
-* [CLI Reference](https://docs.grok.com/build/cli/reference). The `grok` subcommands and common flags.
+**Get started**
 
-## Next
+* [Getting started](https://docs.grok.com/build/overview)
+* [What's new](https://docs.grok.com/build/whats-new)
+* [Changelog](https://grok.com/product/build/changelog)
 
-* [Custom Models](https://docs.grok.com/build/settings/reference#modelid). Use any model through `~/.grok/config.toml`.
-* [Grok 4.7 on the API](https://docs.grok.com/developers/grok-4-7#using-the-api). Call the model from your own agent or tool.
-* [Enterprise Deployments](https://docs.grok.com/build/enterprise)
-* [Grok Bot](https://docs.grok.com/grok-bot/overview): AI teammates on a cloud computer
+**Use the Terminal UI**
+
+* [Modes and commands](https://docs.grok.com/build/modes-and-commands)
+* [Keyboard shortcuts](https://docs.grok.com/build/keyboard-shortcuts)
+* [Plan mode](https://docs.grok.com/build/features/plan-mode)
+* [Sessions](https://docs.grok.com/build/features/sessions)
+* [Background tasks](https://docs.grok.com/build/features/background-tasks)
+* [Agent dashboard](https://docs.grok.com/build/features/dashboard)
+* [Remote control](https://docs.grok.com/build/features/remote-control)
+
+**Agents and automation**
+
+* [Subagents](https://docs.grok.com/build/features/subagents)
+* [Agent messaging](https://docs.grok.com/build/features/agent-messaging)
+* [Workflows](https://docs.grok.com/build/features/workflows)
+* [Worktrees](https://docs.grok.com/build/features/worktrees)
+* [Cloud send](https://docs.grok.com/build/features/cloud-send)
+* [Headless and scripting](https://docs.grok.com/build/cli/headless-scripting)
+
+**Customize**
+
+* [AGENTS.md](https://docs.grok.com/build/features/project-rules)
+* [Skills, plugins, and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces)
+* [MCP servers](https://docs.grok.com/build/features/mcp-servers)
+* [Hooks](https://docs.grok.com/build/features/hooks)
+* [Status line](https://docs.grok.com/build/features/status-line)
+* [Theming](https://docs.grok.com/build/features/theming)
+
+**Security**
+
+* [Permissions](https://docs.grok.com/build/features/permissions)
+* [Sandbox](https://docs.grok.com/build/features/sandbox)
+
+**Reference**
+
+* [Terminal UI settings](https://docs.grok.com/build/settings)
+* [Terminal UI settings reference](https://docs.grok.com/build/settings/reference)
+* [CLI reference](https://docs.grok.com/build/cli/reference)
+* [Terminal support](https://docs.grok.com/build/cli/terminal-support)
+
+**Enterprise**
+
+* [Enterprise deployments](https://docs.grok.com/build/enterprise)
+* [ZDR video storage](https://docs.grok.com/build/settings/zdr-video-storage)

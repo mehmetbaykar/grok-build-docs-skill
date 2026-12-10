@@ -8,8 +8,6 @@ path: /build/agents-window/learn/how-ai-models-work
 
 # How AI models work
 
-[Video: How AI models work](https://stream.mux.com/00SK9XD8m5fIm100PWABbCMNLn00geS7EwpcGM7JQW02oaU.m3u8)
-
 This chapter explains how AI models work.
 
 You can think of them like super intelligent, general purpose API endpoints. In the same way you would integrate the Stripe API to handle payments, or Twilio to send text messages, you can call an AI model to solve a variety of tasks.
@@ -22,7 +20,9 @@ Traditional software is deterministic. Given some input, if you run the program 
 
 AI models are not this way. They are probabilistic. This means there are many different paths the model might take given the same input.
 
-![Two different paths to take, deterministic vs probabilistic](https://media.x.ai/v1/docs/agents-window-path-light-34456ac3.png)
+\[Figure: Two different paths to take, deterministic vs probabilistic]
+
+Deterministic: the same input takes the same path every time. Probabilistic: the same input can take any of many paths.
 
 The first piece of your AI mental model is to **never assume you are guaranteed to get the same answer every time**.
 
@@ -46,7 +46,9 @@ AI models vary in their level of intelligence, speed to respond, cost, and areas
 
 Other models are slower and more expensive, but can "think" and work on problems for significantly longer when you have more complicated tasks.
 
-![AI Model Comparison Chart showing different models plotted by intelligence vs speed vs cost](https://media.x.ai/v1/docs/agents-window-models-light-c17073fd.png)
+\[Figure: AI Model Comparison Chart showing different models plotted by intelligence vs speed vs cost]
+
+Smartest models at the top, smart at the bottom; slower on the left, faster on the right. GPT-5: smartest, slower. Ideal model: smartest, faster. Sonnet 3.5: smart, slower. Gemini Flash: smart, faster.
 
 The ultimate goal is a model that is incredibly smart, extremely fast, and affordable. Whether that model exists today is a question of your use case.
 
@@ -59,8 +61,6 @@ New models are released almost every month, and the state of the art in AI is co
 You can also interact with models in different ways, or "modalities". For example, through text into a chatbot, generating an image, talking to a virtual AI, or even generating video from prompts.
 
 Model quality is improving rapidly, so it's important to pay attention to the latest model releases. For example, video generation models were poor a few years ago, but are now realistic.
-
-[Video: AI-generated video of Will Smith eating spaghetti, two years apart](https://media.x.ai/v1/docs/agents-window-willsmith-528ddaea.mp4)
 
 For building software, using different modalities might look like:
 

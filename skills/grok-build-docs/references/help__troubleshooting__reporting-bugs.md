@@ -23,7 +23,7 @@ Include the right information in your bug report so issues get fixed faster.
 
 ## Where do I report Grok Build bugs?
 
-Post on [forum.cursor.com](https://forum.cursor.com) for community help and visibility.
+Post on [the community forum](https://forum.cursor.com) for help and visibility.
 
 ## What is a request ID?
 

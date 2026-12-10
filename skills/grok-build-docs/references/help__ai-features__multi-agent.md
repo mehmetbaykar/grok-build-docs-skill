@@ -18,13 +18,13 @@ Use the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-w
 
 Subagents are agents that a main agent spawns to handle part of a task. Each runs in its own context window and returns a result to the main conversation, so work happens in parallel without crowding one context. Grok Build includes built-in subagents for research, shell, and browser work, and you can define your own. See the [subagents reference](https://docs.grok.com/build/agents-window/subagents).
 
-[Video: watch the walkthrough](https://stream.mux.com/9ql1Yd2SqYscIq1YLrCiXfxvYbPttWyImozrKqSNmlY.m3u8)
+\[Figure: An agent splitting a question across three subagents: each profiles one part of a slow checkout in its own context and in parallel, reports back one finding, and the agent answers from them.]
 
 ## How do I multitask with agents?
 
 Type `/multitask` to have Grok Build run async subagents in parallel instead of queuing your requests. From a plan, click **Build in Parallel** and Grok Build runs independent steps at once while keeping dependent steps in order. This helps when tasks run long enough that waiting on each one in turn would slow you down.
 
-[Video: watch the walkthrough](https://stream.mux.com/q1B8NpXVks6xict94K15h512Q72hJRR00V44EYZZqLr00.m3u8)
+\[Figure: Several agents at once in the Agents Window: one builds the usage dashboard step by step in the open thread while another finishes its task in the cloud and is marked done in the sidebar.]
 
 ## How do I manage many agents at once?
 

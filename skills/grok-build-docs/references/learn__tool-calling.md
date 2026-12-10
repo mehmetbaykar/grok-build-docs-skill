@@ -8,9 +8,11 @@ path: /build/agents-window/learn/tool-calling
 
 # Tool calling
 
-[Video: Tool calling](https://stream.mux.com/TVEI1qteP9PzBGojxcJazbO24ipeCrwAaYERrJMIXag.m3u8)
-
 Now that you understand how context works, here is how AI models can do more than generate text. They can take actions and retrieve information dynamically through **tool calling**.
+
+\[Figure: A tool call in an agent's thread: the agent asks to run an issue tracker's get\_issue tool with an issue id as its argument, the tool returns the issue, and the agent builds from what came back.]
+
+A tool call: the model picks the tool and its arguments, and reads the result.
 
 Remember the comparison of AI models to API endpoints? Well, tool calling is like giving those models the ability to call other APIs themselves. It's as if the AI model can learn new skills.
 

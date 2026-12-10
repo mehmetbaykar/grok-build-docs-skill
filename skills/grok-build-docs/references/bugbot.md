@@ -12,7 +12,7 @@ Bugbot reviews pull requests and identifies bugs, security issues, and code qual
 
 Configure Bugbot in [Automations](https://cursor.com/automations/from-cursor/bugbot).
 
-[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-bugbot-bugbot-report-cropped-b07ce621.mp4)
+\[Figure: Bugbot reviewing a pull request: its check runs, then its comment opens under the line at fault, naming the bug and its severity, explaining it, and offering Fix in Grok Build and Fix in Web.]
 
 ## How it works
 
@@ -21,8 +21,8 @@ Bugbot analyzes PR diffs and leaves comments with explanations and fix suggestio
 * Runs **automatic reviews** on every PR update
 * **Manual trigger** by commenting `cursor review` or `bugbot run` on any PR. Bugbot ignores these commands when a bot account or GitHub App posts them.
 * **Uses existing PR comments as context**: reads connected PR comments (top-level and inline) to avoid duplicate suggestions and build on prior feedback
-* **Fix in Cursor** links open issues directly in Grok Build
-* **Fix in Web** links open issues directly in [cursor.com/agents](https://cursor.com/agents)
+* **Fix in Grok Build** links open issues directly in the desktop app
+* **Fix in Web** links open issues directly in [the Grok Build web app](https://cursor.com/agents)
 
 ### Limits
 
@@ -406,7 +406,7 @@ Analytics may take a short time to become available after a review is queued.
 
 By default, Bugbot reviews only the changes since the previous Bugbot review. Turn off **Incremental Review** in [Bugbot Automations](https://cursor.com/automations/from-cursor/bugbot) to review the full pull request diff on every push.
 
-![Incremental Review setting in Bugbot Automations](https://media.x.ai/v1/docs/agents-window-bugbot-incremental-review-setting-cd43179b.png)
+\[Figure: Incremental Review setting in Bugbot Automations, switched on to review only the changes since Bugbot's previous review]
 
 ## PR summaries
 
@@ -599,7 +599,7 @@ Use the `/review-bugbot` or `/review` skills to run Bugbot from your agent befor
 
 **Against which branch:** `/review-bugbot` compares against your default base branch. When your base branch isn't the default (such as `main`), tell the agent which branch to compare against or let it infer from the context.
 
-![Running the /review-bugbot skill from the agent input](https://media.x.ai/v1/docs/agents-window-bugbot-review-bugbot-skill-34c85715.png)
+\[Figure: Running a review skill from the agent input: /review typed, and /review-bugbot picked from the review skills.]
 
 ### Sync with your pull request
 
@@ -611,7 +611,7 @@ A common use case: run `/review-bugbot`, then open a pull request with the same 
 
 > [!NOTE]
 >
-> `/review` and `/review-bugbot` are available in Grok Build 3.7+, at [cursor.com/agents](https://cursor.com/agents), and in the legacy Cursor CLI (`cursor-agent`).
+> `/review` and `/review-bugbot` are available in Grok Build 3.7+, in [the web app](https://cursor.com/agents), and in the legacy CLI (`cursor-agent`).
 
 ## Autofix
 
@@ -625,7 +625,7 @@ When Bugbot finds bugs during a PR review, it can automatically:
 2. Push fixes to the existing branch or a new branch (depending on your settings)
 3. Post a comment on the original PR with the results
 
-![Bugbot Autofix comment on a PR](https://media.x.ai/v1/docs/agents-window-bugbot-bugbot-autofix-comment-f8f78ed5.png)
+\[Figure: Bugbot Autofix on a pull request: under Bugbot's review, Autofix fixes the issue on a Cloud Agent, comments that it pushed a commit to the branch, and Bugbot's check passes.]
 
 ### Configuration
 
@@ -636,7 +636,7 @@ Configure autofix behavior in [Bugbot Automations](https://cursor.com/automation
 Individual users can configure their autofix preference in their personal Bugbot settings:
 
 * **Use Installation Default**: Follow your organization's settings
-* **Off**: autofix is disabled; use manual "Fix in Cursor" or "Fix in Web" links
+* **Off**: autofix is disabled; use manual "Fix in Grok Build" or "Fix in Web" links
 * **Create New Branch** (Recommended): Push fixes to a new branch
 * **Commit to Existing Branch**: Push fixes to your branch (max 3 attempts per PR to prevent loops)
 

@@ -8,8 +8,6 @@ path: /build/agents-window/learn/working-with-agents
 
 # Working with agents
 
-[Video: Working with agents](https://stream.mux.com/C8ftGIr29uOeF7UQuVDwWXFCR2as8sNcikqlJ00tW3FI.m3u8)
-
 Developers are now writing a lot of code with agents. Instead of typing every line by hand, they talk to an agent and have it write the code for them.
 
 In the [Foundations](https://docs.grok.com/build/agents-window/learn/agents) course, you learned the core behavior behind agents: give them powerful tools and let them run autonomously in a loop. This course covers strategies to work effectively with coding agents when you're building software.
@@ -56,7 +54,7 @@ Be mindful of how much context the agent is using. Start a new conversation when
 
 If you're still working on the same feature and the agent has useful context from earlier messages, it's worth continuing the conversation. But if the agent keeps going in circles, start fresh even if you're mid-feature. You can reference the old conversation to allow the agent to read the chat transcript.
 
-![Referencing a past chat to bring its context into a new conversation](https://media.x.ai/v1/docs/agents-window-blob-blog-past-chats-61c5633c.jpg)
+\[Figure: The composer with Continue the auth refactor from @ typed, and the Past chats menu open with Red auth refactor first.]
 
 **Agent example: Referencing a past conversation**
 

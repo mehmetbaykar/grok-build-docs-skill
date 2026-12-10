@@ -55,7 +55,7 @@ Check the [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents/machi
 
 ## What if a Cloud Agent web attachment is too large?
 
-If [cursor.com/agents](https://cursor.com/agents) shows `<filename> is too large (4MB limit)`, see [Cloud Agent web attachment limits](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents#what-are-the-attachment-limits-for-cloud-agents-on-the-web) for supported file types and ways to reduce or split the file.
+If [the Grok Build web app](https://cursor.com/agents) shows `<filename> is too large (4MB limit)`, see [Cloud Agent web attachment limits](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents#what-are-the-attachment-limits-for-cloud-agents-on-the-web) for supported file types and ways to reduce or split the file.
 
 ## What if I see "Agent Execution Timed Out"?
 
@@ -73,7 +73,7 @@ On managed or enterprise machines, endpoint security software (antivirus, EDR) i
 ## How do I report a bad agent response?
 
 1. Click the **...** menu at the bottom of the response and select **Copy Request ID**.
-2. Post to [forum.cursor.com](https://forum.cursor.com/) with the request ID, steps to reproduce, and your system info (found in **Grok Build > About Grok Build** on macOS or **Help > About** on Windows/Linux).
+2. Post to [the community forum](https://forum.cursor.com/) with the request ID, steps to reproduce, and your system info (found in **Grok Build > About Grok Build** on macOS or **Help > About** on Windows/Linux).
 
 ## Related
 

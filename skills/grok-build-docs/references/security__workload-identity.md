@@ -45,7 +45,7 @@ Before you start, run a worker in the named pool and create an agent [service ac
 
    Enter the exact issuer and subject of the tokens your workload presents. Grok Build matches both exactly. Wildcards aren't supported.
 
-   The issuer must be an `https` URL on a public DNS name, with a lowercase host and no port, credentials, query, or fragment. Cursor Tunnel and Cursor corporate hosts are refused. Grok Build reads the issuer's signing keys through its OpenID discovery document at `/.well-known/openid-configuration`. That document must name the same issuer, and its `jwks_uri` must be an `https` URL on the issuer's host. Grok Build must be able to reach both from the internet, without redirects.
+   The issuer must be an `https` URL on a public DNS name, with a lowercase host and no port, credentials, query, or fragment. Grok Build's own tunnel and corporate hosts are refused. Grok Build reads the issuer's signing keys through its OpenID discovery document at `/.well-known/openid-configuration`. That document must name the same issuer, and its `jwks_uri` must be an `https` URL on the issuer's host. Grok Build must be able to reach both from the internet, without redirects.
 
 3. **Choose the pool and service account**
 

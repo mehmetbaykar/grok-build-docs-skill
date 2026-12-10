@@ -1343,9 +1343,9 @@ Without `local.setting_sources`, only inline servers are loaded. If a local MCP 
 
 1. `mcp_servers` on `agent.send()`. Fully replaces creation-time servers for that run (not merged).
 2. `mcp_servers` on `Agent.create()`. Used when no per-send override is provided.
-3. Your user and team MCP servers from [cursor.com/agents](https://cursor.com/agents).
+3. Your user and team MCP servers from [the Grok Build web app](https://cursor.com/agents).
 
-If an inline server doesn't include `auth` or `headers` and you've previously authorized that server URL on cursor.com/agents, runs authenticated with a personal API token reuse those OAuth tokens automatically. Service account API keys cannot fall back to user auth as they are not associated with a user.
+If an inline server doesn't include `auth` or `headers` and you've previously authorized that server URL in [the web app](https://cursor.com/agents), runs authenticated with a personal API token reuse those OAuth tokens automatically. Service account API keys cannot fall back to user auth as they are not associated with a user.
 
 `local.setting_sources` does not apply to cloud agents.
 
@@ -1386,7 +1386,7 @@ agent = Agent.create(
 
 * HTTP `headers` and `auth` are handled by Grok Build's backend. Sensitive fields are redacted and do not enter the VM.
 * Stdio `env` values are passed into the VM because the server runs there. Treat them like any other runtime secret.
-* OAuth for MCP servers configured on cursor.com/agents stays per-user, even for team-level servers.
+* OAuth for MCP servers configured in [the web app](https://cursor.com/agents) stays per-user, even for team-level servers.
 
 See [MCP](https://docs.grok.com/build/agents-window/mcp) for the full config format and [Cloud Agent capabilities](https://docs.grok.com/build/agents-window/cloud-agent/capabilities#mcp-tools) for cloud-specific behavior.
 

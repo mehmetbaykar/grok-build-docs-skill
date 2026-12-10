@@ -17,7 +17,7 @@ path: /build/agents-window/mcp
 
 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) enables Grok Build to connect to external tools and data sources. Install and manage MCP servers from the [Customize](https://docs.grok.com/build/agents-window/customize-cursor) page or configure them in `mcp.json`.
 
-[Video: watch the walkthrough](https://stream.mux.com/llBTFuPgMZqBIeT701J2ZDaEuL7BB8AgHfUFijQiBnQo.m3u8)
+\[Figure: An agent building an issue through MCP: it asks to run the issue tracker's get\_issue tool, its arguments are opened and Run tool is pressed, the response shows the issue, and the agent builds it, runs the tests and moves the issue to review.]
 
 ### Why use MCP?
 
@@ -25,7 +25,7 @@ MCP connects Grok Build to external systems and data. Instead of explaining your
 
 Write MCP servers in any language that can print to `stdout` or serve an HTTP endpoint - Python, JavaScript, Go, etc.
 
-Browse official plugins in the [Grok Build Marketplace](https://cursor.com/marketplace). For community plugins and MCP servers, browse [cursor.directory](https://cursor.directory).
+Browse official plugins in the [Grok Build Marketplace](https://cursor.com/marketplace). For community plugins and MCP servers, browse [the community-run directory](https://cursor.directory).
 
 ### How it works
 
@@ -62,7 +62,7 @@ MCP Apps follow progressive enhancement. If a host cannot render app UI, the sam
 
 ### One-click installation
 
-Browse the [Grok Build Marketplace](https://cursor.com/marketplace) for official plugins with one-click install from **Customize**, or configure custom servers with `mcp.json`. For community plugins and MCP servers, browse [cursor.directory](https://cursor.directory). Click "Add to Grok Build" on a marketplace entry to install it and authenticate with OAuth.
+Browse the [Grok Build Marketplace](https://cursor.com/marketplace) for official plugins with one-click install from **Customize**, or configure custom servers with `mcp.json`. For community plugins and MCP servers, browse [the community-run directory](https://cursor.directory). Click "Add to Grok Build" on a marketplace entry to install it and authenticate with OAuth.
 
 Team admins can also distribute MCP servers through a [team marketplace](https://docs.grok.com/build/agents-window/plugins#team-marketplaces). Team-distributed servers appear in Customize alongside personal and workspace MCP servers.
 
@@ -216,7 +216,7 @@ vscode.cursor.mcp.registerServer()
 
 **Global Configuration** — Create ~/.cursor/mcp.json in your home directory for tools in every project you open in the editor or the Grok Build TUI.
 
-Hosted Cloud Agents don't read `~/.cursor/mcp.json`. They use the servers configured at [cursor.com/agents](https://cursor.com/agents) and your team's servers. [Self-hosted workers](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#mcp-servers) use those too, and also run command (stdio) servers bundled in the worker's local plugins, plus command and loopback URL servers in the worker machine's own `~/.cursor/mcp.json`. See [What each surface reads from your home folder](https://docs.grok.com/build/agents-window/customize-cursor#what-each-surface-reads-from-your-home-folder).
+Hosted Cloud Agents don't read `~/.cursor/mcp.json`. They use the servers configured in [the Grok Build web app](https://cursor.com/agents) and your team's servers. [Self-hosted workers](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#mcp-servers) use those too, and also run command (stdio) servers bundled in the worker's local plugins, plus command and loopback URL servers in the worker machine's own `~/.cursor/mcp.json`. See [What each surface reads from your home folder](https://docs.grok.com/build/agents-window/customize-cursor#what-each-surface-reads-from-your-home-folder).
 
 ### Config interpolation
 
@@ -279,7 +279,7 @@ To run Team MCP servers only on members' computers by default, a team admin turn
 
 A Team MCP server's config and a team plugin's variables are shared by the whole team. Editing them from any surface, including an automation's MCP settings, changes the value for every teammate and automation that uses them. Only team admins can edit a Team MCP server or replace credentials a team plugin already has. Org admins have the same access on every team linked to their [Organization](https://docs.grok.com/build/agents-window/enterprise/organizations), even without a team admin role.
 
-To make an existing standalone Team MCP server available in the Agents Window, the editor, and the legacy Cursor CLI (`cursor-agent`), find it under **Team servers** and choose **Team marketplace** from its **Add to** picker. Grok Build links the server to the Default team marketplace without interrupting Cloud Agent access. Teammates can then install and configure it from Customize.
+To make an existing standalone Team MCP server available in the Agents Window, the editor, and the legacy CLI (`cursor-agent`), find it under **Team servers** and choose **Team marketplace** from its **Add to** picker. Grok Build links the server to the Default team marketplace without interrupting Cloud Agent access. Teammates can then install and configure it from Customize.
 
 Linking an MCP server to a marketplace does not install or enable it for everyone. Configure **Marketplace Access** and plugin installation modes under **Dashboard > Plugins & MCPs**. See [Migrate existing Team MCPs](https://docs.grok.com/build/agents-window/plugins#migrate-existing-team-mcps) for the full flow.
 
@@ -316,7 +316,7 @@ Grok Build automatically uses MCP tools listed under `Available Tools` when rele
 
 Grok Build asks for approval before using MCP tools by default. Click the arrow next to the tool name to see arguments.
 
-![Tool confirmation prompt](https://media.x.ai/v1/docs/agents-window-context-mcp-tool-confirm-078ef3b2.png)
+\[Figure: An MCP tool waiting for approval in the thread: the tool's name, its arguments opened from the arrow beside it, and Run tool and Skip.]
 
 #### Run mode
 
@@ -326,7 +326,7 @@ MCP [follows the same Run Modes as terminal commands](https://docs.grok.com/buil
 
 Grok Build shows the response in chat with expandable views of arguments and responses:
 
-![MCP tool call result](https://media.x.ai/v1/docs/agents-window-context-mcp-tool-call-63d330e2.png)
+\[Figure: A finished MCP tool call in the thread, expanded to show the arguments it was called with and the response it returned.]
 
 ### Images as context
 

@@ -18,7 +18,7 @@ The development environment for a cloud agent is similar to the setup on your la
 
 Effective development environments give agents full context on your codebase and organization, so they can test and verify their work.
 
-![How a cloud agent runs: the dashboard, the agent machine, and the repository](https://media.x.ai/v1/docs/agents-window-blob-blog-cloud-agents-architecture-light-edfb4f7a.png)
+\[Figure: A cloud agent's development environment: an isolated VM with repos, a browser, a terminal, secrets, and dependencies, under admin controls for networking, versioning, and audit logs. It lets agents run tests, verify their work, produce demos, and access services.]
 
 ## Why does environment configuration matter?
 
@@ -74,7 +74,7 @@ Grok Build can set up your dev environment in the cloud in less than 10 minutes.
 
 As the agent works, you can watch its progress in a shared terminal session while it handles setup tasks like installing dependencies. Grok Build saves the environment after it verifies the code and completes a successful Build.
 
-![Setting up the environment a cloud agent runs in](https://media.x.ai/v1/docs/agents-window-blob-changelog-cloud-environment-setup-b0b4b94f.png)
+\[Figure: An agent setting up a cloud environment: it reads package.json, installs and runs the tests in a shared terminal, then saves the environment so future Cloud Agents start from it.]
 
 Future Cloud Agents start from the active Build and can test changes by running your software. Commit the configuration to `.cursor/environment.json` so your whole team benefits. See [Example configurations](https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code#example-configurations) for the shape of the file the agent proposes.
 
@@ -307,7 +307,7 @@ See the [AGENTS.md docs](https://docs.grok.com/build/agents-window/rules#agentsm
 
 ## Start from scratch
 
-You can start a cloud agent without a repository or a connected source control provider. Select **Start from scratch** in the repository picker at [cursor.com/agents](https://cursor.com/agents) or in the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window), then send your prompt. Grok Build creates a draft [Origin](https://docs.grok.com/build/agents-window/origin) repository for the agent in the background, and the agent works in it from the first turn.
+You can start a cloud agent without a repository or a connected source control provider. Select **Start from scratch** in the repository picker in [the Grok Build web app](https://cursor.com/agents) or in the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window), then send your prompt. Grok Build creates a draft [Origin](https://docs.grok.com/build/agents-window/origin) repository for the agent in the background, and the agent works in it from the first turn.
 
 > [!NOTE]
 >
@@ -317,7 +317,7 @@ You can start a cloud agent without a repository or a connected source control p
 
 When the agent's work is where you want it, select **Create repo** above the agent input. Pick one of the suggested names, or choose **Other** and type your own. Names can use letters, digits, hyphens, and underscores, up to 100 characters. On a team, choose who can see the code: **Private** (only you) or **Internal** (anyone on your team can view and edit). Then select **Create Origin repo**.
 
-Grok Build publishes the draft repository under that name, so the agent's work comes with it. The repository appears at [cursor.com/codebase](https://cursor.com/codebase), where you can [browse it](https://docs.grok.com/build/agents-window/origin/browse), [clone it](https://docs.grok.com/build/agents-window/origin/git), and change its [visibility](https://docs.grok.com/build/agents-window/origin/settings#access).
+Grok Build publishes the draft repository under that name, so the agent's work comes with it. The repository appears in [Origin on the web](https://cursor.com/codebase), where you can [browse it](https://docs.grok.com/build/agents-window/origin/browse), [clone it](https://docs.grok.com/build/agents-window/origin/git), and change its [visibility](https://docs.grok.com/build/agents-window/origin/settings#access).
 
 ### Preview the running app
 

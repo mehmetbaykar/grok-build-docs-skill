@@ -14,7 +14,7 @@ path: /build/agents-window/origin/apps
 
 Add third-party apps to your codebase from the [Origin App Marketplace](https://cursor.com/codebase/apps), or build a private app that calls the [Origin API](https://docs.grok.com/build/agents-window/api/origin).
 
-You install and manage apps on the **Apps** page in [codebase settings](https://docs.grok.com/build/agents-window/origin/settings#codebase-settings), at [cursor.com/codebase/settings/apps](https://cursor.com/codebase/settings/apps). To see which apps are installed on a repository, open the **Apps** tab in its [repository settings](https://docs.grok.com/build/agents-window/origin/settings#apps).
+You install and manage apps in [Origin's app settings](https://cursor.com/codebase/settings/apps), the **Apps** page in [codebase settings](https://docs.grok.com/build/agents-window/origin/settings#codebase-settings). To see which apps are installed on a repository, open the **Apps** tab in its [repository settings](https://docs.grok.com/build/agents-window/origin/settings#apps).
 
 ## Third-party apps
 

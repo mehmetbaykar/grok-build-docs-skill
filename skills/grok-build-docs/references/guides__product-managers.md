@@ -102,7 +102,7 @@ Other use cases for PMs:
 * **Clean up feature flags.** Schedule an automation to find and remove stale feature flags after a rollout. Start from the [Clean Up Feature Flags](https://cursor.com/marketplace/automations/clean-up-feature-flags) template.
 * **Review PRs for security.** Trigger an automation on every pull request to scan for vulnerabilities. Start from the [Find Vulnerabilities](https://cursor.com/marketplace/automations/find-vulnerabilities) template.
 
-Create a new automation at [cursor.com/automations](https://cursor.com/automations), or browse templates in the [Marketplace](https://cursor.com/marketplace/automations).
+Create a new automation under [Automations in the web app](https://cursor.com/automations), or browse templates in the [Marketplace](https://cursor.com/marketplace/automations).
 
 ## Getting started
 

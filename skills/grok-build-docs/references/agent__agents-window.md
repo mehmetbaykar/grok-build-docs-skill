@@ -12,23 +12,23 @@ The Agents Window is Grok Build's agent-first interface. It gives you one worksp
 
 You can switch back to the editor anytime, or keep both open.
 
-[Video: A tour of the Agents Window](https://stream.mux.com/CUYaSd9CnGHiATMV6qLUZQ2i4emNDiEVvbzMga00GM02U.m3u8)
+\[Figure: The Agents Window: repositories and their agents down the sidebar, and one agent's thread, where it takes the ask, reads, edits and tests step by step, and hands back the files it changed for review while another agent finishes in the cloud.]
 
 ## Open the Agents Window
 
 In the editor, press `Cmd+Shift+P` / `Ctrl+Shift+P` and run **Open Agents Window**.
 
-![Command Palette showing the Open Agents Window command](https://media.x.ai/v1/docs/agents-window-agent-open-agents-window-final-c2eab9b1.png)
+\[Figure: The editor with the command palette open: Open typed, and Open Agents Window first among the matches.]
 
 ## Switch back to the editor
 
 To return to the editor, press `Cmd+Shift+P` / `Ctrl+Shift+P` and run **Open IDE**. The current workspace opens in the editor.
 
-![Actions menu showing the Open IDE command](https://media.x.ai/v1/docs/agents-window-agent-open-editor-window-final-6e04ebdf.png)
+\[Figure: The Agents Window with the command palette open over an agent's thread, and Open IDE found.]
 
 To view or edit files without leaving the Agents Window, press `Cmd+P` / `Ctrl+P` to find a file, or `Cmd+Shift+F` / `Ctrl+Shift+F` to search across all files.
 
-![Agents Window showing file search and file viewing](https://media.x.ai/v1/docs/agents-window-agent-file-agents-window-final-e18c694f.png)
+\[Figure: The Agents Window with currency.ts open in the editor panel, and Cmd+P finding the files that match invoice.]
 
 ## What only the Agents Window has
 

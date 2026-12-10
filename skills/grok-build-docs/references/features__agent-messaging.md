@@ -31,6 +31,8 @@ Each message is a row in the transcript. An agent's name is the short descriptio
 | The recipient's | `Audit tax rounding sent a message: “Tax is rounded per line. Totals can be a cent off.”` |
 | The main agent's, for a message between two of its subagents | `Audit tax rounding sent a message to Update tax tests · steer: “Rounding moved to the order total.”` |
 
+\[Figure: A Grok Build transcript with a Sent message to row, a sent a message row from the subagent, and a folded 3 messages with row, below a Subagent row and a Read row]
+
 In a subagent's view, the agent that started it is named `parent`. Two or more messages in a row fold into one row, such as `3 messages with Audit tax rounding`; a received message that starts the agent's turn stays on its own row.
 
 Press `Right` to expand a row and `Left` to collapse it. `Enter` opens the subagent at the other end, or expands a folded row. The main agent's transcript shows messages between the subagents it started, but not between subagents further down.

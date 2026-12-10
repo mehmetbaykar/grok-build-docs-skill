@@ -8,15 +8,13 @@ path: /build/agents-window/cloud-agent/automations
 
 # Automations
 
-[Video: watch the walkthrough](https://stream.mux.com/00QMZHDmPVrg00wxQglgnYXlXZ639VpcYzMR1g314vvvs.m3u8)
-
 Grok Build Automations run [cloud agents](https://docs.grok.com/build/agents-window/cloud-agent) in the background, either on a schedule or in response to events from GitHub, GitLab, Slack, webhooks, Linear, and more.
 
 Automations can be used to automate tasks like [reviewing recent PR commits for bugs](https://cursor.com/marketplace/automations/find-bugs), [performing deep review for vulnerabilities](https://cursor.com/marketplace/automations/find-vulnerabilities), [triaging bugs in Slack](https://cursor.com/marketplace/automations/fix-slack-bugs), and [summarizing changes to your codebase on a schedule](https://cursor.com/marketplace/automations/daily-digest).
 
 ## Getting started
 
-Create a new automation in the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window), at [cursor.com/automations](https://cursor.com/automations), with the `/automate` skill from a local agent session, or from a template in the [Grok Build Marketplace](https://cursor.com/marketplace/automations).
+Create a new automation in the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window), under [Automations in the web app](https://cursor.com/automations), with the `/automate` skill from a local agent session, or from a template in the [Grok Build Marketplace](https://cursor.com/marketplace/automations).
 
 The `/automate` skill lets you describe the workflow you want in plain language. Grok Build configures the automation's triggers, instructions, and tools for you.
 
@@ -34,7 +32,7 @@ The Automations page also includes three managed agents:
 * [Security Review](https://docs.grok.com/build/agents-window/security-review) reviews pull requests for vulnerabilities, and [Vulnerability Remediation](https://docs.grok.com/build/agents-window/vulnerability-remediation) scans codebases and patches what it finds.
 * [PR Routing & Approval](https://docs.grok.com/build/agents-window/approval-agents) routes pull requests to reviewers and can approve low-risk changes.
 
-Open these from their cards under **From Cursor**. They don't appear in the **Mine** or **Team** automation lists.
+Open these from their cards under **From Grok Build**. They don't appear in the **Mine** or **Team** automation lists.
 
 ## Billing
 
@@ -283,7 +281,7 @@ Use a multi-repo environment when an automation needs to work across multiple re
 
 On [Self-Hosted Machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted#environments-on-self-hosted-machines), an automation uses only the environment's repositories. An any-repo pool worker started with `--clone-git-repos` checks out all of them. Other workers use the checkouts they already have.
 
-When a team admin turns off **Allow Personal Machines**, automation runs can't use a worker registered with a personal login, such as a [My Machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/my-machines) worker. To run automations on your own infrastructure, use a [pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool) worker registered with a service account.
+When a team admin turns off **Allow Personal Machines**, automation runs can't use a worker registered with a personal login, such as a [My Machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/my-machines) worker. To run automations on your own infrastructure, use a [pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool) worker registered with a service account. On a [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access), Grok Build checks an automation's runs as its [Run as](#run-as) identity. That person or service account needs to be on the pool's list.
 
 ## Share
 

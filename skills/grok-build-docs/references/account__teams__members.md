@@ -34,6 +34,8 @@ Grok Build Teams use roles for permissions and seat tiers for usage limits.
 >
 > Unpaid Admins require at least one paid user on the team.
 
+[Pools](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access) have their own role, **Pool Admin**, for managing access to one pool. Team roles don't grant access to a restricted pool. An Admin runs agents on it only when they're on its list. An Unpaid Admin can manage pool access but can't run agents.
+
 ## Seat tiers
 
 On [The X Subscription](https://docs.grok.com/build/agents-window/account/teams/pricing), Teams offers three paid seat tiers, plus a Free seat. Each paid tier matches the individual plan of the same name in price and weekly usage.

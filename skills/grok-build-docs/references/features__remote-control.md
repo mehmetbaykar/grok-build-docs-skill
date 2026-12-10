@@ -24,6 +24,8 @@ The **Computer name** row holds the name your devices see; press `Enter` on it t
 
 A device can control the computer only after you approve it there once: both screens show a short code, and you approve when the codes match. Approve only a request you started yourself.
 
+\[Figure: The Remote Control panel: Remote Control is Connected on the computer studio-mac, a tablet is asking to pair with a code, and a phone is paired]
+
 Pairing starts in the app, not in `/remote`: while Remote Control is on and no device is paired, the panel reads `No device is paired or asking to pair` and `Pair from Grok Build on your phone`. When Grok Build for iOS asks to pair, the TUI tells you. Run `/remote`, select the device tagged `asking` under **Controlling this computer**, compare its code with the one in the app, and press `Enter` to approve or `x` to reject.
 
 ## Checking the connection

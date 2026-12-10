@@ -74,17 +74,17 @@ This page covers the Terminal UI. For the Agents Window, see [the Agents Window 
 | `GROK_CRASH_HANDLER` | `0` | On panic, write a report under `$GROK_HOME/crash/` (`1`/`0`). |
 | `HTTPS_PROXY` / `HTTP_PROXY` / `NO_PROXY` | system | Standard HTTP(S) proxy variables for outbound traffic. |
 
-### Cursor / Claude compatibility scanners
+### `.cursor/` and Claude compatibility scanners
 
 All default **on** (`true` / `1` or `false` / `0`):
 
 | Variable | Description |
 | --- | --- |
-| `GROK_CURSOR_SKILLS_ENABLED` | Scan Cursor skills directories. |
+| `GROK_CURSOR_SKILLS_ENABLED` | Scan `.cursor/` skills directories. |
 | `GROK_CURSOR_RULES_ENABLED` | Scan `.cursor/rules/`. |
-| `GROK_CURSOR_AGENTS_ENABLED` | Scan Cursor agent definitions. |
-| `GROK_CURSOR_MCPS_ENABLED` | Scan Cursor `mcp.json`. |
-| `GROK_CURSOR_HOOKS_ENABLED` | Scan Cursor hooks. |
+| `GROK_CURSOR_AGENTS_ENABLED` | Scan `.cursor/` agent definitions. |
+| `GROK_CURSOR_MCPS_ENABLED` | Scan `.cursor/mcp.json`. |
+| `GROK_CURSOR_HOOKS_ENABLED` | Scan `.cursor/` hooks. |
 | `GROK_CLAUDE_SKILLS_ENABLED` | Scan Claude skills. |
 | `GROK_CLAUDE_RULES_ENABLED` | Scan Claude rules. |
 | `GROK_CLAUDE_AGENTS_ENABLED` | Scan `CLAUDE.md` / `CLAUDE.local.md`. |
@@ -296,4 +296,4 @@ Project-scoped and user-scoped. Evaluation order: **deny > ask > allow**.
 | `paths` | `[skills]` / `[plugins]` | path lists | Extra skill or plugin directories. |
 | `disabled` | `[skills]` / `[plugins]` | name lists | Discover but do not activate. |
 | `enabled` | `[plugins]` | name lists | Explicitly enable plugins (project plugins may default off). |
-| `skills` / `rules` / `agents` / `mcps` / `hooks` | `[compat.cursor]` / `[compat.claude]` | `true` / `false` (default `true`) | Scan Cursor or Claude harness directories. |
+| `skills` / `rules` / `agents` / `mcps` / `hooks` | `[compat.cursor]` / `[compat.claude]` | `true` / `false` (default `true`) | Scan `.cursor/` or Claude harness directories. |

@@ -8,7 +8,7 @@ path: /build/agents-window/cloud-agent/self-hosted
 
 # Self-hosted machines
 
-Self-Hosted Machines moves Cloud Agent tool execution to a machine you manage. Your team still uses Cloud Agents through the desktop app, [cursor.com/agents](https://cursor.com/agents), and [mobile](https://docs.grok.com/build/agents-window/cloud-agent/mobile). Grok Build runs the agent loop, inference, and planning. Your worker performs file edits and terminal commands. It also runs computer-use tools and local MCP servers.
+Self-Hosted Machines moves Cloud Agent tool execution to a machine you manage. Your team still uses Cloud Agents through the desktop app, [the Grok Build web app](https://cursor.com/agents), and [mobile](https://docs.grok.com/build/agents-window/cloud-agent/mobile). Grok Build runs the agent loop, inference, and planning. Your worker performs file edits and terminal commands. It also runs computer-use tools and local MCP servers.
 
 > [!NOTE]
 >
@@ -142,9 +142,11 @@ cursor-agent worker --pool my-pool --connect-workspace start
 > The live workspace runs as the worker's OS user. Anyone who can open one of
 > the worker's agents gets a terminal and file access as that user: the agent's
 > owner, plus teammates when a team admin turns on **Allow VM sharing** in the
-> [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents). Tasks and
-> settings in the repository also run as that user, including tasks that run
-> when the workspace opens. The worker serves only agents it's already running.
+> [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents). On a
+> [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access),
+> each of them also needs to be on the pool's list. Tasks and settings in the
+> repository also run as that user, including tasks that run when the workspace
+> opens. The worker serves only agents it's already running.
 
 ### Troubleshoot the live workspace
 

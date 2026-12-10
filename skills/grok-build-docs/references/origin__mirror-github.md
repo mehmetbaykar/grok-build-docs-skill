@@ -22,14 +22,14 @@ Mirroring copies a GitHub repository into Origin and keeps Origin updated as the
 
 ## Sync a repo
 
-1. Open [cursor.com/codebase](https://cursor.com/codebase)
+1. Open [Origin on the web](https://cursor.com/codebase)
 2. Select **Sync from GitHub**
 3. Choose the GitHub organization and repository
 4. Confirm the sync
 
 When the sync finishes, open the Origin copy to browse files and commit history.
 
-[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-origin-sync-from-github-f425de5f.mp4)
+\[Figure: Origin's Sync from GitHub dialog: the GitHub organization chosen, its repositories listed with one selected, and Sync to confirm.]
 
 You can confirm sync status later under the repository **Settings → General** tab. Synced repos show Origin as the mirror and GitHub as the source.
 
@@ -64,7 +64,7 @@ See [forge-local branches](https://docs.grok.com/build/agents-window/origin/git#
 
 ## After you mirror
 
-* Browse and search at [cursor.com/codebase](https://cursor.com/codebase)
+* Browse and search in [Origin on the web](https://cursor.com/codebase)
 * Clone the Origin remote from the green **Code** button when you want a local checkout from Origin
 * Attach [cloud agents](https://docs.grok.com/build/agents-window/origin/agents) to the Origin repo. On a mirrored repo, those agents open GitHub pull requests
 * Review [GitHub pull requests](https://docs.grok.com/build/agents-window/origin/pull-requests#mirrored-github-repositories) in the Agents Window
@@ -85,7 +85,7 @@ If browse looks stale:
 
 * Confirm the GitHub app still has access ([GitHub integration](https://docs.grok.com/build/agents-window/integrations/github))
 * Confirm you are a GitHub admin on the source repo
-* Re-run **Sync from GitHub** from [cursor.com/codebase](https://cursor.com/codebase), or check **Settings → General** for sync status
+* Re-run **Sync from GitHub** from [Origin on the web](https://cursor.com/codebase), or check **Settings → General** for sync status
 
 ## When not to mirror
 

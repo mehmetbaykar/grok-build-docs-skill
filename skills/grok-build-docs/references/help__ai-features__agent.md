@@ -21,7 +21,7 @@ Agent can build features from scratch, refactor existing code, fix bugs, write t
 3. Press `Return` / `Enter`. Agent starts exploring your codebase and making changes.
 4. Watch edits appear in the diff view as they happen.
 
-You can also run agents from the browser at [cursor.com/agents](https://cursor.com/agents) using Cloud Agents.
+You can also run agents from the browser in [the Grok Build web app](https://cursor.com/agents) using Cloud Agents.
 
 ## How do I send selected code to agent?
 

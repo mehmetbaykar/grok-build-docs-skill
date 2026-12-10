@@ -20,7 +20,7 @@ Here's how to get your entire VS Code setup in one click:
 2. Navigate to General > Account
 3. Under "VS Code Import", click the Import button
 
-![VS Code Import](https://media.x.ai/v1/docs/agents-window-get-started-vscode-import-0a4b0d8a.png)
+\[Figure: VS Code import in Settings: the Import button asks you to confirm, since your VS Code settings and extensions replace your own and the import can't be undone]
 
 This will transfer your:
 

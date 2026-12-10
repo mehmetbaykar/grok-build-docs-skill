@@ -25,24 +25,25 @@ Use a **Team API key** when calling endpoints under `/teams/*` (for example, `/t
 
 * **Scope**: Organization API keys can act across teams linked to the same organization. Team API keys can only act within one team.
 * **Endpoint compatibility**: Organization endpoints require Organization API keys. Team endpoints require Team API keys.
-* **Key scopes**: Each route requires a specific scope on the key. Read-only membership routes accept **`members:read`**; membership and group write routes need **`members:*`**; usage routes need **`usage:*`**. Keys with **`admin:*`** work everywhere because admin implies the other scopes. Grok Bot computer operations accept only **`admin:*`**.
+* **Key scopes**: Each route requires a specific scope on the key. Read-only membership routes accept **`members:read`**. The team list route requires **`organization.teams.read`** and also accepts legacy **`members:read`** keys. Membership and group write routes need **`members:*`**; usage routes need **`usage:*`**. Keys with **`admin:*`** work everywhere because admin implies the other scopes. Grok Bot computer operations accept only **`admin:*`**.
 * **Authorization failures**: If the key scope does not match the endpoint scope, requests fail with authentication or authorization errors (typically `401` or `403`).
 
 ### Scopes
 
-Every Organization API key carries exactly one scope. A route runs only when the key's scope covers it, and broader scopes include everything narrower scopes allow.
+Every legacy Organization API key carries exactly one scope. A fine-grained key carries the permissions selected when it's created, such as `organization.teams.read`. See [API key permissions](https://docs.grok.com/build/agents-window/security/api-keys#permissions). A route runs only when the key's scope or permissions cover it, and broader scopes include everything narrower scopes allow.
 
 | Scope | Access | Example routes |
 |-------|--------|----------------|
-| `members:read` | Read-only access to organization membership. | `GET /organizations/members` |
-| `members:*` | Read and write access to membership, groups, and member sessions. Includes everything `members:read` allows. | `GET /organizations/members`, `POST /organizations/team-memberships/sync`, all `/organizations/groups` routes, all `/organizations/members/:userId/sessions` routes |
+| `members:read` | Read-only access to organization membership and the organization's teams. | `GET /organizations/members`, `GET /organizations/teams` |
+| `members:*` | Read and write access to membership, groups, and member sessions. Includes everything `members:read` allows. | `GET /organizations/members`, `GET /organizations/teams`, `POST /organizations/team-memberships/sync`, all `/organizations/groups` routes, all `/organizations/members/:userId/sessions` routes |
+| `organization.teams.read` | Read-only access to the organization's teams. A fine-grained key permission, shown as **View teams**. Legacy `members:read`, `members:*`, and `admin:*` keys also reach the route. | `GET /organizations/teams` |
 | `usage:*` | Read access to pooled usage and reporting. | `POST /organizations/pooled-usage`, `POST /organizations/filtered-usage-events`, `POST /organizations/daily-usage-data`, `POST /organizations/spend` |
 | `models:read` | Read-only access to model-access configuration and provider inventories. | `GET /organizations/teams/model-access/configuration`, `GET /organizations/teams/{teamId}/model-access/configuration`, `GET /organizations/teams/{teamId}/model-access/providers` |
 | `models:*` | Read and write access to model access. Includes everything `models:read` allows. | All model-access routes, including bulk provider/model toggles and bulk configuration |
 | `auditlogs:read` | Read-only access to the organization audit log feed. | `GET /organizations/audit-logs` |
 | `admin:*` | Full access to every organization route. The only scope that can run [Grok Bot computer operations](#grok-bot-computers). | All of the above, plus every `/organizations/teams/{teamId}/grok-bot/operations` route |
 
-Pick the narrowest scope for the job. Use `members:read` for read-only integrations that list members but never change membership. Use `models:read` or `models:*` for model-access automation without granting full admin. You can select these scopes when you create an Organization API key in the dashboard.
+Pick the narrowest scope for the job. Use `members:read` for read-only integrations that list members or teams but never change membership. Use `models:read` or `models:*` for model-access automation without granting full admin. You can select these scopes when you create an Organization API key in the dashboard.
 
 ### How should I pass an Organization API key?
 
@@ -62,14 +63,14 @@ curl -X POST https://api.cursor.com/organizations/team-memberships/sync \
 
 ## Members
 
-Read organization membership, move members between the teams linked to your organization, and manage members' sign-in sessions.
+Read organization membership, list the teams linked to your organization, move members between those teams, and manage members' sign-in sessions.
 
 > [!NOTE]
 >
 > * **Availability**: Enterprise only
-> * **Authentication**: Organization API key (Basic auth). Reading members accepts the read-only **`members:read`** scope; moving members requires **`members:*`**. Keys with **`admin:*`** work for both. For member session routes, see [Member sessions](#member-sessions).
+> * **Authentication**: Organization API key (Basic auth). Reading members accepts the read-only **`members:read`** scope; moving members requires **`members:*`**. Listing teams requires **`organization.teams.read`**; see [List organization teams](#list-organization-teams). Keys with **`admin:*`** work for all three. For member session routes, see [Member sessions](#member-sessions).
 > * **Scope**: `GET /organizations/members` is organization-scoped and paginated, returning each member's organization role plus every linked-team assignment in one response.
-> * **Pagination**: `GET /organizations/members` accepts `page` and `pageSize`. `pageSize` is capped at 200; larger values are clamped to 200.
+> * **Pagination**: `GET /organizations/members` and `GET /organizations/teams` accept `page` and `pageSize`. `pageSize` is capped at 200; larger values are clamped to 200.
 
 ### List organization members
 
@@ -97,6 +98,8 @@ Retrieve members of the organization attached to your API key, along with each m
 * `organizationRole` (string) - Organization-level role, either `admin` or `member`. This is distinct from each team assignment's `teamRole`: a user can be an org `admin` while holding a `member` role on a specific team, or vice versa.
 * `teams` (array) - The member's assignments across teams linked to the organization. Each object contains:
   * `teamId` (number) - Integer ID of a linked team the member belongs to
+  * `teamName` (string) - Name of the team
+  * `teamSlug` (string) - Slug of the team. An empty string when the team has no slug.
   * `teamRole` (string) - Role within that team (e.g., `member`, `owner`)
 
 `pagination` (object): Pagination metadata: `page`, `pageSize`, `totalCount`, `totalPages`, `hasNextPage`, and `hasPreviousPage`.
@@ -117,8 +120,8 @@ curl -X GET "https://api.cursor.com/organizations/members?page=1&pageSize=50" \
       "name": "Alex",
       "organizationRole": "member",
       "teams": [
-        { "teamId": 7, "teamRole": "member" },
-        { "teamId": 8, "teamRole": "owner" }
+        { "teamId": 7, "teamName": "Platform", "teamSlug": "platform", "teamRole": "member" },
+        { "teamId": 8, "teamName": "Mobile", "teamSlug": "", "teamRole": "owner" }
       ]
     },
     {
@@ -127,7 +130,7 @@ curl -X GET "https://api.cursor.com/organizations/members?page=1&pageSize=50" \
       "name": "Sam",
       "organizationRole": "admin",
       "teams": [
-        { "teamId": 7, "teamRole": "owner" }
+        { "teamId": 7, "teamName": "Platform", "teamSlug": "platform", "teamRole": "owner" }
       ]
     }
   ],
@@ -135,6 +138,64 @@ curl -X GET "https://api.cursor.com/organizations/members?page=1&pageSize=50" \
     "page": 1,
     "pageSize": 50,
     "totalCount": 2,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPreviousPage": false
+  }
+}
+```
+
+### List organization teams
+
+`GET /organizations/teams`
+
+Retrieve every team linked to the organization attached to your API key, with each team's ID, name, and slug. Results are paginated.
+
+* **Scope**: Requires **`organization.teams.read`** (**View teams**). Legacy keys with `members:read`, `members:*`, or `admin:*` keep working.
+* **Order**: Teams are sorted by team name, then by team ID.
+* **Rate limit**: 20 requests per minute per organization. See [rate limits](https://docs.grok.com/build/agents-window/api#rate-limits).
+
+Pass a returned `teamId` wherever an Organization API route takes a team ID:
+
+* `teamIds` and `destinationTeamId` in [Sync organization team memberships](#sync-organization-team-memberships)
+* The `teamId` and `teamIds` filters on [members](#list-organization-members), [usage](#usage), and [audit log](#get-audit-logs) routes
+* The `teamId` path parameter and `teamIds` body field on [model access](#model-access) routes
+* The `teamId` path parameter on [Grok Bot computer](#grok-bot-computers) routes
+
+#### Query parameters
+
+`page` (number): Page number (1-indexed). Defaults to `1`.
+
+`pageSize` (number): Number of teams per page. Defaults to `50`. Capped at 200; values above 200 are clamped to 200.
+
+#### Response fields
+
+`teams` (array): Array of team objects, each containing:
+
+* `teamId` (number) - Integer ID of a team linked to the organization. The same value as `teams[].teamId` in [List organization members](#list-organization-members).
+* `teamName` (string) - Name of the team
+* `teamSlug` (string) - Slug of the team. An empty string when the team has no slug.
+
+`pagination` (object): Pagination metadata: `page`, `pageSize`, `totalCount`, `totalPages`, `hasNextPage`, and `hasPreviousPage`.
+
+```bash
+curl -X GET "https://api.cursor.com/organizations/teams?page=1&pageSize=50" \
+  -u YOUR_ORGANIZATION_API_KEY:
+```
+
+**Response:**
+
+```json
+{
+  "teams": [
+    { "teamId": 9, "teamName": "Data", "teamSlug": "data" },
+    { "teamId": 8, "teamName": "Mobile", "teamSlug": "" },
+    { "teamId": 7, "teamName": "Platform", "teamSlug": "platform" }
+  ],
+  "pagination": {
+    "page": 1,
+    "pageSize": 50,
+    "totalCount": 3,
     "totalPages": 1,
     "hasNextPage": false,
     "hasPreviousPage": false
@@ -1060,7 +1121,7 @@ Use the list and per-team GETs to catch configuration drift. Align teams with co
 
 Enabling a model without parameter settings leaves it on the catalog defaults. Use the bulk model route when defaults such as Fast do not match your organization policy.
 
-Numeric `teamId` values come from routes such as [`GET /organizations/members`](#list-organization-members).
+Get numeric `teamId` values from [`GET /organizations/teams`](#list-organization-teams).
 
 > [!NOTE]
 >

@@ -12,7 +12,7 @@ Grok Build's security and compliance documents are available through the Trust C
 
 ## Where can I access security documents?
 
-1. Go to [trust.cursor.com](https://trust.cursor.com)
+1. Go to [the Trust Center](https://trust.cursor.com)
 2. Request access to the documents you need
 3. You'll typically receive access within one business day
 
@@ -21,8 +21,8 @@ Grok Build's security and compliance documents are available through the Trust C
 * SOC 2 Type II report
 * Penetration test report
 * W9 form
-* Data Processing Agreement (DPA): [cursor.com/terms/dpa](https://cursor.com/terms/dpa)
-* Master Service Agreement (MSA): [cursor.com/terms/msa](https://cursor.com/terms/msa)
+* [Data Processing Agreement (DPA)](https://cursor.com/terms/dpa)
+* [Master Service Agreement (MSA)](https://cursor.com/terms/msa)
 
 Grok Build maintains SOC 2 Type II compliance.
 

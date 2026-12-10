@@ -58,7 +58,7 @@ Scopes fall into three groups, by whose resources they reach:
 | **Teams** | Only the teams the person explicitly selects during authorization. |
 | **Organizations** | Only the organizations the person explicitly selects during authorization. |
 
-A user must hold every requested permission before they can approve access. An application can't use consent to gain access its user doesn't have. Most [API key permissions](https://docs.grok.com/build/agents-window/security/api-keys#permissions) are available as scopes. Five aren't: **Run Cloud Agents**, **Use Grok Bot**, **Sign in to the Cursor CLI and SDK**, **View model access**, and **Manage model access**.
+A user must hold every requested permission before they can approve access. An application can't use consent to gain access its user doesn't have. Most [API key permissions](https://docs.grok.com/build/agents-window/security/api-keys#permissions) are available as scopes. Five aren't: **Run Cloud Agents**, **Use Grok Bot**, **Sign in to the Grok Build CLI and SDK**, **View model access**, and **Manage model access**.
 
 ## Authorize a user
 

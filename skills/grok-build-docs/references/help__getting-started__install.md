@@ -21,7 +21,7 @@ A Grok Build account. You sign in the first time you open either surface.
 
 ## How do I install the Agents Window?
 
-1. Go to [cursor.com/download](https://cursor.com/download)
+1. Go to [the download page](https://cursor.com/download)
 2. Click the download button for your operating system
 3. Open the downloaded file
 4. Follow the install steps for your OS:

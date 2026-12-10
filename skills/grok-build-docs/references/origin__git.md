@@ -12,7 +12,7 @@ path: /build/agents-window/origin/git
 >
 > Origin is currently released in early beta. You can create repos, push and pull with git, mirror from GitHub, browse and search code, open and merge pull requests, and share with your Grok Build team.
 
-Origin works with standard git. Open a repo at [cursor.com/codebase](https://cursor.com/codebase), select the green **Code** dropdown, and copy the clone URL.
+Origin works with standard git. Open a repo in [Origin on the web](https://cursor.com/codebase), select the green **Code** dropdown, and copy the clone URL.
 
 ## Clone with HTTPS
 

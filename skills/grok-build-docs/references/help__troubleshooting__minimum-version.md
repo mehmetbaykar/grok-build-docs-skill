@@ -53,7 +53,7 @@ In those cases, update manually using the steps below, or ask your admin to depl
 
 ## How do I update Grok Build to a supported version?
 
-1. Download the latest version from [cursor.com/download](https://cursor.com/download)
+1. Download the latest version from [the download page](https://cursor.com/download)
 2. Install it over your current version. Your settings and chat history carry over.
 
 You can also update from inside the app: click **Update** in the update message, or press **Cmd/Ctrl+Shift+P**, run **Attempt Update**, and restart when prompted. This doesn't work when `update.mode` is `none`, so download the installer instead.
@@ -62,14 +62,14 @@ The download page offers the latest release and a few recent ones. Versions that
 
 ## How can admins keep their team on a supported Grok Build version?
 
-* **Push the latest build through MDM.** Download it from [cursor.com/download](https://cursor.com/download) and deploy it with your MDM tool (Jamf, Kandji, Intune, or similar).
+* **Push the latest build through MDM.** Download it from [the download page](https://cursor.com/download) and deploy it with your MDM tool (Jamf, Kandji, Intune, or similar).
 * **Control automatic updates with `UpdateMode`.** Set the `UpdateMode` policy in your [MDM configuration](https://docs.grok.com/build/agents-window/enterprise/deployment-patterns#mdm-configuration) to choose how Grok Build updates. If you turn automatic updates off, plan to push a new build regularly so your team stays ahead of the minimum versions.
 
 ## What are common questions about the minimum version policy?
 
 ### Why is my Grok Build version blocked?
 
-Your version is older than the minimum allowed version, which usually happens about 3 months after a release ships. Update to the latest version from [cursor.com/download](https://cursor.com/download) to keep using Grok Build.
+Your version is older than the minimum allowed version, which usually happens about 3 months after a release ships. Update to the latest version from [the download page](https://cursor.com/download) to keep using Grok Build.
 
 ### What if I dismissed the Grok Build update warning?
 

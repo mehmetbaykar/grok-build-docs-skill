@@ -15,9 +15,9 @@ path: /build/agents-window/plugins
 
 Plugins package rules, skills, agents, commands, MCP servers, and hooks into distributable bundles.
 
-Grok Build supports the [Agent Plugins](https://agent-plugins.org) open standard alongside its own plugin format. Install and manage them from the [Customize](https://docs.grok.com/build/agents-window/customize-cursor) page or browse official plugins in the [Grok Build Marketplace](https://cursor.com/marketplace). For community plugins and MCP servers, browse [cursor.directory](https://cursor.directory). You can also [build your own](#creating-plugins) to share with other developers.
+Grok Build supports the [Agent Plugins](https://agent-plugins.org) open standard alongside its own plugin format. Install and manage them from the [Customize](https://docs.grok.com/build/agents-window/customize-cursor) page or browse official plugins in the [Grok Build Marketplace](https://cursor.com/marketplace). For community plugins and MCP servers, browse [the community-run directory](https://cursor.directory). You can also [build your own](#creating-plugins) to share with other developers.
 
-[Video: watch the walkthrough](https://stream.mux.com/lbKgS0200DGdWs00x401tDEaxtxX1lc1yzFZtqw00oTWPib8.m3u8)
+\[Figure: Plugins in the marketplace on the Customize page: Atlassian and Hex with their canvases, Linear installed, and Figma, GitHub and Notion each with Install.]
 
 ## What plugins contain
 
@@ -59,11 +59,11 @@ Open a canvas from an installed plugin in Customize to get a guided starting poi
 
 The [Grok Build Marketplace](https://cursor.com/marketplace) is where you discover and install official Grok Build Plugins. Plugins are distributed as Git repositories and submitted through the Grok Build team.
 
-Every plugin is [manually reviewed](https://docs.grok.com/build/agents-window/help/security-and-privacy/marketplace-security) before it's listed. Browse official plugins at [cursor.com/marketplace](https://cursor.com/marketplace) or search by keyword in **Customize**. For community plugins and MCP servers, browse [cursor.directory](https://cursor.directory).
+Every plugin is [manually reviewed](https://docs.grok.com/build/agents-window/help/security-and-privacy/marketplace-security) before it's listed. Browse official plugins in [the Grok Build Marketplace](https://cursor.com/marketplace) or search by keyword in **Customize**. For community plugins and MCP servers, browse [the community-run directory](https://cursor.directory).
 
 ## Team marketplaces
 
-[Video: watch the walkthrough](https://stream.mux.com/CdVMfFAlX7IT9jlLWEy011I1200TBeR9Ip3JN01xujhjmI.m3u8)
+\[Figure: A team marketplace imported from GitHub in Plugins & MCPs: each of its plugins set to Required or Available for the team, and Marketplace access open to all members]
 
 Team marketplaces are available on Teams and Enterprise plans.
 They can distribute Agent Plugins and Grok Build Plugins through the same
@@ -196,7 +196,7 @@ Developers can find team marketplaces in Customize.
 * Install Default Off plugins directly from that panel.
 * Default On plugins are installed automatically, but developers can opt out.
 * Required plugins are installed automatically and cannot be uninstalled.
-* Install and configure marketplace MCP servers for use in the Agents Window, the editor, and the legacy Cursor CLI (`cursor-agent`).
+* Install and configure marketplace MCP servers for use in the Agents Window, the editor, and the legacy CLI (`cursor-agent`).
 
 ## Publish a skill to your team
 
@@ -354,13 +354,13 @@ imports are allowed.
 > from Disk** in **Customize**. The first-party plugin allowlist lives in the
 > same Enterprise-only section.
 
-In the editor and the legacy Cursor CLI (`cursor-agent`), if a marketplace plugin with the same name is also installed, Grok Build loads both. Neither copy replaces the other, so remove or rename one while you test.
+In the editor and the legacy CLI (`cursor-agent`), if a marketplace plugin with the same name is also installed, Grok Build loads both. Neither copy replaces the other, so remove or rename one while you test.
 
-Plugins in `~/.cursor/plugins/local` load in the editor, the legacy Cursor CLI (`cursor-agent`), and on [self-hosted workers](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#home-folder-config), wherever local plugin imports are allowed. On workers, a local plugin wins over an installed plugin with the same name, and only its command (stdio) MCP servers run. Hosted Cloud Agents load only the plugins installed for your account and team. The Grok Build Terminal UI (`grok`) loads local plugins from `.grok/plugins/` and `~/.grok/plugins/` instead (see [Skills, plugins, and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces)).
+Plugins in `~/.cursor/plugins/local` load in the editor, the legacy CLI (`cursor-agent`), and on [self-hosted workers](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#home-folder-config), wherever local plugin imports are allowed. On workers, a local plugin wins over an installed plugin with the same name, and only its command (stdio) MCP servers run. Hosted Cloud Agents load only the plugins installed for your account and team. The Grok Build Terminal UI (`grok`) loads local plugins from `.grok/plugins/` and `~/.grok/plugins/` instead (see [Skills, plugins, and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces)).
 
 Symlinks in `~/.cursor/plugins/local` load only when the target resolves to a directory inside that folder. Grok Build skips a symlink that points to a plugin repository elsewhere on disk.
 
-When your plugin is ready, submit it for review at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish).
+When your plugin is ready, submit it for review on [the Marketplace's publish page](https://cursor.com/marketplace/publish).
 Grok Build Plugins can use `.cursor-plugin/marketplace.json` for multi-plugin
 repositories.
 

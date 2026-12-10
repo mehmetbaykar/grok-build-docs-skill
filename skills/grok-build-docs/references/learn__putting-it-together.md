@@ -8,8 +8,6 @@ path: /build/agents-window/learn/putting-it-together
 
 # Putting it all together
 
-[Video: Putting it all together](https://stream.mux.com/ylToliwzdm02SrI74zoGntAgKlSuO6fElGjwmQWd2s7c.m3u8)
-
 Congratulations, you've learned how to work with coding agents.
 
 You now know how to use agents to understand codebases, create features quickly, search through your code and find bugs, review code more efficiently, and customize agents to your needs. This chapter shows an example of putting all of those pieces together.

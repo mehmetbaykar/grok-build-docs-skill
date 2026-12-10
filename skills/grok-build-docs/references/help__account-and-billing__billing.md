@@ -12,7 +12,7 @@ Understand your billing cycle, renewals, payment methods, and invoices.
 
 > [!NOTE]
 >
-> On [The X Subscription](https://docs.grok.com/x-subscription/overview), your plan, payment method, invoices, and prepaid credit live at [grok.com/dashboard/billing](https://grok.com/dashboard/billing). See [Managing The X Subscription](https://docs.grok.com/x-subscription/manage). The cursor.com steps on this page apply to [legacy plans](https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans).
+> On [The X Subscription](https://docs.grok.com/x-subscription/overview), your plan, payment method, invoices, and prepaid credit live at [grok.com/dashboard/billing](https://grok.com/dashboard/billing). See [Managing The X Subscription](https://docs.grok.com/x-subscription/manage). The steps on this page for plans billed through [Grok Build on the web](https://cursor.com) apply to [legacy plans](https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans).
 
 ## How does my billing cycle work?
 
@@ -52,7 +52,7 @@ Grok Build bills teams per active paid seat, not pre-allocated seats. Seat price
 
 Go to [grok.com/dashboard/billing](https://grok.com/dashboard/billing) and open **Payment details** to add a payment method, change your default, or remove one.
 
-**Legacy plan billed on cursor.com:**
+**Legacy plan billed through Grok Build on the web:**
 
 1. Go to [grok.com/dashboard/billing](https://grok.com/dashboard/billing)
 2. Click **Manage in Stripe** to open the Stripe billing portal
@@ -72,7 +72,7 @@ On an App Store plan, or a plan bought in the Grok Bot Android app, on-demand us
 
 ## How do I update billing details for invoices?
 
-For a plan billed on cursor.com, update your company name, address, and tax details in the Stripe billing portal. Changes apply to future invoices. An App Store receipt comes from Apple. A receipt for a plan bought in the Grok Bot Android app comes from Google Play. See [Subscribe from the iOS app](https://docs.grok.com/x-subscription/app-store) or [Subscribe from the Android app](https://docs.grok.com/x-subscription/google-play).
+For a plan billed through [Grok Build on the web](https://cursor.com), update your company name, address, and tax details in the Stripe billing portal. Changes apply to future invoices. An App Store receipt comes from Apple. A receipt for a plan bought in the Grok Bot Android app comes from Google Play. See [Subscribe from the iOS app](https://docs.grok.com/x-subscription/app-store) or [Subscribe from the Android app](https://docs.grok.com/x-subscription/google-play).
 
 ## Where do I find invoices and receipts?
 
@@ -80,7 +80,7 @@ For a plan billed on cursor.com, update your company name, address, and tax deta
 
 Go to [grok.com/dashboard/billing](https://grok.com/dashboard/billing) and open the **Invoices** tab. Subscription charges and top-ups are both listed, and you can download each one.
 
-**Legacy plan billed on cursor.com:**
+**Legacy plan billed through Grok Build on the web:**
 
 Go to [grok.com/dashboard/billing](https://grok.com/dashboard/billing) and click **Manage in Stripe**. In the Stripe portal, open any invoice to view or download the PDF. See [Invoices](https://docs.grok.com/x-subscription/invoices-and-refunds) for details.
 

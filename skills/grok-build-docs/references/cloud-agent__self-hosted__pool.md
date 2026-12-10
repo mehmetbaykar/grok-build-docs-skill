@@ -270,7 +270,7 @@ If clone fails, the request stays in the queue. Operators see a generic clone fa
 
 `--clone-git-repos`, `--mint-scm-token`, and `--sync-dashboard-secrets` assume one worker per container or OS user. Co-locating multiple credential-enabled workers under the same user is unsupported.
 
-Any-repo pools omit `repo=` routing labels. Start agents against them with `env.type: "pool"` and `env.name` set to the pool name (see [Create An Agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent)). Omit `repos`, or pass one or more repositories for the agent to work in. They don't narrow which worker claims the run. A worker started with `--clone-git-repos` checks out each of them. The agent can open and update pull requests on those repositories if you have write access to them. This doesn't apply to agents created by a service account. Pick the pool under **Any repo** on [cursor.com/agents](https://cursor.com/agents). In Slack, an any-repo pool set as the [team default pool](https://docs.grok.com/build/agents-window/integrations/slack#team-default-pool) or a [channel default pool](https://docs.grok.com/build/agents-window/integrations/slack#channel-default-pool) lets `@Build` start an agent even when no repository resolves from the message or defaults.
+Any-repo pools omit `repo=` routing labels. Start agents against them with `env.type: "pool"` and `env.name` set to the pool name (see [Create An Agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent)). Omit `repos`, or pass one or more repositories for the agent to work in. They don't narrow which worker claims the run. A worker started with `--clone-git-repos` checks out each of them. The agent can open and update pull requests on those repositories if you have write access to them. This doesn't apply to agents created by a service account. Pick the pool under **Any repo** in [the Grok Build web app](https://cursor.com/agents). In Slack, an any-repo pool set as the [team default pool](https://docs.grok.com/build/agents-window/integrations/slack#team-default-pool) or a [channel default pool](https://docs.grok.com/build/agents-window/integrations/slack#channel-default-pool) lets `@Build` start an agent even when no repository resolves from the message or defaults.
 
 ## Manage pools
 
@@ -303,7 +303,7 @@ cursor-agent worker --pool start
 
 Multi-use workers (started without `--pool`) don't belong to a pool.
 
-From the [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents), pick a pool in the worker selector when starting a session or editing an automation. In the automation editor, the pool selector appears after you choose a specific environment or repository. You can also include `pool=<name>` in a Slack, GitHub, or Linear trigger. Sessions route only to workers registered with that pool name.
+From the [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents), pick a pool in the worker selector when starting a session or editing an automation. The selector lists only the pools you can use. See [Pool access](#pool-access). In the automation editor, the pool selector appears after you choose a specific environment or repository. You can also include `pool=<name>` in a Slack, GitHub, or Linear trigger. Sessions route only to workers registered with that pool name.
 
 ## Triggering pool agents
 
@@ -377,9 +377,105 @@ flowchart TD
 
 A run the default takes waits a limited time for that pool's workers, then fails if none connects. It never falls back to your own My Machines workers. A pool named `default` qualifies only when it serves a repository, because workers started with `--pool` and no name join it too.
 
-The default changes where a run goes, not who can start it: repository access checks, such as an API key's repository scope, still apply to the repository the request names.
+The default changes where a run goes, not who can start it: repository access checks, such as an API key's repository scope, still apply to the repository the request names. [Pool access](#pool-access) applies too. A restricted default pool refuses runs from people who aren't on its list instead of routing them elsewhere.
 
 Slack's [team](https://docs.grok.com/build/agents-window/integrations/slack#team-default-pool) and [channel](https://docs.grok.com/build/agents-window/integrations/slack#channel-default-pool) default pools are separate settings and win for `@Build` mentions. When a Slack default doesn't serve the mention's repository, Slack refuses the mention instead of falling back to this setting.
+
+## Pool access
+
+Every team member and service account can use a pool until you restrict it. Restrict a pool when its workers reach production networks or sensitive data, when its hardware is scarce, or when one group pays for and operates it.
+
+Each pool has one access setting. Every pool starts on **Follow team default**.
+
+| Setting | Who can use the pool |
+|---|---|
+| **Follow team default** | Whoever the team default allows |
+| **Everyone on the team** | All team members and the team's service accounts |
+| **Restricted** | The people, groups, and service accounts on the pool's list |
+
+The team default is **Everyone on the team** until a team admin changes it to **Restricted** on the pools page. A change applies at once to every pool set to **Follow team default**, new or existing. With a **Restricted** default, each of those pools admits only the entries on its own list.
+
+Grok Build enforces access on its servers. It checks when a run starts, when a worker takes the run, when someone sends a follow-up, and when someone opens the agent's terminal, desktop, or files.
+
+### Access list
+
+A restricted pool's list holds three kinds of entries:
+
+* **People.** Members of your team.
+* **Groups.** Groups your team owns, whether or not they sync from your identity provider. A group admits its direct members. The list doesn't take [organization groups](https://docs.grok.com/build/agents-window/enterprise/organization-groups).
+* **Service accounts.** A service account needs its own entry. A group entry doesn't cover it.
+
+Each entry has one role:
+
+| Role | What it allows |
+|---|---|
+| **Can run** | Start runs on the pool |
+| **Pool Admin** | Start runs on the pool, change its access setting, and add or remove **Can run** entries |
+
+Team admins can change every pool's setting and list. Only team admins can add or remove Pool Admins and set the team default. They can also add service accounts and groups other members can't see. A team admin still runs on a restricted pool only when they're on its list. An Unpaid Admin can manage access but can't run agents on any pool.
+
+Members on a restricted pool's list see its setting and how many entries the list has, without the names.
+
+Change access from a signed-in browser session in the dashboard. API keys and service accounts can't change it.
+
+### Restrict a pool
+
+Add everyone who uses the pool before you restrict it, so no one loses access between the two changes. Include the people who start or message agents on it, the service accounts behind API keys, and the person or service account each [automation runs as](https://docs.grok.com/build/agents-window/cloud-agent/automations#run-as).
+
+1. **Open the pool**
+
+   Go to the [pools page](https://grok.com/dashboard/cloud-agents/machines/pools) in the Cloud Agents dashboard. The **Access** column shows each pool's setting. Open the pool you want to restrict.
+
+2. **Build the list**
+
+   Select **Add access**. Choose people, groups, and service accounts, then pick **Can run** or **Pool Admin** for them. While the pool is open to everyone, the list isn't in use, so building it affects no one.
+
+3. **Restrict the pool**
+
+   Under **Who can use this pool**, choose **Restricted** and confirm. The confirmation counts how many entries keep access.
+
+To open the pool again, choose **Everyone on the team** or **Follow team default**. Grok Build keeps the list and applies it again if you switch back.
+
+### When someone isn't on the list
+
+For a person or service account who isn't on a restricted pool's list:
+
+* **The pool is hidden.** It's missing from the pools page and from pool pickers. Team admins still see every pool so they can manage it. A pool controller's service account API key still lists every pool, so it can scale them.
+* **Runs don't start.** Grok Build refuses the run before it creates an agent. The message names the pool, why the run went there, and who can fix it: "You're not on the gpu pool's list, so you can't use it. It was picked because it's your team's default pool. A Pool Admin or a team admin can add you."
+* **Follow-ups don't run.** Grok Build refuses their messages to agents on the pool.
+* **No terminal, desktop, or files.** Grok Build refuses requests to open them for an agent on the pool.
+* **Their own agents stop there.** Grok Build refuses each later turn of an agent they own on the pool's workers, whoever starts the turn.
+
+A run that names no pool only gets workers from pools its owner can use. When no such pool can take it, the run ends with "You're not on the list of any pool whose workers could run this agent."
+
+When Grok Build can't complete the check, it refuses the request and asks you to try again in a few minutes. This applies to people on the list too.
+
+### After you remove someone
+
+When you remove an entry, or restrict a pool someone isn't listed on:
+
+* **The running turn finishes.** Grok Build doesn't stop work in progress.
+* **Follow-ups don't run.** Grok Build refuses their next message to an agent on the pool, and the next turn of each agent they own there.
+* **Open sessions close.** Grok Build refuses new requests for a terminal, desktop, or files. It closes a terminal or desktop they already have open within about a minute.
+
+Add them back and their next request works.
+
+### Service accounts, automations, and integrations
+
+* **Service accounts.** Grok Build checks a request made with a service account's API key as that service account, and one made with a personal API key as that person. An archived service account can't use a restricted pool.
+* **Automations.** Grok Build checks runs as the identity the automation [runs as](https://docs.grok.com/build/agents-window/cloud-agent/automations#run-as): its owner or its service account. Team admins on Enterprise teams can add an automation's service account in **Add access**.
+* **Slack and other integrations.** Grok Build checks a run as the person who asked for it. When it can't tell who asked, a restricted pool refuses the run. Jira is the exception: Grok Build checks a Jira run that names no one as the Jira integration's account.
+* **Agents that start other agents.** Grok Build checks the people behind the work against the pool it would reach. When it can't tell who they are, for example after someone other than the agent's owner has messaged it, a restricted pool refuses the hand-off.
+
+### Limits
+
+* **An empty list admits no one.** That includes team admins and service accounts. A restricted pool never opens on its own.
+* **List size.** A list holds at most 147 entries, and fewer when some are Pool Admins. To admit more people, add a group.
+* **Repository access is separate.** People on the list still need access to the repositories the pool serves.
+* **Former members stay listed.** People who leave the team, deleted groups, and removed service accounts stay on the list, marked as such, until you remove them.
+* **Default pools.** A restricted [default pool](#default-pool) or Slack default pool refuses runs from people who aren't on its list instead of routing them elsewhere.
+
+Pool access limits who can run agents on a pool. It doesn't limit the [service account API key](#authenticate-workers) that starts workers. That key works for every pool on your team, so anyone who holds it can connect a worker to a restricted pool. Share it only with the people who operate your workers. See [Creating a service account](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts#creating-a-service-account) for how the key is created.
 
 ## Hooks
 
@@ -474,9 +570,9 @@ MCP servers on self-hosted workers are routed by transport type:
 
 If your MCP server needs to access private-network endpoints, use the command (stdio) transport. The process runs directly on the worker and shares its network. For HTTP-based MCP servers, Grok Build manages the connection from its backend, handling OAuth and session caching.
 
-Configure MCP servers for workers at [cursor.com/agents](https://cursor.com/agents), the same as for hosted Cloud Agents. Command (stdio) servers bundled in [local plugins](#home-folder-config) on the worker also run on the worker. URL servers in local plugins don't load.
+Configure MCP servers for workers in [the web app](https://cursor.com/agents), the same as for hosted Cloud Agents. Command (stdio) servers bundled in [local plugins](#home-folder-config) on the worker also run on the worker. URL servers in local plugins don't load.
 
-A worker also starts the servers in its own `~/.cursor/mcp.json`: command servers, and URL servers on `localhost`, a `127.x.x.x` address, or `[::1]`. It reads the file when the worker starts, so restart the worker after you edit it. The worker doesn't start other URL servers in that file. Configure those at cursor.com/agents instead.
+A worker also starts the servers in its own `~/.cursor/mcp.json`: command servers, and URL servers on `localhost`, a `127.x.x.x` address, or `[::1]`. It reads the file when the worker starts, so restart the worker after you edit it. The worker doesn't start other URL servers in that file. Configure those in [the web app](https://cursor.com/agents) instead.
 
 Which [hooks](#hooks) fire for an MCP call depends on where the server runs. For servers the worker runs, `preToolUse`, `beforeMCPExecution`, `afterMCPExecution`, and `postToolUse` fire. For URL servers that run on Grok Build's backend, only `preToolUse` and `postToolUse` fire, and `postToolUse` gets a redacted result, the same as on hosted Cloud Agents. See [Cloud Agent support](https://docs.grok.com/build/agents-window/hooks#cloud-agent-support).
 
@@ -967,6 +1063,8 @@ Diagram: the Agents Window, the agent loop and inference run in Grok Build’s c
 
 **Dashboard visibility.** Team admins can see all connected workers. Team members see only workers assigned to them.
 
+**Pool access.** Every team member can use a pool until you restrict it to a list of people, groups, and service accounts. See [Pool access](#pool-access).
+
 ## CLI reference
 
 ```bash
@@ -1035,6 +1133,12 @@ Yes. Self-Hosted Machines workers run project hooks from
 `.cursor/hooks.json` and user hooks from the worker machine's
 `~/.cursor/hooks.json`. On Enterprise, they also run team and
 enterprise-managed hooks. See [Hooks](#hooks).
+
+**Who can run agents on a pool?**
+
+Everyone on the team, until you restrict the pool. A restricted pool admits
+only the people, groups, and service accounts on its list. Team admins need
+an entry too. See [Pool access](#pool-access).
 
 **Can multiple agents use one pool worker?**
 

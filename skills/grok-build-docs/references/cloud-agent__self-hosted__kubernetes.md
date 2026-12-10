@@ -21,7 +21,9 @@ path: /build/agents-window/cloud-agent/self-hosted/kubernetes
 
 This page documents the operator path for [pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool) workers: a Kubernetes operator that manages `WorkerDeployment` resources, with scaling, rolling updates, and lifecycle management. For the current Kubernetes path, start from the [k8s-workers template](https://github.com/anysphere/k8s-workers) and the [worker controller](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#worker-controller) it runs.
 
-![Self-hosted Cloud Agents deployed with Kubernetes](https://media.x.ai/v1/docs/agents-window-cloud-agent-self-hosted-k8s-fe811a78.png)
+\[Figure: Self-hosted Cloud Agents deployed with Kubernetes]
+
+Grok Build's web app, desktop app, and integrations (Slack, GitHub, Linear) run the agent experience. In your infrastructure, a worker control plane runs an auto-scaled fleet of workers, each with a terminal, a filesystem, and a browser. The workers connect out to Grok Build.
 
 ## Prerequisites
 

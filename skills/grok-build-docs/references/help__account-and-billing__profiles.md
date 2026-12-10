@@ -23,7 +23,7 @@ A profile shows:
 
 ## How do I claim my handle?
 
-1. Go to [cursor.com/profile](https://cursor.com/profile) and sign in
+1. Open [your profile page](https://cursor.com/profile) and sign in
 2. Enter the handle you want and confirm
 
 Your handle can use lowercase letters, numbers, and single hyphens, and must be at least three characters long. Handles are unique and first come, first served. Some handles are reserved and can't be claimed.
@@ -34,7 +34,7 @@ Grok Build may change, remove, or reclaim any handle at its discretion. For exam
 
 ## How do I add my links?
 
-Go to [cursor.com/profile](https://cursor.com/profile) and add up to four links pointing anywhere you like, such as your X, GitHub, LinkedIn, or personal site. Links show on your public profile only when the public toggle is on.
+Open [your profile page](https://cursor.com/profile) and add up to four links pointing anywhere you like, such as your X, GitHub, LinkedIn, or personal site. Links show on your public profile only when the public toggle is on.
 
 Your name and profile picture come from your Grok Build account, so update those in your account settings. Edits appear on your live profile the next time it loads.
 
@@ -63,7 +63,7 @@ If you're on a team, your admin sets a **Profile visibility** policy in the team
 
 * **Private**: profiles are visible only to the member.
 * **Team** (default): profiles are visible to the member's teammates, but not on the public web.
-* **Public**: members can choose to make their profile public on cursor.com.
+* **Public**: members can choose to make their profile public on [the web](https://cursor.com).
 
 You can always claim a handle and set up your profile; the policy only limits who can see it. If you're on more than one team, the most restrictive policy applies.
 

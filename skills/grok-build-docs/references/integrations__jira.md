@@ -10,7 +10,7 @@ path: /build/agents-window/integrations/jira
 
 With Grok Build's integration for Jira, you and your teammates can collaboratively work on tasks and steer multiplayer [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) from Jira work items by assigning them to Grok Build or mentioning `@Cursor`. The app is still listed as **Cursor** in Jira, so that is the name you assign work items to.
 
-[Video: watch the walkthrough](https://stream.mux.com/9iixca73KMiQrMpHuFHwwBQAqGjBl0002NPoN4jSUJ2oo.m3u8)
+\[Figure: A Jira work item handed to Grok Build: a teammate assigns it to Build and names the repository in a comment, Jira's Agents panel shows Build's work completed, and Build's reply sums up the pull request it opened, with links to view it or open the agent on the web or desktop.]
 
 ## Get started
 
@@ -47,7 +47,7 @@ Before you install the Jira integration, make sure you have:
 
 6. Review the app, then click *Get it now*
 
-7. Once installation completes, you should be dropped into the Grok Build Jira app configuration page. Wait a few minutes for Atlassian to notify us of the installation, and then click the *Connect to Cursor* button.
+7. Once installation completes, you should be dropped into the Grok Build Jira app configuration page. Wait a few minutes for Atlassian to notify us of the installation, and then click the *Connect to Grok Build* button.
 
 8. Connect the Jira site to your Grok Build team
 

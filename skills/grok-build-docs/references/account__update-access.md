@@ -42,4 +42,4 @@ Bleeding-edge builds with the latest experimental features.
 2. **Go to Beta**: Select Beta in the sidebar
 3. **Select channel**: Choose Default or Nightly
 
-![Update Access settings](https://media.x.ai/v1/docs/agents-window-account-early-access-cdaffd3f.png)
+\[Figure: Update access under Beta in Settings, its menu open on the two channels, Default and Nightly, with Default chosen]

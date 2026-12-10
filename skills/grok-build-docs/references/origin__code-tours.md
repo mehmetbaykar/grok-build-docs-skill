@@ -16,13 +16,13 @@ Code Tours walk you through a [pull request](https://docs.grok.com/build/agents-
 
 Here's a tour of a pull request that moves webhook retries onto a queue:
 
-![A Code Tour of a webhook retry change: an overview, then the retry path with a timeout risk called out above its diff](https://media.x.ai/v1/docs/agents-window-origin-code-tour-guided-ffd091d4.png)
+\[Figure: A Code Tour of a webhook retry change: its steps down the side, and the retry path explained with a timeout risk called out above its diff.]
 
 ## Open a tour
 
 1. **Open the pull request**
 
-   At [cursor.com/codebase](https://cursor.com/codebase), open a repository, select **Pull Requests**, and open a pull request.
+   In [Origin on the web](https://cursor.com/codebase), open a repository, select **Pull Requests**, and open a pull request.
 
 2. **Switch to Tour**
 

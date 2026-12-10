@@ -26,7 +26,7 @@ Public links follow the format `cursor.com/s/abc123`.
 
 ## Can I fork a shared transcript?
 
-Yes. Recipients click **Open in Cursor** on a shared link, or **Fork in Cursor** when they open the transcript from the dashboard. Either opens the desktop app with a copy of the conversation they can continue.
+Yes. Recipients click **Open in Grok Build** on a shared link, or **Fork in Grok Build** when they open the transcript from the dashboard. Either opens the desktop app with a copy of the conversation they can continue.
 
 ## What gets shared?
 

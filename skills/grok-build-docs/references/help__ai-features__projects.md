@@ -82,15 +82,15 @@ Paste this into a new Project's `preferences.md` (or link it from `notes.md`) to
 Three headers, short bullets, about 120–250 words:
 
 ```markdown
-## 📝 What changed
+## What changed
 - <what a user sees before → after, one plain sentence, real identifier in backticks>
 - <scope: where it applies and what is untouched>
 - <the edge case handled, stated as behavior>
 
-## ✅ Safe to merge?
+## Safe to merge?
 Yes. <one or two sentences: the gate and its default, what gate-off users get, what isn't touched>
 
-## 🧪 Tests
+## Tests
 - `<test file>`: <cases it pins>
 - <live check if one ran>
 - <lanes run>
@@ -98,7 +98,7 @@ Yes. <one or two sentences: the gate and its default, what gate-off users get, w
 
 - **Lead "What changed" with user-facing impact.** Internals like logging or retries go lower or get marked internal. Why: reviewers and PMs read the first bullet only.
 - **Answer-first safety ("Yes.").** Why: the merge decision is the reason anyone opens the PR.
-- **Add `## 🎬 Clip` for UI PRs and `## 🚦 Rollout` only when the owner must act. Media goes after the prose.** Why: optional sections earn their place or get cut.
+- **Add `## Clip` for UI PRs and `## Rollout` only when the owner must act. Media goes after the prose.** Why: optional sections earn their place or get cut.
 - **Never claim a test you didn't run.** Why: one false claim and every body gets re-checked.
 
 ## Recordings and screenshots

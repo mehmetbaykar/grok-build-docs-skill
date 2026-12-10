@@ -27,6 +27,8 @@ To connect source control and set up the environment the agent runs in, see [How
 2. Type what the agent should do next, or leave it blank to have it continue the current task.
 3. Press `Enter`.
 
+\[Figure: The Grok Build prompt with & Finish the tests and open a pull request typed, labeled Send to cloud agent]
+
 To go back to a normal prompt without sending, clear the message and press `Backspace` or `Esc`.
 
 ## What the cloud agent receives

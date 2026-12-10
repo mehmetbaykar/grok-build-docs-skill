@@ -17,7 +17,7 @@ path: /build/agents-window/configuration/worktrees
 >
 > The UI-native worktrees feature described on this page is only available in the Agents Window. In the IDE, use the Worktree Skills commands below.
 
-[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-configuration-worktrees-cursor-worktrees-2-7939d62e.mp4)
+\[Figure: Starting an agent in a worktree from the Agents Window: the prompt is typed, the composer's Run in menu offers This Mac, New worktree and Cloud, New worktree is picked, and the agent creates its worktree on its own branch and works there while main stays untouched.]
 
 Worktrees let Agent work in isolated Git checkouts. Each task gets its own files, dependencies, and changes while your main checkout stays untouched.
 

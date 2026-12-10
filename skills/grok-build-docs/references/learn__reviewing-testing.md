@@ -8,8 +8,6 @@ path: /build/agents-window/learn/reviewing-testing
 
 # Reviewing and testing code
 
-[Video: Reviewing and testing code](https://stream.mux.com/H9pe4ol02Gwai6JMWA849qbPQuguzO902ak003HPpJWesI.m3u8)
-
 Coding agents produce a lot of code, and with it, tech debt. Keep your quality bar the same whether code was written by hand or by an agent.
 
 AI-generated code can look correct and still be subtly wrong. It might compile and pass your tests, yet miss edge cases, have security issues, or duplicate logic that exists elsewhere. Code review catches these before they reach production.
@@ -51,7 +49,7 @@ After the agent finishes a task, click **Review** then **Find Issues** to run a 
 
 For all local changes, open the Source Control tab and run [Agent Review](https://docs.grok.com/build/agents-window/agent/agent-review) to compare against your main branch. This catches issues across your full set of changes.
 
-[Video: An agent reviewing a diff and leaving comments on the changed lines](https://media.x.ai/v1/docs/agents-window-blob-changelog-changelog-2-1-1-419d3d6a.mp4)
+\[Figure: Agent Review after a task: Review then Find Issues reads the agent's diff line by line, flags the line that retries requests that can never succeed, and Fix has the agent correct it.]
 
 ## Bugbot for pull requests
 

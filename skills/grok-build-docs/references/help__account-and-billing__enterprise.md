@@ -23,7 +23,7 @@ The Enterprise plan includes everything in the Teams plan, plus additional contr
 
 ## How much is the Enterprise plan?
 
-To get a quote, fill out the contact form at [cursor.com/contact-sales](https://cursor.com/contact-sales?source=docs-help-enterprise).
+To get a quote, fill out [the sales contact form](https://cursor.com/contact-sales?source=docs-help-enterprise).
 
 ## Related
 

@@ -49,9 +49,7 @@ Steps 1 through 4 require a Bitbucket workspace admin. Steps 5 and 6 require a G
 3. Click **Install Bitbucket app**
 4. Install the app in your Bitbucket workspace
 5. In Bitbucket workspace settings, under **Forge Apps**, select **Cursor**, the name the app is listed under in Bitbucket
-6. Click **Connect to Cursor** and choose the Grok Build team to link
-
-[Video: Bitbucket setup](https://media.x.ai/v1/docs/agents-window-bitbucket-bitbucket-demo-install-36653474.mp4)
+6. Click **Connect to Grok Build** and choose the Grok Build team to link
 
 When the workspace is linked, the dashboard shows **Bitbucket app installed** for that Bitbucket workspace.
 
@@ -96,7 +94,7 @@ To fully stop app events from the workspace, uninstall the Cursor app from Bitbu
 
 A Grok Build team uses one Bitbucket workspace at a time. To move your team to another workspace, a Grok Build team admin opens the Bitbucket manage menu in [Integrations in the dashboard](https://grok.com/dashboard/integrations) and selects **Switch workspace**. Switching disconnects the Cursor app from the current workspace, so Grok Build stops listing its repositories and Bugbot stops commenting there. The app stays installed in Bitbucket.
 
-Then finish connecting the new workspace. In its Bitbucket workspace settings, under **Forge Apps**, select **Cursor**, click **Connect to Cursor**, and choose your Grok Build team. If the Cursor app isn't installed in that workspace yet, install it first.
+Then finish connecting the new workspace. In its Bitbucket workspace settings, under **Forge Apps**, select **Cursor**, click **Connect to Grok Build**, and choose your Grok Build team. If the Cursor app isn't installed in that workspace yet, install it first.
 
 **Bitbucket Data Center**
 
@@ -208,7 +206,7 @@ Available for Enterprise customers. Run a reverse proxy tunnel on-premises that 
 
 **Grok Build cannot find my Bitbucket workspace**
 
-Bitbucket app installation events can take a few minutes to sync. Wait and retry the **Connect to Cursor** step from Bitbucket workspace settings.
+Bitbucket app installation events can take a few minutes to sync. Wait and retry the **Connect to Grok Build** step from Bitbucket workspace settings.
 
 **I installed the Cursor app but cannot link it to my Grok Build team**
 

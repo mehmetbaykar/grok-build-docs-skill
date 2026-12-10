@@ -56,7 +56,7 @@ For example, you can connect a Postgres database to Grok Build by adding the fol
 
 For more on MCP, see the [MCP documentation](https://docs.grok.com/build/agents-window/mcp).
 
-[Video: An agent querying a Postgres database through MCP](https://media.x.ai/v1/docs/agents-window-guides-advanced-datascience-postgres-mcp-1fdcf882.mp4)
+\[Figure: An agent querying Postgres through its MCP server: asked which plans churned most last quarter, it runs a SQL query with the postgres server's query tool after approval and answers from the rows returned.]
 
 ### Via extensions
 
@@ -76,8 +76,6 @@ GROUP BY user_id, event_type;
 
 Use Agents to analyze slow queries, suggest performance improvements, or generate visualization code for query results. Grok Build understands SQL context and can recommend appropriate chart types based on your data structure.
 
-![The Snowflake extension in the editor](https://media.x.ai/v1/docs/agents-window-guides-advanced-datascience-snowflake-extension-21e73ff2.png)
-
 ## Data visualization
 
 Grok Build's AI assistance extends to data visualization libraries including Matplotlib, Plotly, and Seaborn. The agent can generate code for data visualization, helping you quickly and easily explore data, while creating a replicable and shareable artifact.
@@ -94,7 +92,7 @@ fig = px.scatter(df, x='advertising_spend', y='revenue',
 fig.show()
 ```
 
-[Video: An agent building a data visualization in a notebook](https://media.x.ai/v1/docs/agents-window-guides-advanced-datascience-datascience-visualization-3e837455.mp4)
+\[Figure: The agent charting in a notebook: its Plotly cell plots revenue against advertising spend, coloured by region and sized by customer count, and the scatter it drew.]
 
 ## Frequently asked questions
 

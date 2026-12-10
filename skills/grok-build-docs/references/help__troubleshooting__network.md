@@ -20,7 +20,7 @@ Grok Build uses HTTP/2 for streaming responses. Some corporate proxies (like Zsc
 
 Go to **Grok Build Settings** > **Network** and set **HTTP Compatibility Mode** to **HTTP/1.1**, then restart Grok Build.
 
-## Why do Cloud Agents stay on "Loading…" on cursor.com/agents but open in the desktop app?
+## Why do Cloud Agents stay on "Loading…" on the web but open in the desktop app?
 
 A secure web gateway on your network (Cloudflare WARP, Zscaler, Netskope) is probably scanning `cursor.com` responses as downloads and holding the agent stream until it closes. The desktop app uses a different connection, so it is unaffected.
 

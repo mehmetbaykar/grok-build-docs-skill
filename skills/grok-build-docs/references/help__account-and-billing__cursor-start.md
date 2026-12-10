@@ -85,7 +85,7 @@ Grok Build Start is a separate India market plan.
 
 Start can only be purchased while your account is on the free plan, so once you move to any other paid plan, including a legacy Pro, Pro+, Ultra, or Teams plan or a plan on The X Subscription, you can't switch back to Start directly.
 
-To move to a legacy Pro, Pro+, Ultra, or Teams plan, use the standard billing flow at [grok.com/dashboard/billing](https://grok.com/dashboard/billing) with pricing in USD. To move to The X Subscription, start at [cursor.com/unify](https://cursor.com/unify).
+To move to a legacy Pro, Pro+, Ultra, or Teams plan, use the standard billing flow at [grok.com/dashboard/billing](https://grok.com/dashboard/billing) with pricing in USD. To move to The X Subscription, start on [the Grok Build Unify page](https://cursor.com/unify).
 
 ## How does Grok Build Start handle support requests?
 

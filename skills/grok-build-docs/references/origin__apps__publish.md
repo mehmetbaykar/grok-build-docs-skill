@@ -16,7 +16,7 @@ Partners build an Origin app in their own namespace, make it public, and submit 
 
 ## Overview
 
-1. Create a private Origin app in your own namespace at [cursor.com/codebase/settings/apps](https://cursor.com/codebase/settings/apps).
+1. In [Origin's app settings](https://cursor.com/codebase/settings/apps), create a private Origin app in your own namespace.
 2. Build and test it there. Install it and walk through the [flows](#flows) below.
 3. Make the app **Public**. On your app's settings page, click **Edit App** and set the **Visibility** row to Public. Any Origin team can now install it from a direct link, but it isn't in the marketplace yet. Test that install with the same URL the marketplace uses once the app is listed:
 

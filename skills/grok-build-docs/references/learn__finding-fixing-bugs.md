@@ -8,9 +8,9 @@ path: /build/agents-window/learn/finding-fixing-bugs
 
 # Finding and fixing bugs
 
-[Video: Finding and fixing bugs](https://stream.mux.com/iCgsFA1V2Th02ZdAEsdjiN1kzes01IGKwyRai9Xg3OzKo.m3u8)
-
 As coding agents write more code, engineers spend more time reviewing that code and tracking down bugs. Even with help from coding agents, it's worth brushing up on the fundamentals of effective debugging and finding ways to speed up your work by delegating parts of that process to agents.
+
+\[Figure: An agent delegated a bug hunt: it reproduces the signup flow in the browser, reads the error in the console, fixes the code, and confirms the flow works.]
 
 ## Debugging fundamentals
 
@@ -39,7 +39,7 @@ This works well when the cause is visible in the error message. The agent can re
 
 For trickier bugs, [Debug Mode](https://docs.grok.com/build/agents-window/agent/debug-mode) takes a different approach. Instead of guessing at fixes, it collects runtime evidence first.
 
-![Debug mode in the agent mode menu](https://media.x.ai/v1/docs/agents-window-blob-changelog-changelog-2-2-debug-dropdown-df2b3668.jpg)
+\[Figure: The composer's mode picker open over a bug report: Agent, Plan, Debug and Ask, each with what it does, and Debug chosen.]
 
 Debug Mode follows five steps, which mirror the debugging fundamentals:
 
@@ -71,7 +71,7 @@ The workflow:
 
 Grok Build will suggest which solution it believes is best, but you should evaluate the reasoning, not only the final solution. To further confirm the accuracy of the fix, you can ask the model to verify its work and ensure it's the correct solution.
 
-![Several agents solving the same task, with the recommended solution marked](https://media.x.ai/v1/docs/agents-window-blob-changelog-changelog-2-2-judge-c94dc194.jpg)
+\[Figure: One bug run on three models: Grok 4.7, Claude Opus 5.5 and GPT-6.2 Sol, each fix with its diff and tests, and Grok 4.7's recommended with the reason it was picked.]
 
 ## Bring runtime data into the agent loop
 

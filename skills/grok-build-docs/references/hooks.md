@@ -15,7 +15,7 @@ path: /build/agents-window/hooks
 
 Hooks let you observe, control, and extend the agent loop using custom scripts. Define hooks in `hooks.json` files at the project or user level, or install them through plugins from **Customize**. Hooks are spawned processes that communicate over stdio using JSON in both directions. They run before or after defined stages of the agent loop and can observe, block, or modify behavior.
 
-[Video: watch the walkthrough](https://media.x.ai/v1/docs/agents-window-agent-hooks-6a05ed5c.mp4)
+\[Figure: A hook in the agent loop: asked to clear old build output, the agent runs a shell command that would also delete a folder outside the project, a hook blocks it with its reason, and the agent deletes only the project's build folder.]
 
 With hooks, you can:
 
