@@ -2145,7 +2145,7 @@ curl --request GET \
 
 ### Get an environment
 
-Retrieve a saved environment, its latest saved configuration, and its build settings.
+Retrieve a saved environment, its latest saved configuration, and its build settings. The response's `ETag` header carries the `versionId`, quoted, for a [version check](#version-checks) on Update An Environment. An environment with no saved version gets no `ETag`.
 
 #### Path parameters
 
@@ -2157,7 +2157,7 @@ The fields [Create An Environment](#create-an-environment) returns, plus:
 
 `environmentJson` string (optional) — The environment's latest saved configuration, its environment.json, as a JSON-encoded string. Omitted when the environment has no saved configuration, such as one created with repoFile.
 
-`versionId` string (optional) — ID of the latest saved environment version. Omitted when no version has been saved.
+`versionId` string (optional) — ID of the latest saved environment version, also sent in the ETag header. Omitted when no version has been saved.
 
 `buildSettings` object — The environment's Build settings:
 
@@ -2196,7 +2196,7 @@ curl --request GET \
 
 ### Update an environment
 
-Rename an environment, replace its configuration, replace its repositories, set or clear the configuration file it reads, or any combination. A request applies every field it sends together, so either all of them change or none do. Change [build settings](#get-an-environment) in a request of their own. The response is `204` with no body.
+Rename an environment, replace its configuration, replace its repositories, set or clear the configuration file it reads, or any combination. A request applies every field it sends together, so either all of them change or none do. Change [build settings](#get-an-environment) in a request of their own. The response is `204` with no body, and its `ETag` header carries the environment's latest saved version.
 
 Renaming an environment to a name its owner already uses returns `409 environment_name_conflict`.
 
@@ -2238,6 +2238,14 @@ Send `repoFile` with `repos` and `environmentJson` to point an environment at a 
 * `null` stops reading a file, so the environment uses the `environmentJson` you send from then on. To keep what the file configured, send the file's contents.
 * Setting a file on a single-repository environment [locks it to that file](#configuration-files). A locked environment returns `409 repo_file_environment_locked` for any `repoFile`, including `null`.
 
+#### Version checks
+
+Send `If-Match` with the `ETag` from [Get An Environment](#get-an-environment) or an earlier update to write only if nobody saved the environment since you read it. When that version isn't the latest saved one, the request returns `412 version_conflict` and changes nothing; get the environment again and retry with its new `ETag`. Without `If-Match`, the request always writes.
+
+* Send the `ETag` exactly as returned, such as `"c9f0f895-fb98-4b91-8f3e-2a1b0c9d8e7f"`. A weak or unquoted value, or `*`, returns `400 validation_error`.
+* `If-None-Match` returns `400 validation_error`.
+* A rename or build settings change saves no new version, so its `ETag` is the version that was already current.
+
 ```bash
 curl --request PATCH \
   --url https://api.cursor.com/v1/environments/8f14e45f-ceea-4e6b-9c3a-1d2e3f4a5b6c \
@@ -2250,6 +2258,21 @@ curl --request PATCH \
 ```
 
 **Response:** `204 No Content`
+
+Replace the configuration only if it hasn't changed since you read it:
+
+```bash
+curl --request PATCH \
+  --url https://api.cursor.com/v1/environments/8f14e45f-ceea-4e6b-9c3a-1d2e3f4a5b6c \
+  -u YOUR_API_KEY: \
+  --header 'Content-Type: application/json' \
+  --header 'If-Match: "c9f0f895-fb98-4b91-8f3e-2a1b0c9d8e7f"' \
+  --data '{
+    "environmentJson": "{\"install\": \"pnpm install --frozen-lockfile\", \"start\": \"sudo service docker start\"}"
+  }'
+```
+
+**Response:** `204 No Content`, with the new version in `ETag`
 
 Replace the repositories and keep the current configuration:
 
@@ -2765,6 +2788,13 @@ Every secrets endpoint describes a version of a secret with these fields. No res
 
 `createdAt` string — When the version was created, in ISO 8601 format.
 
+`http` object (optional) — Where an http\_secret's value goes. Only HTTP secrets have it, and no response includes a basic secret's username.
+
+* `scheme` *string* - `bearer` sends `Authorization: Bearer <value>`, `basic` sends HTTP Basic authentication with the value as the password, and `header` sends the value in the header `headerName` names.
+* `host` *string* - The one host the value goes to, lowercase, such as `api.example.com`.
+* `headerName` *string (optional)* - The header that carries the value, lowercase. `header` only.
+* `valuePrefix` *string (optional)* - Text sent in front of the value. `header` only, and omitted when there's none.
+
 #### Which value an agent gets
 
 When one name is set in several places, an agent gets the value from the most specific place: values passed when the agent starts, such as `envVars` on [Create An Agent](#create-an-agent), then the environment's secrets, then the user's personal secrets, then the team's secrets. A name set at one level hides that name at every level below it.
@@ -2932,9 +2962,11 @@ Which version the request changes:
 
 A `PUT` never adds a second version to a name that already has one. To give a name a version for other repositories, use the dashboard.
 
+To create a secret only when the name is new, send `If-None-Match: *`. A name that already has a version, for any repositories and in any letter case, returns `412 secret_exists`, and nothing is written. Any other `If-None-Match` value, or `*` with `?id=`, returns `400 validation_error`.
+
 When you omit `type` or `repos`, the version keeps its current one, so rotating a value never changes its type or widens its repositories. Send `repos: []` to give the version every repository. New `repos` that overlap another version of the name return `409 secret_scope_conflict`. An environment holds at most 1,000 secrets, and creating one more returns `409 secret_limit_reached`.
 
-Build secrets and HTTP secrets can't be set through the API yet: `type: "build_secret"` and `type: "http_secret"` return `400 validation_error`, and so does a change to an existing Build Secret or HTTP secret. `DELETE` still removes either.
+To set a [Build Secret](https://docs.grok.com/build/agents-window/cloud-agent/security-network#build-secrets), send `type: "build_secret"`. Only team environments can hold Build Secrets; a personal environment returns `400 validation_error`. To set an [HTTP secret](https://docs.grok.com/build/agents-window/cloud-agent/http-secrets), send `http`, with or without `type: "http_secret"`. A version can't change into or out of `http_secret`, except a `runtime_secret` or `environment_variable` changing into it.
 
 Who can set an environment's secrets:
 
@@ -2960,13 +2992,21 @@ Names that differ only in letter case count as the same name. Creating `npm_toke
 
 #### Request body
 
-`value` string (required) — The secret's value, 1 to 4,096 bytes of UTF-8 text.
+`value` string (required) — The secret's value, 1 to 4,096 bytes of UTF-8 text. An http\_secret value must be printable ASCII with no leading or trailing spaces.
 
-`type` string (optional) — runtime\_secret or environment\_variable. A new version defaults to runtime\_secret. A change without type keeps the version's type.
+`type` string (optional) — runtime\_secret, environment\_variable, build\_secret, or http\_secret. A new version defaults to runtime\_secret, or to http\_secret when the request sends http. A change without type keeps the version's type.
 
 `repos` array of strings (optional) — The only repositories that get this version, up to 100. An empty array, or omitting repos on a new version, gives it every repository. A change without repos keeps the version's repositories.
 
 Each entry names a repository: `acme/api`, a URL such as `https://github.com/acme/api.git` or `git@github.com:acme/api.git`, or another host's path such as `gitlab.com/group/subgroup/project`.
+
+`http` object (optional) — Where an http\_secret's value goes. Required to create one. On a change, omit http to keep the stored settings; a different scheme or host returns 400 validation\_error, and so does http with any other type.
+
+* `scheme` *string* - `bearer`, `basic`, or `header`, as in [Secret versions](#secret-versions).
+* `host` *string* - The one host the value goes to: an exact DNS name with at least two labels, such as `api.example.com`, with no wildcard, scheme, port, path, or IP address.
+* `username` *string* - `basic` only, and required there. No response includes it, and rotating a `basic` secret's value needs it again.
+* `headerName` *string* - `header` only, and required there, such as `X-Api-Key`.
+* `valuePrefix` *string (optional)* - `header` only. Text sent in front of the value, such as `Key `. On a change, an empty string clears it.
 
 #### Response fields
 
@@ -3168,9 +3208,11 @@ Which version the request changes:
 
 A `PUT` never adds a second version to a name that already has one. To give a name a version for other repositories, use the dashboard.
 
+To create a secret only when the name is new, send `If-None-Match: *`. A name that already has a version, for any repositories and in any letter case, returns `412 secret_exists`, and nothing is written. Any other `If-None-Match` value, or `*` with `?id=`, returns `400 validation_error`.
+
 When you omit `type` or `repos`, the version keeps its current one, so rotating a value never changes its type or widens its repositories. Send `repos: []` to give the version every repository. New `repos` that overlap another version of the name return `409 secret_scope_conflict`, and so does `repos: []` while the name has other versions. A team holds at most 1,000 secrets, and creating one more returns `409 secret_limit_reached`.
 
-Build secrets and HTTP secrets can't be set through the API yet: `type: "build_secret"` and `type: "http_secret"` return `400 validation_error`, and so does a change to an existing Build Secret or HTTP secret.
+To set a [Build Secret](https://docs.grok.com/build/agents-window/cloud-agent/security-network#build-secrets), send `type: "build_secret"`. To set an [HTTP secret](https://docs.grok.com/build/agents-window/cloud-agent/http-secrets), send `http`, with or without `type: "http_secret"`. A version can't change into or out of `http_secret`, except a `runtime_secret` or `environment_variable` changing into it.
 
 Who can set team secrets:
 
@@ -3193,13 +3235,21 @@ Names that differ only in letter case count as the same name. Creating `npm_toke
 
 #### Request body
 
-`value` string (required) — The secret's value, 1 to 4,096 bytes of UTF-8 text.
+`value` string (required) — The secret's value, 1 to 4,096 bytes of UTF-8 text. An http\_secret value must be printable ASCII with no leading or trailing spaces.
 
-`type` string (optional) — runtime\_secret or environment\_variable. A new version defaults to runtime\_secret. A change without type keeps the version's type.
+`type` string (optional) — runtime\_secret, environment\_variable, build\_secret, or http\_secret. A new version defaults to runtime\_secret, or to http\_secret when the request sends http. A change without type keeps the version's type.
 
 `repos` array of strings (optional) — The only repositories that get this version, up to 100. An empty array, or omitting repos on a new version, gives it every repository. A change without repos keeps the version's repositories.
 
 Each entry names a repository: `acme/api`, a URL such as `https://github.com/acme/api.git` or `git@github.com:acme/api.git`, or another host's path such as `gitlab.com/group/subgroup/project`.
+
+`http` object (optional) — Where an http\_secret's value goes. Required to create one. On a change, omit http to keep the stored settings; a different scheme or host returns 400 validation\_error, and so does http with any other type.
+
+* `scheme` *string* - `bearer`, `basic`, or `header`, as in [Secret versions](#secret-versions).
+* `host` *string* - The one host the value goes to: an exact DNS name with at least two labels, such as `api.example.com`, with no wildcard, scheme, port, path, or IP address.
+* `username` *string* - `basic` only, and required there. No response includes it, and rotating a `basic` secret's value needs it again.
+* `headerName` *string* - `header` only, and required there, such as `X-Api-Key`.
+* `valuePrefix` *string (optional)* - `header` only. Text sent in front of the value, such as `Key `. On a change, an empty string clears it.
 
 #### Response fields
 
@@ -3290,9 +3340,11 @@ Which version the request changes:
 
 A `PUT` never adds a second version to a name that already has one. To give a name a version for other repositories, use the dashboard.
 
+To create a secret only when the name is new, send `If-None-Match: *`. A name that already has a version, for any repositories and in any letter case, returns `412 secret_exists`, and nothing is written. Any other `If-None-Match` value, or `*` with `?id=`, returns `400 validation_error`.
+
 When you omit `type` or `repos`, the version keeps its current one, so rotating a value never changes its type or widens its repositories. Send `repos: []` to give the version every repository. New `repos` that overlap another version of the name return `409 secret_scope_conflict`, and so does `repos: []` while the name has other versions. A user holds at most 1,000 personal secrets, and creating one more returns `409 secret_limit_reached`.
 
-Build Secrets and HTTP secrets can't be set or changed; either returns `400 validation_error`. `DELETE` can remove either.
+Build Secrets can't be set or changed; either returns `400 validation_error`. `DELETE` can remove one. To set an [HTTP secret](https://docs.grok.com/build/agents-window/cloud-agent/http-secrets), send `http`, with or without `type: "http_secret"`. A version can't change into or out of `http_secret`, except a `runtime_secret` or `environment_variable` changing into it.
 
 Who can set personal secrets:
 
@@ -3313,13 +3365,21 @@ Names that differ only in letter case count as the same name. Creating `npm_toke
 
 #### Request body
 
-`value` string (required) — The secret's value, 1 to 4,096 bytes of UTF-8 text.
+`value` string (required) — The secret's value, 1 to 4,096 bytes of UTF-8 text. An http\_secret value must be printable ASCII with no leading or trailing spaces.
 
-`type` string (optional) — runtime\_secret or environment\_variable. A new version defaults to runtime\_secret. A change without type keeps the version's type.
+`type` string (optional) — runtime\_secret, environment\_variable, or http\_secret. A new version defaults to runtime\_secret, or to http\_secret when the request sends http. A change without type keeps the version's type.
 
 `repos` array of strings (optional) — The only repositories that get this version, up to 100. An empty array, or omitting repos on a new version, gives it every repository. A change without repos keeps the version's repositories.
 
 Each entry names a repository: `acme/api`, a URL such as `https://github.com/acme/api.git` or `git@github.com:acme/api.git`, or another host's path such as `gitlab.com/group/subgroup/project`.
+
+`http` object (optional) — Where an http\_secret's value goes. Required to create one. On a change, omit http to keep the stored settings; a different scheme or host returns 400 validation\_error, and so does http with any other type.
+
+* `scheme` *string* - `bearer`, `basic`, or `header`, as in [Secret versions](#secret-versions).
+* `host` *string* - The one host the value goes to: an exact DNS name with at least two labels, such as `api.example.com`, with no wildcard, scheme, port, path, or IP address.
+* `username` *string* - `basic` only, and required there. No response includes it, and rotating a `basic` secret's value needs it again.
+* `headerName` *string* - `header` only, and required there, such as `X-Api-Key`.
+* `valuePrefix` *string (optional)* - `header` only. Text sent in front of the value, such as `Key `. On a change, an empty string clears it.
 
 #### Response fields
 

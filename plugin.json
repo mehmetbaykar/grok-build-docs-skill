@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "grok-build-docs",
-  "version": "2026.1211.1828",
+  "version": "2026.1211.2125",
   "description": "Unofficial: answers Grok Build questions from a local mirror of its documentation, refreshed every 3 hours.",
   "author": {
     "name": "Community contributors"

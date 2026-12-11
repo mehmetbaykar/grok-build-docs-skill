@@ -51,7 +51,7 @@ Before you install the Jira integration, make sure you have:
 
 8. Connect the Jira site to your Grok Build team
 
-   * If you want to enable user-level authentication (which gives team members more visibility and control over their agents) instead of running agents with a service account, flip the *Require individual authentication* toggle.
+   * To have each Jira user link a Grok Build account, so runs are attributed to and billed to the person who starts them, turn on the *Require individual authentication* toggle.
 
 9. Complete any remaining Cloud Agent setup in the Agents Window:
 
@@ -62,16 +62,16 @@ Before you install the Jira integration, make sure you have:
 
 10. Return to Jira and start using Grok Build from a work item
 
-    * If you enabled user-level authentication, each user will need to do more set up below
+    * If you turned on *Require individual authentication*, each user also needs to link an account as described below
 
 ### Authentication mode
 
-You can choose how Jira authenticates Cloud Agents on the Grok Build Jira integration admin dashboard by enabling the Require individual authentication toggle.
+Your team's service account owns every agent started from Jira, with the Require individual authentication toggle on or off. The toggle, on the Grok Build Jira integration admin dashboard, decides whether each Jira user must link a Grok Build account and who each run is attributed to.
 
 | Mode | How it works | Settings used |
 | :--- | :----------- | :------------ |
-| Service account authentication | Cloud Agents run under a service account. | Uses the team's Cloud Agent settings for routing, models, repositories, and defaults. Team MCP servers aren't available in service-account mode by default. Turn on Require individual authentication if your agents need them. |
-| User-level authentication | Runs all Cloud Agents under each user's account. | Uses each user's Cloud Agent settings for routing, models, repositories, and defaults. Also allows users to find their running agents under their account. |
+| Service account authentication (toggle off) | Jira users start agents without linking an account. Runs are attributed to the team's service account. | Uses the team's Cloud Agent settings for routing, models, repositories, and defaults. Team MCP servers aren't available in service-account mode by default. Turn on Require individual authentication if your agents need them. |
+| User-level authentication (toggle on) | Each Jira user links a Grok Build account before starting an agent. The service account still owns the agent, and the run records the person who started it and counts toward their usage. | Uses each user's Cloud Agent settings for routing, models, repositories, and defaults. |
 
 If you turn on **Restrict Cloud Agent Usage** in your Enterprise team's Cloud Agents settings, each Jira user must connect a Grok Build account before Grok Build starts an agent, even with the toggle off. Grok Build checks that account against the restriction. With the toggle off, agents still run under the service account.
 
@@ -90,7 +90,7 @@ Open a Jira work item and then assign it to Grok Build or mention `@Cursor` in a
 
 You can ask Grok Build to fix bugs, add features, update tests, or investigate a task described in the work item.
 
-Agents started in Jira run under a team-owned service account by default so teammates can steer the same work item together, while each turn uses the sender's own MCP connections, approvals, PR and commit credit, and billing when individual accounts are connected.
+Agents started in Jira run under a team-owned service account in either authentication mode so teammates can steer the same work item together, while each turn uses the sender's own MCP connections, approvals, PR and commit credit, and billing when individual accounts are connected.
 
 ### Delegating work items
 
@@ -115,7 +115,7 @@ Examples:
 
 Open Rovo chat from the Jira work item to send follow-up instructions and continue collaborating with Grok Build.
 
-By default, agents started in Jira run under a team-owned service account rather than a personal account. Because the agent runs as a service account, no person's personal secrets, personal files, or personal tokens enter the machine. That lets teammates safely collaborate on the same agent when [Team Followups](https://docs.grok.com/build/agents-window/cloud-agent/settings#team-follow-ups) allows service account agents.
+Agents started in Jira run under a team-owned service account rather than a personal account, even with Require individual authentication on. Because the agent runs as a service account, no person's personal secrets, personal files, or personal tokens enter the machine. That lets teammates safely collaborate on the same agent when [Team Followups](https://docs.grok.com/build/agents-window/cloud-agent/settings#team-follow-ups) allows service account agents.
 
 When teammates have connected their Grok Build accounts, every follow-up counts as the work of the person who sent it, not the person who started the agent. For your turn:
 
@@ -133,6 +133,8 @@ An agent falls back to running as the person who started it when it launches on 
 When a Cloud Agent starts, Jira shows agent status on the work item. Grok Build posts progress while it works and returns a summary when the task completes.
 
 If Grok Build opens a pull request, the completion update links to the PR for review.
+
+Agents the team's service account owns don't appear in your Agents sidebar or in [List agents](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#list-agents) results, which include only agents you own. To get back to one, use the Open in Web or Open in Desktop link in Grok Build's comment on the work item. You can bookmark the web link, and [Get an agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#get-an-agent) still returns the agent by its ID.
 
 ## Configuration
 
@@ -255,7 +257,7 @@ No. Each Jira site connects to one Grok Build team. A Grok Build team can connec
 
 ### Do users need to connect their own Grok Build accounts?
 
-It depends on the authentication mode you choose. Service account authentication runs all Cloud Agents under a service account and uses team settings. User-level authentication connects each Jira user to Grok Build, lets users find their running Cloud Agents from Jira in their Grok Dashboard, and uses each user's settings for routing, models, repositories, and defaults. If your Enterprise team turns on **Restrict Cloud Agent Usage**, every user must connect in either mode.
+It depends on the authentication mode you choose. Service account authentication runs all Cloud Agents under a service account and uses team settings. User-level authentication connects each Jira user to Grok Build, attributes each run to the person who started it, and uses each user's settings for routing, models, repositories, and defaults. The team's service account owns the agent in both modes. If your Enterprise team turns on **Restrict Cloud Agent Usage**, every user must connect in either mode.
 
 ### What else needs to be set up before Grok Build can create PRs?
 

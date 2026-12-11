@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 363,
+    "pages_fetched_successfully": 365,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 363
+    "total_pages_discovered": 365
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -925,8 +925,8 @@
       "title": "Cloud Agents"
     },
     "cloud-agent__api__endpoints.md": {
-      "hash": "2591889b8a724833b877582a99caa991447fa67ec99cfaadddeb51532ef8d4b9",
-      "last_updated": "2026-12-10T23:35:05+00:00",
+      "hash": "c656de199dbc36bb5fc7e3c25f91d81686b6d1c18db6f3e6b3053381eeca062d",
+      "last_updated": "2026-12-11T21:22:03+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
       "path": "/build/agents-window/cloud-agent/api/endpoints",
       "section": "agents-window",
@@ -2545,8 +2545,8 @@
       "title": "JetBrains"
     },
     "integrations__jira.md": {
-      "hash": "8ced1836718f4875be052f2e5714f37cd2f5a4eb566391f49c09826852ab2d27",
-      "last_updated": "2026-12-10T23:35:54+00:00",
+      "hash": "c58ede5dba73e7e1fce5219b21f59477b3904fb01bc8f8beeca7e52cfdf85f9d",
+      "last_updated": "2026-12-11T21:24:00+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/integrations/jira",
       "path": "/build/agents-window/integrations/jira",
       "section": "agents-window",
@@ -2785,8 +2785,8 @@
       "title": "MCP install links"
     },
     "models-and-pricing.md": {
-      "hash": "ad0d2ed06b73a78a1408e4818b1e0c0f880f8c93adb924c93ea25686bc4412c9",
-      "last_updated": "2026-12-10T23:36:01+00:00",
+      "hash": "6f49c033186fad78cbe3111fd4e24702aed07d5c90ab52e6b5f63db097d8c24f",
+      "last_updated": "2026-12-11T21:24:12+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "path": "/build/agents-window/models-and-pricing",
       "section": "agents-window",
@@ -3025,8 +3025,8 @@
       "title": "GPT-6.1 Terra"
     },
     "models__gpt-6-2-astra.md": {
-      "hash": "9ae76c496479b232ff36e5666101b629625516421d02be2b99836e891b49d4a4",
-      "last_updated": "2026-12-09T23:31:55+00:00",
+      "hash": "a8c87af1950d2092bdf1df2a18786b1fbe94aa4c761b06c8abe20fc24f75ad90",
+      "last_updated": "2026-12-11T21:24:31+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models/gpt-6-2-astra",
       "path": "/build/agents-window/models/gpt-6-2-astra",
       "section": "agents-window",
@@ -3043,6 +3043,16 @@
       "source_url": "https://docs.grok.com/build/agents-window/models/gpt-6-2-sol",
       "status": "live",
       "title": "GPT-6.2 Sol"
+    },
+    "models__gpt-6-3-astra.md": {
+      "hash": "6657a808ce85ac4268f9cc2fd0bf577646697b3ca42d05131db2df2dbea12ef0",
+      "last_updated": "2026-12-11T21:24:32+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gpt-6-3-astra",
+      "path": "/build/agents-window/models/gpt-6-3-astra",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gpt-6-3-astra",
+      "status": "live",
+      "title": "GPT-6.3 Astra"
     },
     "models__gpt-6-astra.md": {
       "hash": "d61a674e4612a160df6a7111db4336cf1e8519b57e1311d8475a00ca6082679a",
@@ -3294,6 +3304,16 @@
       "status": "live",
       "title": "Clone, push & pull"
     },
+    "origin__gt-cli.md": {
+      "hash": "451d40ccc94cde4e82f613b949ce9bcb9f4155f7532fe06334a3cb86b00c2c27",
+      "last_updated": "2026-12-11T21:24:45+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/gt-cli",
+      "path": "/build/agents-window/origin/gt-cli",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/gt-cli",
+      "status": "live",
+      "title": "Use gt with Origin"
+    },
     "origin__mirror-github.md": {
       "hash": "3acfeca0bdb8bbaf1a91f175a3b862bb744bbc05c3b47c6ab9dacfc29bbe7edf",
       "last_updated": "2026-12-10T23:36:18+00:00",
@@ -3475,8 +3495,8 @@
       "title": "Grok Build TypeScript SDK"
     },
     "security-review.md": {
-      "hash": "344e3ab63db1c0f2e23cb095bf7391f260ddd981f54eb505b9bde8e338e02d7a",
-      "last_updated": "2026-12-10T23:36:26+00:00",
+      "hash": "d62534a18480d953bb2f54d8f8027e5cbdafe47baa97b299916b0a08a694e08f",
+      "last_updated": "2026-12-11T21:24:51+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security-review",
       "path": "/build/agents-window/security-review",
       "section": "agents-window",
@@ -3625,8 +3645,8 @@
       "title": "Agents Window subagents"
     },
     "vulnerability-remediation.md": {
-      "hash": "af382eea114d0765d5e3042c38118154983cee1fa3d3530712538fb26df1470f",
-      "last_updated": "2026-12-10T23:36:30+00:00",
+      "hash": "20c308d21ed92e24eadabb7520fb8849aa733f6c0a86fe498db5b008b086d8f9",
+      "last_updated": "2026-12-11T21:24:55+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/vulnerability-remediation",
       "path": "/build/agents-window/vulnerability-remediation",
       "section": "agents-window",
@@ -3660,7 +3680,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-11T18:28:15+00:00",
+  "last_updated": "2026-12-11T21:25:12+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

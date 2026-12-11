@@ -110,6 +110,8 @@ All prices are per million tokens:
 
 * GPT-6.2 Sol (OpenAI): input $2/M, cache write $2.5/M, cache read $0.1/M, output $10/M
 
+* GPT-6.3 Astra (OpenAI): input $8/M, cache write $10/M, cache read $0.4/M, output $40/M
+
 * Muse Ember 1.1 (Meta): input free, cache write -, cache read free, output free
 
 * Muse Wonder (Meta): input $4/M, cache write -, cache read $0.2/M, output $20/M

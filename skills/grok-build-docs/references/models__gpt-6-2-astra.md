@@ -24,7 +24,11 @@ path: /build/agents-window/models/gpt-6-2-astra
 
 * Intelligence: frontier
 
-GPT-6.2 Astra is OpenAI's most capable model in the GPT-6 family, built for the hardest end-to-end engineering work. It supports a 272k standard context window, up to 1M tokens in long context, image inputs, and configurable reasoning effort.
+> [!NOTE]
+>
+> Grok Build recommends using [GPT-6.3 Astra](https://docs.grok.com/build/agents-window/models/gpt-6-3-astra). It's OpenAI's latest Astra model and costs the same. GPT-6.2 Astra remains available.
+
+GPT-6.2 Astra is the previous flagship model in OpenAI's GPT-6 family, built for the hardest end-to-end engineering work. It supports a 272k standard context window, up to 1M tokens in long context, image inputs, and configurable reasoning effort.
 
 ## Reasoning effort
 
