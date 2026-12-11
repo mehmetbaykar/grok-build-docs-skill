@@ -129,7 +129,7 @@ If your organization uses GitHub's IP allow list feature to restrict access to y
 
 > [!WARNING]
 >
-> Cloud Agents send git traffic through the egress proxy only after Grok Build enables it for your team, whichever allowlist option you choose below. [Contact support](https://docs.grok.com/build/agents-window/help) with your team ID to enable it. The proxy is available for teams, not individual accounts. Other GitHub calls from the agent's VM, such as `gh` or GitHub API requests, don't use the proxy. If your agents make those calls, also allowlist the [Cloud Agent egress ranges](https://docs.grok.com/build/agents-window/cloud-agent/security-network#egress-ip-ranges).
+> Cloud Agents send git traffic through the egress proxy only after Grok Build enables it for your team, whichever allowlist option you choose below. [Contact support](https://docs.grok.com/build/agents-window/help) with your team ID to enable it. The proxy is available for multi-seat team plans. Individual accounts don't qualify, including a **Personal Team** on an individual plan. Other GitHub calls from the agent's VM, such as `gh` or GitHub API requests, don't use the proxy. If your agents make those calls, also allowlist the [Cloud Agent egress ranges](https://docs.grok.com/build/agents-window/cloud-agent/security-network#egress-ip-ranges).
 
 ### Enable IP allow list configuration for installed GitHub apps (recommended)
 

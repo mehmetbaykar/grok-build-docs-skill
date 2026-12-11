@@ -57,7 +57,7 @@ You can set up an environment in two ways:
 
 To keep the environment's configuration in your repository, see [Configuration in code](https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code). To share setup across a team or organization, see [Base configuration](https://docs.grok.com/build/agents-window/cloud-agent/base-configuration).
 
-For multi-repo environments, repository dependencies, resource limits, Docker inside the environment, private networks, and Cloud-only `AGENTS.md` instructions, see [More setup options](#more-setup-options).
+For multi-repo environments, repository dependencies, clone settings, resource limits, Docker inside the environment, private networks, and Cloud-only `AGENTS.md` instructions, see [More setup options](#more-setup-options).
 
 ## Agent-driven setup (recommended)
 
@@ -225,6 +225,56 @@ Grok Build adds an entry only when:
 * On GitHub, it has the same owner as that repo, and you can push to it.
 
 Other entries are skipped without an error, so cloning them later fails. Anyone who can edit the file can add repos to every agent's git credentials, so review changes to it like CI configuration.
+
+### Clone settings
+
+Grok Build clones each repository with its default clone, which picks its own options for each Git host. Add `clone` to the environment's configuration only when that clone fails or times out, such as for a large repository or a Git host that rate-limits or refuses full clones.
+
+```json
+{
+  "install": "pnpm install",
+  "clone": { "depth": 50, "tags": false }
+}
+```
+
+This clones each repository like `git clone --depth=50 --no-tags <repo>`. Any `clone` block replaces the default clone with a plain `git clone` and your options, so `"clone": {}` is a plain full clone. Remove `clone` to go back to the default clone. The options apply to every repository in the environment, in a [Build](https://docs.grok.com/build/agents-window/cloud-agent/builds) and when an agent starts without one. Runs on [self-hosted machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted#environments-on-self-hosted-machines) ignore them.
+
+#### Clone options
+
+| Option | Value | `git clone` flag | Dashboard field |
+| :-- | :-- | :-- | :-- |
+| `depth` | A number of commits | `--depth=<n>` | **Shallow clone** |
+| `shallowSince` | `<n>.days.ago`, `<n>.weeks.ago`, or `YYYY-MM-DD` | `--shallow-since=<date>` | None |
+| `singleBranch` | `true` or `false` | `--single-branch`, `--no-single-branch` | **Branches** |
+| `tags` | `false` | `--no-tags` | **Fetch tags** |
+| `filter` | `blob:none`, or `blob:limit=<size>` such as `blob:limit=1m` | `--filter=<filter>` | **Partial clone filter** |
+| `bundleUri` | `true`, or an `https://` URL with no username or password | `--config=transfer.bundleURI=true`, `--bundle-uri=<url>` | **Bundle URI** |
+| `extraArgs` | Flags from this table, one per item, such as `["--depth=50", "--no-tags"]` | Its items | None |
+
+Grok Build refuses an unknown option, an option set twice, and any other flag in `extraArgs`, such as `--branch` or `--recurse-submodules`. A flag in `extraArgs` counts as its option, so `"depth": 50` with `"--depth=100"` sets `depth` twice. It also refuses `depth` with `shallowSince` or `bundleUri`, and `shallowSince` with `bundleUri` or `"singleBranch": false`.
+
+* A shallow clone, with `depth` or `shallowSince`, takes only the default branch unless a `depth` clone sets `"singleBranch": false`. In a repository with many branches, keep it that way: fetching every branch's tip can download more and take longer than a full clone.
+* If the default branch has no commits after the `shallowSince` date, Grok Build clones its latest commit instead.
+* `"bundleUri": true` uses the bundles your Git server advertises. Use it when Bitbucket says "full clone blocked, clone using bundle instead", and pair it with `"singleBranch": true`. Otherwise Git asks for every branch and tag the server listed when the clone started, and one deleted or force-pushed during the download can fail the clone with `not our ref`.
+* A bundle URL applies only to an environment with one repository. With several, Grok Build drops it and keeps your other options, or uses its default clone when none are left.
+
+#### Where to set clone settings
+
+When the environment reads its configuration from a file in one of its repositories (see [How environments read environment.json](https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code#how-environments-read-environmentjson)), Grok Build takes `clone` from that file. Commit `clone` at the file's top level on the default branch, and the next Build clones with it. With one repository, the dashboard and API can't change the configuration. With several, they can save a `clone`, but Builds and agent starts still use the file's.
+
+For any other environment, set `clone` in the dashboard or with the API. Saving starts a new [Build](https://docs.grok.com/build/agents-window/cloud-agent/builds#when-builds-occur).
+
+* In the [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents), use the environment's **Clone** section, which has the fields in the table. Choosing a bundle under **Bundle URI** also sets `"singleBranch": true`, and clearing every field removes `clone`. The section can't edit a `clone` that sets `shallowSince` or `extraArgs`, sets nothing such as `{}`, sets `"singleBranch": false`, or has a bundle without `"singleBranch": true`.
+* With the API, add `clone` to the `environmentJson` from [Get an environment](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#get-an-environment), and send the whole document to [Update an environment](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#update-an-environment).
+
+Saving in the dashboard or with the API fails on an invalid `clone`, with an error that names the field, such as `clone.filter: filter must be blob:none or blob:limit=<size>`. Nothing checks a committed file when you push it. An invalid `clone` there fails each Build with a "Failed to parse environment.json" error that gives the same reason, and so does an agent start that reads the file instead of a Build's copy, such as the setup agent's or one before the environment's first successful Build.
+
+#### Shallow and single-branch clone trade-offs
+
+* When Grok Build later fetches a branch or commit the clone doesn't have, it downloads only `depth` commits, or one commit with `shallowSince`.
+* To find where the agent's branch forked for its diff, Grok Build deepens a shallow clone by up to five rounds of 100 commits. A branch that forked further back can show extra commits from its base branch. Raise `depth`, or move `shallowSince` earlier, to avoid it.
+* In a shallow clone, the agent's `git merge` or `git pull` can report unrelated histories, and ahead and behind counts can be wrong.
+* A single-branch clone has only the default branch and the agent's starting branch under `origin/`, so `git checkout <branch>` fails for any other branch. The agent can add one with `git remote set-branches --add origin <branch>` and `git fetch origin <branch>`, then check it out. In a shallow clone, pass that fetch the clone's `--depth`, or `--depth=1` after a `shallowSince` clone, or it can download the branch's whole history.
 
 ### Resource limits
 

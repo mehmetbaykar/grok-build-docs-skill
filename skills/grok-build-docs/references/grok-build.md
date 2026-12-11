@@ -48,48 +48,91 @@ In depth: [Understand your code](https://docs.grok.com/build/agents-window/learn
 
 * [Overview](https://docs.grok.com/build)
 * [Quickstart](https://docs.grok.com/build/agents-window/get-started/quickstart)
+* [Download and install](https://docs.grok.com/build/agents-window/help/getting-started/install)
+* [Your first project](https://docs.grok.com/build/agents-window/help/getting-started/first-project)
+* [Build an AI coding agent](https://docs.grok.com/build/agents-window/help/getting-started/build-ai-coding-agent)
+* [Migrate from VS Code](https://docs.grok.com/build/agents-window/configuration/migrations/vscode)
+* [Migrate from VS Code — quick guide](https://docs.grok.com/build/agents-window/help/getting-started/migrate-vscode)
+* [Migrate from JetBrains](https://docs.grok.com/build/agents-window/help/getting-started/migrate-jetbrains)
+* [Help center](https://docs.grok.com/build/agents-window/help)
 * [Changelog](https://grok.com/product/build/changelog#desktop)
+
+**Learn**
+
+* [Course overview](https://docs.grok.com/build/agents-window/learn)
+* [How AI models work](https://docs.grok.com/build/agents-window/learn/how-ai-models-work)
+* [Hallucinations](https://docs.grok.com/build/agents-window/learn/hallucination-limitations)
+* [Tokens and pricing](https://docs.grok.com/build/agents-window/learn/tokens-pricing)
+* [Context](https://docs.grok.com/build/agents-window/learn/context)
+* [Tool calling](https://docs.grok.com/build/agents-window/learn/tool-calling)
+* [Agents](https://docs.grok.com/build/agents-window/learn/agents)
+* [Working with agents](https://docs.grok.com/build/agents-window/learn/working-with-agents)
+* [Understanding your codebase](https://docs.grok.com/build/agents-window/learn/understanding-your-codebase)
+* [Developing features](https://docs.grok.com/build/agents-window/learn/creating-features)
+* [Finding and fixing bugs](https://docs.grok.com/build/agents-window/learn/finding-fixing-bugs)
+* [Reviewing and testing code](https://docs.grok.com/build/agents-window/learn/reviewing-testing)
+* [Customizing agents](https://docs.grok.com/build/agents-window/learn/customizing-agents)
+* [Putting it all together](https://docs.grok.com/build/agents-window/learn/putting-it-together)
+* [Coding agents](https://docs.grok.com/build/agents-window/help/ai-features/coding-agents)
+* [Agentic coding](https://docs.grok.com/build/agents-window/help/ai-features/agentic-coding)
+* [AI pair programming](https://docs.grok.com/build/agents-window/help/ai-features/ai-pair-programming)
+* [Multi-agent coding](https://docs.grok.com/build/agents-window/help/ai-features/multi-agent)
+* [Background agents](https://docs.grok.com/build/agents-window/help/ai-features/background-agents)
+* [Vibe coding](https://docs.grok.com/build/agents-window/help/ai-features/vibe-coding)
 
 **Agent**
 
 * [Overview](https://docs.grok.com/build/agents-window/agent/overview)
 * [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window)
 * [Projects](https://docs.grok.com/build/agents-window/agent/projects)
+* [Projects — quick guide](https://docs.grok.com/build/agents-window/help/ai-features/projects)
 * [Agent review](https://docs.grok.com/build/agents-window/agent/agent-review)
 * [Planning](https://docs.grok.com/build/agents-window/agent/plan-mode)
+* [Planning — quick guide](https://docs.grok.com/build/agents-window/help/ai-features/plan-mode)
 * [Prompting](https://docs.grok.com/build/agents-window/agent/prompting)
 * [Voice chat](https://docs.grok.com/build/agents-window/agent/voice-chat)
 * [Debugging](https://docs.grok.com/build/agents-window/agent/debug-mode)
+* [Debugging — quick guide](https://docs.grok.com/build/agents-window/help/ai-features/debug-mode)
 * [Design mode](https://docs.grok.com/build/agents-window/agent/design-mode)
+* [Security](https://docs.grok.com/build/agents-window/agent/security)
+* [Run modes](https://docs.grok.com/build/agents-window/agent/security/run-modes)
+* [Agent mode](https://docs.grok.com/build/agents-window/help/ai-features/agent)
+* [Ask mode](https://docs.grok.com/build/agents-window/help/ai-features/ask-mode)
+* [Max mode on legacy plans](https://docs.grok.com/build/agents-window/help/ai-features/max-mode)
+
+**Tools**
+
 * [Terminal](https://docs.grok.com/build/agents-window/agent/tools/terminal)
+* [Terminal — quick guide](https://docs.grok.com/build/agents-window/help/ai-features/terminal)
 * [Browser](https://docs.grok.com/build/agents-window/agent/tools/browser)
+* [Browser — quick guide](https://docs.grok.com/build/agents-window/help/ai-features/browser)
 * [Search](https://docs.grok.com/build/agents-window/agent/tools/search)
 * [Canvases](https://docs.grok.com/build/agents-window/agent/tools/canvas)
 * [Worktrees](https://docs.grok.com/build/agents-window/configuration/worktrees)
-* [Security](https://docs.grok.com/build/agents-window/agent/security)
-* [Run modes](https://docs.grok.com/build/agents-window/agent/security/run-modes)
+* [Tab completion](https://docs.grok.com/build/agents-window/help/ai-features/tab)
+* [Side chats](https://docs.grok.com/build/agents-window/help/ai-features/side-chats)
+* [Conversation search](https://docs.grok.com/build/agents-window/help/ai-features/conversation-search)
+* [Shared transcripts](https://docs.grok.com/build/agents-window/help/ai-features/shared-transcripts)
 
 **Customize**
 
 * [Overview](https://docs.grok.com/build/agents-window/customize-cursor)
 * [Plugins](https://docs.grok.com/build/agents-window/plugins)
+* [Plugins — quick guide](https://docs.grok.com/build/agents-window/help/customization/plugins)
 * [Rules](https://docs.grok.com/build/agents-window/rules)
+* [Rules — quick guide](https://docs.grok.com/build/agents-window/help/customization/rules)
 * [Skills](https://docs.grok.com/build/agents-window/skills)
+* [Skills — quick guide](https://docs.grok.com/build/agents-window/help/customization/skills)
 * [Subagents](https://docs.grok.com/build/agents-window/subagents)
 * [Hooks](https://docs.grok.com/build/agents-window/hooks)
 * [MCP](https://docs.grok.com/build/agents-window/mcp)
-* [MCP install links](https://docs.grok.com/build/agents-window/mcp/install-links)
+* [Install links](https://docs.grok.com/build/agents-window/mcp/install-links)
+* [MCP — quick guide](https://docs.grok.com/build/agents-window/help/customization/mcp)
+* [@ mentions and context](https://docs.grok.com/build/agents-window/help/customization/context)
+* [Extensions](https://docs.grok.com/build/agents-window/help/customization/extensions)
+* [Themes and appearance](https://docs.grok.com/build/agents-window/help/customization/themes)
 * [AWS Bedrock](https://docs.grok.com/build/agents-window/customizing/aws-bedrock)
 * [Extension API](https://docs.grok.com/build/agents-window/extension-api)
-
-**Reference**
-
-* [Permissions](https://docs.grok.com/build/agents-window/reference/permissions)
-* [Sandbox](https://docs.grok.com/build/agents-window/reference/sandbox)
-* [Ignore files](https://docs.grok.com/build/agents-window/reference/ignore-file)
-* [Plugins manifest](https://docs.grok.com/build/agents-window/reference/plugins)
-* [Third-party hooks](https://docs.grok.com/build/agents-window/reference/third-party-hooks)
-* [Keyboard shortcuts](https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts)
 
 **Guides**
 
@@ -112,4 +155,25 @@ In depth: [Understand your code](https://docs.grok.com/build/agents-window/learn
 * [Designers](https://docs.grok.com/build/agents-window/guides/designers)
 * [Sales engineers](https://docs.grok.com/build/agents-window/guides/sales-engineers)
 * [Support](https://docs.grok.com/build/agents-window/guides/support)
-* [Migrate from VS Code](https://docs.grok.com/build/agents-window/configuration/migrations/vscode)
+
+**Reference**
+
+* [Permissions](https://docs.grok.com/build/agents-window/reference/permissions)
+* [Sandbox](https://docs.grok.com/build/agents-window/reference/sandbox)
+* [Ignore files](https://docs.grok.com/build/agents-window/reference/ignore-file)
+* [Ignore files — quick guide](https://docs.grok.com/build/agents-window/help/customization/ignore-files)
+* [Plugins manifest](https://docs.grok.com/build/agents-window/reference/plugins)
+* [Third-party hooks](https://docs.grok.com/build/agents-window/reference/third-party-hooks)
+* [Keyboard shortcuts](https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts)
+* [Keyboard shortcuts — quick guide](https://docs.grok.com/build/agents-window/help/customization/keyboard-shortcuts)
+
+**Troubleshooting**
+
+* [Agent troubleshooting](https://docs.grok.com/build/agents-window/help/troubleshooting/agent-issues)
+* [Tab completions](https://docs.grok.com/build/agents-window/help/troubleshooting/tab-issues)
+* [Installation and startup](https://docs.grok.com/build/agents-window/help/troubleshooting/install-issues)
+* [Minimum version policy](https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version)
+* [Network, proxy and remote](https://docs.grok.com/build/agents-window/help/troubleshooting/network)
+* [Extension conflicts](https://docs.grok.com/build/agents-window/help/troubleshooting/extensions)
+* [Performance](https://docs.grok.com/build/agents-window/help/troubleshooting/performance)
+* [Reporting a bug](https://docs.grok.com/build/agents-window/help/troubleshooting/reporting-bugs)

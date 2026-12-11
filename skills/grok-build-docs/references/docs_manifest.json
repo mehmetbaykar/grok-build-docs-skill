@@ -995,8 +995,8 @@
       "title": "Best practices"
     },
     "cloud-agent__builds.md": {
-      "hash": "9753da0ef0e5f5a21ab161ed47f5d7d59ca867d14117c17ce17969fb456698dd",
-      "last_updated": "2026-12-09T23:30:47+00:00",
+      "hash": "200f79a53410af18c9f80dda3df5e6f2b84f53e5fe57842ff40272173e48c7a9",
+      "last_updated": "2026-12-11T18:26:47+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/builds",
       "path": "/build/agents-window/cloud-agent/builds",
       "section": "agents-window",
@@ -1215,8 +1215,8 @@
       "title": "Cloud Agents settings"
     },
     "cloud-agent__setup.md": {
-      "hash": "a363891b15fd26208ac740bdf85ae76ac4bbfb9f11f5cb18926715ddc725950c",
-      "last_updated": "2026-12-10T23:35:15+00:00",
+      "hash": "122e472cb60a24ea127f714938d99f45652e673d2289109201bb5e473a526e0f",
+      "last_updated": "2026-12-11T18:26:54+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/setup",
       "path": "/build/agents-window/cloud-agent/setup",
       "section": "agents-window",
@@ -1515,8 +1515,8 @@
       "title": "Quickstart"
     },
     "grok-build.md": {
-      "hash": "338b964cc318d0dec6e94686f3ce0a2d8a76333dfb278e6d075ad86fcb55fd30",
-      "last_updated": "2026-12-10T23:34:34+00:00",
+      "hash": "81409e1fd32b3430a38d1151d872f8c98389acdc9341ea501718883e1dbd8420",
+      "last_updated": "2026-12-11T18:26:08+00:00",
       "original_url": "https://docs.grok.com/build",
       "path": "/build",
       "section": "terminal",
@@ -2515,8 +2515,8 @@
       "title": "Grok Build Blame"
     },
     "integrations__github.md": {
-      "hash": "7c81b18b1c49e0a17e73442254091438fabfde66046cc47dab2fed849ac650e1",
-      "last_updated": "2026-12-09T23:31:37+00:00",
+      "hash": "ca66ac5feb9b693ab307fd4efa5df6c016656161caa9340dc24d5b1f54e22d71",
+      "last_updated": "2026-12-11T18:27:29+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/integrations/github",
       "path": "/build/agents-window/integrations/github",
       "section": "agents-window",
@@ -3325,8 +3325,8 @@
       "title": "Settings"
     },
     "overview.md": {
-      "hash": "1495161446da2fc0e75ddad9467318e69ee0ddf502109ded1e13cd0931b4e598",
-      "last_updated": "2026-12-10T23:36:38+00:00",
+      "hash": "2f4b5ac5a11043eddc76494c4c83af332095ef0685030fb7153a11e6dd4d79fe",
+      "last_updated": "2026-12-11T18:28:13+00:00",
       "original_url": "https://docs.grok.com/build/overview",
       "path": "/build/overview",
       "section": "terminal",
@@ -3660,7 +3660,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-10T23:36:40+00:00",
+  "last_updated": "2026-12-11T18:28:15+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

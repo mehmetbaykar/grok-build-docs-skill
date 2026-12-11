@@ -104,10 +104,10 @@ To see what each release changed, read the [Changelog](https://grok.com/product/
 **Get started**
 
 * [Getting started](https://docs.grok.com/build/overview)
-* [What's new](https://docs.grok.com/build/whats-new)
+* [What’s new](https://docs.grok.com/build/whats-new)
 * [Changelog](https://grok.com/product/build/changelog)
 
-**Use the Terminal UI**
+**Everyday use**
 
 * [Modes and commands](https://docs.grok.com/build/modes-and-commands)
 * [Keyboard shortcuts](https://docs.grok.com/build/keyboard-shortcuts)
@@ -129,25 +129,22 @@ To see what each release changed, read the [Changelog](https://grok.com/product/
 **Customize**
 
 * [AGENTS.md](https://docs.grok.com/build/features/project-rules)
-* [Skills, plugins, and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces)
+* [Skills and plugins](https://docs.grok.com/build/features/skills-plugins-marketplaces)
 * [MCP servers](https://docs.grok.com/build/features/mcp-servers)
 * [Hooks](https://docs.grok.com/build/features/hooks)
 * [Status line](https://docs.grok.com/build/features/status-line)
 * [Theming](https://docs.grok.com/build/features/theming)
 
-**Security**
+**Security and enterprise**
 
 * [Permissions](https://docs.grok.com/build/features/permissions)
 * [Sandbox](https://docs.grok.com/build/features/sandbox)
+* [Enterprise deployments](https://docs.grok.com/build/enterprise)
+* [ZDR video storage](https://docs.grok.com/build/settings/zdr-video-storage)
 
 **Reference**
 
-* [Terminal UI settings](https://docs.grok.com/build/settings)
-* [Terminal UI settings reference](https://docs.grok.com/build/settings/reference)
+* [Settings](https://docs.grok.com/build/settings)
+* [Settings reference](https://docs.grok.com/build/settings/reference)
 * [CLI reference](https://docs.grok.com/build/cli/reference)
 * [Terminal support](https://docs.grok.com/build/cli/terminal-support)
-
-**Enterprise**
-
-* [Enterprise deployments](https://docs.grok.com/build/enterprise)
-* [ZDR video storage](https://docs.grok.com/build/settings/zdr-video-storage)

@@ -23,7 +23,7 @@ A Build is a bootable snapshot of a prepared Cloud Agent environment. Grok Build
 Each Build follows this lifecycle:
 
 1. **Trigger**: A Build starts on a schedule, after you save an environment version, from a manual request, or at an agent's request. See [When Builds occur](#when-builds-occur).
-2. **Prepare**: Grok Build starts from your base image, runs any organization and team `baseInstall`, clones every repository in the environment at its default branch, then runs the environment's `baseInstall` and `install`. An [incremental Build](https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental) starts from an earlier Build instead and skips `baseInstall`. See [What runs during a build and an agent start](#what-runs-during-a-build-and-an-agent-start) for the full order.
+2. **Prepare**: Grok Build starts from your base image, runs any organization and team `baseInstall`, clones every repository in the environment at its default branch with any [clone settings](https://docs.grok.com/build/agents-window/cloud-agent/setup#clone-settings), then runs the environment's `baseInstall` and `install`. An [incremental Build](https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental) starts from an earlier Build instead and skips `baseInstall`. See [What runs during a build and an agent start](#what-runs-during-a-build-and-an-agent-start) for the full order.
 3. **Snapshot**: Grok Build saves the environment's disk state with the environment version and exact commit SHA for each repository.
 4. **Activate**: A successful Build becomes active.
 5. **Start agents**: New agents, automations, and code reviews start from the active Build. Grok Build then runs `start` and `terminals`.
