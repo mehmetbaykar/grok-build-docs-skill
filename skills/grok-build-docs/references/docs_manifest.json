@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 366,
+    "pages_fetched_successfully": 367,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 366
+    "total_pages_discovered": 367
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -1084,6 +1084,16 @@
       "status": "live",
       "title": "Grok Build for iOS"
     },
+    "cloud-agent__nested-virtualization.md": {
+      "hash": "cee2f2bfd4c46fb630ba9c99a6fd1e341a66dc55e9b3979a9c3da7497f871dc1",
+      "last_updated": "2026-12-15T18:27:49+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization",
+      "path": "/build/agents-window/cloud-agent/nested-virtualization",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization",
+      "status": "live",
+      "title": "Nested virtualization"
+    },
     "cloud-agent__private-connectivity.md": {
       "hash": "e0a539cd15d92946513166779e79ac11a31a92baac7ecf7437ceaecbd676e757",
       "last_updated": "2026-12-09T23:30:51+00:00",
@@ -1215,8 +1225,8 @@
       "title": "Cloud Agents settings"
     },
     "cloud-agent__setup.md": {
-      "hash": "122e472cb60a24ea127f714938d99f45652e673d2289109201bb5e473a526e0f",
-      "last_updated": "2026-12-11T18:26:54+00:00",
+      "hash": "d359ebfdc0594aba29d6eb303b0bc7eb37a37bae2969a43b16491ab1654f2fa6",
+      "last_updated": "2026-12-15T18:27:57+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/setup",
       "path": "/build/agents-window/cloud-agent/setup",
       "section": "agents-window",
@@ -1235,8 +1245,8 @@
       "title": "VPN configuration"
     },
     "cloud-agent__windows.md": {
-      "hash": "74220ad845165321c564f4edf89bfaa9b2c7142aaef115c477fc9a3f4580df00",
-      "last_updated": "2026-12-09T23:30:57+00:00",
+      "hash": "32949038d2988e09b99954edb394643cbe61dc572c582da714f28006a99f4838",
+      "last_updated": "2026-12-15T18:27:58+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/windows",
       "path": "/build/agents-window/cloud-agent/windows",
       "section": "agents-window",
@@ -3690,7 +3700,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-15T03:30:25+00:00",
+  "last_updated": "2026-12-15T18:30:12+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

@@ -137,7 +137,8 @@ The table shows which Cloud Agent features work on Windows. For shells, scripts,
 | Hooks in `.cursor/hooks.json` | Supported | Run in PowerShell; team hooks marked only for Linux are skipped |
 | Rules and skills | Supported | |
 | Snapshots, Dockerfiles, and custom images | Not yet | Use `baseInstall` and `install` |
-| Docker, WSL, and nested virtualization | Not yet | Use a Linux environment |
+| Docker | Not yet | Use a Linux environment |
+| WSL 2 and Hyper-V | Supported | Turn on [nested virtualization](https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization) |
 | HTTP secrets, team header rules, and extra trusted CA certificates | Not yet | Use ordinary secrets |
 | AWS IAM roles | Not yet | The agent doesn't start when a role applies |
 
@@ -173,3 +174,4 @@ The computer use helper comes from a Build. Run a successful Build, then start a
 * [Cloud Agent builds](https://docs.grok.com/build/agents-window/cloud-agent/builds)
 * [Incremental builds](https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental)
 * [Secrets & network](https://docs.grok.com/build/agents-window/cloud-agent/security-network)
+* [Nested virtualization](https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization)

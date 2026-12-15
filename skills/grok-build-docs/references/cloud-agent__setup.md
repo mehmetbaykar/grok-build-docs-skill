@@ -57,7 +57,7 @@ You can set up an environment in two ways:
 
 To keep the environment's configuration in your repository, see [Configuration in code](https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code). To share setup across a team or organization, see [Base configuration](https://docs.grok.com/build/agents-window/cloud-agent/base-configuration).
 
-For multi-repo environments, repository dependencies, clone settings, resource limits, Docker inside the environment, private networks, and Cloud-only `AGENTS.md` instructions, see [More setup options](#more-setup-options).
+For multi-repo environments, repository dependencies, clone settings, resource limits, Docker inside the environment, VMs such as the Android emulator, private networks, and Cloud-only `AGENTS.md` instructions, see [More setup options](#more-setup-options).
 
 ## Agent-driven setup (recommended)
 
@@ -338,6 +338,10 @@ RUN echo "ubuntu ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/ubuntu
 # Set a password for ubuntu user
 RUN echo "ubuntu:ubuntu" | chpasswd
 ```
+
+### Running VMs and the Android emulator
+
+To run the Android emulator, QEMU, Firecracker, or WSL 2 inside a Cloud Agent, turn on [nested virtualization](https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization) for the environment. It gives the agent's VM hardware virtualization, such as `/dev/kvm` on Linux.
 
 ### Private networks
 
