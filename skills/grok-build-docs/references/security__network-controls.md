@@ -58,6 +58,8 @@ Entries follow these rules:
 * A range that covers every address, such as `0.0.0.0/0` or `::/0`, isn't allowed. Turn the list off to allow every address.
 * A list that is on but has no entries doesn't apply, and every address is allowed.
 
+To read or replace a team's allowlist programmatically, use the [Admin API](https://docs.grok.com/build/agents-window/account/teams/admin-api#ip-allowlist) (`GET /settings/ip-allowlist` and `PUT /settings/ip-allowlist`).
+
 ### Avoid locking yourself out
 
 Grok Build checks your own address when you save. If enforcing the list would block the address you're saving from, the save is refused. Add your address first.
@@ -77,9 +79,16 @@ An organization can set one IP policy for every team linked to it. Organization 
 
 While the organization's policy is on and enforced, it replaces each team's own allowlist. Team admins then see it as a read-only **Organization IP Allowlist** and can't change it from the team.
 
-### Origin inbound allowlist
+### Origin
 
-Origin has its own inbound allowlist, which limits the addresses that can reach your repositories on Origin. See the [Origin API](https://docs.grok.com/build/agents-window/api/origin#inbound-ip-allowlist).
+An enforced allowlist also covers Origin: git over SSH and HTTPS, the [Origin API](https://docs.grok.com/build/agents-window/api/origin), [Origin MCP](https://docs.grok.com/build/agents-window/api/origin/mcp), and file downloads. Origin checks requests against these lists:
+
+* **The owning team's list.** Every request must pass the list of the team that owns the repository or namespace it names, whoever sends it.
+* **The requester's own list.** Requests from a team's members and service accounts must also pass that team's own list, wherever they go.
+
+A refused Origin API request returns `PermissionDenied` (HTTP 403), as does one whose address Origin can't determine. If Origin can't read a list, it applies the last copy it read for up to ten minutes, then refuses the requests that list checks. Requests from Grok Build's own services, such as Cloud Agents on Grok Build's network, aren't checked.
+
+To let installed apps through from their own servers, turn on **Trust IP addresses declared by installed apps**. The team's list then also admits an installation access token or an installation user token calling from an egress IP range its app declares. This covers every app installed on the team's namespace, including apps installed later. It applies to the team's own list only, and not to other credentials, [Get Repo Tarball](https://docs.grok.com/build/agents-window/api/origin#get-repo-tarball), or file downloads.
 
 ## Agent network access
 

@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 365,
+    "pages_fetched_successfully": 366,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 365
+    "total_pages_discovered": 366
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -45,8 +45,8 @@
       "title": "Request-based pricing (legacy)"
     },
     "account__teams__admin-api.md": {
-      "hash": "20f093122cbb8ef8dd53c601156af3a0834f30a034be7fcf4783369bab9118f9",
-      "last_updated": "2026-12-10T23:34:36+00:00",
+      "hash": "d0754f98c1afe02d659878a66d8c1b710a5a13290d99039244840771fd4ed70f",
+      "last_updated": "2026-12-15T03:26:53+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/admin-api",
       "path": "/build/agents-window/account/teams/admin-api",
       "section": "agents-window",
@@ -785,8 +785,8 @@
       "title": "Grok Build API overview"
     },
     "api__origin.md": {
-      "hash": "efdd5c191de0fea526a01fda65e0486b995aec2ee68af8592a954d35c0ea2a26",
-      "last_updated": "2026-12-10T23:35:01+00:00",
+      "hash": "847ba74fed8c2eb139dad766ac81827201d6188c684491e55e2818f08c38200d",
+      "last_updated": "2026-12-15T03:28:03+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin",
       "path": "/build/agents-window/api/origin",
       "section": "agents-window",
@@ -805,8 +805,8 @@
       "title": "Acting on behalf of users"
     },
     "api__origin__changelog.md": {
-      "hash": "883cd68970d4d763805cd60d700c39b0858dfbf5b40dbf0c82c03f74bd118311",
-      "last_updated": "2026-12-09T23:30:41+00:00",
+      "hash": "1b54b85f7a8db0fb2620135627c62604a69b8d284064fa87f363f29753b83588",
+      "last_updated": "2026-12-15T03:28:04+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/changelog",
       "path": "/build/agents-window/api/origin/changelog",
       "section": "agents-window",
@@ -1355,8 +1355,8 @@
       "title": "Cloud send"
     },
     "features__dashboard.md": {
-      "hash": "ee7089730e29a3e062833f84f8c377ff64e121fadb7d4c60b84c0d201de22eff",
-      "last_updated": "2026-12-09T23:32:21+00:00",
+      "hash": "fc6b268a19276e6eed7c22307d9d4cbe3d04ef609a3c34b64145a38c6a343f98",
+      "last_updated": "2026-12-15T03:30:17+00:00",
       "original_url": "https://docs.grok.com/build/features/dashboard",
       "path": "/build/features/dashboard",
       "section": "terminal",
@@ -3224,6 +3224,16 @@
       "status": "live",
       "title": "Browse & search"
     },
+    "origin__ci-optimizer.md": {
+      "hash": "baa26c126dff574167aaca8fa8a5640b73a29fa0235581c5fe1228e89e959130",
+      "last_updated": "2026-12-15T03:30:00+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci-optimizer",
+      "path": "/build/agents-window/origin/ci-optimizer",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci-optimizer",
+      "status": "live",
+      "title": "CI optimizer"
+    },
     "origin__cli.md": {
       "hash": "aeddec1b8ca935c094fdd167ede4f9fda9c4793eb9917847051fb5f8066fa2b3",
       "last_updated": "2026-12-09T23:32:05+00:00",
@@ -3305,8 +3315,8 @@
       "title": "Clone, push & pull"
     },
     "origin__gt-cli.md": {
-      "hash": "451d40ccc94cde4e82f613b949ce9bcb9f4155f7532fe06334a3cb86b00c2c27",
-      "last_updated": "2026-12-11T21:24:45+00:00",
+      "hash": "c5e35d061a295ce75fb40dee2594fea0dcf2f962ce01a63300c2b26583a05ed9",
+      "last_updated": "2026-12-15T03:30:03+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/gt-cli",
       "path": "/build/agents-window/origin/gt-cli",
       "section": "agents-window",
@@ -3355,8 +3365,8 @@
       "title": "Terminal UI"
     },
     "plugins.md": {
-      "hash": "d24a898fcfe5471953fe0c83d77797597e191add7be54b016c5198514aad0963",
-      "last_updated": "2026-12-10T23:36:18+00:00",
+      "hash": "9589760683391dbcd3a1df8dc34b37fbbaad0e7f540da0fee397a08cdba69fde",
+      "last_updated": "2026-12-15T03:30:05+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/plugins",
       "path": "/build/agents-window/plugins",
       "section": "agents-window",
@@ -3525,8 +3535,8 @@
       "title": "API keys and service tokens"
     },
     "security__network-controls.md": {
-      "hash": "880b185e434accaf56ede816f1c8fcb5d26102560ef38762f4bb39b79d7d5a2f",
-      "last_updated": "2026-12-10T23:36:27+00:00",
+      "hash": "a44fa32ce320cba4a7c1355a5e511009cd8198f58ea6890a6093e784f06ed6cf",
+      "last_updated": "2026-12-15T03:30:11+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/network-controls",
       "path": "/build/agents-window/security/network-controls",
       "section": "agents-window",
@@ -3680,7 +3690,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-11T21:25:12+00:00",
+  "last_updated": "2026-12-15T03:30:25+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

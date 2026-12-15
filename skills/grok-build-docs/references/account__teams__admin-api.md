@@ -1285,6 +1285,136 @@ curl -X DELETE https://api.cursor.com/settings/repo-blocklists/repos/repo_123 \
 204 No Content
 ```
 
+## IP allowlist
+
+Read and replace your team's [IP allowlist](https://docs.grok.com/build/agents-window/security/network-controls#ip-allowlist) programmatically.
+
+> [!NOTE]
+>
+> * **Availability**: Enterprise teams with the ingress IP allowlist feature enabled. Both routes return `403` when the feature isn't available for your team.
+> * **Authentication**: Team API key (Basic auth). `GET` requires `read:*` (or `admin:*`) on a legacy key, or `team.settings.read` on a fine-grained key. `PUT` requires `admin:*` on a legacy key, or `team.settings.manage` on a fine-grained key. A fine-grained key that both reads and replaces the list needs both `team.settings.read` and `team.settings.manage`. Missing scopes or permissions return `401`. See [API key permissions](https://docs.grok.com/build/agents-window/security/api-keys#permissions).
+> * **Rate limit**: 20 requests per minute per team per route. Exceeding the limit returns `429` with a `Retry-After: 60` header. See [rate limits and best practices](https://docs.grok.com/build/agents-window/api#rate-limits).
+> * **Audit log**: Every `PUT` is recorded in your team's [audit log](https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring#audit-logs), with your API key's name as the actor.
+
+IP allowlist routes share these error responses. Error bodies use the shape `{ "code": "error", "message": "…" }`.
+
+| Status | When |
+|--------|------|
+| `400` | Invalid request body, missing required field, unknown field, invalid CIDR or `/0` range, duplicate CIDR, more than 1,000 entries, description longer than 255 characters, team managed by an organization IP policy, or an enforcing list that would block the caller's own address |
+| `401` | Invalid API key, or missing required scope or permission (`read:*` / `team.settings.read` for `GET`; `admin:*` / `team.settings.manage` for `PUT`) |
+| `403` | The ingress IP allowlist isn't available for this team |
+| `429` | Rate limit exceeded. The response includes a `Retry-After: 60` header |
+
+### Get team IP allowlist
+
+`GET /settings/ip-allowlist`
+
+Retrieve the team's stored ingress IP allowlist. Reads directly from the primary database so a read immediately after a write reflects the latest state. When an organization IP policy overrides the team's list, `organizationPolicyApplied` is `true` and this route still returns the team's own stored settings, never the organization's entries.
+
+#### Response fields
+
+`enabled` (boolean): Whether the team's allowlist is turned on. An enabled list with no entries doesn't apply and allows every address.
+
+`mode` (string): Either `shadow` (allows off-list requests and records them as would-deny) or `enforce` (refuses off-list requests while `enabled` is `true` and `entries` isn't empty).
+
+`entries` (array): Array of allowlist entry objects stored on the team, each containing:
+
+* `cidr` (string) - IPv4 or IPv6 address or CIDR range
+* `description` (string) - Label for the entry, or an empty string `""` when unset
+
+`organizationPolicyApplied` (boolean): Whether an enforced [organization IP allowlist](https://docs.grok.com/build/agents-window/security/network-controls#organization-ip-allowlist) currently overrides the team's list. When `true`, `PUT /settings/ip-allowlist` returns `400`.
+
+```bash
+curl -X GET https://api.cursor.com/settings/ip-allowlist \
+  -u YOUR_API_KEY:
+```
+
+**Response:**
+
+```json
+{
+  "enabled": true,
+  "mode": "enforce",
+  "entries": [
+    {
+      "cidr": "203.0.113.0/24",
+      "description": "Office VPN"
+    },
+    {
+      "cidr": "2001:db8::/32",
+      "description": ""
+    }
+  ],
+  "organizationPolicyApplied": false
+}
+```
+
+### Replace team IP allowlist
+
+`PUT /settings/ip-allowlist`
+
+Replace the team's entire ingress IP allowlist atomically and return the updated allowlist read back from the primary database. All three top-level fields (`enabled`, `mode`, `entries`) are required, and unknown fields at the top level or inside any entry object return `400`.
+
+#### Request body
+
+`enabled` (boolean, required): Whether the allowlist is turned on.
+
+`mode` (string, required): `"shadow"` or `"enforce"`.
+
+`entries` (array, required): Complete list of up to 1,000 allowlist entry objects. Each entry object accepts only:
+
+* `cidr` (string, required) - IPv4 or IPv6 address or CIDR range (for example `203.0.113.0/24`, `198.51.100.7`, or `2001:db8::/32`). Surrounding whitespace is trimmed.
+* `description` (string, optional) - Label for the entry, up to 255 characters. Defaults to `""` when omitted.
+
+#### Validation rules
+
+* **Strict fields**: `enabled`, `mode`, and `entries` must all be present. Unknown top-level keys and unknown entry keys return `400` naming the offending field.
+* **Entry and description limits**: Up to 1,000 entries per list, and up to 255 characters per entry `description`.
+* **CIDR format**: Each `cidr` must be a valid IPv4 or IPv6 address or CIDR range (prefix length `1`–`32` for IPv4, `1`–`128` for IPv6). Domain names aren't accepted.
+* **No `/0` ranges**: Ranges covering an entire address family, such as `0.0.0.0/0` or `::/0`, are rejected. Set `enabled` to `false` to allow every address.
+* **No duplicates**: Duplicate `cidr` strings (after trimming whitespace) in the same request are rejected.
+* **Organization policy precedence**: While an enforced organization IP policy applies to the team (`organizationPolicyApplied: true`), updates return `400`.
+* **Caller IP self-lockout guard**: When saving an enforcing list (`enabled: true`, `mode: "enforce"`, and at least one entry), the API verifies that the caller's own client IP is admitted by `entries`. If the caller's address is excluded, can't be determined, or fails signed client-IP verification, the request returns `400` without saving. Saving with `enabled: false`, `mode: "shadow"`, or an empty `entries` array skips this check.
+
+```bash
+curl -X PUT https://api.cursor.com/settings/ip-allowlist \
+  -u YOUR_API_KEY: \
+  -H "Content-Type: application/json" \
+  -d '{
+    "enabled": true,
+    "mode": "enforce",
+    "entries": [
+      {
+        "cidr": "203.0.113.0/24",
+        "description": "Office VPN"
+      },
+      {
+        "cidr": "2001:db8::/32"
+      }
+    ]
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "enabled": true,
+  "mode": "enforce",
+  "entries": [
+    {
+      "cidr": "203.0.113.0/24",
+      "description": "Office VPN"
+    },
+    {
+      "cidr": "2001:db8::/32",
+      "description": ""
+    }
+  ],
+  "organizationPolicyApplied": false
+}
+```
+
 ## Member sessions
 
 List a team member's active sign-in sessions and sign them out. Revoke one session to end access on a lost or shared device, or revoke all of them to sign the member out everywhere without removing them from the team.
