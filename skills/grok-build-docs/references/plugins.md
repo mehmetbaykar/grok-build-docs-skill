@@ -138,6 +138,16 @@ Team admins can add a plugin to a team marketplace from the plugin's page in the
 
 **Add to Team** appears only when your team has at least one team marketplace. Members who aren't team admins can add the plugin for themselves only.
 
+### Configure a plugin's variables
+
+Some plugins need values from your team before members can use them, such as an MCP server URL or an OAuth client ID and secret. Team admins set them once:
+
+1. Open [Dashboard → Plugins & MCPs](https://grok.com/dashboard/plugins) and open the plugin in your team marketplace.
+2. Click **…** and choose **Configure variables**.
+3. Enter the values and click **Save**.
+
+The values apply to everyone who installs the plugin from that marketplace. Members still sign in with their own account.
+
 ### Allow members to publish
 
 On the **Default** marketplace, admins control whether members can publish personal skills:

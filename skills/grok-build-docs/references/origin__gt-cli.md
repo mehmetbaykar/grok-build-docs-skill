@@ -30,7 +30,7 @@ origin repo view <owner>/<repo> --json mirrorStatus
 * A Grok Build account on your team, with your GitHub account linked
 * Origin connected to the repository's GitHub organization
 * Write access on GitHub to submit, or read access to get and sync
-* `gt` 1.8.7 or later
+* The latest `gt` release
 
 ## Install gt
 
@@ -41,25 +41,25 @@ origin repo view <owner>/<repo> --json mirrorStatus
 
 Check your version with `gt --version`.
 
-## Create a token
+## Sign in
 
-1. **Open the gt CLI tab**
+1. **Start sign-in**
 
-   In Origin, open **Settings** > **gt CLI**. The tab appears when your team has mirrored GitHub repositories.
-
-2. **Create a token**
-
-   Select **New token** and copy it. It's shown once.
-
-3. **Set the token**
-
-   Set it where you run `gt`, such as your shell profile, a secret manager, or CI secrets. Never pass it on the command line.
+   Run `gt auth --origin`:
 
    ```bash
-   export GRAPHITE_AUTH_TOKEN=<your token>
+   gt auth --origin
    ```
 
-Tokens last one year. Revoke one at any time on the same tab.
+   Pass `--team <id>` if more than one of your teams has `gt` enabled.
+
+2. **Approve in your browser**
+
+   Approve the sign-in in your browser. On a remote SSH machine or devcontainer, open the printed approval link in your local browser and confirm the 6-digit code.
+
+Sign-in is per device: sign in once on each machine, because copying config files across machines doesn't carry sign-in. Your sign-in refreshes automatically, covers both `github.com` and GHES repositories, and doesn't trigger OS Keychain or password prompts.
+
+Run `gt auth --sign-out` to sign out.
 
 ## Commands
 
@@ -67,7 +67,7 @@ Tokens last one year. Revoke one at any time on the same tab.
 
 | Task | GitHub repositories (`gt`) | Origin repositories (`origin`) |
 | --- | --- | --- |
-| Sign in | Set `GRAPHITE_AUTH_TOKEN` | `origin auth login`, then `origin auth setup-git` |
+| Sign in | `gt auth --origin` (`gt auth --sign-out` to sign out) | `origin auth login`, then `origin auth setup-git` |
 | Create a branch | `gt create` | `git checkout -b <name>`, commit, then `origin stack track --onto <parent>` |
 | Amend a branch | `gt modify` | `git commit --amend`, then `origin stack restack` |
 | Submit a stack | `gt submit`, including `--stack`, `--no-interactive`, `--publish`, and reviewers (people and `org/team`) | `origin stack push`, then `origin pr create --stack-on <parent>` for each new branch (the bottom one without `--stack-on`); later updates need only `origin stack push` |
@@ -117,9 +117,9 @@ Link your GitHub account to your Grok Build account.
 
 Check that you can open the repository on GitHub, with write access to submit. Otherwise, ask your admin to confirm Origin can see the repository; `gt` gives the same answer for both causes.
 
-**gt rejects your token**
+**gt rejects your Origin sign-in**
 
-The token was revoked or expired. Create a new one and update `GRAPHITE_AUTH_TOKEN`, which overrides any saved token.
+Your Origin sign-in expired or was revoked. Run `gt auth --origin` to sign in again.
 
 **gt can't find the GitHub repository for an Origin checkout**
 
@@ -141,7 +141,7 @@ No. Use `gt` or GitHub.
 
 **Do my gt scripts keep working on GitHub repositories?**
 
-Yes, once they set `GRAPHITE_AUTH_TOKEN`.
+Yes, on any machine where you've run `gt auth --origin`, with no environment variable needed. Non-interactive CI runners can't authenticate `gt` to Origin with a static token.
 
 ## Next steps
 

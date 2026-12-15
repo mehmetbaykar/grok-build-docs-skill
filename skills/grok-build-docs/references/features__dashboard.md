@@ -31,4 +31,4 @@ The input bar at the bottom dispatches prompts to new sessions. `Ctrl+L` changes
 | `Shift+↑`/`Shift+↓` | Reorder pinned agents |
 | `Esc` | Close peek, then filter, then the dashboard |
 
-Grouping and pins persist under `[dashboard]` in `~/.grok/config.toml`. Set `enabled = false` there, or `GROK_AGENT_DASHBOARD=0`, to disable the feature.
+Grouping and pins persist under `[dashboard]` in `~/.grok/config.toml`. Set `enabled = false` there, or `GROK_AGENT_DASHBOARD=0`, to disable the feature. An admin can keep it off for everyone on a machine with `[features] dashboard = false` in `/etc/grok/requirements.toml`—[Enterprise](https://docs.grok.com/build/enterprise).
