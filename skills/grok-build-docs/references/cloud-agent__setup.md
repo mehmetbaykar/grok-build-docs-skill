@@ -8,7 +8,7 @@ path: /build/agents-window/cloud-agent/setup
 
 # Cloud environment setup
 
-Cloud agents run in isolated Ubuntu or [Windows](https://docs.grok.com/build/agents-window/cloud-agent/windows) environments. Configure the environment so the agent has the same repos, tools, dependencies, secrets, and network access a developer would use.
+Cloud agents run in isolated Ubuntu or [Windows (beta)](https://docs.grok.com/build/agents-window/cloud-agent/windows) environments. Configure the environment so the agent has the same repos, tools, dependencies, secrets, and network access a developer would use.
 
 Create a new environment in your [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents).
 

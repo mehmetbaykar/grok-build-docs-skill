@@ -303,7 +303,6 @@ Invoke this skill with a topic: `/grok-build-docs hooks` in Claude Code or Grok 
 - `origin__apps__build-app` - [Build an Origin app](https://docs.grok.com/build/agents-window/origin/apps/build-app)
 - `origin__apps__publish` - [Publish to the app marketplace](https://docs.grok.com/build/agents-window/origin/apps/publish)
 - `origin__browse` - [Browse & search](https://docs.grok.com/build/agents-window/origin/browse)
-- `origin__ci-optimizer` - [CI optimizer](https://docs.grok.com/build/agents-window/origin/ci-optimizer)
 - `origin__cli` - [Install the CLI](https://docs.grok.com/build/agents-window/origin/cli)
 - `origin__cli__reference__commands` - [Commands](https://docs.grok.com/build/agents-window/origin/cli/reference/commands)
 - `origin__cli__reference__pull-requests` - [Pull request commands](https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests)

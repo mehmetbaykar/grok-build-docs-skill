@@ -14,6 +14,8 @@ They use the same [environments](https://docs.grok.com/build/agents-window/cloud
 
 > [!NOTE]
 >
+> Windows Cloud Agents are in beta. Behavior and limits may change.
+>
 > Windows Cloud Agents are available to a limited set of accounts. If the **Platform** setting is missing or **Windows** shows "Not enabled for you", you don't have access yet.
 >
 > To request access or ask about Windows Cloud Agents, email [support@x.ai](mailto:support@x.ai).
