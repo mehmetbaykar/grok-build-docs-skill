@@ -10,6 +10,7 @@ Invoke this skill with a topic: `/grok-build-docs hooks` in Claude Code or Grok 
 - `account__pricing__legacy-cursor-plans` - [Legacy Grok Build plans](https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans)
 - `account__pricing__request-based-legacy` - [Request-based pricing (legacy)](https://docs.grok.com/build/agents-window/account/pricing/request-based-legacy)
 - `account__teams__admin-api` - [Admin API](https://docs.grok.com/build/agents-window/account/teams/admin-api)
+- `account__teams__agentic-settings` - [Agentic settings](https://docs.grok.com/build/agents-window/account/teams/agentic-settings)
 - `account__teams__ai-code-tracking-api` - [AI Code Tracking API](https://docs.grok.com/build/agents-window/account/teams/ai-code-tracking-api)
 - `account__teams__analytics-api` - [Analytics API](https://docs.grok.com/build/agents-window/account/teams/analytics-api)
 - `account__teams__analytics` - [Usage analytics](https://docs.grok.com/build/agents-window/account/teams/analytics)

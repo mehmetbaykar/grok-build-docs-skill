@@ -71,4 +71,5 @@ Audit logs record supported sign-in, credential, and security-setting events. Ch
 * [Security and privacy hardening](https://docs.grok.com/build/agents-window/enterprise/security-hardening) for a recommended configuration across the whole product.
 * [Privacy and data governance](https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance) for how Grok Build handles your code and data.
 * [Tenancy restriction](https://docs.grok.com/build/agents-window/enterprise/tenancy-restriction) for limiting your network to approved Grok Build teams.
+* [Agentic settings](https://docs.grok.com/build/agents-window/account/teams/agentic-settings) for viewing and updating team settings in chat with web approval and audit logs.
 * [Agent security](https://docs.grok.com/build/agents-window/agent/security) and [Cloud Agent security](https://docs.grok.com/build/agents-window/cloud-agent/security) for how agents are sandboxed.

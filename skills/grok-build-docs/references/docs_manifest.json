@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 366,
+    "pages_fetched_successfully": 367,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 366
+    "total_pages_discovered": 367
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -54,6 +54,16 @@
       "status": "live",
       "title": "Admin API"
     },
+    "account__teams__agentic-settings.md": {
+      "hash": "dfc0b466790bb3faf418347c52f2993506216f86cb461df749cc779ebd067d18",
+      "last_updated": "2026-12-16T03:19:29+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/account/teams/agentic-settings",
+      "path": "/build/agents-window/account/teams/agentic-settings",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/account/teams/agentic-settings",
+      "status": "live",
+      "title": "Agentic settings"
+    },
     "account__teams__ai-code-tracking-api.md": {
       "hash": "f29f0fe195360a5075c24fab8c4ac3cd6172d6372c1c635120d904bebd300ef2",
       "last_updated": "2026-12-09T23:29:56+00:00",
@@ -85,8 +95,8 @@
       "title": "Usage analytics"
     },
     "account__teams__dashboard.md": {
-      "hash": "2767a29c0540a68d70f9352af230baac7eeb6a55bb0539d2b5ceebab843ab7ec",
-      "last_updated": "2026-12-10T23:34:37+00:00",
+      "hash": "a3ff0e396fb9d3a51cac471b9674248988ccb6b9e6933844df62a50eb52c0f46",
+      "last_updated": "2026-12-16T03:19:31+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/dashboard",
       "path": "/build/agents-window/account/teams/dashboard",
       "section": "agents-window",
@@ -3515,8 +3525,8 @@
       "title": "Security review"
     },
     "security.md": {
-      "hash": "e61f02e3641793ff5994745b4c1923c234c287b245af2f9bb0364af51ea63cee",
-      "last_updated": "2026-12-09T23:32:14+00:00",
+      "hash": "a1e0beb9ee1011eb9d646abaac50643f5c83bbd82df4a78f222fb3f01fd864ec",
+      "last_updated": "2026-12-16T03:22:51+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security",
       "path": "/build/agents-window/security",
       "section": "agents-window",
@@ -3690,7 +3700,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-16T00:40:18+00:00",
+  "last_updated": "2026-12-16T03:23:10+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
