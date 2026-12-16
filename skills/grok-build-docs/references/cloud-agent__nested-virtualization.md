@@ -13,7 +13,7 @@ path: /build/agents-window/cloud-agent/nested-virtualization
 >
 > Nested virtualization is rolling out to early-access teams. To request access for your team, email [support@x.ai](mailto:support@x.ai) or contact your Grok Build account team.
 
-Nested virtualization gives a Cloud Agent's VM hardware virtualization, so the agent can run VMs of its own. On Linux the agent gets `/dev/kvm` and can boot the Android emulator, QEMU, or Firecracker. On [Windows](https://docs.grok.com/build/agents-window/cloud-agent/windows) it can run WSL 2 or Hyper-V. You turn it on per [environment](https://docs.grok.com/build/agents-window/cloud-agent/setup).
+Nested virtualization gives a Cloud Agent's VM hardware virtualization, so the agent can run VMs of its own. On Linux the agent gets `/dev/kvm` and can boot the Android emulator, QEMU, or Firecracker. On [Windows](https://docs.grok.com/build/agents-window/cloud-agent/windows) it can run WSL 2 and Docker inside a WSL 2 distribution. You turn it on per [environment](https://docs.grok.com/build/agents-window/cloud-agent/setup).
 
 Until nested virtualization is on for your team, the environment page has no **Virtualization** section, and agents ignore `"virtualization": "nested"`.
 
@@ -23,7 +23,7 @@ Turn it on when agents need to run a VM:
 
 * The Android emulator, for instrumented and Espresso tests (`connectedAndroidTest`), installing and launching the app, and [computer use](https://docs.grok.com/build/agents-window/cloud-agent/capabilities#computer-use) on the running app.
 * QEMU, Firecracker, and other tools that need KVM.
-* WSL 2 or Hyper-V on Windows.
+* WSL 2 on Windows, including Docker inside a WSL 2 distribution.
 
 Gradle and Bazel builds, lint, and JVM unit tests don't need it. Leave it off for environments that don't run VMs, and their agents get a default VM.
 
@@ -78,7 +78,14 @@ wsl --install -d Ubuntu --no-launch
 wsl -d Ubuntu -e uname -r
 ```
 
-Once the Windows hypervisor runs, Windows reports the CPU's virtualization as off or hidden, so check WSL 2 itself. A WSL 2 distribution has no `/dev/kvm`, so KVM and accelerated QEMU don't run inside WSL.
+`wsl --install` downloads the distribution from releases.ubuntu.com. When the environment's network allowlist blocks that host, the command fails with `WININET_E_CANNOT_CONNECT`. Allow the host, or import a root file system you can download, such as the `ubuntu:24.04` image from Docker Hub saved as a `.tar` or `.tar.gz` file:
+
+```powershell
+wsl --import Ubuntu C:\wsl\Ubuntu C:\wsl\ubuntu-24.04-rootfs.tar.gz --version 2
+wsl -d Ubuntu -e uname -r
+```
+
+Once the Windows hypervisor runs, Windows reports the CPU's virtualization as off or hidden, so check WSL 2 itself. A Windows agent can't run a VM inside its VM: a WSL 2 distribution has no `/dev/kvm`, and Hyper-V VMs, the Windows Hypervisor Platform, and the Android emulator don't start. Run the Android emulator in a Linux environment.
 
 ## How builds and agents pick it up
 
