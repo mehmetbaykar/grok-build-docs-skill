@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 367,
+    "pages_fetched_successfully": 366,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 367
+    "total_pages_discovered": 366
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -95,8 +95,8 @@
       "title": "Dashboard"
     },
     "account__teams__members.md": {
-      "hash": "f42e248fdf2910e826ed0df8eb3d1e1c6331822816909853b871f7a884a37255",
-      "last_updated": "2026-12-10T23:34:38+00:00",
+      "hash": "615b879a70007174a669b4d52e309a3399bf208d9c09de75893fdda666995dec",
+      "last_updated": "2026-12-16T00:37:49+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/members",
       "path": "/build/agents-window/account/teams/members",
       "section": "agents-window",
@@ -1225,8 +1225,8 @@
       "title": "Cloud Agents settings"
     },
     "cloud-agent__setup.md": {
-      "hash": "d359ebfdc0594aba29d6eb303b0bc7eb37a37bae2969a43b16491ab1654f2fa6",
-      "last_updated": "2026-12-15T18:27:57+00:00",
+      "hash": "60659dbe9ab8b29639442a2d5f8cca409045339fa1c5e5f5f6d02804b9df28bf",
+      "last_updated": "2026-12-16T00:38:34+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/setup",
       "path": "/build/agents-window/cloud-agent/setup",
       "section": "agents-window",
@@ -1245,8 +1245,8 @@
       "title": "VPN configuration"
     },
     "cloud-agent__windows.md": {
-      "hash": "32949038d2988e09b99954edb394643cbe61dc572c582da714f28006a99f4838",
-      "last_updated": "2026-12-15T18:27:58+00:00",
+      "hash": "d84284ba2937b363bbcaca1e6eca17657aeb043fd8ac90af27b7f1e65c40645c",
+      "last_updated": "2026-12-16T00:38:35+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/windows",
       "path": "/build/agents-window/cloud-agent/windows",
       "section": "agents-window",
@@ -3234,16 +3234,6 @@
       "status": "live",
       "title": "Browse & search"
     },
-    "origin__ci-optimizer.md": {
-      "hash": "baa26c126dff574167aaca8fa8a5640b73a29fa0235581c5fe1228e89e959130",
-      "last_updated": "2026-12-15T03:30:00+00:00",
-      "original_url": "https://docs.grok.com/build/agents-window/origin/ci-optimizer",
-      "path": "/build/agents-window/origin/ci-optimizer",
-      "section": "agents-window",
-      "source_url": "https://docs.grok.com/build/agents-window/origin/ci-optimizer",
-      "status": "live",
-      "title": "CI optimizer"
-    },
     "origin__cli.md": {
       "hash": "aeddec1b8ca935c094fdd167ede4f9fda9c4793eb9917847051fb5f8066fa2b3",
       "last_updated": "2026-12-09T23:32:05+00:00",
@@ -3700,7 +3690,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-15T18:30:12+00:00",
+  "last_updated": "2026-12-16T00:40:18+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
