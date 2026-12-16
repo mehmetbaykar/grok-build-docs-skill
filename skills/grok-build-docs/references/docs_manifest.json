@@ -1095,8 +1095,8 @@
       "title": "Grok Build for iOS"
     },
     "cloud-agent__nested-virtualization.md": {
-      "hash": "cee2f2bfd4c46fb630ba9c99a6fd1e341a66dc55e9b3979a9c3da7497f871dc1",
-      "last_updated": "2026-12-15T18:27:49+00:00",
+      "hash": "9b4219ac52ca917ab82a4282fe17223fe356acd9eb4ec96c4ec7c16989719748",
+      "last_updated": "2026-12-16T12:24:10+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization",
       "path": "/build/agents-window/cloud-agent/nested-virtualization",
       "section": "agents-window",
@@ -1255,8 +1255,8 @@
       "title": "VPN configuration"
     },
     "cloud-agent__windows.md": {
-      "hash": "d84284ba2937b363bbcaca1e6eca17657aeb043fd8ac90af27b7f1e65c40645c",
-      "last_updated": "2026-12-16T00:38:35+00:00",
+      "hash": "d6365a33f15d25412d51973d291a04fdf42762542f602e5be8028114f7808f3e",
+      "last_updated": "2026-12-16T12:24:16+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/windows",
       "path": "/build/agents-window/cloud-agent/windows",
       "section": "agents-window",
@@ -3700,7 +3700,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-16T03:23:10+00:00",
+  "last_updated": "2026-12-16T12:26:19+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

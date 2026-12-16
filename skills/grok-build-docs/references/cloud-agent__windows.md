@@ -14,11 +14,7 @@ They use the same [environments](https://docs.grok.com/build/agents-window/cloud
 
 > [!NOTE]
 >
-> Windows Cloud Agents are in beta. Behavior and limits may change.
->
-> Windows Cloud Agents are available to a limited set of accounts. If the **Platform** setting is missing or **Windows** shows "Not enabled for you", you don't have access yet.
->
-> To request access or ask about Windows Cloud Agents, email [support@x.ai](mailto:support@x.ai).
+> Windows Cloud Agents are in beta and available to all users. Please note that behavior, limits, and pricing may change.
 
 ## Create a Windows environment
 
@@ -139,16 +135,13 @@ The table shows which Cloud Agent features work on Windows. For shells, scripts,
 | Hooks in `.cursor/hooks.json` | Supported | Run in PowerShell; team hooks marked only for Linux are skipped |
 | Rules and skills | Supported | |
 | Snapshots, Dockerfiles, and custom images | Not yet | Use `baseInstall` and `install` |
-| Docker | Not yet | Use a Linux environment |
-| WSL 2 and Hyper-V | Supported | Turn on [nested virtualization](https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization) |
+| Docker | Not yet | Run Docker inside a WSL 2 distribution with [nested virtualization](https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization), or use a Linux environment |
+| WSL 2 | Supported | Turn on [nested virtualization](https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization) |
+| Hyper-V VMs and the Android emulator | Not yet | Use a Linux environment with [nested virtualization](https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization) |
 | HTTP secrets, team header rules, and extra trusted CA certificates | Not yet | Use ordinary secrets |
 | AWS IAM roles | Not yet | The agent doesn't start when a role applies |
 
 ## Troubleshooting
-
-**Why do I see "Windows cloud agents are not enabled for this account"?**
-
-Your account doesn't have access to Windows Cloud Agents yet. Switch the environment's **Platform** back to **Ubuntu**, or remove `"platform": "windows"` from `.cursor/environment.json`.
 
 **Why do I see "Windows environments boot a golden disk and cannot set build, image, or snapshot"?**
 
