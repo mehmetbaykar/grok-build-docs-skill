@@ -20,7 +20,7 @@ Get a quick summary of your team's activity, usage statistics, and recent change
 
 \[Figure: Team settings: privacy settings enforced for the team, usage-based pricing switched on with a $5,000 monthly team limit, and more settings, such as Grok Build Router and SSO, collapsed below.]
 
-Configure team-wide preferences and security settings. The settings page includes:
+Configure team-wide preferences and security settings. Team and organization admins can also view and update supported team settings in chat with [Agentic settings](https://docs.grok.com/build/agents-window/account/teams/agentic-settings). The settings page includes:
 
 ## Teams & Enterprise settings
 
