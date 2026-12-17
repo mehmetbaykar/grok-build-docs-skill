@@ -280,13 +280,15 @@ Start a new cloud agent to work on your repository.
 
 `model` string (optional) — Set this to an explicit model ID (for example, claude-4-sonnet), or use "default" to use the configured default model. When omitted, Grok Build uses your user default model, then your team default model, then a system default.
 
-`source` object (required) — Repository source information
+`source` object (optional) — Repository source information. When you omit source, or set none of repository, prUrl, or environmentName, the agent starts from your saved default environment or repository. Your personal default comes first, then your team's. Service account API keys use the team default only. If you send only ref and your saved default is an environment, the agent starts from that environment's first (root) repository at ref, not from the whole environment. With no saved default, the request returns 400.
 
-`source.repository` string (required unless prUrl is provided) — GitHub repository URL (e.g., https://github.com/your-org/your-repo)
+`source.repository` string (optional) — GitHub repository URL (e.g., https://github.com/your-org/your-repo)
 
 `source.ref` string (optional) — Git ref (branch name or full 40-character commit SHA) to use as the base branch
 
-`source.prUrl` string (optional) — GitHub pull request URL. When provided, the agent works on this PR's repository and branches. If set, repository and ref are ignored.
+`source.prUrl` string (optional) — GitHub pull request URL. When provided, the agent works on this PR's repository and branches. If set, repository and ref are ignored. Can't be combined with environmentName.
+
+`source.environmentName` string (optional) — Name of a saved Cloud Agent environment to start the agent in. The agent uses the environment's repositories, starting branches, and configuration. Grok Build looks for a matching personal environment first, then a team environment. Service account API keys match team environments only. If more than one environment has the name, the oldest one is used. The request returns 400 if no environment has the name, the environment has no repositories, or you can't access one of its repositories. Can't be combined with repository, ref, prUrl, inferRepository, or usePrivateWorker; a request that combines them returns 400.
 
 `target` object (optional) — Target configuration for the agent
 
@@ -350,6 +352,23 @@ curl --request POST \
   "model": "default",
   "source": {
     "repository": "https://github.com/your-org/your-repo"
+  }
+}'
+```
+
+**Saved environment example (`source.environmentName`):**
+
+```bash
+curl --request POST \
+  --url https://api.cursor.com/v0/agents \
+  -u YOUR_API_KEY: \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "prompt": {
+    "text": "Fix the flaky checkout test"
+  },
+  "source": {
+    "environmentName": "web-app"
   }
 }'
 ```

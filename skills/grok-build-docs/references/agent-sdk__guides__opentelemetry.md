@@ -46,25 +46,25 @@ agent-sdk serve --dir . --dev
 | `OTEL_METRICS_EXPORTER` | `none` turns metrics off. |
 | `OTEL_LOG_USER_PROMPTS` | `1` adds prompt text to log records. |
 | `OTEL_LOG_TOOL_CONTENT` | `1` adds tool payloads to log records. |
-| `AGENT_SDK_OTEL_SEMCONV` | Trace format: `legacy` (default), `standard`, or `both`. See [Trace format](#trace-format). |
+| `AGENT_SDK_OTEL_SEMCONV` | Trace format: `standard` (default), `legacy`, or `both`. See [Trace format](#trace-format). |
 | `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `true` or `span_only` adds prompts, replies, and tool payloads to `standard` and `both` spans. |
 
 ## Trace format
 
-By default, Agent SDK names its spans `agent_sdk.turn`, `agent_sdk.tool`,
-and `agent_sdk.subagent`, and keys them with `agent_sdk.*` and `cursor.*`
-attributes. Observability tools that read the
-[OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)
-don't recognize those names. Set `AGENT_SDK_OTEL_SEMCONV` to send spans
-they can map without a custom mapper.
+By default, Agent SDK sends spans that follow the
+[OpenTelemetry GenAI semantic conventions v0.1.0](https://github.com/open-telemetry/semantic-conventions-genai/tree/v0.1.0),
+so observability tools that read those conventions can map them without a
+custom mapper. Earlier releases named the spans `agent_sdk.turn`,
+`agent_sdk.tool`, and `agent_sdk.subagent` and keyed them with `agent_sdk.*`
+and `cursor.*` attributes. That format is still available as `legacy`.
 
 | Value | Span names | Attributes |
 | - | - | - |
-| `legacy` (default) | `agent_sdk.turn`, `agent_sdk.tool`, `agent_sdk.subagent` | `agent_sdk.*` and `cursor.*`, unchanged |
-| `standard` | `invoke_agent <agent>`, `execute_tool <tool>`, `invoke_agent <subagent>` | `gen_ai.*` where a GenAI key exists, `agent_sdk.*` for the rest |
+| `standard` (default) | `invoke_agent <agent>`, `execute_tool <tool>`, `invoke_agent <subagent>` | `gen_ai.*` where the conventions define a key for the span, `agent_sdk.*` for the rest |
+| `legacy` | `agent_sdk.turn`, `agent_sdk.tool`, `agent_sdk.subagent` | `agent_sdk.*` and `cursor.*`, unchanged |
 | `both` | Same as `legacy` | Every `legacy` and every `standard` key |
 
-An unknown value logs a warning and keeps `legacy`.
+An unknown value logs a warning and uses `standard`.
 
 The format changes turn, tool, and subagent spans, and the conversation id
 key on spans you start during a turn. Turn phase spans keep their
@@ -84,13 +84,11 @@ and log records are the same in every format.
 | `agent_sdk.finish_reason` on `message.completed` events | `gen_ai.response.finish_reasons` | turn |
 | `agent_sdk.usage.input_tokens` | `gen_ai.usage.input_tokens` | turn |
 | `agent_sdk.usage.output_tokens` | `gen_ai.usage.output_tokens` | turn |
-| `agent_sdk.usage.cache_read_tokens` | `gen_ai.usage.cache_read.input_tokens` | turn |
-| `agent_sdk.usage.cache_write_tokens` | `gen_ai.usage.cache_creation.input_tokens` | turn |
-| `agent_sdk.usage.reasoning_tokens` | `gen_ai.usage.reasoning.output_tokens` | turn |
+| `agent_sdk.usage.cache_read_tokens`, `agent_sdk.usage.cache_write_tokens`, `agent_sdk.usage.reasoning_tokens` | Same names. The conventions define cache and reasoning usage only on model inference spans, not on `invoke_agent`. | turn |
 | `cursor.tool.name` | `gen_ai.tool.name` | tool |
 | `agent_sdk.call_id` | `gen_ai.tool.call.id` | tool |
 | `agent_sdk.tool_args` | `gen_ai.tool.call.arguments` | tool |
-| `agent_sdk.tool_output` | `gen_ai.tool.call.result` | tool |
+| `agent_sdk.tool_output` | `gen_ai.tool.call.result`, on successful calls only | tool |
 | `agent_sdk.tool_error_class` | `error.type` | tool |
 | `cursor.tool.status`, `cursor.tool.kind` | Dropped. A failed tool has `error.type` and an error status. | tool |
 
@@ -131,13 +129,29 @@ any format.
 `span_only` and `span_and_event` work like `true`. `false`, `no_content`,
 and `event_only` add nothing, because Agent SDK doesn't emit GenAI events.
 `gen_ai.input.messages` holds the turn's user prompts, and
-`gen_ai.output.messages` holds its final reply. Agent SDK cuts each text
-to 2,048 characters. `gen_ai.tool.call.arguments` and
-`gen_ai.tool.call.result` hold the payload as JSON. A payload longer than
-2,048 characters becomes a JSON string of its first 2,048 characters, so
-every value still parses.
+`gen_ai.output.messages` holds its final reply. The reply's finish reason
+is in `gen_ai.response.finish_reasons`, not in the message. Agent SDK cuts
+each text to 2,048 characters. `gen_ai.tool.call.arguments` and
+`gen_ai.tool.call.result` hold the payload as JSON, and a failed tool call
+has no `gen_ai.tool.call.result`. A payload longer than 2,048 characters
+becomes a JSON string of its first 2,048 characters, so every value still
+parses. All four content attributes are JSON strings.
 
-### Move a dashboard to standard
+### Keep the legacy format
+
+Dashboards, monitors, and span-based metrics that query `agent_sdk.turn`,
+`agent_sdk.tool`, or the `agent_sdk.*` and `cursor.*` keys stop matching
+when an agent sends `standard` spans. To keep them working, set
+`AGENT_SDK_OTEL_SEMCONV=legacy` until you've moved them.
+
+On a hosted agent, add `AGENT_SDK_OTEL_SEMCONV` to `hosting.secretNames`,
+redeploy, and set the value:
+
+```bash
+printf %s legacy | agent-sdk secret set my-agent AGENT_SDK_OTEL_SEMCONV
+```
+
+### Move a dashboard off legacy
 
 1. Set `AGENT_SDK_OTEL_SEMCONV=both` and redeploy. Existing dashboards keep
    working, and every span gains its `gen_ai.*` keys.
@@ -146,10 +160,8 @@ every value still parses.
    vendor's GenAI view.
 3. Queries on span names don't move in `both`. In `standard`, filter on
    `gen_ai.operation.name` instead of `agent_sdk.turn` or `agent_sdk.tool`.
-4. Set `AGENT_SDK_OTEL_SEMCONV=standard` once nothing reads the legacy keys.
-
-On a hosted agent, add `AGENT_SDK_OTEL_SEMCONV` to `hosting.secretNames`
-and set it with `agent-sdk secret set` like the other variables.
+4. Remove `AGENT_SDK_OTEL_SEMCONV`, or set it to `standard`, once nothing
+   reads the legacy keys.
 
 ## Hosted agents
 
@@ -168,6 +180,12 @@ export default defineAgent({
 
 `service.name` is fixed by the first export, so redeploy to change it.
 
+Hosted agents export from the addresses in [Egress IPs](https://docs.grok.com/build/agents-window/agent-sdk/reference/egress-ips).
+Those addresses change when Grok Build changes its hosted clusters, and every
+hosted agent on a cluster shares them. If your collector filters by IP,
+allowlist them, and also require a token in `OTEL_EXPORTER_OTLP_HEADERS` on
+the collector. Don't rely on the allowlist alone.
+
 ## Record and tag
 
 ```typescript
@@ -182,8 +200,8 @@ const logger = logs.getLogger("incident-agent");
 lookups.add(1, { "cursor.conversation.id": currentConversationId() });
 ```
 
-Spans started during a turn get `cursor.conversation.id`
-(`gen_ai.conversation.id` in the `standard` trace format, both keys in
+Spans started during a turn get `gen_ai.conversation.id`
+(`cursor.conversation.id` in the `legacy` trace format, both keys in
 `both`), and a metric gets it only when you set it.
 
 To tag a whole turn, call `ctx.telemetry` from a tool. Spans in the

@@ -91,12 +91,51 @@ agent back and no second agent starts. The extension returns an existing agent
 only when this principal launched it through the extension. A launch with
 `cloud.envVars` cannot take an `agentId`.
 
+## Read artifacts
+
+Cloud agents save screenshots, videos, and logs under `/opt/cursor/artifacts`.
+Your agent can list them with the `artifacts` tool and inspect bytes locally
+with `download_artifact`, which writes into the session workspace and can also
+tag the file into your agent's durable [artifact store](https://docs.grok.com/build/agents-window/agent-sdk/reference/artifacts).
+
+From host code, call `listCloudAgentArtifacts`, `downloadCloudAgentArtifact`,
+or `cloudAgentArtifactViewerUrl`:
+
+```typescript
+import {
+  cloudAgentArtifactViewerUrl,
+  downloadCloudAgentArtifact,
+  listCloudAgentArtifacts,
+} from "@grok/agent-sdk/extensions/cursor-cloud-agents";
+
+const artifacts = await listCloudAgentArtifacts(agentId);
+for (const artifact of artifacts) {
+  // Link artifact.viewerUrl in PR comments and check summaries.
+  console.log(artifact.path, artifact.viewerUrl);
+}
+
+const file = await downloadCloudAgentArtifact(agentId, "artifacts/demo.png");
+const viewerUrl = cloudAgentArtifactViewerUrl(agentId, "artifacts/demo.png");
+```
+
+Link `viewerUrl` in pull request comments and check runs rather than pasting
+presigned download URLs. Presigned download URLs expire after 15 minutes, while
+`viewerUrl` is a durable authenticated link on `cursor.com`.
+
+`downloadCloudAgentArtifact` fetches bytes from the presigned object-storage
+URL returned by the Grok Build API. On Grok Build hosting, deployments that download
+artifact bytes need that storage host allowed by their
+[egress policy](https://docs.grok.com/build/agents-window/agent-sdk/deployment#add-egress-and-secrets); listing artifacts and
+building `viewerUrl` only contact the Grok Build API.
+
 ## Configure it
 
 | Option | What it controls |
 | - | - |
 | `cloud` | Launch defaults for repositories, environment, and pull request behavior. |
-| `cloud.repos` | The repositories the agent may hand work to, each with a default branch or pull request. Without it, launches run with no repository, so secrets in `cloud.envVars` never reach a repository you didn't list. |
+| `cloud.env` | Where launched agents run (`cloud`, `pool`, or `machine`). Set `{ type: "cloud", id: "<uuid>" }` to pin a saved cloud environment instead of `cloud.repos`. |
+| `cloud.repos` | The repositories the agent may hand work to, each with a default branch or pull request. Without `cloud.repos` or a configured environment, launches run with no repository and wait for approval by default, so secrets in `cloud.envVars` never reach an unlisted repository. |
+| `environments` | One or more saved cloud environment UUIDs that `cloud__launch` may target through `environment_id`. Can be configured alongside `cloud.repos`; each launch picks either an environment or a repository, not both. |
 | `cloud.teamMcpServers` | Up to 50 team MCP server names that launched agents may use, matched case-insensitively. Omit it to allow every team server the account can use. Personal servers and `cloud.mcpServers` aren't filtered. |
 | `model` | The model launched agents run. Omit it to use the account default. |
 | `apiKey` | A Grok Build API key to launch with instead of the host's own. |

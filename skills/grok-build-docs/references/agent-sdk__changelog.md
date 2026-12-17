@@ -8,6 +8,97 @@ path: /build/agents-window/agent-sdk/changelog
 
 # Changelog
 
+## 0.8.0 (2026-12-15)
+
+### Breaking changes
+
+* Traces follow the OpenTelemetry GenAI semantic conventions v0.1.0 by default. `AGENT_SDK_OTEL_SEMCONV` now defaults to `standard` instead of `legacy`, and an unknown value falls back to `standard`. Turn, tool, and subagent spans are named `invoke_agent <agent>`, `execute_tool <tool>`, and `invoke_agent <subagent>` instead of `agent_sdk.turn`, `agent_sdk.tool`, and `agent_sdk.subagent`. Their attributes move to `gen_ai.*` keys, for example `cursor.conversation.id` to `gen_ai.conversation.id` and `cursor.tool.name` to `gen_ai.tool.name`. Dashboards, monitors, and span-based metrics that query the old names stop matching. To keep the old format, set `AGENT_SDK_OTEL_SEMCONV=legacy`. On a hosted agent, add it to `hosting.secretNames` and set it with `agent-sdk secret set`. Metrics and log records don't change. See [Trace format](https://docs.grok.com/build/agents-window/agent-sdk/guides/opentelemetry#trace-format).
+* In the `standard` and `both` formats, turn spans no longer carry `gen_ai.usage.cache_read.input_tokens`, `gen_ai.usage.cache_creation.input_tokens`, or `gen_ai.usage.reasoning.output_tokens`, because the conventions define cache and reasoning usage only on model inference spans. Those counts stay on turn spans as `agent_sdk.usage.cache_read_tokens`, `agent_sdk.usage.cache_write_tokens`, and `agent_sdk.usage.reasoning_tokens`.
+
+### Behavior changes
+
+* With message content capture on, `gen_ai.output.messages` no longer includes `finish_reason`. Read the reply's finish reason from `gen_ai.response.finish_reasons`. A failed tool call no longer records `gen_ai.tool.call.result`.
+* A hosted deploy takes a disk-only snapshot by default, so each session starts a new process from the saved disk instead of resuming a saved memory image. To keep the memory image for one deploy, pass `agent-sdk deploy --snapshot-mode full_vm`. A rollback keeps the snapshot mode of the release it restores.
+* A deploy with no `--cursor-events-repo` watches its GitHub or Origin source repository on that forge only. Before, it also watched the repository with the same `owner/name` on the other forge. To watch both, pass `--cursor-events-repo owner/name`. The change applies at an agent's next deploy.
+
+### New
+
+* `agent-sdk deploy --snapshot-mode` takes `disk_only` or `full_vm` and sets the snapshot that this deploy's sessions start from.
+* `--cursor-events-repo` accepts a GitHub or Origin repository URL, with or without `https://` and `.git`, and watches the repository on that forge only. A bare `owner/name` still watches it on both.
+* When the server refuses a deploy and names a next step, `agent-sdk deploy` prints that step with the request ID. With `--json`, the error's `details` carries the error code, the source control provider, and whether a retry can help.
+* The [Egress IPs](https://docs.grok.com/build/agents-window/agent-sdk/reference/egress-ips) page lists the public IPv4 addresses that hosted agents connect out from, with a JSON feed to read on a schedule. Use it to allowlist a service that accepts traffic only from known addresses, such as an OpenTelemetry collector.
+
+### Fixes
+
+* A deploy that watches a GitHub repository where Grok Build's GitHub App isn't installed fails on the first try, and the error names the repository and how to fix it. Before, it retried for minutes and then failed with a bare error.
+* A GitLab deploy that can't reach the GitLab host, or whose GitLab sign-in expired, fails with an error that says so. Before, both failed as if the project weren't connected.
+* When an agent's state store fails to open, the next turn tries to open it again. Before, every later turn failed until the server restarted.
+* Ending a session while a turn runs no longer closes the agent under that turn. The agent closes when the turn ends.
+* A turn that fails right after it starts a run cancels that run instead of leaving it running with nothing waiting for it.
+* The Slack channel redacts `grok_` API keys in tool cards and error replies, as it already does for `crsr_` keys.
+
+## 0.7.10 (2026-12-11)
+
+### Behavior changes
+
+* An Origin channel that coalesces queued events groups comments by review thread, review requests together, and pull request updates together. Events from different actors can share those queues. Other Origin events still queue by actor. An Origin channel that does not coalesce is unchanged.
+
+### New
+
+* The Origin channel exports helpers to read a pull request, list its files, find one file, and post a comment. A short rate limit retries once. A long rate limit is returned to the caller.
+* The Origin channel exports `resolveOriginPullTarget`. It rejects a repository that is not allowlisted. On an Origin session, it also rejects a pull request that does not match the session.
+* The Origin channel exports admission helpers that let concurrent pull request turns run, preempt a superseded head, and release a finished hold.
+* `agentSessionUrl`, `cursorOriginUrl`, and `isTrustedCursorUrl` build Grok Build website links. Generated links stay on the configured website origin. A URL that carries credentials is rejected.
+
+### Fixes
+
+* A hosted turn can run until it finishes, stalls, or reaches its turn ceiling. The previous fixed limit stopped long turns early.
+* A hosted agent can keep using a renewed deployment token during a long turn after a disk snapshot restore.
+
+## 0.7.9 (2026-12-09)
+
+### Minimum versions
+
+* `@grok/agent-sdk` requires `@cursor/sdk` 1.5.6.
+
+### Behavior changes
+
+* Local MCP tool calls use the Grok Build IDE's bounded timeout by default, with a 120-second idle timeout that progress notifications reset and a 1-hour total cap. The fixed 60-second limit is gone.
+
+### New
+
+* The `cursor-cloud-agents` extension can pin a saved cloud environment. Set `cloud.env` to `{ type: "cloud", id: "<uuid>" }`, or list saved environment UUIDs in `environments` so `cloud__launch` can target one through `environment_id`. `cloud.env.id` cannot combine with `cloud.repos`, and `POST /v1/session` rejects that pair with HTTP 400. A mount that sets `cloud.env.id` or `environments` defaults `needsApproval` to `false`, as `cloud.repos` does.
+* The `cursor-cloud-agents` extension adds the `cloud__artifacts` and `cloud__download_artifact` tools, and exports `listCloudAgentArtifacts`, `downloadCloudAgentArtifact`, and `cloudAgentArtifactViewerUrl`. They list a cloud agent's artifacts, save one into the session workspace, and return a durable `cursor.com` viewer link in place of a short-lived storage URL.
+* GitHub check output accepts `images`. `CiCheckOutput` gains an optional `images` field, and `createGitHubCheck`, `createGitHubCheckRun`, and `updateGitHubCheckRun` send each image to GitHub as `image_url`.
+* A GitHub or Origin hook can set `admission` to `"preempt"` or `"coalesce"` on the turn dispatch it returns. `GitHubTurnDispatch` gains the field, and `OriginTurnDispatch` already has it. A dispatch that omits `admission` keeps `"preempt"`.
+* `OriginChannelState` adds the nullable `headSha`, `headRef`, and `baseRef` fields, as `GitHubChannelState` has. A wake with no pull request refs keeps the last known values.
+* On hosted v2 deployments, a GitHub or Origin pull request turn that returns `admission: "coalesce"` joins the running turn for the same pull request, and a turn that returns `"preempt"` stops the running turn. Pull request agents that were frozen on an earlier release keep running turns in order until you redeploy them.
+
+### Fixes
+
+* Local runs no longer auto-resume a finished turn, and retry restarts are capped per turn so a recurring error stops instead of looping.
+* On Bitbucket Cloud, `createBitbucketPullRequestReadApi(ctx.bitbucket).listChangedFiles` reads the pull request's own file list page by page and fetches patches a few files at a time, so a large pull request loads. A file whose patch is over the size limit comes back without `patch`, and the `onDiagnostic` option receives a `patch-too-large` diagnostic. `BitbucketPullRequestDiffInput` is deprecated, and `listChangedFiles` ignores it.
+* With `agent-sdk serve --bearer-token`, the playground shows a bearer token field at the top of the page when the server answers `401`, and the token stays after a refresh.
+
+## 0.7.8 (2026-12-05)
+
+### Minimum versions
+
+* `@grok/agent-sdk` requires `@cursor/sdk` 1.5.5. Local runs proceed unattended without stopping on question prompts, use a 90-second stream stall window for large uploads, and support URL-mode MCP elicitation.
+
+### Behavior changes
+
+* `agent-sdk deploy` prints a non-blocking warning on stderr when agent source files reference `CURSOR_API_KEY` and points to `getClient()` from `@grok/agent-sdk`. Local `.env` files, `agent-sdk dev`, `agent-sdk serve`, and `agent-sdk deploy --json` stay silent.
+
+### New
+
+* Interactive Playground and Slack turns handle URL-mode MCP elicitation on configured direct HTTP and stdio MCP connections. Turns show a private sign-in prompt and retry the tool call after sign-in. `@grok/agent-sdk` exports `McpElicitationHandler`, `McpElicitationRequest`, `McpUrlElicitationRequest`, `McpElicitationAction`, `McpElicitationResponse`, and `RunnerTurnRequest.onMcpElicitation`.
+
+### Fixes
+
+* Agents with `modelFallbacks` now advance to the next model when a provider is unreachable or returns a terminal provider error.
+* `agent-sdk serve` opens its HTTP port before loading saved eval history and restores that history on the first eval request.
+
 ## 0.7.7 (2026-12-03)
 
 ### Minimum versions

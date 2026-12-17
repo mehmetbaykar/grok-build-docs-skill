@@ -32,5 +32,11 @@ includes every principal.
 ## Remote access
 
 To open the playground through a tunnel or LAN address, start the
-server with `--bearer-token <secret>` and paste the token into the
-navbar's token field. See [Auth policies](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels#auth-policies).
+server with `--bearer-token <secret>`. When the server answers `401`,
+the playground shows a bearer token field at the top of the page. Paste
+the token and select **Connect**. You can also set or change the token
+in the chat header's **More actions** (`⋯`) menu.
+
+The playground keeps the token in the browser tab's `sessionStorage`,
+so a refresh keeps it. Closing the tab clears it. See
+[Auth policies](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels#auth-policies).
