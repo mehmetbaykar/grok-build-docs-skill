@@ -44,6 +44,7 @@ Write and review code with AI agents.
 * [Self-Hosted Machines](https://docs.grok.com/build/agents-window/help/ai-features/self-hosted-machines)
 * [What are background agents?](https://docs.grok.com/build/agents-window/help/ai-features/background-agents)
 * [How do I use Grok Build for iOS?](https://docs.grok.com/build/agents-window/help/ai-features/mobile-app)
+* [How do I use Grok Build for Android?](https://docs.grok.com/build/agents-window/help/ai-features/android-app)
 * [Automations](https://docs.grok.com/build/agents-window/help/ai-features/automations)
 * [Shared transcripts](https://docs.grok.com/build/agents-window/help/ai-features/shared-transcripts)
 * [Bugbot](https://docs.grok.com/build/agents-window/help/ai-features/bugbot)

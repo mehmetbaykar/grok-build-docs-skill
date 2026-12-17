@@ -17,7 +17,7 @@ Search the App Store for **Grok Build**. Updating the app keeps your sign-in and
 > [!NOTE]
 >
 > The app runs on iPhone with iOS 26.0 or later and iPad with iPadOS 26.0 or later, in English.
-> Android is planned.
+> For Android phones and tablets, see [Grok Build for Android](https://docs.grok.com/build/agents-window/help/ai-features/android-app).
 >
 > Grok Build for iOS is available on Premium, Super, Ultra, Teams, and Enterprise, and on the legacy
 > Start, Pro, Pro+, and Ultra plans. Learn more about [what's included](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing).
