@@ -55,6 +55,6 @@ Organizations can enforce this setting through MDM solutions.
 
 ## Responsible disclosure
 
-Found a vulnerability? Email security-reports@cursor.com with details and steps to reproduce.
+Found a vulnerability? Submit a report with details and steps to reproduce through our [public bug bounty program on HackerOne](https://hackerone.com/spacexsi).
 
-Grok Build acknowledges vulnerability reports within 5 business days. For critical incidents, it notifies all users via email.
+See the program policy for scope and response timelines. For critical incidents, Grok Build notifies all users via email.

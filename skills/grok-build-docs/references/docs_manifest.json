@@ -735,8 +735,8 @@
       "title": "Prompting agents"
     },
     "agent__security.md": {
-      "hash": "c2577e38fb21cd4b808c4419e12e04a8a10a4b804242033f9f0eaa73a50be393",
-      "last_updated": "2026-12-09T23:30:34+00:00",
+      "hash": "93dec86712541bd225b3e4ef33f32326d3204905a66ca97fa7e74f7b10fad3df",
+      "last_updated": "2026-12-17T21:20:10+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent/security",
       "path": "/build/agents-window/agent/security",
       "section": "agents-window",
@@ -2395,8 +2395,8 @@
       "title": "Compromised account"
     },
     "help__security-and-privacy__compliance.md": {
-      "hash": "5f9143c5bc48ef69b4cecec9b8103d1fbe7bc194ddcabccee0f4543827d7ef04",
-      "last_updated": "2026-12-10T23:35:47+00:00",
+      "hash": "a3e1ab5e8b72d90fa5c44a0d9ba6f87d6ef85d15d578b7ba267e234f152b3909",
+      "last_updated": "2026-12-17T21:21:37+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/compliance",
       "path": "/build/agents-window/help/security-and-privacy/compliance",
       "section": "agents-window",
@@ -2405,8 +2405,8 @@
       "title": "Security and compliance documents"
     },
     "help__security-and-privacy__marketplace-security.md": {
-      "hash": "7d5be0dabe35a5e4de8d999215374acc36ba192b6564a331db16e5505ef3f638",
-      "last_updated": "2026-12-09T23:31:31+00:00",
+      "hash": "f8b5a74aeeeb23f243a0c81e07048f942983c0fcd76d6af27579f34babcfeee3",
+      "last_updated": "2026-12-17T21:21:37+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/marketplace-security",
       "path": "/build/agents-window/help/security-and-privacy/marketplace-security",
       "section": "agents-window",
@@ -3730,7 +3730,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-17T18:22:27+00:00",
+  "last_updated": "2026-12-17T21:23:14+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

@@ -28,7 +28,7 @@ Grok Build maintains SOC 2 Type II compliance.
 
 ## How do I report a security vulnerability?
 
-Email [security-reports@cursor.com](mailto:security-reports@cursor.com). Grok Build commits to acknowledging reports within 5 business days.
+Submit a report through our [public bug bounty program on HackerOne](https://hackerone.com/spacexsi). See the program policy for scope, submission requirements, and response timelines.
 
 ## Related
 
