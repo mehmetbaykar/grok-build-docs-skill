@@ -155,6 +155,7 @@ Import each one from `@grok/agent-sdk/channels/<name>`.
 | `slackChannel()` | [Slack](https://docs.grok.com/build/agents-window/agent-sdk/guides/slack) |
 | `teamsChannel()` | [Microsoft Teams](https://docs.grok.com/build/agents-window/agent-sdk/guides/teams) |
 | `githubChannel()` | [GitHub](https://docs.grok.com/build/agents-window/agent-sdk/guides/github) |
+| `originChannel()` | [Origin](https://docs.grok.com/build/agents-window/agent-sdk/guides/origin) |
 | `gitlabChannel()` | [GitLab](https://docs.grok.com/build/agents-window/agent-sdk/guides/gitlab) |
 | `bitbucketChannel()` | [Bitbucket](https://docs.grok.com/build/agents-window/agent-sdk/guides/bitbucket) |
 | `pagerdutyChannel()` | [PagerDuty](https://docs.grok.com/build/agents-window/agent-sdk/guides/pagerduty) |
@@ -164,12 +165,12 @@ Use `defineChannel` for other platforms, such as Discord.
 
 ## Handler results
 
-Hooks on the GitHub, GitLab, Bitbucket, and PagerDuty channels, such as
+Hooks on the GitHub, Origin, GitLab, Bitbucket, and PagerDuty channels, such as
 `onPullRequest` or `onIncident`, return one of three results:
 
 | Return value | What happens |
 | - | - |
-| `{ auth }` | Runs the model turn with that auth. It can also set the turn's `message`, `title`, or `context` |
+| `{ auth }` | Runs the model turn with that auth. It can also set the turn's `message`, `title`, `context`, or (on GitHub and Origin) `admission` (`"preempt"` by default, or `"coalesce"`) |
 | `{ task }` | Runs your function on the host. That function can call `send` to start a model turn |
 | `null` | Ignores the event |
 

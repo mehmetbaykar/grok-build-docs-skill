@@ -95,14 +95,18 @@ files, and checks during the turn.
 ## Answer a mention
 
 `onComment` replaces the default `@botName` gate. Return a turn when the
-comment is for this agent, then post the reply from a tool.
+comment is for this agent, then post the reply from a tool. Pass
+`admission: "coalesce"` so a follow-up comment waits behind or steers into an
+active turn on the same pull request instead of cancelling it, while push events
+from `onPullRequest` keep the default `"preempt"` behavior to supersede stale
+commits.
 
 ```typescript
 onComment: (ctx, comment) => {
   if (!comment.body.includes("@my-agent")) {
     return null;
   }
-  return { auth: defaultGitHubAuth(ctx) };
+  return { auth: defaultGitHubAuth(ctx), admission: "coalesce" };
 },
 ```
 
@@ -226,6 +230,33 @@ onPullRequest: async (ctx, pr) => {
   return { auth: defaultGitHubAuth(ctx) };
 },
 ```
+
+## Post check runs with images
+
+With `checks: true` on `githubChannel`, call `ctx.github.createCheck` to open
+a check run on a commit and attach screenshots through `output.images`:
+
+```typescript
+const check = await ctx.github.createCheck({
+  name: "Visual QA",
+  sha: pr.headSha,
+  output: {
+    title: "Passed",
+    summary: `[View run artifacts](${viewerUrl})`,
+    images: [
+      {
+        alt: "Checkout page",
+        imageUrl: "https://assets.example.com/checkout.png",
+        caption: "After header fix",
+      },
+    ],
+  },
+});
+```
+
+GitHub fetches `output.images` URLs without authentication, so pass publicly
+reachable HTTPS image URLs there and put authenticated artifact viewer links in
+`output.summary`.
 
 ## Batch events
 

@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 367,
+    "pages_fetched_successfully": 369,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 367
+    "total_pages_discovered": 369
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -185,8 +185,8 @@
       "title": "Build with a coding agent"
     },
     "agent-sdk__changelog.md": {
-      "hash": "0d11ed52acc7d967e86ac6f877a082e5693145d8635d3bf0cff1f32965846dc4",
-      "last_updated": "2026-12-09T23:30:02+00:00",
+      "hash": "b8c3a147de6a719ae54b31053fae4ee3dee1a30e180be7e8fd90c22138785afb",
+      "last_updated": "2026-12-17T03:19:06+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
       "path": "/build/agents-window/agent-sdk/changelog",
       "section": "agents-window",
@@ -225,8 +225,8 @@
       "title": "Peer agents"
     },
     "agent-sdk__guides__bitbucket.md": {
-      "hash": "e4dc1dc8303ce308084746a5fd178ed31a25b5e09daa5f5c9c046d9501bf9450",
-      "last_updated": "2026-12-09T23:30:05+00:00",
+      "hash": "785ce3b6e5cd581b21f2abb1798283f227b088a01513395918de1c6db3d16f79",
+      "last_updated": "2026-12-17T03:19:08+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/bitbucket",
       "path": "/build/agents-window/agent-sdk/guides/bitbucket",
       "section": "agents-window",
@@ -235,8 +235,8 @@
       "title": "Bitbucket agents"
     },
     "agent-sdk__guides__cloud-agents.md": {
-      "hash": "2e5825cc41ebf6846415672fb96714405f938b800796513da7487ddbbf409cfb",
-      "last_updated": "2026-12-09T23:30:05+00:00",
+      "hash": "c2aaf027cb83066d1640eab4156f2ff7b5889d5db3d13b8215b44ac9e4b0b409",
+      "last_updated": "2026-12-17T03:19:08+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents",
       "path": "/build/agents-window/agent-sdk/guides/cloud-agents",
       "section": "agents-window",
@@ -255,8 +255,8 @@
       "title": "Convert a Grok Build automation"
     },
     "agent-sdk__guides__github.md": {
-      "hash": "566cbc4f7f2bed259f8678843caace9b25bc6e8927130cc394bad63309b53e0d",
-      "last_updated": "2026-12-09T23:30:06+00:00",
+      "hash": "d438605a2f855d91bd3dceabd94530ee6cc3bb5e12b98745f3eac8ad8927b5c9",
+      "last_updated": "2026-12-17T03:19:09+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/github",
       "path": "/build/agents-window/agent-sdk/guides/github",
       "section": "agents-window",
@@ -315,14 +315,24 @@
       "title": "Migrate an early-alpha project to architecture v2"
     },
     "agent-sdk__guides__opentelemetry.md": {
-      "hash": "f93b295f94d6a50d6fcafdd613f82f2ab768ad60beabbb20c4eb067be7aec560",
-      "last_updated": "2026-12-09T23:30:11+00:00",
+      "hash": "1c97c5570cb204b29651370bbc83c1456bf034e9722d420f480bce9f5dd344c8",
+      "last_updated": "2026-12-17T03:19:12+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/opentelemetry",
       "path": "/build/agents-window/agent-sdk/guides/opentelemetry",
       "section": "agents-window",
       "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/opentelemetry",
       "status": "live",
       "title": "OpenTelemetry"
+    },
+    "agent-sdk__guides__origin.md": {
+      "hash": "2c70b2c3d92b30b88074814e81066156f200f6bb1f45e93c59bcd8dd719261f8",
+      "last_updated": "2026-12-17T03:19:12+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/origin",
+      "path": "/build/agents-window/agent-sdk/guides/origin",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/origin",
+      "status": "live",
+      "title": "Origin agents"
     },
     "agent-sdk__guides__pagerduty.md": {
       "hash": "0cf8b72cad10d35952bbb8882e94626618cdf77565ff9f683ec0d541e19601c7",
@@ -435,8 +445,8 @@
       "title": "Artifacts"
     },
     "agent-sdk__reference__channels.md": {
-      "hash": "814940bc3a47d059d0600c6b3434539cd00e66274cceebad19bbb5cb7389d2b7",
-      "last_updated": "2026-12-09T23:30:18+00:00",
+      "hash": "c821676a150163a517aec9cf83eb4ff7eb1356af2b70a129331c50aa9dfae43a",
+      "last_updated": "2026-12-17T03:19:17+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/channels",
       "path": "/build/agents-window/agent-sdk/reference/channels",
       "section": "agents-window",
@@ -463,6 +473,16 @@
       "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/connections",
       "status": "live",
       "title": "MCP connections"
+    },
+    "agent-sdk__reference__egress-ips.md": {
+      "hash": "4b26fc28d67b39ebf18037fd62a3ca65989d8b8517483bb055609c258fd3e7f9",
+      "last_updated": "2026-12-17T03:19:19+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/egress-ips",
+      "path": "/build/agents-window/agent-sdk/reference/egress-ips",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/egress-ips",
+      "status": "live",
+      "title": "Egress IPs"
     },
     "agent-sdk__reference__evals.md": {
       "hash": "3fada075a2a0d92067a43900c6ed51580b47d6f891d25f71a565abf7ec07a5e1",
@@ -535,8 +555,8 @@
       "title": "Memory"
     },
     "agent-sdk__reference__playground.md": {
-      "hash": "bcdef35a40b6a1888cd983037cbedf8e1f2325437ea765e3866993e599151645",
-      "last_updated": "2026-12-09T23:30:26+00:00",
+      "hash": "00f5f7e68d38619429adbfda8b07b5da621528003e53e8014e82501929a51c2e",
+      "last_updated": "2026-12-17T03:19:22+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/playground",
       "path": "/build/agents-window/agent-sdk/reference/playground",
       "section": "agents-window",
@@ -945,8 +965,8 @@
       "title": "Cloud Agents API"
     },
     "cloud-agent__api__v0.md": {
-      "hash": "4e237a7180c19ec2f790f9ad33e0f4bdbe95bf380ace7c816b678197a322aafc",
-      "last_updated": "2026-12-09T23:30:45+00:00",
+      "hash": "5105eabc5334088780ccf9aafd826686666922a5f5047c4077ab02ec872d9b2e",
+      "last_updated": "2026-12-17T03:19:38+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/v0",
       "path": "/build/agents-window/cloud-agent/api/v0",
       "section": "agents-window",
@@ -3665,8 +3685,8 @@
       "title": "Agents Window subagents"
     },
     "vulnerability-remediation.md": {
-      "hash": "20c308d21ed92e24eadabb7520fb8849aa733f6c0a86fe498db5b008b086d8f9",
-      "last_updated": "2026-12-11T21:24:55+00:00",
+      "hash": "7eddd2a28cac51d4642012f2b0a007f02e322d1e9cd1d50d9895688fa549ebb6",
+      "last_updated": "2026-12-17T03:21:33+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/vulnerability-remediation",
       "path": "/build/agents-window/vulnerability-remediation",
       "section": "agents-window",
@@ -3700,7 +3720,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-16T12:26:19+00:00",
+  "last_updated": "2026-12-17T03:21:43+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

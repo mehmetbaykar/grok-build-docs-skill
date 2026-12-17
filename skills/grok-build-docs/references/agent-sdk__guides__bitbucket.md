@@ -59,6 +59,7 @@ on the pull request.
 // bot/channels/bitbucket.ts
 import {
   bitbucketChannel,
+  createBitbucketPullRequestReadApi,
   defaultBitbucketAuth,
 } from "@grok/agent-sdk/channels/bitbucket";
 import { postPullRequestComment } from "../lib/bitbucket.js";
@@ -78,12 +79,14 @@ export default bitbucketChannel({
       return null;
     }
 
-    const diff = await ctx.bitbucket.api.getPullRequestDiff(pullRequest.id);
+    const files = await createBitbucketPullRequestReadApi(ctx.bitbucket).listChangedFiles(
+      pullRequest.id,
+    );
     return {
       // `auth` starts a model turn running as the event sender.
       auth: defaultBitbucketAuth(ctx),
       message: `Review ${ctx.repository.fullName}#${pullRequest.id}.`,
-      context: [`<bitbucket_diff>${diff}</bitbucket_diff>`],
+      context: [`<bitbucket_changed_files>${JSON.stringify(files)}</bitbucket_changed_files>`],
     };
   },
   events: {
@@ -106,6 +109,11 @@ export default bitbucketChannel({
   },
 });
 ```
+
+`listChangedFiles` returns each changed file with its status and patch. On
+Bitbucket Cloud it reads the file list page by page and fetches patches a few
+files at a time, so a large pull request still loads. A file whose own patch
+is over the size limit comes back without `patch`.
 
 `postPullRequestComment` is a small helper you write in
 `bot/lib/bitbucket.ts` that posts a comment through the Bitbucket API
