@@ -36,7 +36,7 @@ Yes. Plugin authors are expected to respond to and resolve reported security or 
 
 ## How do I report a plugin issue?
 
-If you discover a security concern or other issue with a marketplace plugin, report it to [security-reports@cursor.com](mailto:security-reports@cursor.com). Every report gets a prompt follow-up.
+If you discover a security vulnerability in a marketplace plugin, report it through our [public bug bounty program on HackerOne](https://hackerone.com/spacexsi). For other plugin concerns, contact [security@cursor.com](mailto:security@cursor.com). Every report gets a prompt follow-up.
 
 ## How do you decide which plugins to list?
 
