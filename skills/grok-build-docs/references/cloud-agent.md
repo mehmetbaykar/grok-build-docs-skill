@@ -40,10 +40,10 @@ You can kick off cloud agents from wherever you work:
 
 > [!TIP]
 >
-> On **Android**, open [the web app](https://cursor.com/agents) in Chrome
-> and tap **Install App** for a Progressive Web App (PWA). See [Grok Build for
-> iOS](https://docs.grok.com/build/agents-window/cloud-agent/mobile) for the native iPhone and iPad app and more mobile
-> options.
+> On **Android**, get [Grok Build for Android](https://docs.grok.com/build/agents-window/help/ai-features/android-app),
+> or open [the web app](https://cursor.com/agents) in Chrome and tap **Install App** for a
+> Progressive Web App (PWA). See [Grok Build for iOS](https://docs.grok.com/build/agents-window/cloud-agent/mobile) for
+> the native iPhone and iPad app and more mobile options.
 
 [Use Grok Build in Slack](https://docs.grok.com/build/agents-window/integrations/slack) — Learn more about setting up and using the Slack integration, including
 triggering agents and receiving notifications.

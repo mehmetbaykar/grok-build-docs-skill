@@ -935,8 +935,8 @@
       "title": "CLI reference"
     },
     "cli__terminal-support.md": {
-      "hash": "a1d41a958bc157c54da63cc6b2a235e75f5cffa5b8565441ef2884bf37dde8ef",
-      "last_updated": "2026-12-10T23:36:31+00:00",
+      "hash": "fbd38419112e523733148051e88717cb03b2079caa1641c69f917b476f7682be",
+      "last_updated": "2026-12-17T15:22:57+00:00",
       "original_url": "https://docs.grok.com/build/cli/terminal-support",
       "path": "/build/cli/terminal-support",
       "section": "terminal",
@@ -945,8 +945,8 @@
       "title": "Terminal support"
     },
     "cloud-agent.md": {
-      "hash": "1a74e45060ccca4a45163ea6dde7e59c1f7be718dd816a1f812bda493d0a8330",
-      "last_updated": "2026-12-10T23:35:04+00:00",
+      "hash": "09eff41f6e9198baba84826d7077e7033f8991525688298f1bd146ae66a9a401",
+      "last_updated": "2026-12-17T15:20:04+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent",
       "path": "/build/agents-window/cloud-agent",
       "section": "agents-window",
@@ -1105,8 +1105,8 @@
       "title": "Agent metadata"
     },
     "cloud-agent__mobile.md": {
-      "hash": "b4737855aefa76091bd59a3513ee8fed5f3aa789e0aa3eadc6c89fc1a248934a",
-      "last_updated": "2026-12-10T23:35:10+00:00",
+      "hash": "082fa0b2705ac7fd0de1a812f65009e9277c37ac38388aab29d95f501ada4dda",
+      "last_updated": "2026-12-17T15:20:14+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/mobile",
       "path": "/build/agents-window/cloud-agent/mobile",
       "section": "agents-window",
@@ -1755,8 +1755,8 @@
       "title": "Web development"
     },
     "help.md": {
-      "hash": "a5b1a69ade7a669b3011a8858151272beb7b1825e8bb2a51bdd32b00dc64fa07",
-      "last_updated": "2026-12-10T23:35:26+00:00",
+      "hash": "c0969efed4fcc44247e646371df59645a3b7487e03f9703e10de088d8f439aec",
+      "last_updated": "2026-12-17T15:20:50+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help",
       "path": "/build/agents-window/help",
       "section": "agents-window",
@@ -2035,8 +2035,8 @@
       "title": "Max mode on legacy plans"
     },
     "help__ai-features__mobile-app.md": {
-      "hash": "10462d23374d18b9a51cfbd3197c0f3ba1cdc482f71840274479ef5b393fcd13",
-      "last_updated": "2026-12-10T23:35:35+00:00",
+      "hash": "f3195458456b1e6b124a128726dd359cbaa7aba99000209eeec030c15ccb9ce9",
+      "last_updated": "2026-12-17T15:21:13+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/mobile-app",
       "path": "/build/agents-window/help/ai-features/mobile-app",
       "section": "agents-window",
@@ -2655,8 +2655,8 @@
       "title": "Xcode"
     },
     "keyboard-shortcuts.md": {
-      "hash": "b974a7f7f2894236ebdf09725fe81f0bb931aa8b147c5936f9d6f023c0f2bf30",
-      "last_updated": "2026-12-10T23:36:38+00:00",
+      "hash": "62e42895ddc5b0c9486ad5ed4bef509348173f8e721eeec7e15a2cac1b53a758",
+      "last_updated": "2026-12-17T15:23:07+00:00",
       "original_url": "https://docs.grok.com/build/keyboard-shortcuts",
       "path": "/build/keyboard-shortcuts",
       "section": "terminal",
@@ -3645,8 +3645,8 @@
       "title": "Settings"
     },
     "settings__reference.md": {
-      "hash": "34748e27929a8d029ad6611998eb1bc14f1d64107ed316677650e4afd262e63f",
-      "last_updated": "2026-12-10T23:36:39+00:00",
+      "hash": "29e416fdf860f8fb9a96692f00b838264f495dd4d39b11fa833b2e8200e8f05b",
+      "last_updated": "2026-12-17T15:23:08+00:00",
       "original_url": "https://docs.grok.com/build/settings/reference",
       "path": "/build/settings/reference",
       "section": "terminal",
@@ -3720,7 +3720,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-17T03:21:43+00:00",
+  "last_updated": "2026-12-17T15:23:09+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

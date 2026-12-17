@@ -10,9 +10,9 @@ path: /build/agents-window/help/ai-features/mobile-app
 
 Grok Build for iOS is the Grok Build mobile app for controlling agents running [in the cloud](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents) and on your own computer. You start agents, watch them work in real time, and review and merge their pull requests from your iPhone or iPad. See the [Grok Build for iOS reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile) for a full feature tour.
 
-## Is there an Android app?
+Search the App Store for **Grok Build**. Updating the app keeps your sign-in and agents.
 
-Not yet. The native app runs on iPhone and iPad. An Android version is planned, but there's no release date.
+[Download on the App Store](https://apps.apple.com/app/cursor/id6767085653)
 
 ## Which devices and versions are supported?
 
@@ -22,9 +22,9 @@ iPhones running iOS 26.0 or later and iPads running iPadOS 26.0 or later.
 
 The iPad layout keeps chats in a sidebar, lets you open a review next to a chat, and gives file diffs more space. You can also attach a screenshot and draw on it with Apple Pencil.
 
-## Which countries and languages does the app support?
+## Which languages does the app support?
 
-The app is available in all App Store regions except mainland China. The interface is English only for now, with no other languages yet.
+The interface is English only for now, with no other languages yet.
 
 ## Who can use the app?
 
@@ -90,4 +90,5 @@ Include these details so support can help fast:
 * [What are background agents?](https://docs.grok.com/build/agents-window/help/ai-features/background-agents)
 * [Automations](https://docs.grok.com/build/agents-window/help/ai-features/automations)
 * [Grok Build for iOS reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
+* [How do I use Grok Build for Android?](https://docs.grok.com/build/agents-window/help/ai-features/android-app)
 * [Cloud Agent reference](https://docs.grok.com/build/agents-window/cloud-agent)
