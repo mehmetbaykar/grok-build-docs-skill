@@ -175,6 +175,7 @@ Invoke this skill with a topic: `/grok-build-docs hooks` in Claude Code or Grok 
 - `help__ai-features__agent` - [Agent mode](https://docs.grok.com/build/agents-window/help/ai-features/agent)
 - `help__ai-features__agentic-coding` - [What is agentic coding?](https://docs.grok.com/build/agents-window/help/ai-features/agentic-coding)
 - `help__ai-features__ai-pair-programming` - [How does AI pair programming work in Grok Build?](https://docs.grok.com/build/agents-window/help/ai-features/ai-pair-programming)
+- `help__ai-features__android-app` - [How do I use Grok Build for Android?](https://docs.grok.com/build/agents-window/help/ai-features/android-app)
 - `help__ai-features__ask-mode` - [Ask mode](https://docs.grok.com/build/agents-window/help/ai-features/ask-mode)
 - `help__ai-features__automations` - [How do automations work?](https://docs.grok.com/build/agents-window/help/ai-features/automations)
 - `help__ai-features__background-agents` - [What are background agents?](https://docs.grok.com/build/agents-window/help/ai-features/background-agents)
