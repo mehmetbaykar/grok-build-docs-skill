@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 369,
+    "pages_fetched_successfully": 370,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 369
+    "total_pages_discovered": 370
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -1934,6 +1934,16 @@
       "status": "live",
       "title": "How does AI pair programming work in Grok Build?"
     },
+    "help__ai-features__android-app.md": {
+      "hash": "a33932047868ddbe1bc2375612c488926f10ac31b098e765238b1484d032871e",
+      "last_updated": "2026-12-17T18:20:33+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/android-app",
+      "path": "/build/agents-window/help/ai-features/android-app",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/help/ai-features/android-app",
+      "status": "live",
+      "title": "How do I use Grok Build for Android?"
+    },
     "help__ai-features__ask-mode.md": {
       "hash": "9de83259ac8c5ee03db97980973624f0c07add578ab783ac698599ff6e57f111",
       "last_updated": "2026-12-09T23:31:14+00:00",
@@ -3720,7 +3730,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-17T15:23:09+00:00",
+  "last_updated": "2026-12-17T18:22:27+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
