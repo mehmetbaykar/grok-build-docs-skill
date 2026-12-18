@@ -42,9 +42,9 @@ origin pr view           # pull request for the current branch
 | `checkout [target]`     | Fetch and check out the pull request branch                          | `origin pr checkout 13`        |
 | `edit [target]`         | Edit the title, body, base branch, labels, or reviewers              | `origin pr edit -t "New title"`|
 | `ready [target]`        | Mark a draft as ready for review                                     | `origin pr ready`              |
-| `reviewer`              | List, request, and remove requested reviewers                        | `origin pr reviewer list`      |
+| `reviewer`              | List, request, and remove requested reviewers, and look up who can review | `origin pr reviewer list`  |
 | `review [target]`       | Add a review                                                         | `origin pr review --approve`   |
-| `comment [target]`      | Add, edit, or delete a discussion comment                            | `origin pr comment -b "LGTM"`  |
+| `comment [target]`      | Add a discussion or inline comment, or edit or delete one            | `origin pr comment -b "LGTM"`  |
 | `thread`                | List, view, resolve, reopen, and reply to review threads             | `origin pr thread list`        |
 | `merge [target]`        | Merge a pull request, or a stack up to and including it              | `origin pr merge`              |
 | `close [target]`        | Close a pull request                                                 | `origin pr close`              |
@@ -67,7 +67,7 @@ Pushing to the head branch snapshots a new version on its own. Run `origin pr re
 | `-B, --base <branch>`   | Branch you want your code merged into (default: the `--stack-on` parent's head branch, else the repo default branch) |
 | `--stack-on <target>`   | Stack the new pull request on an existing one, by number or branch     |
 | `-l, --label <name>`    | Add a label by name. Repeatable or comma-separated                      |
-| `-r, --reviewer <reviewer>` | Request a review by email, `org/team` slug, or ID as `origin pr reviewer list` prints it. Repeatable or comma-separated |
+| `-r, --reviewer <reviewer>` | Request a review by email, `org/team` slug, full name of a person, team, or bot, or ID (`user_…`, `grp_…`, `sa_…`). Repeatable or comma-separated |
 | `--push`                | Push the head branch without prompting when it isn't on the remote yet  |
 | `--remote <remote>`     | Remote to push to when the head branch isn't on the remote (default: `origin`) |
 | `--status <status>`     | Initial status: `draft` or `open` (default: `open`)                     |
@@ -130,6 +130,7 @@ A search stops at `--limit` results and `--json` prints no count, so raise `-L` 
 | `view`   | `--diff`                      | Show the collected patch diff for the selected version                  |
 | `view`   | `--checks`                    | Include the mergeability and check summary and, for an open or draft pull request, what it still needs from reviewers |
 | `view`   | `-c, --comments`              | Show comments and reviews, with per-thread resolution state             |
+| `view`   | `--timeline`                  | Show the pull request's timeline: who closed, reopened, renamed, labeled, or requested review, and when |
 | `view`   | `--agents`                    | Show the cloud agents attached to the pull request                      |
 | `view`   | `--name-only`                 | With `--diff`, print only the changed file paths                        |
 | `view`   | `--exclude <glob>`            | Exclude paths matching a glob. Repeatable                               |
@@ -155,7 +156,7 @@ origin pr diff 123 -- src/ '*.md'
 
 `origin pr checks` exits `0` when every check passed, `1` when a check failed or there are no checks, and `8` while checks are pending. `--watch` polls every 10 seconds until the checks finish.
 
-`--diff`, `--checks`, `--comments`, and `--agents` only shape the plain-text output of `origin pr view`. For JSON, request the fields you want instead, such as `files`, `mergeability`, `ciState`, `reviewRequirements`, `comments`, `threads`, or `agents`.
+`--diff`, `--checks`, `--comments`, `--timeline`, and `--agents` only shape the plain-text output of `origin pr view`. For JSON, request the fields you want instead, such as `files`, `mergeability`, `ciState`, `reviewRequirements`, `comments`, `threads`, `timeline`, or `agents`.
 
 ## Requirements and watch
 
@@ -195,7 +196,7 @@ With the default `--until checks`, `origin pr watch` exits `0` when the checks p
 | `edit`     | `--clear-stack`            | Remove this pull request's stack parent. Don't use it after a parent merges, because it splits the stack |
 | `edit`     | `--add-label <name>`       | Add a label by name. Repeatable                                    |
 | `edit`     | `--remove-label <name>`    | Remove a label by name. Repeatable                                 |
-| `edit`     | `--add-reviewer <reviewer>` | Request a review from a user by email or a team by `org/team` slug. Repeatable or comma-separated |
+| `edit`     | `--add-reviewer <reviewer>` | Request a review from a user by email, a team by `org/team` slug, a person, team, or bot by full name, or anyone by ID (`user_…`, `grp_…`, `sa_…`). Repeatable or comma-separated |
 | `ready`    | `--undo`                   | Convert the pull request back to a draft                           |
 | `close`    | `-c, --comment <body>`     | Leave a closing comment                                            |
 | `reopen`   | `-c, --comment <body>`     | Add a reopening comment                                            |
@@ -235,11 +236,12 @@ Where the repository requires it, a merge that would rely on your ruleset bypass
 | `reviewer list [target]`     | List the reviewers requested on a pull request                   | `origin pr reviewer list`                        |
 | `reviewer request [target]`  | Request reviews from users, teams, or service accounts. Re-requests existing reviewers | `origin pr reviewer request -r dana@acme.com` |
 | `reviewer remove [target]`   | Remove requested reviewers                                       | `origin pr reviewer remove -r acme/platform`     |
+| `reviewer search <query>`    | Find the people, teams, and bots who can review the repository's pull requests, by part of a name or email | `origin pr reviewer search ada` |
 | `review dismiss <review-id> [target]` | Dismiss a submitted approval or request for changes     | `origin pr review dismiss <review-id> -m "Fixed in the latest version"` |
 | `comment edit <comment-id>`  | Replace the body of a comment you wrote                          | `origin pr comment edit <comment-id> -b "Fixed"` |
 | `comment delete <comment-id>` | Delete a comment                                                | `origin pr comment delete <comment-id>`          |
 
-`reviewer request` and `reviewer remove` take `-r, --reviewer` (required): an email, an `org/team` slug, or an ID as `origin pr reviewer list` prints it (`user_…`, `grp_…`, `sa_…`). It's repeatable or comma-separated. Comment IDs come from `origin pr comment`, `origin pr view --comments`, or `origin pr thread list -c`.
+`reviewer request` and `reviewer remove` take `-r, --reviewer` (required): an email, an `org/team` slug, the full name of a person, team, or bot, or an ID (`user_…`, `grp_…`, `sa_…`). It's repeatable or comma-separated. A full name ignores case. A name that more than one reviewer shares is refused with each one's email or ID, so pass one of those instead. When you know only part of a name, `origin pr reviewer search` lists the matching reviewers with what to pass to `--reviewer`. Comment IDs come from `origin pr comment`, `origin pr view --comments`, or `origin pr thread list -c`.
 
 | Command          | Option                       | Description                                                       |
 | ---------------- | ---------------------------- | -------------------------------------------------------------------- |
@@ -253,6 +255,11 @@ Where the repository requires it, a merge that would rely on your ruleset bypass
 | `comment`        | `-b, --body <body>`          | Comment body text                                                 |
 | `comment`        | `-F, --body-file <path>`     | Read the comment body from a file. Use `-` for stdin              |
 | `comment`        | `--attach <path>`            | Attach a local image or video to the comment. Repeatable, up to 50 |
+| `comment`        | `--path <path>`              | Comment inline on this file, a repo-relative path in the diff. Alone, the comment is on the whole file |
+| `comment`        | `--line <number>`            | With `--path`, the line to comment on, or the last line of a range. Alias: `--end-line` |
+| `comment`        | `--start-line <number>`      | With `--line`, the first line of a range                          |
+| `comment`        | `--side <side>`              | With `--path`, the side of the diff the lines are on: `left` is the base, `right` is the head (default: `right`) |
+| `comment`        | `--change-version <number>`  | Version to comment on (default: latest)                           |
 | `comment`        | `--edit-last`                | Edit your newest discussion comment                               |
 | `comment`        | `--create-if-none`           | With `--edit-last`, add a comment when you have none              |
 | `comment`        | `--delete-last`              | Delete your newest discussion comment                             |
@@ -260,7 +267,9 @@ Where the repository requires it, a merge that would rely on your ruleset bypass
 | `comment edit`   | `-b, --body`, `-F, --body-file` | New comment body                                               |
 | `comment delete` | `-y, --yes`                  | Skip the confirmation prompt                                      |
 
-`reviewer list` takes `--json <fields>`: `kind`, `id`, `name`, `slug`, and `requestedAt`.
+`reviewer list` takes `--json <fields>`: `kind`, `id`, `name`, `slug`, and `requestedAt`. `reviewer search` takes `-L, --limit <number>` (default: `30`) and `--json <fields>`: `kind`, `name`, `handle`, and `id`.
+
+To comment on a line, pass `--path` and `--line` to `origin pr comment`. That opens an inline thread on the line. Line numbers are in the head file, or in the base file with `--side left`.
 
 To withdraw an approval or a request for changes, dismiss it with `origin pr review dismiss` and the reason it no longer applies. Review IDs start with `rev_` and come from `origin pr view --comments` or `origin pr view --json reviews`. Origin decides which reviews you can dismiss, and a bot can dismiss only a review it wrote.
 

@@ -80,7 +80,7 @@ On self-hosted targets, only a named any-repo pool takes more than one repositor
 
 `skipReviewerRequest` boolean (optional) — Whether to skip requesting the user as a reviewer when Grok Build opens a PR. Only applies when autoCreatePR is true.
 
-`envVars` object (optional) — Session-scoped environment variables for the cloud agent. Values are encrypted at rest, injected into the agent's shell, and deleted with the agent. Maximum 50 entries. Each name is 1 to 255 characters of ASCII letters, digits, and underscores, doesn't start with a digit, can't start with CURSOR\_, and can't contain CURSOR\_SANDBOX in any letter case. Each value is non-empty and at most 4096 UTF-8 bytes. Cannot be combined with a client-supplied agentId.
+`envVars` object (optional) — Session-scoped environment variables for the cloud agent. Values are encrypted at rest, injected into the agent's shell, and deleted with the agent. Maximum 50 entries. Each name is 1 to 255 characters of ASCII letters, digits, and underscores, doesn't start with a digit, can't start with CURSOR\_, and can't contain CURSOR\_SANDBOX in any letter case. Each value is non-empty and at most 4096 UTF-8 bytes.
 
 On self-hosted targets, `envVars` reach only pool workers that run with `--sync-dashboard-secrets` while a team admin has **Secret sync** on. `machine` targets and other pool workers run without them. See [Environments on Self-Hosted Machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted#environments-on-self-hosted-machines).
 
@@ -100,7 +100,7 @@ On self-hosted targets, `envVars` reach only pool workers that run with `--sync-
 
 `mode` string (optional, default: agent) — Initial conversation mode for the agent's first run. plan explores and drafts a plan before coding (Plan mode); agent implements changes directly.
 
-`agentId` string (optional) — Client-supplied agent identifier in the form bc-\<uuid>. Useful for idempotent create flows—re-POSTing the same agentId returns 409 agent\_id\_conflict rather than creating a duplicate. Cannot be combined with envVars; omit agentId so the server mints one when you need session secrets.
+`agentId` string (optional) — Client-supplied agent identifier in the form bc-\<uuid>. Re-POSTing an existing agentId returns 409 agent\_id\_conflict and ignores that request's envVars.
 
 ```bash
 curl --request POST \

@@ -352,9 +352,9 @@ Request only the minimum scopes your app needs. `repository:metadata:read` and a
 | `repository:metadata:read` | Read repository metadata. Added automatically. |
 | `repository:members:read` | Read a collaborator's permission on a repository. See user email addresses in pull request, review, comment, check run, requested reviewer, and merge eligibility responses. Filter pull requests by author email. |
 | `repository:contents:read` | Read commits, branches, contents, comparison files, and low-level Git objects. Search file text. Download a repository archive. Clone, fetch, and pull over Git HTTPS. |
-| `repository:contents:write` | Push over Git HTTPS. Merge pull requests and turn on their auto-merge. Create branches and commit file changes through the Git data endpoints. Re-request a check run. Dismiss another reviewer's `request_changes` review, together with `repository:pull_requests:reviews:write`. |
+| `repository:contents:write` | Push over Git HTTPS. Merge pull requests and turn on their auto-merge. Create branches and commit file changes through the Git data endpoints. Re-request a check run. Restore a merged or closed pull request's head branch. Dismiss another reviewer's `request_changes` review, together with `repository:pull_requests:reviews:write`. |
 | `repository:pull_requests:read` | Read pull requests, changed files, pull request commits, assigned labels, and merge eligibility. Refresh a pull request's test merge against the current tip of its base branch. |
-| `repository:pull_requests:write` | Create and update pull requests. Assign and remove pull request labels. Turn off a pull request's auto-merge. |
+| `repository:pull_requests:write` | Create and update pull requests. Record a pull request's current head and base branch tips as a new version. Assign and remove pull request labels. Turn off a pull request's auto-merge. |
 | `repository:pull_requests:reviews:read` | Read pull request comments, comment threads, submitted reviews, and requested reviewers. |
 | `repository:pull_requests:reviews:write` | Create and update comments; add and remove comment reactions; resolve and reopen comment threads; create, update, and dismiss reviews; request and remove reviewers. |
 | `repository:checks:read` | Read check suites, runs, and check run annotations. |
@@ -378,7 +378,7 @@ The installation token can only narrow these grants. It cannot add a scope or re
 
 Mirror-state changes sit outside this table. [Transition Repo Mirror](https://docs.grok.com/build/agents-window/api/origin/migrations#transition-repo-mirror) and [Detach Repo Mirror](https://docs.grok.com/build/agents-window/api/origin/migrations#detach-repo-mirror) take `repository:mirror:write` or `repository:mirror:delete`, which an app cannot request at installation: they are carried by a Grok Build user credential, and the caller must also administer the repository on the mirror's upstream source. [Get Mirror Transition Job](https://docs.grok.com/build/agents-window/api/origin/migrations#get-mirror-transition-job) and [Get Active Mirror Transition Job](https://docs.grok.com/build/agents-window/api/origin/migrations#get-active-mirror-transition-job), which read those transitions, take `repository:mirror:read`, which an installation access token can also carry.
 
-Installation management sits outside it too. [Add App Installation Repositories](#add-app-installation-repositories) takes `namespace:installations:write`, which an app cannot request at installation: a namespace admin holds it on a Grok Build user credential, and the same credential kind that consented to the installation is the one that can extend it.
+Installation management sits outside it too. [Add App Installation Repositories](#add-app-installation-repositories) takes `namespace:installations:write`, which an app cannot request at installation: a namespace admin holds it on a Grok Build user credential, and the same credential kind that consented to the installation is the one that can extend it. [Delete Installation](#delete-installation) takes the same scope.
 
 App management sits outside it for the same reason. [Create App](#create-app) takes `namespace:apps:create`, [List Namespace Apps](#list-namespace-apps) and [Get App](#get-app) take `namespace:apps:read`, and [Update App](#update-app), [Add App Signing Key](#add-app-signing-key), and [Revoke App Signing Key](#revoke-app-signing-key) take `app:settings:write`. A publisher holds these on a Grok Build user credential; an app cannot request them for itself.
 
@@ -416,7 +416,7 @@ Every endpoint charges a fixed cost against that budget before the handler runs.
 | --- | --- |
 | 0 | [Get Rate Limit](#get-rate-limit). Status only; does not consume points. |
 | 1 | Most read endpoints, plus [Create Installation Access Token](#create-installation-access-token) |
-| 5 | Ordinary writes, plus these heavier reads: [Get Commit](#get-commit), [List Commit Files](#list-commit-files), [List Comparison Files](#list-comparison-files), [List Pull Request Files](#list-pull-request-files), [Get Repo Tarball](#get-repo-tarball), [Grep Contents](#grep-contents), and [Search Pull Requests](#search-pull-requests) |
+| 5 | Ordinary writes, plus these heavier reads: [Get Commit](#get-commit), [List Commit Files](#list-commit-files), [List Comparison Files](#list-comparison-files), [List Pull Request Files](#list-pull-request-files), [Batch Get Pull Requests](#batch-get-pull-requests), [Get Repo Tarball](#get-repo-tarball), [Grep Contents](#grep-contents), and [Search Pull Requests](#search-pull-requests) |
 | 10 | [Create App](#create-app), [Create Repo](#create-repo), [Create Commit From Files](#create-commit-from-files), [Merge Pull Request](#merge-pull-request), [Prepare Pull Request Merge Ref](#prepare-pull-request-merge-ref), [Get Pull Request Mergeability](#get-pull-request-mergeability), and [Transition Repo Mirror](https://docs.grok.com/build/agents-window/api/origin/migrations#transition-repo-mirror) |
 
 [Add Pull Request Labels](#add-pull-request-labels) and [Set Pull Request Labels](#set-pull-request-labels) also charge 5 points for each label that `createMissing` creates.
@@ -1234,7 +1234,7 @@ Mirror source. Allowed value: `github`.
 
 `repositories[].mirror.sourceId` string
 
-Opaque repository identifier assigned by the source.
+Opaque repository identifier assigned by the source: the repository's global node ID. For a repository on the source's public cloud it uses the next ID format, which starts with `R_`, although a mirror not yet converted can still carry the legacy format, which starts with `MDEw`. Both formats encode the same numeric repository ID, so compare that number rather than the strings.
 
 `repositories[].mirror.status` string
 
@@ -1392,7 +1392,7 @@ Mirror source. Allowed value: `github`.
 
 `repositories[].mirror.sourceId` string
 
-Opaque repository identifier assigned by the source.
+Opaque repository identifier assigned by the source: the repository's global node ID. For a repository on the source's public cloud it uses the next ID format, which starts with `R_`, although a mirror not yet converted can still carry the legacy format, which starts with `MDEw`. Both formats encode the same numeric repository ID, so compare that number rather than the strings.
 
 `repositories[].mirror.status` string
 
@@ -2405,6 +2405,42 @@ curl --request POST \
 }
 ```
 
+### Delete installation
+
+`/v1/origin/namespaces//installations/`
+
+**Scope:** `namespace:installations:write`. **Auth:** Grok Build user credential
+
+Uninstalls an app installation from its namespace and revokes its access. The response body is empty.
+
+Requires a Grok Build user credential with installation-management access to the namespace. An installation that does not exist in the named namespace returns `404`; not-found and no-access are indistinguishable.
+
+#### Path parameters
+
+`namespaceSlug` string Required
+
+Slug of the namespace the installation belongs to.
+
+`installationId` string Required
+
+Installation identifier.
+
+#### Response fields
+
+Successful requests return no response body.
+
+```bash
+curl --request DELETE \
+  --url 'https://api.cursor.com/v1/origin/namespaces/NAMESPACE_SLUG/installations/INSTALLATION_ID' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN'
+```
+
+**Response:**
+
+```text
+204 No Content
+```
+
 ## Repositories
 
 `cloneUrl` is an output-only HTTPS clone URL. [Get Repo](#get-repo) includes `cloneUrl`.
@@ -2586,7 +2622,7 @@ Mirror source. Allowed value: `github`.
 
 `repositories[].mirror.sourceId` string
 
-Opaque repository identifier assigned by the source.
+Opaque repository identifier assigned by the source: the repository's global node ID. For a repository on the source's public cloud it uses the next ID format, which starts with `R_`, although a mirror not yet converted can still carry the legacy format, which starts with `MDEw`. Both formats encode the same numeric repository ID, so compare that number rather than the strings.
 
 `repositories[].mirror.status` string
 
@@ -2727,7 +2763,7 @@ Mirror source. Allowed value: `github`.
 
 `mirror.sourceId` string
 
-Opaque repository identifier assigned by the source.
+Opaque repository identifier assigned by the source: the repository's global node ID. For a repository on the source's public cloud it uses the next ID format, which starts with `R_`, although a mirror not yet converted can still carry the legacy format, which starts with `MDEw`. Both formats encode the same numeric repository ID, so compare that number rather than the strings.
 
 `mirror.status` string
 
@@ -2778,44 +2814,6 @@ curl --request GET \
   "pushedAt": "2026-08-02T14:45:00Z",
   "cloneUrl": "https://origin.cursor.com/git/acme/rocket.git"
 }
-```
-
-### Delete repo
-
-`/v1/origin/repos//`
-
-**Scope:** `namespace:repositories:delete`. **Auth:** Grok Build user credential
-
-**Preview.** This endpoint is in preview and may change before it is generally available.
-
-Soft-deletes a repository. The response body is empty.
-
-The repository stops appearing in lookups and lists, and its Git data isn't removed. For a repository that syncs with an upstream source, only Origin's copy is deleted; the upstream repository is untouched. A repository that doesn't exist, that you can't see, or that was already deleted returns `404`.
-
-#### Path parameters
-
-`ownerSlug` string Required
-
-Owning entity's unique slug.
-
-`repoName` string Required
-
-Repo name, unique to the owner entity.
-
-#### Response fields
-
-Successful requests return no response body.
-
-```bash
-curl --request DELETE \
-  --url 'https://api.cursor.com/v1/origin/repos/OWNER_SLUG/REPO_NAME' \
-  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN'
-```
-
-**Response:**
-
-```text
-204 No Content
 ```
 
 ### Update repo
@@ -2926,7 +2924,7 @@ Mirror source. Allowed value: `github`.
 
 `mirror.sourceId` string
 
-Opaque repository identifier assigned by the source.
+Opaque repository identifier assigned by the source: the repository's global node ID. For a repository on the source's public cloud it uses the next ID format, which starts with `R_`, although a mirror not yet converted can still carry the legacy format, which starts with `MDEw`. Both formats encode the same numeric repository ID, so compare that number rather than the strings.
 
 `mirror.status` string
 
@@ -3087,7 +3085,7 @@ Mirror source. Allowed value: `github`.
 
 `mirror.sourceId` string
 
-Opaque repository identifier assigned by the source.
+Opaque repository identifier assigned by the source: the repository's global node ID. For a repository on the source's public cloud it uses the next ID format, which starts with `R_`, although a mirror not yet converted can still carry the legacy format, which starts with `MDEw`. Both formats encode the same numeric repository ID, so compare that number rather than the strings.
 
 `mirror.status` string
 
@@ -3280,6 +3278,211 @@ curl --request GET \
     "displayName": "Jane Doe"
   },
   "permission": "write"
+}
+```
+
+### List user repository invites
+
+`/v1/origin/user/invites`
+
+**Auth:** Grok Build user credential
+
+Lists the repository collaboration invites awaiting the authenticated user: open invites addressed to the user's verified email that haven't expired or been accepted, declined, or revoked. Invites are accepted or declined on Grok Build, never through this API.
+
+Requires a personal Grok Build user credential. A team-scoped session returns `FailedPrecondition` (HTTP 400), and an attenuated session returns `PermissionDenied` (HTTP 403).
+
+Invites are ordered by expiry, soonest first. Invites whose repository is no longer available are dropped, so a page can hold fewer than `pageSize` invites while `nextPageToken` is non-empty.
+
+#### Query parameters
+
+`pageSize` integer
+
+Max invites to return. Defaults to 30 when unset or 0. Values above 100 are clamped to 100. Negative values return `InvalidArgument` (HTTP 400).
+
+`pageToken` string
+
+Opaque cursor from a previous response's `nextPageToken`. Empty for the first page. `pageSize` on a follow-up request applies to that page; omit it to keep the previous page size. A token works only for the user it was issued to; a malformed token, or one from another caller, returns `InvalidArgument` (HTTP 400).
+
+#### Response fields
+
+`invites` array
+
+Repository collaboration invites awaiting the authenticated user.
+
+`invites[].id` string
+
+Opaque invite id.
+
+`invites[].repository` object
+
+The repository the invite is for, located by `name` and `owner.slug`. `id` and `owner.id` are empty: repository and namespace ids are not disclosed before the invite is accepted.
+
+`invites[].repository.name` string
+
+Repository name within its owner.
+
+`invites[].repository.owner.slug` string
+
+Unique URL-friendly name of the owner.
+
+`invites[].repository.owner.type` string
+
+Owner namespace type. Output-only. Allowed values: `team`, `user`. Omitted when unknown.
+
+`invites[].inviter` object
+
+The user who sent the invite. The inviter's account email is withheld. Absent when that account can no longer be resolved.
+
+`invites[].inviter.id` string
+
+The inviter's user identifier.
+
+`invites[].inviter.displayName` string
+
+Display name of the inviter: the account's first and last name joined with a space, the same name the product renders. Omitted when the account has no name.
+
+`invites[].inviter.handle` string
+
+The inviter's claimed profile handle, without the `@` prefix. Present only while that profile is publicly visible; omitted otherwise.
+
+`invites[].permission` string
+
+Access granted on acceptance: `read` or `write`.
+
+`invites[].createdAt` string
+
+RFC 3339 timestamp of when the invite was sent.
+
+`invites[].expiresAt` string
+
+RFC 3339 timestamp of when the invite stops being acceptable.
+
+`nextPageToken` string
+
+Opaque cursor for the next page; empty when there are no more pages.
+
+```bash
+curl --request GET \
+  --url 'https://api.cursor.com/v1/origin/user/invites' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN'
+```
+
+**Response shape:**
+
+```json
+{
+  "invites": [
+    {
+      "id": "inv_01k2ja2000e0080000000000v1",
+      "repository": {
+        "name": "rocket",
+        "owner": {
+          "slug": "jane",
+          "type": "user"
+        }
+      },
+      "inviter": {
+        "id": "user_01k2ja2000e0080000000000c3"
+      },
+      "permission": "write",
+      "createdAt": "2026-08-01T09:30:00Z",
+      "expiresAt": "2026-08-08T09:30:00Z"
+    }
+  ],
+  "nextPageToken": ""
+}
+```
+
+### List user external repositories
+
+`/v1/origin/user/external-repos`
+
+**Auth:** Grok Build user credential
+
+Lists the repositories the authenticated user can access as an external collaborator, that is, access received through an accepted invite rather than namespace membership.
+
+Requires a personal Grok Build user credential. A team-scoped session returns `FailedPrecondition` (HTTP 400), and an attenuated session returns `PermissionDenied` (HTTP 403).
+
+Repositories are ordered by when access began, newest first. Memberships without a role, or whose repository is no longer available, are dropped, so a page can hold fewer than `pageSize` repositories while `nextPageToken` is non-empty.
+
+#### Query parameters
+
+`pageSize` integer
+
+Max repositories to return. Defaults to 30 when unset or 0. Values above 100 are clamped to 100. Negative values return `InvalidArgument` (HTTP 400).
+
+`pageToken` string
+
+Opaque cursor from a previous response's `nextPageToken`. Empty for the first page. `pageSize` on a follow-up request applies to that page; omit it to keep the previous page size. A token works only for the user it was issued to; a malformed token, or one from another caller, returns `InvalidArgument` (HTTP 400).
+
+#### Response fields
+
+`repositories` array
+
+Repositories the authenticated user can access as an external collaborator.
+
+`repositories[].repository` object
+
+The repository.
+
+`repositories[].repository.id` string
+
+Origin repository identifier.
+
+`repositories[].repository.name` string
+
+Repository name within its owner.
+
+`repositories[].repository.owner.slug` string
+
+Unique URL-friendly name of the owner.
+
+`repositories[].repository.owner.id` string
+
+Origin owner identifier.
+
+`repositories[].repository.owner.type` string
+
+Owner namespace type. Output-only. Allowed values: `team`, `user`. Omitted when unknown.
+
+`repositories[].permission` string
+
+The user's access: `read` or `write`.
+
+`repositories[].addedAt` string
+
+RFC 3339 timestamp of when the user's access began.
+
+`nextPageToken` string
+
+Opaque cursor for the next page; empty when there are no more pages.
+
+```bash
+curl --request GET \
+  --url 'https://api.cursor.com/v1/origin/user/external-repos' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN'
+```
+
+**Response shape:**
+
+```json
+{
+  "repositories": [
+    {
+      "repository": {
+        "id": "repo_01k2ja2000e0080000000000q4",
+        "name": "rocket",
+        "owner": {
+          "slug": "jane",
+          "id": "ns_01k2ja2000e0080000000000p4",
+          "type": "user"
+        }
+      },
+      "permission": "write",
+      "addedAt": "2026-08-01T09:30:00Z"
+    }
+  ],
+  "nextPageToken": ""
 }
 ```
 
@@ -6623,9 +6826,9 @@ curl --request GET \
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
-Lists the files changed by a commit. A file whose patch is larger than 1 MiB is listed with an empty `patch` and `patchTooLarge` set; `excludePatch` leaves every patch out.
+Lists the files changed by a commit. A file whose patch is larger than 1 MiB is listed with an empty `patch` and `patchTooLarge` set to `true`; `excludePatch` leaves every patch out.
 
-`sha` may be a commit SHA, branch, tag, or symbolic ref such as `HEAD`. Results default to 30 files and are capped at 100. A page token fixes the resolved commit and file cursor; on later requests, `sha` must match the token. Each file includes `filename`, `status`, `additions`, `deletions`, `changes`, `patch`, and `previousFilename` when renamed or copied. `patch` is empty for binary files, for a file whose patch is larger than 1 MiB, and for every file when the request sets `excludePatch`.
+`sha` may be a commit SHA, branch, tag, or symbolic ref such as `HEAD`. Results default to 30 files and are capped at 100. A page token fixes the resolved commit and file cursor; on later requests, `sha` must match the token. Each file includes `filename`, `status`, `additions`, `deletions`, `changes`, `patch`, `patchTooLarge`, and `previousFilename` when renamed or copied. `patch` is empty for binary files.
 
 #### Path parameters
 
@@ -6653,13 +6856,13 @@ Opaque cursor from a previous response's `next_page_token`. Empty for the first 
 
 `excludePatch` boolean
 
-When `true`, every file's `patch` is left empty and Origin computes no patch text; `additions`, `deletions`, and `changes` are still set. Each page decides for itself, so send it again on a follow-up request. Without it, a file's `patch` is still left empty when it's larger than 1 MiB; see `patchTooLarge`.
+When `true`, every file's `patch` is left empty and no patch text is computed; `additions`, `deletions`, and `changes` are still set. Each page decides for itself, so send it again on a follow-up request.
 
 #### Response fields
 
 `files` array
 
-Paginated changed files with filename, status, line counts, patch, and previousFilename for renamed or copied files. Binary patches are empty, and so is a patch larger than 1 MiB.
+Paginated changed files with filename, status, line counts, patch, and previousFilename for renamed or copied files. Binary patches are empty.
 
 `files[].filename` string
 
@@ -6683,15 +6886,15 @@ Total changed line count for the file.
 
 `files[].patch` string
 
-Unified patch for the file. Empty for binary files, when the request set `excludePatch`, and when `patchTooLarge` is `true`.
+Unified patch; empty for binary files, when the request sets `excludePatch`, and when `patchTooLarge` is `true`.
+
+`files[].patchTooLarge` boolean
+
+`true` when the file's patch is larger than 1 MiB (1,048,576 bytes of UTF-8 text), so `patch` is left empty; `additions`, `deletions`, and `changes` are still set. Always `false` when the request sets `excludePatch`.
 
 `files[].previousFilename` string
 
 Previous path when the file was renamed or copied.
-
-`files[].patchTooLarge` boolean
-
-`true` when the file's patch is larger than 1 MiB (1,048,576 bytes of UTF-8 text), so `patch` is left empty. `additions`, `deletions`, and `changes` are still set. Always `false` when the request set `excludePatch`.
 
 `nextPageToken` string
 
@@ -7074,7 +7277,7 @@ curl --request GET \
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
-Lists the files changed by a comparison: the diff of `head` against the merge base of `base` and `head`. A file whose patch is larger than 1 MiB is listed with an empty `patch` and `patchTooLarge` set; `excludePatch` leaves every patch out.
+Lists the files changed by a comparison: the diff of `head` against the merge base of `base` and `head`. A file whose patch is larger than 1 MiB is listed with an empty `patch` and `patchTooLarge` set to `true`; `excludePatch` leaves every patch out.
 
 `basehead` is `"{base}...{head}"`; refs containing "/" must use their SHA. The file list always agrees with the summary from [Compare Commits](#compare-commits), so an `identical` or `behind` comparison returns an empty list, and unrelated histories return `404`. Results default to 30 files and are capped at 100. Each file carries the same fields as [List Commit Files](#list-commit-files).
 
@@ -7104,13 +7307,13 @@ Opaque cursor from a previous response's `next_page_token`. Empty for the first 
 
 `excludePatch` boolean
 
-When `true`, every file's `patch` is left empty and Origin computes no patch text; `additions`, `deletions`, and `changes` are still set. Each page decides for itself, so send it again on a follow-up request. Without it, a file's `patch` is still left empty when it's larger than 1 MiB; see `patchTooLarge`.
+When `true`, every file's `patch` is left empty and no patch text is computed; `additions`, `deletions`, and `changes` are still set. Each page decides for itself, so send it again on a follow-up request.
 
 #### Response fields
 
 `files` array
 
-Paginated changed files with filename, status, line counts, patch, and previousFilename for renamed or copied files. Binary patches are empty, and so is a patch larger than 1 MiB.
+Paginated changed files with filename, status, line counts, patch, and previousFilename for renamed or copied files. Binary patches are empty.
 
 `files[].filename` string
 
@@ -7134,15 +7337,15 @@ Total changed line count for the file.
 
 `files[].patch` string
 
-Unified patch for the file. Empty for binary files, when the request set `excludePatch`, and when `patchTooLarge` is `true`.
+Unified patch; empty for binary files, when the request sets `excludePatch`, and when `patchTooLarge` is `true`.
+
+`files[].patchTooLarge` boolean
+
+`true` when the file's patch is larger than 1 MiB (1,048,576 bytes of UTF-8 text), so `patch` is left empty; `additions`, `deletions`, and `changes` are still set. Always `false` when the request sets `excludePatch`.
 
 `files[].previousFilename` string
 
 Previous path when the file was renamed or copied.
-
-`files[].patchTooLarge` boolean
-
-`true` when the file's patch is larger than 1 MiB (1,048,576 bytes of UTF-8 text), so `patch` is left empty. `additions`, `deletions`, and `changes` are still set. Always `false` when the request set `excludePatch`.
 
 `nextPageToken` string
 
@@ -7909,7 +8112,7 @@ curl --request GET \
 
 Creates a branch reference pointing at an existing commit.
 
-Only branch references can be created. A tag or any other reference namespace, a branch name longer than 4,000 bytes in UTF-8, and a `sha` that is not the full hex SHA of a commit in the repository return `InvalidArgument` (HTTP 400). Creating a branch that already points at `sha` succeeds and returns the existing reference; a branch that exists at any other commit returns `AlreadyExists` (HTTP 409 Conflict). A create a push ruleset blocks, or one on a repository whose contents are mirrored from another host, returns `FailedPrecondition` (HTTP 400).
+Only branch references can be created. A tag or any other reference namespace, a branch name longer than 4,000 bytes in UTF-8, and a `sha` that is not the full hex SHA of a commit in the repository return `InvalidArgument` (HTTP 400). Creating a branch that already points at `sha` succeeds and returns the existing reference; a branch that exists at any other commit returns `AlreadyExists` (HTTP 409 Conflict). A create a push ruleset blocks, or one on a repository whose contents are mirrored from another host, returns `FailedPrecondition` (HTTP 400). A push ruleset doesn't block a caller who can bypass it on `git push`, such as one of its bypass actors whose `bypassMode` is `always`.
 
 #### Path parameters
 
@@ -9306,7 +9509,7 @@ curl --request PATCH \
 
 Closed or merged pull requests may also include `closedAt`, `mergedAt`, and `mergeCommitSha`. Treat `head.ref` and `base.ref` as opaque Origin ref strings; they may be short branch names or fully qualified `refs/heads/…` values.
 
-`version` is the pull request's latest numbered revision. Origin records a new version when the head is pushed, when the pull request is retargeted to another base, and when a pull request is reopened after its head moved while it was closed, each with its own `headSha`, `baseSha`, and diff stats. A reopen that records a version sends [`pull_request.head_ref.pushed`](#events), the same event a push sends. The base branch advancing on its own records nothing, so `version.baseSha` (and `base.sha`, which mirrors it) is the base tip as resolved when the version was recorded and can lag the branch's current tip until the next version is recorded. Read the branch's current tip with [Get Git Ref](#get-git-ref).
+`version` is the pull request's latest numbered revision. Origin records a new version when the head is pushed, when the pull request is retargeted to another base, when a pull request is reopened after its head moved while it was closed, and when [Refresh Pull Request](#refresh-pull-request) finds that the head or base branch tip moved, each with its own `headSha`, `baseSha`, and diff stats. A reopen that records a version sends [`pull_request.head_ref.pushed`](#events), the same event a push sends. The base branch advancing on its own records nothing, so `version.baseSha` (and `base.sha`, which mirrors it) is the base tip as resolved when the version was recorded and can lag the branch's current tip until the next version is recorded. Read the branch's current tip with [Get Git Ref](#get-git-ref), or record it as the pull request's newest version with [Refresh Pull Request](#refresh-pull-request).
 
 `mergeCommitSha` is the commit the merge wrote to the base branch: set once merged, unset before. The pre-merge preview is the `pull/{pullNumber}/merge` ref, a different commit; see [Git data](#git-data).
 
@@ -10081,6 +10284,214 @@ curl --request GET \
 }
 ```
 
+### Batch get pull requests
+
+`/v1/origin/repos///pulls:batchGet`
+
+**Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
+
+Returns the pull requests for a batch of pull request numbers and head branches of one repository in one request. The endpoint uses `POST` because the lookup list travels in the request body.
+
+At least one lookup is required, and a call can request at most 1,000 distinct pull numbers and head branches combined; duplicates collapse. A malformed value, such as a pull number of zero or beyond the server's range, or a string that isn't a Git ref, rejects the whole batch with `InvalidArgument` (HTTP 400) rather than counting as a miss.
+
+When the matches exceed 1,000 pull requests in total, the batch is rejected with `FailedPrecondition` (HTTP 400) rather than truncated. A pull request that matches both a requested number and a requested head branch appears in both results. For a spelling-tolerant read of one branch, use the `head` filter of [List Pull Requests](#list-pull-requests).
+
+#### Path parameters
+
+`ownerSlug` string Required
+
+Owning entity's unique slug.
+
+`repoName` string Required
+
+Repo name, unique to the owner entity.
+
+#### Request body
+
+`pullNumbers` array
+
+Pull request numbers to fetch. A number that names no pull request in this repository gets a result with `found` set to `false`.
+
+`headRefs` array
+
+Head branches to fetch pull requests for, matched against the recorded head ref spelling (`head.ref`), whatever the pull request's state. A branch with no matching pull request gets a result with `found` set to `false`.
+
+#### Response fields
+
+`results` array
+
+One result per distinct requested lookup, in request order: every `pullNumbers` entry first, then every `headRefs` entry, each list in the order the request first named its entries.
+
+`results[].pullNumber` string
+
+The requested pull number. Set for a `pullNumbers` lookup.
+
+`results[].headRef` string
+
+The requested head branch. Set for a `headRefs` lookup.
+
+`results[].found` boolean
+
+`true` when the lookup matched at least one pull request.
+
+`results[].pullRequests` array
+
+The matching pull requests, empty when `found` is `false`. A `pullNumbers` lookup matches at most one; a `headRefs` lookup matches every pull request recorded with that head branch, in ascending number order. Each entry carries the same fields as [Get Pull Request](#get-pull-request).
+
+```bash
+curl --request POST \
+  --url 'https://api.cursor.com/v1/origin/repos/OWNER_SLUG/REPO_NAME/pulls:batchGet' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "pullNumbers": [
+    "17"
+  ],
+  "headRefs": [
+    "add-telemetry"
+  ]
+}'
+```
+
+**Response shape:**
+
+```json
+{
+  "results": [
+    {
+      "pullNumber": "17",
+      "found": true,
+      "pullRequests": [
+        {
+          "id": "pr_01k2ja2000e0080000000000d4",
+          "number": "17",
+          "state": "open",
+          "draft": false,
+          "merged": false,
+          "title": "Add launch telemetry",
+          "body": "Adds structured launch telemetry to the ignition path.",
+          "head": {
+            "ref": "add-telemetry",
+            "sha": "9a41f0c3d2b8e7f6a5c4d3e2f1b0a9c8d7e6f5a4"
+          },
+          "base": {
+            "ref": "add-telemetry-schema",
+            "sha": "3b1f9c2d8a7e6f5049c8b7a6d5e4f3a2b1c0d9e8"
+          },
+          "author": {
+            "user": {
+              "id": "user_01k2ja2000e0080000000000c3",
+              "email": "jane@acme.dev"
+            }
+          },
+          "createdAt": "2026-08-01T09:30:00Z",
+          "updatedAt": "2026-08-02T14:45:00Z",
+          "additions": 128,
+          "deletions": 46,
+          "changedFiles": 5,
+          "webUrl": "https://cursor.com/codebase/acme/rocket/pull/17",
+          "labels": [
+            {
+              "id": "lbl_01k2ja2000e0080000000000m1",
+              "name": "bug",
+              "color": "d73a4a",
+              "description": "Something isn't working"
+            }
+          ],
+          "stack": {
+            "id": "stk_01k2ja2000e0080000000000s1",
+            "parentPullRequest": {
+              "id": "pr_01k2ja2000e0080000000000d3",
+              "number": "16",
+              "repository": {
+                "id": "repo_01k2ja2000e0080000000000q4",
+                "name": "rocket",
+                "owner": {
+                  "slug": "acme",
+                  "id": "ns_01k2ja2000e0080000000000p3",
+                  "type": "team"
+                }
+              }
+            }
+          },
+          "version": {
+            "number": "3",
+            "headSha": "9a41f0c3d2b8e7f6a5c4d3e2f1b0a9c8d7e6f5a4",
+            "baseSha": "3b1f9c2d8a7e6f5049c8b7a6d5e4f3a2b1c0d9e8",
+            "createdAt": "2026-08-01T09:30:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "headRef": "add-telemetry",
+      "found": true,
+      "pullRequests": [
+        {
+          "id": "pr_01k2ja2000e0080000000000d4",
+          "number": "17",
+          "state": "open",
+          "draft": false,
+          "merged": false,
+          "title": "Add launch telemetry",
+          "body": "Adds structured launch telemetry to the ignition path.",
+          "head": {
+            "ref": "add-telemetry",
+            "sha": "9a41f0c3d2b8e7f6a5c4d3e2f1b0a9c8d7e6f5a4"
+          },
+          "base": {
+            "ref": "add-telemetry-schema",
+            "sha": "3b1f9c2d8a7e6f5049c8b7a6d5e4f3a2b1c0d9e8"
+          },
+          "author": {
+            "user": {
+              "id": "user_01k2ja2000e0080000000000c3",
+              "email": "jane@acme.dev"
+            }
+          },
+          "createdAt": "2026-08-01T09:30:00Z",
+          "updatedAt": "2026-08-02T14:45:00Z",
+          "additions": 128,
+          "deletions": 46,
+          "changedFiles": 5,
+          "webUrl": "https://cursor.com/codebase/acme/rocket/pull/17",
+          "labels": [
+            {
+              "id": "lbl_01k2ja2000e0080000000000m1",
+              "name": "bug",
+              "color": "d73a4a",
+              "description": "Something isn't working"
+            }
+          ],
+          "stack": {
+            "id": "stk_01k2ja2000e0080000000000s1",
+            "parentPullRequest": {
+              "id": "pr_01k2ja2000e0080000000000d3",
+              "number": "16",
+              "repository": {
+                "id": "repo_01k2ja2000e0080000000000q4",
+                "name": "rocket",
+                "owner": {
+                  "slug": "acme",
+                  "id": "ns_01k2ja2000e0080000000000p3",
+                  "type": "team"
+                }
+              }
+            }
+          },
+          "version": {
+            "number": "3",
+            "headSha": "9a41f0c3d2b8e7f6a5c4d3e2f1b0a9c8d7e6f5a4",
+            "baseSha": "3b1f9c2d8a7e6f5049c8b7a6d5e4f3a2b1c0d9e8",
+            "createdAt": "2026-08-01T09:30:00Z"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
 ### Create pull request
 
 `/v1/origin/repos///pulls`
@@ -10819,6 +11230,103 @@ curl --request PATCH \
 }
 ```
 
+### Refresh pull request
+
+`/v1/origin/repos///pulls//refresh`
+
+**Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
+
+Re-reads a pull request's head and base branch tips and records them as its newest version, so readers see a branch move that no push event reported. When the recorded version already matches both tips, the call writes nothing and returns `changed` set to `false`.
+
+A merged or closed pull request returns `FailedPrecondition` (HTTP 400), and so does a pull request whose head and base share no history. A repository that mirrors from an upstream source has no Origin pull requests, so every pull number there returns `404`. An unknown pull request returns `404`; not-found and no-access are indistinguishable.
+
+#### Path parameters
+
+`ownerSlug` string Required
+
+Owning entity's unique slug.
+
+`repoName` string Required
+
+Repo name, unique to the owner entity.
+
+`pullNumber` string Required
+
+Number of the pull request to refresh.
+
+#### Request body
+
+The request takes no fields. Send an empty JSON object.
+
+#### Response fields
+
+`pullRequest` object
+
+The pull request after the refresh; `head.sha` and `base.sha` carry the recorded tips. It carries the same fields as [Get Pull Request](#get-pull-request).
+
+`changed` boolean
+
+`true` when the call recorded a new version; `false` when the newest version already matched the branch tips.
+
+```bash
+curl --request POST \
+  --url 'https://api.cursor.com/v1/origin/repos/OWNER_SLUG/REPO_NAME/pulls/PULL_NUMBER/refresh' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN' \
+  --header 'Content-Type: application/json' \
+  --data '{}'
+```
+
+**Response shape:**
+
+```json
+{
+  "pullRequest": {
+    "id": "pr_01k2ja2000e0080000000000d4",
+    "number": "17",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "title": "Add launch telemetry",
+    "body": "Adds structured launch telemetry to the ignition path.",
+    "head": {
+      "ref": "add-telemetry",
+      "sha": "9a41f0c3d2b8e7f6a5c4d3e2f1b0a9c8d7e6f5a4"
+    },
+    "base": {
+      "ref": "add-telemetry-schema",
+      "sha": "3b1f9c2d8a7e6f5049c8b7a6d5e4f3a2b1c0d9e8"
+    },
+    "author": {
+      "user": {
+        "id": "user_01k2ja2000e0080000000000c3",
+        "email": "jane@acme.dev"
+      }
+    },
+    "createdAt": "2026-08-01T09:30:00Z",
+    "updatedAt": "2026-08-02T14:45:00Z",
+    "additions": 128,
+    "deletions": 46,
+    "changedFiles": 5,
+    "webUrl": "https://cursor.com/codebase/acme/rocket/pull/17",
+    "labels": [
+      {
+        "id": "lbl_01k2ja2000e0080000000000m1",
+        "name": "bug",
+        "color": "d73a4a",
+        "description": "Something isn't working"
+      }
+    ],
+    "version": {
+      "number": "3",
+      "headSha": "9a41f0c3d2b8e7f6a5c4d3e2f1b0a9c8d7e6f5a4",
+      "baseSha": "3b1f9c2d8a7e6f5049c8b7a6d5e4f3a2b1c0d9e8",
+      "createdAt": "2026-08-01T09:30:00Z"
+    }
+  },
+  "changed": true
+}
+```
+
 ### Enable pull request auto merge
 
 `/v1/origin/repos///pulls//auto_merge`
@@ -11508,6 +12016,56 @@ curl --request DELETE \
     "baseSha": "3b1f9c2d8a7e6f5049c8b7a6d5e4f3a2b1c0d9e8",
     "createdAt": "2026-08-01T09:30:00Z"
   }
+}
+```
+
+### Restore pull request branch
+
+`/v1/origin/repos///pulls//restore_branch`
+
+**Scope:** `repository:contents:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
+
+Re-creates a merged or closed pull request's head branch at the last commit the pull request recorded.
+
+An open or draft pull request returns `FailedPrecondition` (HTTP 400), and so does a re-create that a push ruleset blocks. The branch is created only when it is absent: a branch already back at that commit returns `changed` set to `false`, and a branch that exists at any other commit returns `FailedPrecondition` (HTTP 400), so unrelated work is never overwritten.
+
+#### Path parameters
+
+`ownerSlug` string Required
+
+Owning entity's unique slug.
+
+`repoName` string Required
+
+Repo name, unique to the owner entity.
+
+`pullNumber` string Required
+
+Number of the merged or closed pull request whose head branch to restore.
+
+#### Request body
+
+The request takes no fields. Send an empty JSON object.
+
+#### Response fields
+
+`changed` boolean
+
+`true` when the call re-created the branch; `false` when the branch already pointed at the restored commit, so nothing was written.
+
+```bash
+curl --request POST \
+  --url 'https://api.cursor.com/v1/origin/repos/OWNER_SLUG/REPO_NAME/pulls/PULL_NUMBER/restore_branch' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN' \
+  --header 'Content-Type: application/json' \
+  --data '{}'
+```
+
+**Response shape:**
+
+```json
+{
+  "changed": true
 }
 ```
 
@@ -12910,9 +13468,9 @@ curl --request GET \
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
-Lists the files changed in a pull request. A file whose patch is larger than 1 MiB is listed with an empty `patch` and `patchTooLarge` set; `excludePatch` leaves every patch out.
+Lists the files changed in a pull request. A file whose patch is larger than 1 MiB is listed with an empty `patch` and `patchTooLarge` set to `true`; `excludePatch` leaves every patch out.
 
-Returns filename, status, line counts, patch, and optional previous filename. Results default to 30 files and are capped at 100. A page token fixes the head and base of the diff it pages and the file cursor; a token that no longer matches the current head or base returns `400`.
+Returns filename, status, line counts, patch, `patchTooLarge`, and optional previous filename. Results default to 30 files and are capped at 100. A page token fixes the head and base of the diff it pages and the file cursor; a token that no longer matches the current head or base returns `400`.
 
 #### Path parameters
 
@@ -12938,7 +13496,7 @@ Opaque cursor from a previous response's `next_page_token`. Empty for the first 
 
 `excludePatch` boolean
 
-When `true`, every file's `patch` is left empty and Origin computes no patch text; `additions`, `deletions`, and `changes` are still set. Each page decides for itself, so send it again on a follow-up request. Without it, a file's `patch` is still left empty when it's larger than 1 MiB; see `patchTooLarge`.
+When `true`, every file's `patch` is left empty and no patch text is computed; `additions`, `deletions`, and `changes` are still set. Each page decides for itself, so send it again on a follow-up request.
 
 #### Response fields
 
@@ -12968,15 +13526,15 @@ Total changed line count for the file.
 
 `files[].patch` string
 
-Unified patch for the file. Empty for binary files, when the request set `excludePatch`, and when `patchTooLarge` is `true`.
+Unified patch; empty for binary files, when the request sets `excludePatch`, and when `patchTooLarge` is `true`.
+
+`files[].patchTooLarge` boolean
+
+`true` when the file's patch is larger than 1 MiB (1,048,576 bytes of UTF-8 text), so `patch` is left empty; `additions`, `deletions`, and `changes` are still set. Always `false` when the request sets `excludePatch`.
 
 `files[].previousFilename` string
 
 Previous path when the file was renamed or copied.
-
-`files[].patchTooLarge` boolean
-
-`true` when the file's patch is larger than 1 MiB (1,048,576 bytes of UTF-8 text), so `patch` is left empty. `additions`, `deletions`, and `changes` are still set. Always `false` when the request set `excludePatch`.
 
 `nextPageToken` string
 
@@ -15814,7 +16372,7 @@ For `block_direct_updates` rules: when `true`, a targeted ref can be created or 
 
 `rules[].parameters.pattern` string
 
-For `ref_name_pattern` rules, where it's required: an RE2 regular expression, 1 to 1024 characters. A created or updated branch or tag name, without `refs/heads/` or `refs/tags/`, must match it. A match anywhere in the name counts; anchor the pattern with `^` and `$` to match the whole name.
+For `ref_name_pattern` rules, where it's required: an RE2 regular expression. A created or updated branch or tag name, without `refs/heads/` or `refs/tags/`, must match it. A match anywhere in the name counts; anchor the pattern with `^` and `$` to match the whole name. A new or changed pattern must have a shape Origin can evaluate in bounded work, or the request returns `InvalidArgument` (HTTP 400) naming the construct and its position: at most 256 characters; groups opened only with `(`, `(?:`, `(?P<name>`, or `(?<name>`, with no flags such as `(?i)` and no look-arounds; after a backslash, only one of `. \ / - ^ $ * + ? ( ) [ ] { } |`, `\d`, `\w`, `\s` and their negations, or `\b`, `\B`, `\A`, `\z` outside a class; no `[:name:]` classes; braces only as counts `{n}`, `{n,}`, or `{n,m}` with `n` at most `m`, no leading zero, and `m` at most 255, directly after a single character, class, or escape, and at most four counts in a pattern; any other `{` or `}` escaped. A repository's rulesets can hold at most 32 `ref_name_pattern` rules together. A pattern the ruleset already stores is accepted unchanged when you send it back, whatever its shape, so the field still accepts up to 1024 characters.
 
 `rules[].parameters.negate` boolean
 
@@ -16254,7 +16812,7 @@ For `block_direct_updates` rules: when `true`, a targeted ref can be created or 
 
 `rules[].parameters.pattern` string
 
-For `ref_name_pattern` rules, where it's required: an RE2 regular expression, 1 to 1024 characters. A created or updated branch or tag name, without `refs/heads/` or `refs/tags/`, must match it. A match anywhere in the name counts; anchor the pattern with `^` and `$` to match the whole name.
+For `ref_name_pattern` rules, where it's required: an RE2 regular expression. A created or updated branch or tag name, without `refs/heads/` or `refs/tags/`, must match it. A match anywhere in the name counts; anchor the pattern with `^` and `$` to match the whole name. A new or changed pattern must have a shape Origin can evaluate in bounded work, or the request returns `InvalidArgument` (HTTP 400) naming the construct and its position: at most 256 characters; groups opened only with `(`, `(?:`, `(?P<name>`, or `(?<name>`, with no flags such as `(?i)` and no look-arounds; after a backslash, only one of `. \ / - ^ $ * + ? ( ) [ ] { } |`, `\d`, `\w`, `\s` and their negations, or `\b`, `\B`, `\A`, `\z` outside a class; no `[:name:]` classes; braces only as counts `{n}`, `{n,}`, or `{n,m}` with `n` at most `m`, no leading zero, and `m` at most 255, directly after a single character, class, or escape, and at most four counts in a pattern; any other `{` or `}` escaped. A repository's rulesets can hold at most 32 `ref_name_pattern` rules together. A pattern the ruleset already stores is accepted unchanged when you send it back, whatever its shape, so the field still accepts up to 1024 characters.
 
 `rules[].parameters.negate` boolean
 
@@ -16961,7 +17519,7 @@ One of `github`.
 
 `repository.mirror.sourceId` string
 
-Opaque repository identifier assigned by the source.
+Opaque repository identifier assigned by the source: the repository's global node ID. For a repository on the source's public cloud it uses the next ID format, which starts with `R_`, although a mirror not yet converted can still carry the legacy format, which starts with `MDEw`. Both formats encode the same numeric repository ID, so compare that number rather than the strings.
 
 `repository.mirror.status` string
 
@@ -17344,7 +17902,7 @@ One of `github`.
 
 `repository.mirror.sourceId` string
 
-Opaque repository identifier assigned by the source.
+Opaque repository identifier assigned by the source: the repository's global node ID. For a repository on the source's public cloud it uses the next ID format, which starts with `R_`, although a mirror not yet converted can still carry the legacy format, which starts with `MDEw`. Both formats encode the same numeric repository ID, so compare that number rather than the strings.
 
 `repository.mirror.status` string
 

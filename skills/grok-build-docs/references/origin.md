@@ -28,6 +28,7 @@ In early beta you can:
 * Manage [repository settings](https://docs.grok.com/build/agents-window/origin/settings#repository-settings) and [codebase settings](https://docs.grok.com/build/agents-window/origin/settings#codebase-settings)
 * Install [Origin Apps](https://docs.grok.com/build/agents-window/origin/apps) from codebase settings
 * Create [private Origin Apps](https://docs.grok.com/build/agents-window/origin/apps/build-app) to build integrations on Origin through the [Public API](https://docs.grok.com/build/agents-window/api/origin)
+* Run checks on pull requests and pushes with [Origin CI](https://docs.grok.com/build/agents-window/origin/ci)
 * Review pull requests with [Bugbot](https://docs.grok.com/build/agents-window/origin/agents#bugbot)
 * Connect [automations and cloud agents](https://docs.grok.com/build/agents-window/origin/agents) to Origin repos
 * [Install the Origin CLI](https://docs.grok.com/build/agents-window/origin/cli) for terminal workflows
@@ -71,6 +72,7 @@ Repo icons show how each repo is hosted: Origin-hosted repos, and repos synced f
 * [Install the Origin CLI](https://docs.grok.com/build/agents-window/origin/cli)
 * [Create a repository](https://docs.grok.com/build/agents-window/origin/create-repository)
 * [Mirror a GitHub repo](https://docs.grok.com/build/agents-window/origin/mirror-github)
+* [Origin CI](https://docs.grok.com/build/agents-window/origin/ci)
 * [Pull requests](https://docs.grok.com/build/agents-window/origin/pull-requests)
 * [Browse & Search](https://docs.grok.com/build/agents-window/origin/browse)
 * [Repository settings](https://docs.grok.com/build/agents-window/origin/settings#repository-settings)
