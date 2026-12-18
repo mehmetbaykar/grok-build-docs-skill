@@ -80,6 +80,6 @@ Include these details so support can help fast:
 ## Related
 
 * [How do I use Grok Build for iOS?](https://docs.grok.com/build/agents-window/help/ai-features/mobile-app)
-* [Grok Build for iOS reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
+* [Grok Build mobile reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
 * [Cloud Agents](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents)
 * [Cloud Agent reference](https://docs.grok.com/build/agents-window/cloud-agent)

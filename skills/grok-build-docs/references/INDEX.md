@@ -112,7 +112,7 @@ Invoke this skill with a topic: `/grok-build-docs hooks` in Claude Code or Grok 
 - `cloud-agent__http-secrets` - [HTTP secrets](https://docs.grok.com/build/agents-window/cloud-agent/http-secrets)
 - `cloud-agent__identity` - [OIDC tokens](https://docs.grok.com/build/agents-window/cloud-agent/identity)
 - `cloud-agent__metadata` - [Agent metadata](https://docs.grok.com/build/agents-window/cloud-agent/metadata)
-- `cloud-agent__mobile` - [Grok Build for iOS](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
+- `cloud-agent__mobile` - [Grok Build for iOS and Android](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
 - `cloud-agent__nested-virtualization` - [Nested virtualization](https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization)
 - `cloud-agent__private-connectivity` - [Private connectivity](https://docs.grok.com/build/agents-window/cloud-agent/private-connectivity)
 - `cloud-agent__repo-access` - [Access other repositories](https://docs.grok.com/build/agents-window/cloud-agent/repo-access)

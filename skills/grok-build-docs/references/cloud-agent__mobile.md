@@ -1,33 +1,34 @@
 ---
-title: "Grok Build for iOS"
+title: "Grok Build for iOS and Android"
 source: https://docs.grok.com/build/agents-window/cloud-agent/mobile
 path: /build/agents-window/cloud-agent/mobile
 ---
 
 #### Cloud Agents
 
-# Grok Build for iOS
+# Grok Build for iOS and Android
 
-Grok Build for iOS is a native mobile app for controlling agents running [in the cloud](https://docs.grok.com/build/agents-window/cloud-agent) and on your local computer. Start agents, follow their work in real time, and review and merge their pull requests from your iPhone or iPad. It runs on the same backend as [the Grok Build web app](https://cursor.com/agents) and the desktop Agents Window, so the agents you start on mobile show up everywhere you work.
+Grok Build is a native mobile app for controlling agents running [in the cloud](https://docs.grok.com/build/agents-window/cloud-agent) and on your local computer. Start agents, follow their work in real time, and review and merge their pull requests from your iPhone, iPad, or Android phone or tablet. It runs on the same backend as [the Grok Build web app](https://cursor.com/agents) and the desktop Agents Window, so the agents you start on mobile show up everywhere you work.
 
-Search the App Store for **Grok Build**. Updating the app keeps your sign-in and agents.
+Search the App Store or Google Play for **Grok Build**. Updating the app keeps your sign-in and agents.
 
-[Download on the App Store](https://apps.apple.com/app/cursor/id6767085653)
+[Download on the App Store](https://apps.apple.com/app/cursor/id6767085653) · [Get it on Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.build)
 
 > [!NOTE]
 >
-> The app runs on iPhone with iOS 26.0 or later and iPad with iPadOS 26.0 or later, in English.
-> For Android phones and tablets, see [Grok Build for Android](https://docs.grok.com/build/agents-window/help/ai-features/android-app).
+> On iOS, the app runs on iPhone with iOS 26.0 or later and iPad with iPadOS 26.0 or later. On
+> Android, it runs on phones, tablets, and foldables with Android 9 or later and Google Play. The
+> app is in English. For Android-specific answers, see [How do I use Grok Build for Android?](https://docs.grok.com/build/agents-window/help/ai-features/android-app).
 >
-> Grok Build for iOS is available on Premium, Super, Ultra, Teams, and Enterprise, and on the legacy
+> The app is available on Premium, Super, Ultra, Teams, and Enterprise, and on the legacy
 > Start, Pro, Pro+, and Ultra plans. Learn more about [what's included](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing).
 
 ## Getting started
 
 1. **Download the app**
 
-   Get [Grok Build from the App Store](https://apps.apple.com/app/cursor/id6767085653) on your
-   iPhone or iPad.
+   On iPhone or iPad, get [Grok Build from the App Store](https://apps.apple.com/app/cursor/id6767085653).
+   On Android, get [Grok Build from Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.build).
 
 2. **Open Grok Build and sign in**
 
@@ -61,9 +62,9 @@ You get the full cloud agent workflow from your pocket, not a stripped-down chat
 * **Use your commands and automations.** Your slash commands, skills, and automations work the same on mobile as they do locally, in the CLI, and on the web.
 * **Enter Design Mode.** Attach photos, camera shots, or files, then point, click, and draw on images or front-end components to give agents visual direction.
 * **Dictate.** Speak instructions into the composer with live transcription.
-* **Talk with agents.** Start a [voice chat](https://docs.grok.com/build/agents-window/agent/voice-chat) for a realtime spoken conversation, including from Siri.
+* **Talk with agents (iOS).** Start a [voice chat](https://docs.grok.com/build/agents-window/agent/voice-chat) for a realtime spoken conversation, including from Siri.
 * **Connect MCP tools.** Choose the [MCP](https://docs.grok.com/build/agents-window/mcp) servers a run should use at launch, including the Slack MCP, so agents reach the same external tools they use on the web.
-* **Stay in the loop.** Get a push notification when an agent finishes a turn, and track up to eight agents at once with Live Activities on the lock screen and Dynamic Island.
+* **Stay in the loop.** Get a push notification when an agent finishes a turn, on iOS and Android. On iPhone, also track up to eight agents at once with Live Activities on the lock screen and Dynamic Island. Live Activities are iPhone-only; on Android, see [how notifications work](https://docs.grok.com/build/agents-window/help/ai-features/android-app#how-do-notifications-work-on-android).
 
 The app is cache-first. It reads from local data so the inbox and conversations open fast, then syncs once your connection returns.
 
@@ -95,7 +96,7 @@ Agents follow you across surfaces:
 * **Mobile to desktop.** Any agent you start on mobile shows up in the desktop Cloud Agents panel and in [the web app](https://cursor.com/agents). Open it and keep going.
 * **Direct your computer from your phone.** Hand a session running on your computer to the cloud with [Remote Control](#remote-control), then keep directing it from your phone. The agent loop runs in the cloud while terminal commands, file edits, and tests run on your computer.
 
-Agents started on mobile are tagged with `source: iosApp` so you can tell where they came from.
+Agents started in the iOS app are tagged with `source: iosApp` so you can tell where they came from.
 
 ## Remote control
 
@@ -159,7 +160,7 @@ You can use the app on any plan that includes cloud agents: Premium, Super, Ultr
 
 For HIPAA BAA details, including Eligible Services and implementation requirements, see [HIPAA Business Associate Agreements](https://docs.grok.com/build/agents-window/enterprise/baa).
 
-Grok Build for iOS relies on [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent), which need cloud data storage to run. If you're on Privacy Mode (Legacy), switch to Privacy Mode before using the app. You won't be able to start agents on mobile until you do. Grok Build never trains on your code and only retains code for running the agent. [Learn more about Privacy mode](https://www.cursor.com/privacy-overview).
+The mobile app relies on [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent), which need cloud data storage to run. If you're on Privacy Mode (Legacy), switch to Privacy Mode before using the app. You won't be able to start agents on mobile until you do. Grok Build never trains on your code and only retains code for running the agent. [Learn more about Privacy mode](https://www.cursor.com/privacy-overview).
 
 When you try to use Cloud Agents, Grok Build prompts you to opt in to Privacy Mode. Tap **Update**, then confirm **Switch to Privacy Mode** in the dialog. Your code still won't be used for training, but you can't switch back to Legacy Privacy Mode afterward. See [Security and network](https://docs.grok.com/build/agents-window/cloud-agent/security-network) for how Cloud Agents store and retain data.
 

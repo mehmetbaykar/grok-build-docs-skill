@@ -36,9 +36,9 @@ origin pr view           # pull request for the current branch
 | `status`                | Show the pull requests relevant to you in a repository               | `origin pr status`             |
 | `view [target]`         | Display a pull request, and optionally its diff, checks, comments, or agents | `origin pr view 13`    |
 | `diff [target]`         | View the diff for a pull request                                     | `origin pr diff`               |
-| `checks [target]`       | Show CI status for a pull request                                    | `origin pr checks`             |
+| `checks [target]`       | Show check status for a pull request                                 | `origin pr checks`             |
 | `requirements [target]` | Show what a pull request still needs before it can merge             | `origin pr requirements`       |
-| `watch [target]`        | Wait until CI settles, the pull request merges, its head moves, or a comment matches | `origin pr watch` |
+| `watch [target]`        | Wait until its checks settle, the pull request merges, its head moves, or a comment matches | `origin pr watch` |
 | `checkout [target]`     | Fetch and check out the pull request branch                          | `origin pr checkout 13`        |
 | `edit [target]`         | Edit the title, body, base branch, labels, or reviewers              | `origin pr edit -t "New title"`|
 | `ready [target]`        | Mark a draft as ready for review                                     | `origin pr ready`              |
@@ -78,7 +78,7 @@ Pushing to the head branch snapshots a new version on its own. Run `origin pr re
 
 A new pull request opens ready for review unless you pass `--draft`.
 
-`--attach` uploads each file as a pull request attachment. `origin pr edit` and `origin pr comment` take it too. A Markdown link or image in the body that names the file points at the upload, and a file the body doesn't name is added at the end. Images can be GIF, JPEG, PNG, or WebP up to 10 MB, and videos MOV, MP4, or WebM up to 100 MB.
+`--attach` uploads each file as a pull request attachment. `origin pr edit` and `origin pr comment` take it too. A Markdown link or image whose destination is the file's path, relative to the working directory or the body file, points at the upload. So does one that gives the file name alone, when no other attached file has that name. Any other file is added at the end as `![name](url)`. Images can be GIF, JPEG, PNG, or WebP up to 10 MB, and videos MOV, MP4, or WebM up to 100 MB.
 
 `--stack-on` works best when you branch from the parent's head, so its commits are in your branch. Origin doesn't rebase your branch when the parent moves; run `origin stack restack`. See [Stack commands](https://docs.grok.com/build/agents-window/origin/cli/reference/stacks).
 
@@ -128,7 +128,7 @@ A search stops at `--limit` results and `--json` prints no count, so raise `-L` 
 | Command  | Option                        | Description                                                             |
 | -------- | ----------------------------- | ------------------------------------------------------------------------- |
 | `view`   | `--diff`                      | Show the collected patch diff for the selected version                  |
-| `view`   | `--checks`                    | Include the mergeability and CI summary and, for an open or draft pull request, what it still needs from reviewers |
+| `view`   | `--checks`                    | Include the mergeability and check summary and, for an open or draft pull request, what it still needs from reviewers |
 | `view`   | `-c, --comments`              | Show comments and reviews, with per-thread resolution state             |
 | `view`   | `--agents`                    | Show the cloud agents attached to the pull request                      |
 | `view`   | `--name-only`                 | With `--diff`, print only the changed file paths                        |
@@ -159,7 +159,7 @@ origin pr diff 123 -- src/ '*.md'
 
 ## Requirements and watch
 
-`origin pr requirements` names what a pull request still needs before it can merge: required gates and their status at the head commit, approvals still needed and the reviews on record, each owner rule and where it stands, the Code Review Gate, and blockers in its stack. `--json <fields>` takes `headSha`, `mergeability`, `gates`, `codeReviewGates`, `approvals`, `ownerRules`, and `reviewsOnRecord`.
+`origin pr requirements` names what a pull request still needs before it can merge: required gates and their status at the head commit, approvals still needed and the reviews on record, each owner rule and where it stands, whether Agentic Owners requires review, and blockers in its stack. `--json <fields>` takes `headSha`, `mergeability`, `gates`, `agenticOwners`, `codeReviewGates`, `approvals`, `ownerRules`, and `reviewsOnRecord`.
 
 `origin pr view --checks` prints the same requirements under `Review requirements:`, without the reviews on record. `--json reviewRequirements` returns them as JSON.
 
@@ -169,7 +169,7 @@ origin pr diff 123 -- src/ '*.md'
 | ----------------------- | ------------------------------------------------------------------------------------- |
 | `--until <condition>`   | `checks` (default), `merged`, `head:<sha>`, or `comment:<regex>`. `comment:` also matches comments posted before the watch started |
 | `--timeout <seconds>`   | Give up after this many seconds                                                     |
-| `-f, --follow`          | Keep streaming until you press Ctrl-C instead of exiting when CI settles or the pull request merges or closes |
+| `-f, --follow`          | Keep streaming until you press Ctrl-C instead of exiting when checks settle or the pull request merges or closes |
 | `--json <fields>`       | Print one object describing how the watch ended: `outcome`, `exitCode`, `status`, `headSha`, `checks`, `comment` |
 
 With the default `--until checks`, `origin pr watch` exits `0` when the checks pass or the pull request merges, and `1` when a check fails or it closes. Other conditions exit `0` when met and `1` otherwise, for example on a timeout or when the pull request closes first.
@@ -220,6 +220,7 @@ Labels must already exist on the repository. List them with [`origin label list`
 | `--match-head-commit <sha>`   | Refuse the merge unless this pull request's head is still `<sha>`. The `gh` spelling of `--expect-head` for the target |
 | `--base-ok`                   | Merge even when the base is the head branch of another pull request: an open one the two aren't stacked on, or one closed without merging |
 | `--bypass-rules`              | Merge even when rules on the base branch fail, through your ruleset bypass. Never gets you past a rule you can't bypass |
+| `--json <fields>`             | Output JSON with the fields you list: `number`, `merged`, `mergedPrNumbers`, `mergeCommitSha`, `bypassedRules`. Can't be combined with `--auto` or `--disable-auto` |
 
 Without `--auto`, the merge happens now. `origin pr view`, `origin pr status`, and `origin pr requirements` print an `Auto-merge:` line for an open or draft pull request, and `origin pr view --json autoMerge` returns it as JSON. A missing line or a `null` value means Origin withheld the state, not that auto-merge is off.
 
@@ -234,6 +235,7 @@ Where the repository requires it, a merge that would rely on your ruleset bypass
 | `reviewer list [target]`     | List the reviewers requested on a pull request                   | `origin pr reviewer list`                        |
 | `reviewer request [target]`  | Request reviews from users, teams, or service accounts. Re-requests existing reviewers | `origin pr reviewer request -r dana@acme.com` |
 | `reviewer remove [target]`   | Remove requested reviewers                                       | `origin pr reviewer remove -r acme/platform`     |
+| `review dismiss <review-id> [target]` | Dismiss a submitted approval or request for changes     | `origin pr review dismiss <review-id> -m "Fixed in the latest version"` |
 | `comment edit <comment-id>`  | Replace the body of a comment you wrote                          | `origin pr comment edit <comment-id> -b "Fixed"` |
 | `comment delete <comment-id>` | Delete a comment                                                | `origin pr comment delete <comment-id>`          |
 
@@ -247,6 +249,7 @@ Where the repository requires it, a merge that would rely on your ruleset bypass
 | `review`         | `-b, --body <body>`          | Review body text                                                  |
 | `review`         | `-F, --body-file <path>`     | Read the review body from a file. Use `-` for stdin               |
 | `review`         | `--change-version <number>`  | Version being reviewed (default: latest)                          |
+| `review dismiss` | `-m, --message <reason>`     | Why the review no longer applies. Recorded on the dismissed review. Required |
 | `comment`        | `-b, --body <body>`          | Comment body text                                                 |
 | `comment`        | `-F, --body-file <path>`     | Read the comment body from a file. Use `-` for stdin              |
 | `comment`        | `--attach <path>`            | Attach a local image or video to the comment. Repeatable, up to 50 |
@@ -258,6 +261,8 @@ Where the repository requires it, a merge that would rely on your ruleset bypass
 | `comment delete` | `-y, --yes`                  | Skip the confirmation prompt                                      |
 
 `reviewer list` takes `--json <fields>`: `kind`, `id`, `name`, `slug`, and `requestedAt`.
+
+To withdraw an approval or a request for changes, dismiss it with `origin pr review dismiss` and the reason it no longer applies. Review IDs start with `rev_` and come from `origin pr view --comments` or `origin pr view --json reviews`. Origin decides which reviews you can dismiss, and a bot can dismiss only a review it wrote.
 
 ## Review threads
 

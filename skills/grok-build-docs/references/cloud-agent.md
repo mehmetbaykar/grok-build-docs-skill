@@ -30,7 +30,7 @@ Cloud agents can also run in multi-repo environments. Use one when a task spans 
 
 You can kick off cloud agents from wherever you work:
 
-1. **Grok Build for iOS**: Start and manage agents from the [Grok Build iOS app](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
+1. **Grok Build for iOS and Android**: Start and manage agents from the [Grok Build mobile app](https://docs.grok.com/build/agents-window/cloud-agent/mobile) on iPhone, iPad, or Android
 2. **Web**: Start and manage agents in [the Grok Build web app](https://cursor.com/agents) on any device
 3. **Grok Build Desktop**: Select **Cloud** in the dropdown under the agent input
 4. **Slack**: Use the `@Build` command to kick off an agent
@@ -40,10 +40,11 @@ You can kick off cloud agents from wherever you work:
 
 > [!TIP]
 >
-> On **Android**, get [Grok Build for Android](https://docs.grok.com/build/agents-window/help/ai-features/android-app),
-> or open [the web app](https://cursor.com/agents) in Chrome and tap **Install App** for a
-> Progressive Web App (PWA). See [Grok Build for iOS](https://docs.grok.com/build/agents-window/cloud-agent/mobile) for
-> the native iPhone and iPad app and more mobile options.
+> Get the native app from the [App Store](https://apps.apple.com/app/cursor/id6767085653) or
+> [Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.build). On Android, you can
+> also open [the web app](https://cursor.com/agents) in Chrome and tap **Install App** for a
+> Progressive Web App (PWA). See [Grok Build for iOS and Android](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
+> for install steps and what the app can do.
 
 [Use Grok Build in Slack](https://docs.grok.com/build/agents-window/integrations/slack) — Learn more about setting up and using the Slack integration, including
 triggering agents and receiving notifications.

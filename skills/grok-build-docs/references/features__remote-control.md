@@ -8,7 +8,7 @@ path: /build/features/remote-control
 
 # Remote control
 
-Remote Control lets you start, follow, and answer sessions on your computer from Grok Build for iOS. The session stays on the computer, so commands, file edits, and tests still run there. Grok Build on one computer can't control another computer.
+Remote Control lets you start, follow, and answer sessions on your computer from the Grok Build app on iOS or Android. The session stays on the computer, so commands, file edits, and tests still run there. Grok Build on one computer can't control another computer.
 
 Remote Control requires [Grok Build 2.0](https://docs.grok.com/build/whats-new) or later, and the device signs in to the same account. The computer stays reachable while Grok is running on it: in the TUI, or in an editor or app that runs [`grok agent stdio`](https://docs.grok.com/build/cli/headless-scripting#acp). A `grok -p` run doesn't count. Closing Grok doesn't turn Remote Control off: devices can't reach the computer while no Grok runs there, and it reconnects the next time Grok starts. To stop access, [pause or remove the computer](#pausing-and-removing).
 
@@ -26,7 +26,7 @@ A device can control the computer only after you approve it there once: both scr
 
 \[Figure: The Remote Control panel: Remote Control is Connected on the computer studio-mac, a tablet is asking to pair with a code, and a phone is paired]
 
-Pairing starts in the app, not in `/remote`: while Remote Control is on and no device is paired, the panel reads `No device is paired or asking to pair` and `Pair from Grok Build on your phone`. When Grok Build for iOS asks to pair, the TUI tells you. Run `/remote`, select the device tagged `asking` under **Controlling this computer**, compare its code with the one in the app, and press `Enter` to approve or `x` to reject.
+Pairing starts in the app, not in `/remote`: while Remote Control is on and no device is paired, the panel reads `No device is paired or asking to pair` and `Pair from Grok Build on your phone`. When the Grok Build app on your phone asks to pair, the TUI tells you. Run `/remote`, select the device tagged `asking` under **Controlling this computer**, compare its code with the one in the app, and press `Enter` to approve or `x` to reject.
 
 ## Checking the connection
 
@@ -67,7 +67,7 @@ To cut access right away, pause or remove the computer. To turn Remote Control o
 
 ## Troubleshooting
 
-`/remote` lists the devices that control this computer and no other computer. Earlier builds also listed **Computers you control**, with keys to request access to another computer and connect to it. That list is gone, because Grok Build on a computer can't control another computer. To work on another computer, pair Grok Build for iOS with it, or run Grok on that computer.
+`/remote` lists the devices that control this computer and no other computer. Earlier builds also listed **Computers you control**, with keys to request access to another computer and connect to it. That list is gone, because Grok Build on a computer can't control another computer. To work on another computer, pair the Grok Build app on your phone with it, or run Grok on that computer.
 
 If `/remote` isn't in the slash menu, run `grok --version`. Before 2.0 the command doesn't exist. On 2.0 or later, type `/remote` and press `Enter`; the reply says why it's off.
 

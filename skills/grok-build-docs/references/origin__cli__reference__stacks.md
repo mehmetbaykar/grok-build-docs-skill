@@ -97,7 +97,7 @@ By default, `origin stack restack` rebases every member of the current branch's 
 | `--upstack`              | Restack the current branch and every member above it. Members below are left alone |
 | `--downstack`            | Restack the members below the current branch and the branch itself, root first. Members above are left alone |
 | `--dry-run`              | Report per member whether the rebase or merge would apply cleanly. Writes and pushes nothing |
-| `--merge`                | Merge each parent into its child instead of rebasing, root to leaf, and push each moved member as a fast-forward. For clones that may not force-push |
+| `--merge`                | Merge each parent into its child instead of rebasing, root to leaf, and push each moved member as a fast-forward after publishing any parent changed here. For clones that may not force-push |
 | `--take-trunk`           | With `--merge`, also merge newer trunk into the root when nothing in the stack needs it yet |
 | `--remote <remote>`      | Remote a `--merge` restack reads trunk from and pushes to (default: `origin`) |
 | `--drop-change-ids`      | Rewrite commits that carry a jj `change-id` header, which `git rebase` drops. Without it, `restack` refuses them |

@@ -173,7 +173,7 @@ curl --request GET \
 >
 > Grok Build API keys are not Origin Bearer tokens. For user-authenticated requests, use the [Origin CLI](#user-authenticated-cli-requests), which exchanges a personal user API key for the short-lived access token that Origin accepts. Do not put a Grok Build API key directly in the `Authorization` header.
 
-Origin enforces your team's [IP allowlist](https://docs.grok.com/build/agents-window/security/network-controls#ip-allowlist) on requests with every credential type. See [IP allowlist on Origin](https://docs.grok.com/build/agents-window/security/network-controls#origin) for which teams' lists a request must pass and how installed apps get through.
+Origin enforces your team's [IP allowlist](https://docs.grok.com/build/agents-window/security/network-controls#ip-allowlist). See [IP allowlist on Origin](https://docs.grok.com/build/agents-window/security/network-controls#origin) for which teams' lists a request must pass and how installed apps get through.
 
 ### Generate an app signing key
 
@@ -1548,7 +1548,7 @@ Absence corresponds to delivered=false: the receiver has never acknowledged this
 
 `deliveries[].lastAttempt` object
 
-The most recent HTTP attempt, when one exists: its response status code, latency, transport error, trigger, and time.
+The most recent attempt, when one exists: its response status code, latency, error, trigger, and time. An attempt Origin refused before sending has an error and no response status code.
 
 `deliveries[].lastAttempt.id` string
 
@@ -1564,7 +1564,7 @@ Reason this delivery attempt was sent. Allowed values: `automatic`, `manual`.
 
 `deliveries[].lastAttempt.responseStatusCode` integer
 
-Unset when the POST produced no HTTP response (transport error, timeout).
+Unset when the attempt produced no HTTP response (transport error, timeout, or a send Origin refused).
 
 `deliveries[].lastAttempt.latencyMs` integer
 
@@ -1572,7 +1572,7 @@ Delivery attempt latency in milliseconds.
 
 `deliveries[].lastAttempt.errorMessage` string
 
-Transport error detail when there was no HTTP response; empty otherwise.
+Error detail when there was no HTTP response, including why Origin refused to send; empty otherwise.
 
 `deliveries[].lastAttempt.attemptedAt` string
 
@@ -3293,7 +3293,7 @@ Downloads a gzip-compressed tar of the repository tree at `ref`.
 
 Origin keys the archive on the repository and the commit `ref` resolves to. The first request for a given commit responds `200` with `Content-Type: application/gzip` and streams the archive as the response body. Later requests for the same commit respond `302` with an empty body and a signed download URL in `Location`, valid for 15 minutes; follow the redirect to fetch the bytes. The archive contains a single top-level directory named `{ownerSlug}-{repoName}-{shortSha}/`, where `shortSha` is the first 7 hex characters of the resolved commit, matching the layout of GitHub's tarball endpoint. An empty repository returns `ABORTED` (HTTP 409 Conflict), and a ref that does not resolve returns `404`.
 
-With an installation access token, an installation user token, or a service account, Origin first checks the caller's address against a team's [IP allowlist](https://docs.grok.com/build/agents-window/security/network-controls#origin): for an installation access token or an installation user token, the list of the team that owns the namespace the app is installed in; for a service account, the list of the team that owns the account. While that list is enforced, a request from an address it doesn't include returns `PermissionDenied` (HTTP 403). Every other request with those credentials responds `302`, including the first request for a commit: Origin builds the archive before it responds. The download URL it returns to those credentials accepts requests only from addresses on the IP allowlist of the team that owns the repository while that team enforces one, and for a service account also from addresses on the allowlist of the team that owns the account.
+With an installation access token, an installation user token, or a service account, Origin first checks the caller's address against a team's [IP allowlist](https://docs.grok.com/build/agents-window/security/network-controls#origin): for an installation access token or an installation user token, the list of the team that owns the namespace the app is installed in; for a service account, the list of the team that owns the account. While that list is enforced, a request from an address it doesn't include returns `PermissionDenied` (HTTP 403). Every other request with those credentials responds `302`, including the first request for a commit: Origin builds the archive before it responds. The download URL it returns to those credentials accepts requests only from addresses on the IP allowlist of the team that owns the repository while that team enforces one. For a service account, the allowlist of the team that owns the account applies too.
 
 Send the ref as a query parameter instead of a path segment to address a ref containing "/": `GET /v1/origin/repos/{ownerSlug}/{repoName}/tarball?ref=refs/heads/main`. Omit it to archive the repository's default branch.
 
@@ -3665,7 +3665,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `checkSuite.actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `checkRun` object
 
@@ -3813,7 +3813,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `checkRun.actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `checkRun.output` object
 
@@ -4190,7 +4190,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `checkSuite.actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `checkRuns` array
 
@@ -4338,7 +4338,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `checkRuns[].actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `checkRuns[].output` object
 
@@ -4699,7 +4699,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `output` object
 
@@ -5273,7 +5273,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `output` object
 
@@ -5503,7 +5503,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 ```bash
 curl --request GET \
@@ -5721,7 +5721,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `checkRuns[].actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `checkRuns[].output` object
 
@@ -6002,7 +6002,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `checkRuns[].actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `checkRuns[].output` object
 
@@ -6245,7 +6245,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `checkSuites[].actor.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `nextPageToken` string
 
@@ -6623,9 +6623,9 @@ curl --request GET \
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
-Lists the files changed by a commit.
+Lists the files changed by a commit. A file whose patch is larger than 1 MiB is listed with an empty `patch` and `patchTooLarge` set; `excludePatch` leaves every patch out.
 
-`sha` may be a commit SHA, branch, tag, or symbolic ref such as `HEAD`. Results default to 30 files and are capped at 100. A page token fixes the resolved commit and file cursor; on later requests, `sha` must match the token. Each file includes `filename`, `status`, `additions`, `deletions`, `changes`, `patch`, and `previousFilename` when renamed or copied. `patch` is empty for binary files.
+`sha` may be a commit SHA, branch, tag, or symbolic ref such as `HEAD`. Results default to 30 files and are capped at 100. A page token fixes the resolved commit and file cursor; on later requests, `sha` must match the token. Each file includes `filename`, `status`, `additions`, `deletions`, `changes`, `patch`, and `previousFilename` when renamed or copied. `patch` is empty for binary files, for a file whose patch is larger than 1 MiB, and for every file when the request sets `excludePatch`.
 
 #### Path parameters
 
@@ -6651,11 +6651,15 @@ Max changed files to return. Defaults to 30 when unset or 0. Values above 100 ar
 
 Opaque cursor from a previous response's `next_page_token`. Empty for the first page. The token fixes the resolved commit and file cursor, so `sha` on a follow-up request must match the token. `pageSize` on a follow-up request applies to that page; omit it to keep the previous page size.
 
+`excludePatch` boolean
+
+When `true`, every file's `patch` is left empty and Origin computes no patch text; `additions`, `deletions`, and `changes` are still set. Each page decides for itself, so send it again on a follow-up request. Without it, a file's `patch` is still left empty when it's larger than 1 MiB; see `patchTooLarge`.
+
 #### Response fields
 
 `files` array
 
-Paginated changed files with filename, status, line counts, patch, and previousFilename for renamed or copied files. Binary patches are empty.
+Paginated changed files with filename, status, line counts, patch, and previousFilename for renamed or copied files. Binary patches are empty, and so is a patch larger than 1 MiB.
 
 `files[].filename` string
 
@@ -6679,11 +6683,15 @@ Total changed line count for the file.
 
 `files[].patch` string
 
-Unified patch; empty for binary files.
+Unified patch for the file. Empty for binary files, when the request set `excludePatch`, and when `patchTooLarge` is `true`.
 
 `files[].previousFilename` string
 
 Previous path when the file was renamed or copied.
+
+`files[].patchTooLarge` boolean
+
+`true` when the file's patch is larger than 1 MiB (1,048,576 bytes of UTF-8 text), so `patch` is left empty. `additions`, `deletions`, and `changes` are still set. Always `false` when the request set `excludePatch`.
 
 `nextPageToken` string
 
@@ -7066,7 +7074,7 @@ curl --request GET \
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
-Lists the files changed by a comparison: the diff of `head` against the merge base of `base` and `head`.
+Lists the files changed by a comparison: the diff of `head` against the merge base of `base` and `head`. A file whose patch is larger than 1 MiB is listed with an empty `patch` and `patchTooLarge` set; `excludePatch` leaves every patch out.
 
 `basehead` is `"{base}...{head}"`; refs containing "/" must use their SHA. The file list always agrees with the summary from [Compare Commits](#compare-commits), so an `identical` or `behind` comparison returns an empty list, and unrelated histories return `404`. Results default to 30 files and are capped at 100. Each file carries the same fields as [List Commit Files](#list-commit-files).
 
@@ -7094,11 +7102,15 @@ Max changed files to return. Defaults to 30 when unset or 0. Values above 100 ar
 
 Opaque cursor from a previous response's `next_page_token`. Empty for the first page. The token is bound to the resolved comparison and file cursor, so `basehead` on a follow-up request must match the token. Origin re-resolves the comparison on every page; when its commits have moved since the token was issued, the request returns `InvalidArgument` (HTTP 400) and listing must restart from the first page. `pageSize` on a follow-up request applies to that page; omit it to keep the previous page size.
 
+`excludePatch` boolean
+
+When `true`, every file's `patch` is left empty and Origin computes no patch text; `additions`, `deletions`, and `changes` are still set. Each page decides for itself, so send it again on a follow-up request. Without it, a file's `patch` is still left empty when it's larger than 1 MiB; see `patchTooLarge`.
+
 #### Response fields
 
 `files` array
 
-Paginated changed files with filename, status, line counts, patch, and previousFilename for renamed or copied files. Binary patches are empty.
+Paginated changed files with filename, status, line counts, patch, and previousFilename for renamed or copied files. Binary patches are empty, and so is a patch larger than 1 MiB.
 
 `files[].filename` string
 
@@ -7122,11 +7134,15 @@ Total changed line count for the file.
 
 `files[].patch` string
 
-Unified patch; empty for binary files.
+Unified patch for the file. Empty for binary files, when the request set `excludePatch`, and when `patchTooLarge` is `true`.
 
 `files[].previousFilename` string
 
 Previous path when the file was renamed or copied.
+
+`files[].patchTooLarge` boolean
+
+`true` when the file's patch is larger than 1 MiB (1,048,576 bytes of UTF-8 text), so `patch` is left empty. `additions`, `deletions`, and `changes` are still set. Always `false` when the request set `excludePatch`.
 
 `nextPageToken` string
 
@@ -9502,7 +9518,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `pullRequests[].author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `pullRequests[].createdAt` string
 
@@ -9848,7 +9864,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `createdAt` string
 
@@ -10227,7 +10243,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `createdAt` string
 
@@ -10599,7 +10615,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `createdAt` string
 
@@ -10953,7 +10969,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `createdAt` string
 
@@ -11299,7 +11315,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `createdAt` string
 
@@ -11583,11 +11599,11 @@ Diff side of the anchor. Allowed values: `left`, `right`. Unset for general-disc
 
 `comments[].thread.startLine` integer
 
-First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads.
+First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads, and for a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `comments[].thread.endLine` integer
 
-Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range.
+Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range, including a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `comments[].thread.resolvedAt` string
 
@@ -11655,7 +11671,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `comments[].author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `comments[].createdAt` string
 
@@ -11861,11 +11877,11 @@ Diff side of the anchor. Allowed values: `left`, `right`. Unset for general-disc
 
 `thread.startLine` integer
 
-First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads.
+First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads, and for a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `thread.endLine` integer
 
-Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range.
+Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range, including a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `thread.resolvedAt` string
 
@@ -11933,7 +11949,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `createdAt` string
 
@@ -12164,11 +12180,11 @@ Diff side of the anchor. Allowed values: `left`, `right`. Unset for general-disc
 
 `thread.startLine` integer
 
-First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads.
+First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads, and for a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `thread.endLine` integer
 
-Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range.
+Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range, including a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `thread.resolvedAt` string
 
@@ -12236,7 +12252,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `createdAt` string
 
@@ -12372,11 +12388,11 @@ Diff side of the anchor. Allowed values: `left`, `right`. Unset for general-disc
 
 `thread.startLine` integer
 
-First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads.
+First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads, and for a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `thread.endLine` integer
 
-Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range.
+Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range, including a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `thread.resolvedAt` string
 
@@ -12444,7 +12460,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `createdAt` string
 
@@ -12689,11 +12705,11 @@ Diff side of the anchor. Allowed values: `left`, `right`. Unset for general-disc
 
 `startLine` integer
 
-First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads.
+First line of the anchored range in the `side` version of the file. `0` for file-level and general-discussion threads, and for a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `endLine` integer
 
-Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range.
+Inclusive last line of the anchored range. `0` when the anchor is a single line or has no line range, including a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `resolvedAt` string
 
@@ -12894,9 +12910,9 @@ curl --request GET \
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
-Lists the files changed in a pull request.
+Lists the files changed in a pull request. A file whose patch is larger than 1 MiB is listed with an empty `patch` and `patchTooLarge` set; `excludePatch` leaves every patch out.
 
-Returns filename, status, line counts, patch, and optional previous filename. Results default to 30 files and are capped at 100. A page token fixes the pull request version and file cursor; a token that no longer matches the current head or base returns `400`.
+Returns filename, status, line counts, patch, and optional previous filename. Results default to 30 files and are capped at 100. A page token fixes the head and base of the diff it pages and the file cursor; a token that no longer matches the current head or base returns `400`.
 
 #### Path parameters
 
@@ -12918,7 +12934,11 @@ Max changed files to return. Defaults to 30 when unset or 0. Values above 100 ar
 
 `pageToken` string
 
-Opaque cursor from a previous response's `next_page_token`. Empty for the first page. The token is bound to the repository, pull request version, and changed-file cursor. `pageSize` on a follow-up request applies to that page; omit it to keep the previous page size.
+Opaque cursor from a previous response's `next_page_token`. Empty for the first page. The token is bound to the repository, the pull request, the head and base of the diff it pages, and the changed-file cursor. A push to the pull request changes the head, and a move of its base branch changes the base of the latest version; a token from before either is refused with `INVALID_ARGUMENT`. `pageSize` on a follow-up request applies to that page; omit it to keep the previous page size.
+
+`excludePatch` boolean
+
+When `true`, every file's `patch` is left empty and Origin computes no patch text; `additions`, `deletions`, and `changes` are still set. Each page decides for itself, so send it again on a follow-up request. Without it, a file's `patch` is still left empty when it's larger than 1 MiB; see `patchTooLarge`.
 
 #### Response fields
 
@@ -12948,11 +12968,15 @@ Total changed line count for the file.
 
 `files[].patch` string
 
-Unified patch for the file.
+Unified patch for the file. Empty for binary files, when the request set `excludePatch`, and when `patchTooLarge` is `true`.
 
 `files[].previousFilename` string
 
 Previous path when the file was renamed or copied.
+
+`files[].patchTooLarge` boolean
+
+`true` when the file's patch is larger than 1 MiB (1,048,576 bytes of UTF-8 text), so `patch` is left empty. `additions`, `deletions`, and `changes` are still set. Always `false` when the request set `excludePatch`.
 
 `nextPageToken` string
 
@@ -13435,7 +13459,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `pullRequest.author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `pullRequest.createdAt` string
 
@@ -14457,7 +14481,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `reviews[].author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `reviews[].verdict` string
 
@@ -14541,7 +14565,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `reviews[].dismissal.dismissedBy.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `reviews[].dismissal.dismissedAt` string
 
@@ -14651,6 +14675,8 @@ Creates and submits a review on a pull request, optionally together with its com
 The review is submitted immediately. A new `approve` or `request_changes` review supersedes the caller's prior live decision review on the same pull request, which is dismissed. Pull request authors cannot `approve` their own pull request. Fails with FAILED\_PRECONDITION while the caller has an unsubmitted draft review on the pull request.
 
 A bot service account's `approve` of a version that is no longer the pull request's latest fails with `FailedPrecondition` (HTTP 400) and writes nothing, so the bot reviews the latest version before it approves. Its `comment` and `request_changes` reviews are accepted on any version.
+
+When a service account sends `approve` for a version it already approved, and `body` is empty or matches that approval's `body`, Origin returns the live approval instead of creating a review. Origin dismisses nothing and sends no event for the request. It still records the new approval when the request carries `comments`, or when someone requested the account's review after the live approval.
 
 When `comments` is set, every anchor is validated against the reviewed version's diff before anything is written, using the same in-diff check as [Create Pull Request Comment](#create-pull-request-comment). If one comment fails, the whole request fails with `InvalidArgument` (HTTP 400) and nothing is published. Comments become visible atomically with the review: no comment or event is observable until the review submits, and then each comment emits its own [pull\_request.comment.created](#events) webhook alongside the review's event.
 
@@ -14778,7 +14804,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `verdict` string
 
@@ -14862,7 +14888,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `dismissal.dismissedBy.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `dismissal.dismissedAt` string
 
@@ -14992,7 +15018,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `verdict` string
 
@@ -15076,7 +15102,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `dismissal.dismissedBy.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `dismissal.dismissedAt` string
 
@@ -15208,7 +15234,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `author.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `verdict` string
 
@@ -15292,7 +15318,7 @@ Product or feature the service account acts for. Allowed values: `bugbot`, `auto
 
 `dismissal.dismissedBy.serviceAccount.displayName` string
 
-Product name Grok Build shows for the service account: `Cursor` for Grok Build's own managed accounts, or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
+Product name Grok Build shows for the service account, such as `Bugbot` or a Grok bot's name. Never empty when present; a Grok bot whose name can't be read is named `Grok Bot`. Omitted when the account has no product name.
 
 `dismissal.dismissedAt` string
 
@@ -16790,6 +16816,8 @@ The first attempt is the original send. The six retries wait 5 seconds, 30 secon
 
 A receiver that fails every attempt sees seven `POST`s over about 16 minutes. `webhook-id` stays the same on every attempt. Deduplicate on it.
 
+Origin doesn't send to a webhook URL whose host is a loopback address, such as `localhost`, `127.0.0.1`, or `::1`. Each delivery to it fails on the first attempt with no request and no retries. That attempt has an error message, no response status code, and a latency of 0, and the failed round counts toward [automatic disable](#automatic-disable).
+
 ### Automatic disable
 
 An owner can pause an app's webhook delivery from the app's settings. Origin also disables it on its own when the receiver fails at least 20 delivery rounds across a 72-hour window, with no successful delivery and no change to the app in that window, and the failures span at least two installer namespaces or include the app's own namespace.
@@ -16817,6 +16845,7 @@ Every event Origin delivers, and each event's payload documented field by field.
 | `repository.pushed` | One or more refs change in a push. |
 | `repository.metadata.updated` | A repository's default branch changes. |
 | `repository.renamed` | A repository's name changes within its owner namespace, including a change of case only. A rename that leaves the name as it was delivers nothing, and a rename never delivers `repository.metadata.updated`. |
+| `repository.transferred` | A repository moves to another owner namespace. A move of several repositories delivers one event per repository. Only installations on the destination namespace that cover the repository receive it, and a move that also renames the repository delivers no `repository.renamed`. |
 | `repository.label.created` | A label definition is created, including one that `createMissing` creates on [Set Pull Request Labels](#set-pull-request-labels) or [Add Pull Request Labels](#add-pull-request-labels). |
 | `repository.label.updated` | A label definition's name, color, or description changes. An update that changes none of them delivers nothing. |
 | `repository.label.deleted` | A label definition is deleted. |
@@ -17493,6 +17522,159 @@ When the rename committed. RFC 3339 timestamp.
     }
   },
   "renamedAt": "2026-08-02T14:05:00Z"
+}
+```
+
+### Repository transferred
+
+`repository.transferred`
+
+A repository moved to another owner namespace. Requests that name the previous owner and name keep reaching this repository for as long as the previous name stays reserved for it.
+
+#### Payload fields
+
+`repository` object
+
+The repository after the move. Key stored state on `id`: it is the only identifier a move does not change.
+
+`repository.id` string
+
+`repository.name` string
+
+`repository.owner` object
+
+The owner of a repo.
+
+`repository.owner.slug` string
+
+Unique URL-friendly name of the owner.
+
+`repository.owner.id` string
+
+Unique ID of the owner namespace.
+
+`repository.owner.type` string
+
+`team` or `user`. Output-only; unset when unknown. One of `team`, `user`.
+
+`previousOwner` object
+
+The namespace the repository left.
+
+`previousOwner.slug` string
+
+Unique URL-friendly name of the owner.
+
+`previousOwner.id` string
+
+Unique ID of the owner namespace.
+
+`previousOwner.type` string
+
+`team` or `user`. Output-only; unset when unknown. One of `team`, `user`.
+
+`previousName` string
+
+The repository's name under `previous_owner`. Differs from `repository.name` when the move also renamed the repository.
+
+`actor` object
+
+The principal that moved the repository, when known.
+
+`actor.user` object
+
+`actor.user.id` string
+
+`actor.user.email` string Required
+
+The account's email. On pull request, review, comment, check, requested reviewer, and mergeability responses it is empty unless the caller holds `repository:members:read` on the repository.
+
+`actor.user.displayName` string
+
+Human-readable display name: the account's first and last name, each trimmed, joined with a space—exactly the name the product UI renders. Omitted when the account has no name; never synthesized from the email, the id, or any other field.
+
+`actor.user.handle` string
+
+The user's claimed profile handle (the identity behind cursor.com /@handle), without the @ prefix. Present only while the user's profile is publicly visible; omitted for users without a claimed handle and for non-public profiles.
+
+`actor.user.performedVia` object
+
+Set when an app (with an installation user token) or a service account, such as the user's personal Grok bot, acted on this user's behalf, for the action this field describes: on a comment's author it names what created the comment, not an actor that later edited or deleted it. Absent when the user acted directly; may be absent when delegation data is unavailable.
+
+`actor.user.performedVia.app` object
+
+The app that acted on the user's behalf.
+
+`actor.user.performedVia.app.id` string
+
+`actor.user.performedVia.app.displayName` string
+
+The app's registered display name, never empty when present. Omitted when the app cannot be resolved.
+
+`actor.user.performedVia.serviceAccount` object
+
+The service account the user acted through, such as their personal Grok bot. As with `app`, the user is still the actor.
+
+`actor.user.performedVia.serviceAccount.id` string
+
+`actor.user.performedVia.serviceAccount.type` string
+
+Which product or feature the account acts for. Unset when this API does not categorize the account or it no longer exists. New values may be added: decode with unknown enum values ignored, and treat an unset or unrecognized type as an unknown product, never as an error. One of `bugbot`, `automations`, `agent_serve`, `agent`, `grok_bot`, `env_builds`.
+
+`actor.user.performedVia.serviceAccount.displayName` string
+
+The product name Grok Build shows for the account, such as a Grok bot's name; never empty when present. A Grok bot whose name cannot be read is named "Grok Bot". Omitted when the account has no product name.
+
+`actor.app` object
+
+`actor.app.id` string
+
+`actor.app.displayName` string
+
+The app's registered display name, never empty when present. Omitted when the app cannot be resolved.
+
+`actor.serviceAccount` object
+
+`actor.serviceAccount.id` string
+
+`actor.serviceAccount.type` string
+
+Which product or feature the account acts for. Unset when this API does not categorize the account or it no longer exists. New values may be added: decode with unknown enum values ignored, and treat an unset or unrecognized type as an unknown product, never as an error. One of `bugbot`, `automations`, `agent_serve`, `agent`, `grok_bot`, `env_builds`.
+
+`actor.serviceAccount.displayName` string
+
+The product name Grok Build shows for the account, such as a Grok bot's name; never empty when present. A Grok bot whose name cannot be read is named "Grok Bot". Omitted when the account has no product name.
+
+`transferredAt` string
+
+When the move committed. RFC 3339 timestamp.
+
+**Sample `event.payload`:**
+
+```json
+{
+  "repository": {
+    "id": "repo_01k2ja2000e0080000000000q4",
+    "name": "launchpad",
+    "owner": {
+      "slug": "orbit",
+      "id": "ns_01k2ja2000e0080000000000p5",
+      "type": "team"
+    }
+  },
+  "previousOwner": {
+    "slug": "acme",
+    "id": "ns_01k2ja2000e0080000000000p3",
+    "type": "team"
+  },
+  "previousName": "launchpad",
+  "actor": {
+    "user": {
+      "id": "user_01k2ja2000e0080000000000c3",
+      "email": "jane@acme.dev"
+    }
+  },
+  "transferredAt": "2026-08-02T14:05:00Z"
 }
 ```
 
@@ -19108,11 +19290,11 @@ Diff side of the anchor. Unset for general-discussion threads. One of `left`, `r
 
 `comment.thread.startLine` integer
 
-First line of the anchored range in the `side` version of the file. 0 for file-level and general-discussion threads.
+First line of the anchored range in the `side` version of the file. 0 for file-level and general-discussion threads, and for a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `comment.thread.endLine` integer
 
-Inclusive last line of the anchored range. 0 when the anchor is a single line or has no line range.
+Inclusive last line of the anchored range. 0 when the anchor is a single line or has no line range, including a line-anchored thread whose lines Origin has recorded as belonging to a commit outside `version`'s diff.
 
 `comment.thread.resolvedAt` string
 

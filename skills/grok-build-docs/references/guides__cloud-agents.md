@@ -35,7 +35,7 @@ Offloading work from your laptop to a cloud environment takes some getting used 
 ## Workflows that pay off quickly
 
 1. **Slack to PR:** Tag an agent in a thread. It fixes the issue and opens a PR with the conversation as context. See the [Slack integration](https://docs.grok.com/build/agents-window/integrations/slack).
-2. **Phone overnight:** Kick off a feature before bed and wake up to a review-ready PR. You can also dictate on a walk and return to shipped features and demo videos with [Grok Build for iOS](https://docs.grok.com/build/agents-window/cloud-agent/mobile).
+2. **Phone overnight:** Kick off a feature before bed and wake up to a review-ready PR. You can also dictate on a walk and return to shipped features and demo videos with [Grok Build for iOS and Android](https://docs.grok.com/build/agents-window/cloud-agent/mobile).
 3. **Parallel backlog burn-down:** Run parallel Cloud Agents on separate tasks while you stay in product and customer work. Ask them to keep going until the feature is shipped, and try harder tasks to find the limits.
 
 ## Ready to try it with your team?
@@ -46,6 +46,6 @@ To talk through Cloud Agents for your startup, reach out to [support@x.ai](mailt
 
 [Cloud Agent setup](https://docs.grok.com/build/agents-window/cloud-agent/setup) — Configure environments, secrets, and multi-repo setups.
 
-[Grok Build for iOS](https://docs.grok.com/build/agents-window/cloud-agent/mobile) — Start and manage agents from your phone.
+[Grok Build for iOS and Android](https://docs.grok.com/build/agents-window/cloud-agent/mobile) — Start and manage agents from your phone.
 
 [Slack integration](https://docs.grok.com/build/agents-window/integrations/slack) — Trigger agents from Slack threads and get notified when they finish.

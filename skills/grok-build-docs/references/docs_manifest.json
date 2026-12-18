@@ -45,8 +45,8 @@
       "title": "Request-based pricing (legacy)"
     },
     "account__teams__admin-api.md": {
-      "hash": "d0754f98c1afe02d659878a66d8c1b710a5a13290d99039244840771fd4ed70f",
-      "last_updated": "2026-12-15T03:26:53+00:00",
+      "hash": "48205516bd0da96048cc5cc45fd42e509e0007c4a6d84bde6ad1e5f6ec15b5a1",
+      "last_updated": "2026-12-18T00:34:51+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/admin-api",
       "path": "/build/agents-window/account/teams/admin-api",
       "section": "agents-window",
@@ -815,8 +815,8 @@
       "title": "Grok Build API overview"
     },
     "api__origin.md": {
-      "hash": "847ba74fed8c2eb139dad766ac81827201d6188c684491e55e2818f08c38200d",
-      "last_updated": "2026-12-15T03:28:03+00:00",
+      "hash": "0e35a3e7bc1d5aac65b811f3d68273541bcfdee02a0b6b586ded04714fed2dc4",
+      "last_updated": "2026-12-18T00:35:49+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin",
       "path": "/build/agents-window/api/origin",
       "section": "agents-window",
@@ -835,8 +835,8 @@
       "title": "Acting on behalf of users"
     },
     "api__origin__changelog.md": {
-      "hash": "1b54b85f7a8db0fb2620135627c62604a69b8d284064fa87f363f29753b83588",
-      "last_updated": "2026-12-15T03:28:04+00:00",
+      "hash": "77e57ce57a27cf5fafd6bda53e1a07f5c826e120026c411c1f6bb8c18df63387",
+      "last_updated": "2026-12-18T00:35:49+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/changelog",
       "path": "/build/agents-window/api/origin/changelog",
       "section": "agents-window",
@@ -845,8 +845,8 @@
       "title": "Origin API changelog"
     },
     "api__origin__grants-api.md": {
-      "hash": "01b55535cdd076a1d66fdea395f725e8fa15ecd25b8513d6da04545e1feeee31",
-      "last_updated": "2026-12-09T23:30:41+00:00",
+      "hash": "87c128d30be36f61916a64f9cedce3cb212ee7312b03394747b7e22fe7fc0594",
+      "last_updated": "2026-12-18T00:35:50+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/grants-api",
       "path": "/build/agents-window/api/origin/grants-api",
       "section": "agents-window",
@@ -865,8 +865,8 @@
       "title": "Origin MCP"
     },
     "api__origin__mcp__tools.md": {
-      "hash": "2b2a734bb04a6fc84cd3593b559914aba97575f117f473fbcd0e14fcaa6cf824",
-      "last_updated": "2026-12-10T23:35:02+00:00",
+      "hash": "c538f5c3c684f66b2a201d343cfc4d1efea2151f995118a3aafe4896b7b07956",
+      "last_updated": "2026-12-18T00:35:51+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/mcp/tools",
       "path": "/build/agents-window/api/origin/mcp/tools",
       "section": "agents-window",
@@ -945,8 +945,8 @@
       "title": "Terminal support"
     },
     "cloud-agent.md": {
-      "hash": "09eff41f6e9198baba84826d7077e7033f8991525688298f1bd146ae66a9a401",
-      "last_updated": "2026-12-17T15:20:04+00:00",
+      "hash": "fbea54930de3ae4e22ca2041084a7ce2291f1d554f4a260c9b2e274e20a65205",
+      "last_updated": "2026-12-18T00:35:53+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent",
       "path": "/build/agents-window/cloud-agent",
       "section": "agents-window",
@@ -1105,14 +1105,14 @@
       "title": "Agent metadata"
     },
     "cloud-agent__mobile.md": {
-      "hash": "082fa0b2705ac7fd0de1a812f65009e9277c37ac38388aab29d95f501ada4dda",
-      "last_updated": "2026-12-17T15:20:14+00:00",
+      "hash": "80a6017b973046f73898d299bcc15b772b4e6fbea0bfe2c4eb22b1abf51d6d39",
+      "last_updated": "2026-12-18T00:35:59+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/mobile",
       "path": "/build/agents-window/cloud-agent/mobile",
       "section": "agents-window",
       "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/mobile",
       "status": "live",
-      "title": "Grok Build for iOS"
+      "title": "Grok Build for iOS and Android"
     },
     "cloud-agent__nested-virtualization.md": {
       "hash": "9b4219ac52ca917ab82a4282fe17223fe356acd9eb4ec96c4ec7c16989719748",
@@ -1455,8 +1455,8 @@
       "title": "AGENTS.md"
     },
     "features__remote-control.md": {
-      "hash": "06ace88d7caeae939876bca670a18cbd6f8de4882d1c9c53f478aaa5dc20c880",
-      "last_updated": "2026-12-10T23:36:35+00:00",
+      "hash": "0855b2f003c13e7f7b1e0ef015f6c0dfee9f34f71f3c20b943dd55f8c6eeee2b",
+      "last_updated": "2026-12-18T00:38:00+00:00",
       "original_url": "https://docs.grok.com/build/features/remote-control",
       "path": "/build/features/remote-control",
       "section": "terminal",
@@ -1565,8 +1565,8 @@
       "title": "Agents Window"
     },
     "guides__cloud-agents.md": {
-      "hash": "dfc32b657677f6afbb6f8d3affb44852383ca09641cfff36a4414637b4aa8e83",
-      "last_updated": "2026-12-09T23:31:01+00:00",
+      "hash": "d67daba189c76727528a01bee0f1e40e349c3539f0e62b99ed602a2e9e481db4",
+      "last_updated": "2026-12-18T00:36:09+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/guides/cloud-agents",
       "path": "/build/agents-window/guides/cloud-agents",
       "section": "agents-window",
@@ -1935,8 +1935,8 @@
       "title": "How does AI pair programming work in Grok Build?"
     },
     "help__ai-features__android-app.md": {
-      "hash": "a33932047868ddbe1bc2375612c488926f10ac31b098e765238b1484d032871e",
-      "last_updated": "2026-12-17T18:20:33+00:00",
+      "hash": "691cc84ec322c5b31e98bfb6da3e3e85c5e926ce706030fabe5fa3e5b38068a3",
+      "last_updated": "2026-12-18T00:36:40+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/android-app",
       "path": "/build/agents-window/help/ai-features/android-app",
       "section": "agents-window",
@@ -2045,8 +2045,8 @@
       "title": "Max mode on legacy plans"
     },
     "help__ai-features__mobile-app.md": {
-      "hash": "f3195458456b1e6b124a128726dd359cbaa7aba99000209eeec030c15ccb9ce9",
-      "last_updated": "2026-12-17T15:21:13+00:00",
+      "hash": "1b1cab451a53fe2b788e5c9eb31e65cbbf6593b17d90b5eb7c27f98b6348d061",
+      "last_updated": "2026-12-18T00:36:44+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/mobile-app",
       "path": "/build/agents-window/help/ai-features/mobile-app",
       "section": "agents-window",
@@ -3285,8 +3285,8 @@
       "title": "Install the CLI"
     },
     "origin__cli__reference__commands.md": {
-      "hash": "2369fdcd8410a27a9f43d0e0dad3d12b5a636046d14009a3fb010f52dbd2538d",
-      "last_updated": "2026-12-09T23:32:06+00:00",
+      "hash": "1edb04fca13637604ab9a9658a97f599e114959a4a172005643904465cb54c83",
+      "last_updated": "2026-12-18T00:37:37+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/commands",
       "path": "/build/agents-window/origin/cli/reference/commands",
       "section": "agents-window",
@@ -3295,8 +3295,8 @@
       "title": "Commands"
     },
     "origin__cli__reference__pull-requests.md": {
-      "hash": "20316cf3b18d95541822f057827939cf1ddc8359083c66abacdc18193e266df1",
-      "last_updated": "2026-12-09T23:32:06+00:00",
+      "hash": "17282e7a1791d9fbdbb489becdadc8847fe76f5d73cdec172646cea2d58a361a",
+      "last_updated": "2026-12-18T00:37:38+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests",
       "path": "/build/agents-window/origin/cli/reference/pull-requests",
       "section": "agents-window",
@@ -3305,8 +3305,8 @@
       "title": "Pull request commands"
     },
     "origin__cli__reference__stacks.md": {
-      "hash": "24007ae15cc620aa3756048fdecd7399b321ac81f0444f4711087e20d030a9f4",
-      "last_updated": "2026-12-09T23:32:07+00:00",
+      "hash": "fa2b4f37c71072b68ce4b12b6532753fe6952d80a4c118bee139e45326fbe9ef",
+      "last_updated": "2026-12-18T00:37:38+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/stacks",
       "path": "/build/agents-window/origin/cli/reference/stacks",
       "section": "agents-window",
@@ -3345,8 +3345,8 @@
       "title": "Create an Origin repository"
     },
     "origin__git.md": {
-      "hash": "8bb679fd8a74e13e85c7ab77761f3ef2d79201ab04635515845cb624d75481ab",
-      "last_updated": "2026-12-10T23:36:17+00:00",
+      "hash": "93ed1c653dac9eb96f34e9d0713d9af1df7adeaec5ea4cf97ab535c6a2310fa6",
+      "last_updated": "2026-12-18T00:37:41+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/git",
       "path": "/build/agents-window/origin/git",
       "section": "agents-window",
@@ -3575,8 +3575,8 @@
       "title": "API keys and service tokens"
     },
     "security__network-controls.md": {
-      "hash": "a44fa32ce320cba4a7c1355a5e511009cd8198f58ea6890a6093e784f06ed6cf",
-      "last_updated": "2026-12-15T03:30:11+00:00",
+      "hash": "28ca70cfa25f5d6ed07a946416256f668e0a1fab55077220f0b6e1f265b8719e",
+      "last_updated": "2026-12-18T00:37:49+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/network-controls",
       "path": "/build/agents-window/security/network-controls",
       "section": "agents-window",
@@ -3730,7 +3730,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-17T21:23:14+00:00",
+  "last_updated": "2026-12-18T00:38:05+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

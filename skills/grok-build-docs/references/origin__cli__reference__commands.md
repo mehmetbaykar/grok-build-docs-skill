@@ -68,8 +68,10 @@ Manage your session and the git credential helper.
 
 | Command     | Option            | Description                                                                            |
 | ----------- | ----------------- | ---------------------------------------------------------------------------------------- |
+| `login`     | `--hostname <host>` | Origin host to sign in to, such as a single-tenant host (default: the host `CURSOR_ORIGIN_ENDPOINT` names) |
 | `login`     | `--api-key <key>` | Sign in with an API key instead of the browser flow                                    |
 | `login`     | `--local`         | Configure the credential helper in this repository's git config instead of globally    |
+| `login`     | `--dpop`          | Bind the browser login's session to a key stored with the login (DPoP). On by default; `--no-dpop` or `ORIGIN_DPOP=0` turns it off |
 | `setup-git` | `--host <host>`   | Origin git host to configure (default: derived from `CURSOR_ORIGIN_ENDPOINT`)          |
 | `setup-git` | `--global`        | Apply to the global git config (default: `true`)                                       |
 | `setup-git` | `--local`         | Apply to this repository's git config instead of the global one                        |
@@ -81,6 +83,8 @@ When `CURSOR_API_KEY` is set and you omit `--api-key`, `origin auth login` asks 
 
 `origin auth login` also installs the git credential helper, so `git push` and `git pull` against Origin remotes work without further setup.
 
+`origin auth login --hostname <host>` signs in to another Origin host, such as a single-tenant host. Each login is stored under its host and sent to no other host, and `CURSOR_AUTH_TOKEN` and `CURSOR_API_KEY` are never sent to a single-tenant host.
+
 ## Repositories
 
 | Subcommand                        | Description                                          | Usage                                          |
@@ -90,6 +94,7 @@ When `CURSOR_API_KEY` is set and you omit `--api-key`, `origin auth login` asks 
 | `list`                            | List the repositories your account can access        | `origin repo list`                             |
 | `view [repo]`                     | Display a repository                                 | `origin repo view acme/checkout`               |
 | `edit [repo]`                     | Change repository settings                           | `origin repo edit --visibility private`        |
+| `rename [new-name]`               | Rename a repository within its namespace             | `origin repo rename checkout-api`              |
 | `from-github [github-repo]`       | Show the Origin repository that mirrors a github.com repository | `origin repo from-github acme/checkout` |
 | `verify-migration [repo]`         | Compare a GitHub repository's settings with its Origin counterpart | `origin repo verify-migration acme/checkout` |
 | `clone <repo> [directory]`        | Clone over HTTPS using your saved login              | `origin repo clone acme/checkout`              |
@@ -117,13 +122,28 @@ In an Origin checkout of a repository GitHub owns, plain `gh` can't find the Git
 | `edit`             | `--allow-squash-merge`            | Allow squash merges. `--no-allow-squash-merge` disallows them               |
 | `edit`             | `--delete-branch-on-merge`        | Delete the head branch when a pull request merges. `--no-delete-branch-on-merge` keeps it |
 | `edit`             | `--json <fields>`                 | Output JSON with the fields you list                                        |
+| `rename`           | `-y, --yes`                       | Skip the confirmation prompt                                                |
+| `rename`           | `--json <fields>`                 | Output JSON with the fields you list: `org`, `name`, `previousName`, `updatedRemote` |
 | `from-github`      | `--json <fields>`                 | Output JSON with the fields you list, for example `found,org,name,sourceOfTruth` |
 | `verify-migration` | `--github-repo <owner/repo>`      | GitHub counterpart (default: resolved from the Origin repository's mirror info) |
 | `verify-migration` | `--namespace <namespace>`         | Verify every repository in a namespace                                      |
 | `verify-migration` | `--github-input <file>`           | Read captured GitHub settings from a JSON file instead of calling `gh api`. Use `-` for stdin |
+| `verify-migration` | `--team-map <id>=<group>`         | The Origin group a GitHub team bypass actor stands for, as `<github-team-id>=<group-slug>` or `<github-team-id>=<organization-slug>/<group-slug>`. Repeatable. Resolved as `origin ruleset import --team-map` does |
+| `verify-migration` | `--app-map <id>=<app>`            | The Origin app a GitHub Integration bypass actor stands for, as `<actor_id>=<app_…>`. Repeatable. Resolved as `origin ruleset import --app-map` does |
 | `verify-migration` | `--json <fields>`                 | Output JSON with the fields you list                                        |
+| `clone`            | `--bare`                          | Create a bare repository without a working tree                             |
+| `clone`            | `--depth <number>`                | Create a shallow clone with this many commits of history. Runs `git clone` without the fast download |
+| `clone`            | `--delivery <source>`             | Where to download the repository from: `cdn` or `s3` (default: `cdn`)       |
+| `clone`            | `--verify`                        | Check the download's checksums. Sizes are always checked                    |
+| `clone`            | `--parallel <number>`             | Number of parallel download connections, from 1 to 256 (default: `32`)      |
+| `clone`            | `--top-up`                        | Fetch the latest changes after the download (default: `true`). `--no-top-up` skips it |
+| `clone`            | `--fallback <mode>`               | What to do when the fast clone is unavailable or fails: `auto` runs `git clone` instead, `never` exits with an error (default: `auto`) |
 | `delete`           | `-y, --yes`                       | Skip the confirmation prompt. Required in a non-interactive shell           |
 | `doctor`           | `--local`                         | Configure the Origin git credential helper in this repository instead of globally |
+
+`origin repo rename` renames the repository the `origin` remote points at, or the one `-R` names. The old name keeps working for git, the API, and web links, and no other repository can take it. When the `origin` remote names the renamed repository, the CLI updates it to the new name. Without `-R`, a new name given as an argument is confirmed first; pass `--yes` to skip that. Without an argument, the CLI asks for the new name.
+
+`origin repo clone` uses the fast download of [`origin repo clone-fast`](https://docs.grok.com/build/agents-window/origin/clonekit-ci) by default and falls back to `git clone` when that download is unavailable or fails. Without a `directory`, it clones into a directory named after the repository.
 
 `origin repo from-github` takes `owner/repo`, `HOST/OWNER/REPO`, or a URL. Without an argument, it reads the `origin` remote when that remote points at github.com.
 
@@ -258,6 +278,8 @@ Manage the merge-time and push-time [rulesets](https://docs.grok.com/build/agent
 | `import` | `--from-github <file>`    | GitHub JSON: one ruleset, an array of rulesets, or classic branch protection. Use `--from-github=-` for stdin. Required |
 | `import` | `--branch <pattern>`      | Branch or pattern a classic branch-protection payload applies to. Required for that input |
 | `import` | `--enforcement <mode>`    | Override enforcement on every imported ruleset, for example `evaluate` to trial them first |
+| `import` | `--team-map <id>=<group>` | Name the Origin group a GitHub team bypass actor stands for, as `<github-team-id>=<group-slug>` or `<github-team-id>=<organization-slug>/<group-slug>`. Repeatable. The team imports when exactly one group of the organizations linked to the repository's team has that slug |
+| `import` | `--app-map <id>=<app>`    | Name the Origin app a GitHub Integration bypass actor stands for, as `<actor_id>=<app_…>`, where `<actor_id>` is the GitHub App's ID in the ruleset JSON. Repeatable. The app must be installed on the repository's namespace; otherwise nothing is written |
 | `import` | `--dry-run`               | Print the rulesets that would be created without writing them                       |
 | `delete` | `-y, --yes`               | Skip the confirmation prompt                                                        |
 | all      | `--json <fields>`         | Output JSON with the fields you list                                                |
@@ -364,7 +386,7 @@ Update to the current release on your channel:
 origin update
 ```
 
-`--force` reinstalls even when you're already on the current version.
+`--force` reinstalls even when you're already on the current version. `--allow-downgrade` installs the channel's release even when it's older than the version you have.
 
 The CLI updates from the `stable` channel by default. Switch with `origin config set-channel <latest|stable>` and check with `origin config get-channel`.
 

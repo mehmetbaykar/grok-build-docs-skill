@@ -81,7 +81,7 @@ Host origin.cursor.com
     KnownHostsCommand /usr/bin/curl -fsS https://origin.cursor.com/.well-known/ssh-known-hosts
 ```
 
-Grok Build announces host key rotations ahead of time in the [changelog](https://cursor.com/changelog) and updates this page when a key changes. A `REMOTE HOST IDENTIFICATION HAS CHANGED` warning from your SSH client with no announced rotation means the connection is not reaching Origin; stop and don't update `known_hosts`.
+Grok Build announces host key rotations ahead of time in the [Origin release notes](https://grok.com/product/build/changelog#origin) and updates this page when a key changes. A `REMOTE HOST IDENTIFICATION HAS CHANGED` warning from your SSH client with no announced rotation means the connection is not reaching Origin; stop and don't update `known_hosts`.
 
 ## Clone with the Origin CLI
 

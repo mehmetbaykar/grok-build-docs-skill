@@ -25,12 +25,12 @@ Every tool the Origin MCP server at `https://api.origin.cursor.com/mcp` lists, i
 | [`commit_read`](#commit_read) | Read-only | Read one commit in an Origin-hosted repository. |
 | [`compare_commits`](#compare_commits) | Read-only | Compare two refs of an Origin-hosted repository relative to their merge base. |
 | [`sync_mirror`](#sync_mirror) | Destructive, reaches outside Origin | Sync a mirrored repository from upstream, waiting for a ref or optional SHA. |
-| [`list_pull_requests`](#list_pull_requests) | Read-only | List pull requests in an Origin-hosted repository, filtered by state, head, author, base, stackId, mergeCommitShas, or inclusive mergedSince/mergedUntil bounds on mergedAt, and sorted by creation or update time in either direction. |
+| [`list_pull_requests`](#list_pull_requests) | Read-only | List pull requests in an Origin-hosted repository, filtered by state, head, author, authorPerformedVia, base, stackId, mergeCommitShas, or inclusive mergedSince/mergedUntil bounds on mergedAt, and sorted by creation or update time in either direction. |
 | [`search_pull_requests`](#search_pull_requests) | Read-only | Search pull requests across the Origin-hosted repositories the caller can read, written in GitHub's pull request search syntax. |
 | [`pull_request_read`](#pull_request_read) | Read-only | Read one Origin-hosted pull request through a single view: summary, files, commits, reviews, comments, or threads. |
 | [`get_pull_request_requirements`](#get_pull_request_requirements) | Read-only | Read what an open Origin-hosted pull request needs before it can merge, as Origin evaluates it at headSha. |
 | [`get_pull_request_attachment`](#get_pull_request_attachment) | Read-only | Fetch one image, recording, or file attached to an Origin-hosted pull request. |
-| [`upload_pull_request_attachment`](#upload_pull_request_attachment) | Writes | Upload one image or video for an Origin-hosted repository's pull requests and return url, a user-attachments URL that only readers of the repository can open. |
+| [`upload_pull_request_attachment`](#upload_pull_request_attachment) | Writes | Upload one image or video for an Origin-hosted repository's pull requests and return url, a cursor.com user-attachments URL that only readers of the repository can open. |
 | [`create_pull_request`](#create_pull_request) | Writes | Create a pull request from an already-pushed branch. |
 | [`update_pull_request`](#update_pull_request) | Writes | Update a pull request's title, description, and lifecycle through the public fields. |
 | [`update_pull_request_base`](#update_pull_request_base) | Writes | Retarget a pull request's base branch, stack it on another pull request, or move it off its stack. |
@@ -433,7 +433,7 @@ Sync a mirrored repository from upstream, waiting for a ref or optional SHA. Ret
 
 ## list\_pull\_requests
 
-List pull requests in an Origin-hosted repository, filtered by state, head, author, base, stackId, mergeCommitShas, or inclusive mergedSince/mergedUntil bounds on mergedAt, and sorted by creation or update time in either direction. Items are compact summaries (author, timestamps, merged/closedAt/mergedAt, and stack membership when the pull request is stacked); they omit body and diff stats—use pull\_request\_read for those. author is an opaque user\_…, app\_…, or sa\_… id; authorDisplayName and authorHandle name that actor when Origin resolves them, so say the name rather than the id. With stackId, the items are that stack's members in the requested sort order, not stack order; rebuild the tree from each member's stack.parent, and pass state all because the default open state leaves merged members out. mergeCommitShas matches pull requests whose merge commit equals any listed SHA; pass state merged or all because a merge commit is recorded only after landing. mergedSince and mergedUntil filter on mergedAt; unmerged pull requests never match, so pass state merged or all. Continuation calls must resend those filters with pageToken.
+List pull requests in an Origin-hosted repository, filtered by state, head, author, authorPerformedVia, base, stackId, mergeCommitShas, or inclusive mergedSince/mergedUntil bounds on mergedAt, and sorted by creation or update time in either direction. Items are compact summaries (author, timestamps, merged/closedAt/mergedAt, stack membership when the pull request is stacked, and webUrl, a cursor.com link to the pull request page); they omit body and diff stats—use pull\_request\_read for those. author is an opaque user\_…, app\_…, or sa\_… id; authorDisplayName and authorHandle name that actor when Origin resolves them, so say the name rather than the id. With stackId, the items are that stack's members in the requested sort order, not stack order; rebuild the tree from each member's stack.parent, and pass state all because the default open state leaves merged members out. mergeCommitShas matches pull requests whose merge commit equals any listed SHA; pass state merged or all because a merge commit is recorded only after landing. mergedSince and mergedUntil filter on mergedAt; unmerged pull requests never match, so pass state merged or all. Continuation calls must resend those filters with pageToken.
 
 * **Access:** Read-only
 * **Asks for confirmation:** No
@@ -449,6 +449,7 @@ List pull requests in an Origin-hosted repository, filtered by state, head, auth
 | `state` | string | No | open (default), closed, merged, or all |
 | `head` | string | No | Head branch |
 | `author` | string | No | Actor id (user\_…, app\_…, or sa\_…) |
+| `authorPerformedVia` | string | No | App or service account id (app\_… or sa\_…) the author acted through, as returned in a pull request's authorPerformedVia |
 | `base` | string | No | Base branch, short name or refs/heads/… |
 | `stackId` | string | No | Stack id (stk\_…) from stack.id on a pull request. Lists only that stack's members, in the requested sort order rather than stack order; rebuild the tree from each member's stack.parent. Pass state all to include merged members. |
 | `mergeCommitShas` | string\[] | No | Full merge-commit SHAs as returned in mergeCommitSha. A pull request matches when its merge commit equals any listed SHA. At most 100 distinct SHAs. Pass state merged or all; the default open state has no merge commit. |
@@ -474,7 +475,7 @@ List pull requests in an Origin-hosted repository, filtered by state, head, auth
 
 ## search\_pull\_requests
 
-Search pull requests across the Origin-hosted repositories the caller can read, written in GitHub's pull request search syntax. A query combines qualifiers (is:open, is:merged, is:draft, author:, review-requested:, reviewed-by:, label:, base:, head:, and created:, updated:, merged: or closed: with a date or range), bare words and quoted phrases matched against text, the operators AND, OR and NOT (or a leading -), parentheses, and one sort: such as sort:updated-desc. repo:owner/name, org: or user: choose the repositories searched; otherwise owner and name choose one. A search reads one namespace (one org or user) at a time: a query whose repo:, org: and user: name more than one is refused, and so is one that names none without owner and name, so add org:NAME. A session limited to specific repositories, such as a cloud agent's, searches only those repositories; if a search is refused for not naming them, name them with repo:owner/name or with owner and name. Results come from a search index and are eventually consistent: a pull request created or changed moments ago can be missing or stale, so read your own writes with list\_pull\_requests or pull\_request\_read. Items are the compact list\_pull\_requests summaries plus each pull request's repository, without stack.parent, so each carries authorDisplayName and authorHandle beside the opaque author id when Origin resolves them. totalCount is exact unless totalCountIsLowerBound is set. A query Origin cannot answer fails with its problems, each with its query\[start:end] span when it has one: every qualifier the parser rejects before it stops is named, along with at most one conflict across the whole search such as a second sort:, and a malformed query (such as one with an unclosed quote) names only how it is written. A query that parses is then checked in stages, and only the first stage that finds a problem is named: a second namespace, then a person Origin does not know, then a qualifier that search cannot answer, such as is:queued. Continuation calls must resend the same query, owner and name with pageToken. Examples: org:acme is:open review-requested:@me, or repo:acme/web is:merged merged:>=2026-09-01.
+Search pull requests across the Origin-hosted repositories the caller can read, written in GitHub's pull request search syntax. A query combines qualifiers (is:open, is:merged, is:draft, author:, review-requested:, reviewed-by:, label:, base:, head:, and created:, updated:, merged: or closed: with a date or range), bare words and quoted phrases matched against text, the operators AND, OR and NOT (or a leading -), parentheses, and one sort: such as sort:updated-desc. repo:owner/name, org: or user: choose the repositories searched; otherwise owner and name choose one. A search reads one namespace (one org or user) at a time: a query whose repo:, org: and user: name more than one is refused, and so is one that names none without owner and name, so add org:NAME. A session limited to specific repositories, such as a cloud agent's, searches only those repositories; if a search is refused for not naming them, name them with repo:owner/name or with owner and name. Results come from a search index and are eventually consistent: a pull request created or changed moments ago can be missing or stale, so read your own writes with list\_pull\_requests or pull\_request\_read. Items are the compact list\_pull\_requests summaries plus each pull request's repository, without stack.parent, so each carries authorDisplayName and authorHandle beside the opaque author id when Origin resolves them. author: matches that author and never the app or service account in authorPerformedVia; to find what was opened through one, call list\_pull\_requests with authorPerformedVia. totalCount is exact unless totalCountIsLowerBound is set. A query Origin cannot answer fails with its problems, each with its query\[start:end] span when it has one: every qualifier the parser rejects before it stops is named, along with at most one conflict across the whole search such as a second sort:, and a malformed query (such as one with an unclosed quote) names only how it is written. A query that parses is then checked in stages, and only the first stage that finds a problem is named: a second namespace, then a person Origin does not know, then a qualifier that search cannot answer, such as is:queued. Continuation calls must resend the same query, owner and name with pageToken. Examples: org:acme is:open review-requested:@me, or repo:acme/web is:merged merged:>=2026-09-01.
 
 * **Access:** Read-only
 * **Asks for confirmation:** No
@@ -504,7 +505,7 @@ Search pull requests across the Origin-hosted repositories the caller can read, 
 
 ## pull\_request\_read
 
-Read one Origin-hosted pull request through a single view: summary, files, commits, reviews, comments, or threads. view defaults to summary. Summary includes labels, requested reviewers, and stack membership (stack id and parent pull request) when the pull request is stacked. The summary, reviews, and comments views carry authorDisplayName and authorHandle beside the opaque author id when Origin resolves them, so say the name rather than the id; a requested reviewer carries displayName and handle when Origin resolves them, and a group's are its name and organization/slug from the repository's reviewer roster, so a group missing from the roster is a bare grp\_… id. A pull request, review, or comment a user authored through an app or service account keeps the user as author and adds that app\_… or sa\_… id and name as authorPerformedVia and authorPerformedViaDisplayName when Origin has them. The threads view requires threadIds and pages comments in those threads. Comments and threads carry url, a link to that thread or comment on the pull request page. Images and recordings pasted into the description, a review, or a comment appear as user-attachments URLs, and a cloud agent's screenshots and recordings as artifact links; fetch one with get\_pull\_request\_attachment.
+Read one Origin-hosted pull request through a single view: summary, files, commits, reviews, comments, or threads. view defaults to summary. Summary includes labels, requested reviewers, webUrl, a cursor.com link to the pull request page, and stack membership (stack id and parent pull request) when the pull request is stacked. The summary, reviews, and comments views carry authorDisplayName and authorHandle beside the opaque author id when Origin resolves them, so say the name rather than the id; a requested reviewer carries displayName and handle when Origin resolves them, and a group's are its name and organization/slug from the repository's reviewer roster, so a group missing from the roster is a bare grp\_… id. A pull request, review, or comment a user authored through an app or service account keeps the user as author and adds that app\_… or sa\_… id and name as authorPerformedVia and authorPerformedViaDisplayName when Origin has them. The files view shows the latest version, or the one versionNumber names; an earlier version is shown as it was recorded, against the base it had then. It carries versionNumber and headSha, the version its files and patch are the diff of. Continuation calls must resend versionNumber with pageToken. The threads view pages comments grouped by thread: every thread on the pull request, or only those in threadIds. pageSize counts comments, so a thread can continue on the next page; join its parts by id. Comments and threads carry url, a cursor.com link to that thread or comment on the pull request page. Images and recordings pasted into the description, a review, or a comment appear as cursor.com user-attachments URLs, and a cloud agent's screenshots and recordings as cursor.com artifact links; fetch one with get\_pull\_request\_attachment.
 
 * **Access:** Read-only
 * **Asks for confirmation:** No
@@ -523,7 +524,8 @@ Read one Origin-hosted pull request through a single view: summary, files, commi
 | `pageToken` | string | No |  |
 | `startLine` | number | No |  |
 | `endLine` | number | No |  |
-| `threadIds` | string\[] | No | Thread ids for the threads view |
+| `threadIds` | string\[] | No | Thread ids to limit the threads view to; omit for every thread |
+| `versionNumber` | number | No | Pull request version for the files view. Omit or 0 for latest |
 
 ### pull\_request\_read limits
 
@@ -538,8 +540,8 @@ Read one Origin-hosted pull request through a single view: summary, files, commi
 
 Set `view` to choose what comes back:
 
-* `summary`: `number`, `title`, `state`, `draft`, `merged`, `author`, `authorDisplayName`, `authorHandle`, `authorPerformedVia`, `authorPerformedViaDisplayName`, `base`, `head`, `createdAt`, `updatedAt`, `closedAt`, `mergedAt`, `body`, `additions`, `deletions`, `changedFiles`, `stack`, `labels` (at most 100), `requestedReviewers` (at most 100)
-* `files`: `files` (paged), `path`, `status`, `additions`, `deletions`, `changes`, `patch` (chunked), `truncated`
+* `summary`: `number`, `title`, `state`, `draft`, `merged`, `author`, `authorDisplayName`, `authorHandle`, `authorPerformedVia`, `authorPerformedViaDisplayName`, `base`, `head`, `createdAt`, `updatedAt`, `closedAt`, `mergedAt`, `body`, `additions`, `deletions`, `changedFiles`, `stack`, `webUrl`, `labels` (at most 100), `requestedReviewers` (at most 100)
+* `files`: `files` (paged), `path`, `status`, `additions`, `deletions`, `changes`, `patch` (chunked), `truncated`, `versionNumber`, `headSha`
 * `commits`: `commits` (paged)
 * `reviews`: `reviews` (paged), `id`, `body`, `verdict`, `author`, `authorDisplayName`, `authorHandle`, `authorPerformedVia`, `authorPerformedViaDisplayName`, `submittedAt`
 * `comments`: `comments` (paged), `id`, `body`, `threadId`, `author`, `authorDisplayName`, `authorHandle`, `authorPerformedVia`, `authorPerformedViaDisplayName`, `createdAt`, `updatedAt`, `url`
@@ -577,7 +579,7 @@ Read what an open Origin-hosted pull request needs before it can merge, as Origi
 
 ## get\_pull\_request\_attachment
 
-Fetch one image, recording, or file attached to an Origin-hosted pull request. url is a media URL exactly as pull\_request\_read returns it in the description, a review, or a comment: a user-attachments URL, a legacy upload-bucket URL, a cloud agent artifact share link (`cursor.com/artifacts/c/art-…`), a cloud agent's artifact page (`cursor.com/agents/<agent id>/artifacts?path=…`, the way an agent links its screen recordings), or a cloud agent's media URL (`cursor.com/api/origin-cereal/graphite/background-agents/<owner>/<repo>/cursor/<agent id>/artifact-content?absolutePath=…`, the way an agent embeds its screenshots, naming a file under its artifacts directory or in an agent store it mounts), which must name this pull request's repository. Only those shapes are accepted, and the URL must appear in that pull request's text; no other URL is ever fetched. A share link is served while its share stands; an agent's artifact page or media URL is served only to a user who may view that agent, for an agent that worked in this repository. An image of at most 3 MiB is returned as an image content block beside the JSON summary (delivery inline, with contentType and byteLength). A larger image, a recording, or another file is answered with delivery url: fetchUrl serves the bytes without further credentials, until expiresAt when the URL is signed, and reason says why (video, too\_large, or not\_an\_image); hand a recording's fetchUrl to whatever watches video for you. kind is image, video, or file.
+Fetch one image, recording, or file attached to an Origin-hosted pull request. url is a media URL exactly as pull\_request\_read returns it in the description, a review, or a comment: a cursor.com user-attachments URL, a legacy upload-bucket URL, a cloud agent artifact share link (cursor.com/artifacts/c/art-…), a cloud agent's artifact page (cursor.com/agents/\<agent id>/artifacts?path=…, the way an agent links its screen recordings), or a cloud agent's media URL (cursor.com/api/origin-cereal/graphite/background-agents/\<owner>/\<repo>/cursor/\<agent id>/artifact-content?absolutePath=…, the way an agent embeds its screenshots, naming a file under its artifacts directory or in an agent store it mounts), which must name this pull request's repository. Only those shapes are accepted, and the URL must appear in that pull request's text; no other URL is ever fetched. A share link is served while its share stands; an agent's artifact page or media URL is served only to a user who may view that agent, for an agent that worked in this repository. An image of at most 3 MiB is returned as an image content block beside the JSON summary (delivery inline, with contentType and byteLength). A larger image, a recording, or another file is answered with delivery url: fetchUrl serves the bytes without further credentials, until expiresAt when the URL is signed, and reason says why (video, too\_large, or not\_an\_image); hand a recording's fetchUrl to whatever watches video for you. kind is image, video, or file.
 
 * **Access:** Read-only
 * **Asks for confirmation:** No
@@ -604,7 +606,7 @@ Fetch one image, recording, or file attached to an Origin-hosted pull request. u
 
 ## upload\_pull\_request\_attachment
 
-Upload one image or video for an Origin-hosted repository's pull requests and return url, a user-attachments URL that only readers of the repository can open. Write it into a description, review, or comment: an image as `![alt](url)`, a video as the bare url on its own line. content is the file's bytes in standard base64. fileName's extension sets the kind, an image (.gif, .jpeg, .jpg, .png, .webp) up to 10 MB or a video (.mov, .mp4, .webm) up to 100 MB, and Origin checks the file's bytes against that kind. The whole MCP request is limited to 1 MiB, so a file sent through this tool can be at most about 750 KiB before encoding. Needs write access to the repository's pull requests.
+Upload one image or video for an Origin-hosted repository's pull requests and return url, a cursor.com user-attachments URL that only readers of the repository can open. Write it into a description, review, or comment: an image as `![alt](url)`, a video as the bare url on its own line. content is the file's bytes in standard base64. fileName's extension sets the kind, an image (.gif, .jpeg, .jpg, .png, .webp) up to 10 MB or a video (.mov, .mp4, .webm) up to 100 MB, and Origin checks the file's bytes against that kind. The whole MCP request is limited to 1 MiB, so a file sent through this tool can be at most about 750 KiB before encoding. Needs write access to the repository's pull requests.
 
 * **Access:** Writes
 * **Asks for confirmation:** No
@@ -648,7 +650,7 @@ Create a pull request from an already-pushed branch. To stack it, pass parentPul
 
 ### create\_pull\_request returns
 
-`number`, `title`, `state`, `draft`, `head`, `base`, `stackParent`, `needsRestack`
+`number`, `title`, `state`, `draft`, `head`, `base`, `stackParent`, `needsRestack`, `webUrl`
 
 ## update\_pull\_request
 
@@ -677,7 +679,7 @@ Update a pull request's title, description, and lifecycle through the public fie
 
 ### update\_pull\_request returns
 
-`number`, `title`, `body`, `state`, `draft`
+`number`, `title`, `body`, `state`, `draft`, `webUrl`
 
 ## update\_pull\_request\_base
 
@@ -732,7 +734,7 @@ Merge a pull request, or a stack up to and including it. On a stacked pull reque
 
 ## create\_pull\_request\_review
 
-Submit a comment, approval, or request-changes review on a pull request. Inline review comments are unsupported.
+Submit a comment, approval, or request-changes review on a pull request. Inline review comments are unsupported. If you already reviewed this version, post again only when you have something new to say or someone asked for your review again since. Then another review, an approval too, or a comment is fine; otherwise post nothing.
 
 * **Access:** Writes content other people see
 * **Asks for confirmation:** No
@@ -783,7 +785,7 @@ Correct the body of an existing pull request review.
 
 ## dismiss\_pull\_request\_review
 
-Dismiss a submitted approve or request-changes review. Use it to clear your own request for changes once it no longer applies; a bot can dismiss only its own reviews.
+Dismiss a submitted approve or request-changes review. Use it to clear your own request for changes once it no longer applies; a bot can dismiss only its own reviews, and cannot clear its request for changes on a pull request written by the person it acts for.
 
 * **Access:** Destructive
 * **Asks for confirmation:** Yes
