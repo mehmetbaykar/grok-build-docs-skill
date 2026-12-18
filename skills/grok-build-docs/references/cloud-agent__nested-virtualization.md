@@ -8,14 +8,7 @@ path: /build/agents-window/cloud-agent/nested-virtualization
 
 # Nested virtualization
 
-> [!NOTE]
-> Early access
->
-> Nested virtualization is rolling out to early-access teams. To request access for your team, email [support@x.ai](mailto:support@x.ai) or contact your Grok Build account team.
-
 Nested virtualization gives a Cloud Agent's VM hardware virtualization, so the agent can run VMs of its own. On Linux the agent gets `/dev/kvm` and can boot the Android emulator, QEMU, or Firecracker. On [Windows](https://docs.grok.com/build/agents-window/cloud-agent/windows) it can run WSL 2 and Docker inside a WSL 2 distribution. You turn it on per [environment](https://docs.grok.com/build/agents-window/cloud-agent/setup).
-
-Until nested virtualization is on for your team, the environment page has no **Virtualization** section, and agents ignore `"virtualization": "nested"`.
 
 ## When to turn it on
 
@@ -115,10 +108,6 @@ Run `ls -l /dev/kvm` and check that the agent's user can read and write it. Incl
 **Why did an agent with nested virtualization fail to start?**
 
 When no machine with nested virtualization is free, the start can fail. Start the agent again. If its work doesn't need a VM, turn the setting off.
-
-**Why is the Virtualization section missing from the environment page?**
-
-Nested virtualization isn't on for your team yet. To request access, email [support@x.ai](mailto:support@x.ai) or contact your Grok Build account team.
 
 ## Related
 

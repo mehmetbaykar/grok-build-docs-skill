@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 370,
+    "pages_fetched_successfully": 374,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 370
+    "total_pages_discovered": 374
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -185,8 +185,8 @@
       "title": "Build with a coding agent"
     },
     "agent-sdk__changelog.md": {
-      "hash": "b8c3a147de6a719ae54b31053fae4ee3dee1a30e180be7e8fd90c22138785afb",
-      "last_updated": "2026-12-17T03:19:06+00:00",
+      "hash": "00f83ef2169e33bedb541f34532cfb5e84be488f7cab3d9a5e130598279dc635",
+      "last_updated": "2026-12-18T18:21:09+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
       "path": "/build/agents-window/agent-sdk/changelog",
       "section": "agents-window",
@@ -235,8 +235,8 @@
       "title": "Bitbucket agents"
     },
     "agent-sdk__guides__cloud-agents.md": {
-      "hash": "c2aaf027cb83066d1640eab4156f2ff7b5889d5db3d13b8215b44ac9e4b0b409",
-      "last_updated": "2026-12-17T03:19:08+00:00",
+      "hash": "32a1ae3870120a700ee14c6abdf2d30bfe23506cc489fe179a5738e529314d48",
+      "last_updated": "2026-12-18T18:21:10+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents",
       "path": "/build/agents-window/agent-sdk/guides/cloud-agents",
       "section": "agents-window",
@@ -293,6 +293,16 @@
       "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/jev",
       "status": "live",
       "title": "Use Jev in review tools"
+    },
+    "agent-sdk__guides__linear.md": {
+      "hash": "113d74ff74cfd8ad62af33a71f34e3cf957e8cb5ad6db3e50355d1c7e3d0feab",
+      "last_updated": "2026-12-18T18:21:14+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/linear",
+      "path": "/build/agents-window/agent-sdk/guides/linear",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/linear",
+      "status": "live",
+      "title": "Linear agents"
     },
     "agent-sdk__guides__mcp-oauth.md": {
       "hash": "6b47515f16f06a46a209eb7490de24878ff14912664045af813ecb0e2a557ac6",
@@ -445,8 +455,8 @@
       "title": "Artifacts"
     },
     "agent-sdk__reference__channels.md": {
-      "hash": "c821676a150163a517aec9cf83eb4ff7eb1356af2b70a129331c50aa9dfae43a",
-      "last_updated": "2026-12-17T03:19:17+00:00",
+      "hash": "8a100d18e2cd8fd9ac270524f815ca8090ed6b667df96aef7f85d3d2319e2674",
+      "last_updated": "2026-12-18T18:21:19+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/channels",
       "path": "/build/agents-window/agent-sdk/reference/channels",
       "section": "agents-window",
@@ -1045,8 +1055,8 @@
       "title": "Incremental builds"
     },
     "cloud-agent__capabilities.md": {
-      "hash": "96566942f5a946a672ecae0975a9fd34c81b815569b4eb74e5ab4f164ff5591b",
-      "last_updated": "2026-12-10T23:35:08+00:00",
+      "hash": "4f1b4e6b77cf65b90af6b2c3100cb3b5bb0a1aac5b3a19b00aa07b75042d92d3",
+      "last_updated": "2026-12-18T18:21:46+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/capabilities",
       "path": "/build/agents-window/cloud-agent/capabilities",
       "section": "agents-window",
@@ -1094,6 +1104,16 @@
       "status": "live",
       "title": "OIDC tokens"
     },
+    "cloud-agent__macos.md": {
+      "hash": "c6c0be2dc872deb086c2a75472500c55b3eaec7d194a961d39b5de9d747ea53d",
+      "last_updated": "2026-12-18T18:21:47+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/macos",
+      "path": "/build/agents-window/cloud-agent/macos",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/macos",
+      "status": "live",
+      "title": "macOS Cloud Agents"
+    },
     "cloud-agent__metadata.md": {
       "hash": "1d4ea64fc9f22d337abc95138c1f0cefa15a44eb5ec516a9702609c60b7d5e1b",
       "last_updated": "2026-12-09T23:30:50+00:00",
@@ -1103,6 +1123,16 @@
       "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/metadata",
       "status": "live",
       "title": "Agent metadata"
+    },
+    "cloud-agent__mobile-development.md": {
+      "hash": "2eec8699a9692f298306ef70844d67aa318826ec13edaa9d280ac57366d1a3fc",
+      "last_updated": "2026-12-18T18:21:48+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/mobile-development",
+      "path": "/build/agents-window/cloud-agent/mobile-development",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/cloud-agent/mobile-development",
+      "status": "live",
+      "title": "Get started with mobile development"
     },
     "cloud-agent__mobile.md": {
       "hash": "80a6017b973046f73898d299bcc15b772b4e6fbea0bfe2c4eb22b1abf51d6d39",
@@ -1115,8 +1145,8 @@
       "title": "Grok Build for iOS and Android"
     },
     "cloud-agent__nested-virtualization.md": {
-      "hash": "9b4219ac52ca917ab82a4282fe17223fe356acd9eb4ec96c4ec7c16989719748",
-      "last_updated": "2026-12-16T12:24:10+00:00",
+      "hash": "189acb43448580db4987ab203204fd9283d74668e4270a70b902862d7fa00574",
+      "last_updated": "2026-12-18T18:21:49+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization",
       "path": "/build/agents-window/cloud-agent/nested-virtualization",
       "section": "agents-window",
@@ -1255,8 +1285,8 @@
       "title": "Cloud Agents settings"
     },
     "cloud-agent__setup.md": {
-      "hash": "60659dbe9ab8b29639442a2d5f8cca409045339fa1c5e5f5f6d02804b9df28bf",
-      "last_updated": "2026-12-16T00:38:34+00:00",
+      "hash": "316f50eb82f12ce91aeb54f83bd5ce1e451badb02394f69f5ad07cb0a155484e",
+      "last_updated": "2026-12-18T18:21:54+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/setup",
       "path": "/build/agents-window/cloud-agent/setup",
       "section": "agents-window",
@@ -1275,8 +1305,8 @@
       "title": "VPN configuration"
     },
     "cloud-agent__windows.md": {
-      "hash": "d6365a33f15d25412d51973d291a04fdf42762542f602e5be8028114f7808f3e",
-      "last_updated": "2026-12-16T12:24:16+00:00",
+      "hash": "7644940454b7d6b0be7a4080ade4f87daf908abbd9133b8681c192a408e78cca",
+      "last_updated": "2026-12-18T18:21:55+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/windows",
       "path": "/build/agents-window/cloud-agent/windows",
       "section": "agents-window",
@@ -2835,8 +2865,8 @@
       "title": "MCP install links"
     },
     "models-and-pricing.md": {
-      "hash": "6f49c033186fad78cbe3111fd4e24702aed07d5c90ab52e6b5f63db097d8c24f",
-      "last_updated": "2026-12-11T21:24:12+00:00",
+      "hash": "894814d0eadad70c5d97dd9ac74a69f54758c2a8ce1ecf41f815fb47b0c79527",
+      "last_updated": "2026-12-18T18:22:44+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "path": "/build/agents-window/models-and-pricing",
       "section": "agents-window",
@@ -3033,6 +3063,16 @@
       "source_url": "https://docs.grok.com/build/agents-window/models/gemini-4-neon",
       "status": "live",
       "title": "Gemini 4 Neon"
+    },
+    "models__gemini-helium.md": {
+      "hash": "ae89ba796fd1007aaa180ecc40e5b67fd2fe2bf2bd90e8d5dbc82afcdd8854f6",
+      "last_updated": "2026-12-18T18:22:51+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/gemini-helium",
+      "path": "/build/agents-window/models/gemini-helium",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/gemini-helium",
+      "status": "live",
+      "title": "Gemini Helium"
     },
     "models__glm-5-3-flash.md": {
       "hash": "b5e9cc2fa82d9a25dab4aa1461f3a6fea38e9397e291c898a99855dd72b4459b",
@@ -3635,8 +3675,8 @@
       "title": "Trusted issuer token exchange"
     },
     "security__workload-identity.md": {
-      "hash": "483631c3b6082bcd642f7a40004f09e7987bd279c6c47441afa0985b7fd6706e",
-      "last_updated": "2026-12-10T23:36:29+00:00",
+      "hash": "f65a1682d10032a9ecdb1939b87ed7c158ccd2e72b22e9a25daa792e8155fc00",
+      "last_updated": "2026-12-18T18:23:17+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/workload-identity",
       "path": "/build/agents-window/security/workload-identity",
       "section": "agents-window",
@@ -3730,7 +3770,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-18T00:38:05+00:00",
+  "last_updated": "2026-12-18T18:23:29+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

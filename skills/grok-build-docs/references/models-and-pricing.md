@@ -96,6 +96,8 @@ All prices are per million tokens:
 
 * Gemini 4 Neon (Google): input $3/M, cache write -, cache read $0.15/M, output $15/M
 
+* Gemini Helium (Google): input $1.5/M, cache write -, cache read $0.075/M, output $7.5/M
+
 * GPT-6 Astra (OpenAI): input $10/M, cache write $12.5/M, cache read $1/M, output $50/M
 
 * GPT-6 Luna (OpenAI): input $0.1/M, cache write $0.125/M, cache read $0.01/M, output $0.5/M

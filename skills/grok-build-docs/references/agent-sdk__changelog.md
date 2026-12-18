@@ -8,6 +8,45 @@ path: /build/agents-window/agent-sdk/changelog
 
 # Changelog
 
+## 0.8.3 (2026-12-18)
+
+### New
+
+* `initSlackManual` from `@grok/agent-sdk/channels/slack` accepts `botScopes` and `chatWriteCustomize`, and applies them to the manifests it writes.
+
+### Fixes
+
+* `agent-sdk slack manifest` and `agent-sdk slack init --manual` read `slack-manifest.json`. Their manifests request the file's `botScopes` list instead of the default scopes, and follow its `chatWriteCustomize` setting. Before, both commands ignored the file, so a scope you added there never reached the manifest. A malformed file stops the command before it writes anything.
+
+## 0.8.2 (2026-12-18)
+
+### Minimum versions
+
+* `@grok/agent-sdk` requires `@cursor/sdk` 1.6.1.
+
+### Fixes
+
+* `launchCloudAgent` accepts `agentId` together with `cloud.envVars`, and generates an `agentId` when you omit one. Retrying a failed launch with the same `agentId` returns the existing cloud agent instead of starting a second one. On Grok Build hosting, launches with `cloud.envVars` also arm a stop watch and return `watching: true` when watched.
+* On Grok Build hosting, a retried delivery with `cloud.envVars` continues on the cloud agent from the first try instead of starting a second agent. An agent gets the fix at its next deploy on this release.
+
+## 0.8.1 (2026-12-17)
+
+### Behavior changes
+
+* `launchCloudAgent` checks a caller-chosen `agentId` before it sends a request. The id must be a `bc-<uuid>` whose UUID is version 1 to 5 or 7. Before, the Cloud Agents API refused any other id with a `400`. Ids the extension generates pass the check.
+
+### New
+
+* `GitHubPullRequestEvent` has an optional `authorId`, the GitHub account id of the pull request's author. A renamed account keeps its id, so match an author by `authorId` instead of `authorLogin`. The field is undefined when a `--cursor-events` delivery arrives without its webhook body.
+
+### Fixes
+
+* On Grok Build hosting, a turn that writes 64 MiB or more of events keeps its transcript and final output. Before, the store refused the write and the turn's whole history was lost. The store still refuses a single event of 64 MiB or more, and the turn keeps its other events. An agent gets the fix at its next deploy on this release.
+* On Grok Build hosting, a schedule's `run` handler that hands work to a channel with `receive()` keeps the deployment's tools in the session it starts. Before, a turn in that session got a `404` for its tools and ran without them.
+* A binary file in `workspaceFiles`, such as a zip or a PDF attached in Slack, reaches the session workspace intact. Before, the write replaced every byte that isn't valid UTF-8, and the file could not be opened. A custom file system that stores text only now refuses a binary file with a `workspaceFiles failed to write` error.
+* `classifyExpectedDeliveryFailure` returns `usage_limit` for a failure message that says a team has used all its credits.
+* The playground trims trailing whitespace from shell output in linear time instead of backtracking on long runs of whitespace.
+
 ## 0.8.0 (2026-12-15)
 
 ### Breaking changes

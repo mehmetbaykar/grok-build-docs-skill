@@ -27,7 +27,7 @@ This is the same model as OIDC federation in CI systems. If your policy is meant
 
 With [Pools](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool), a pool of self-hosted machines runs a controller that claims work and starts workers. By default, the controller authenticates with a [service account](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts) API key. With a trusted identity, it authenticates with an OIDC token from your own platform, such as a Kubernetes service account token or a cloud workload identity.
 
-A trusted identity belongs to the team that adds it. It lets one pool controller run one named pool of that team, acting as one of that team's agent service accounts, for the repositories you list. It can use only that team's pools and that team's active agent service accounts. The token it gets works only for that pool's controller requests, not for Grok Build's other APIs.
+A trusted identity belongs to the team that adds it. It lets one pool controller run one named pool of that team, acting as one of that team's agent service accounts, for the repositories you list. The pool and service account must both belong to that team, and the service account must be active. The token it gets works only for that pool's controller requests, not for Grok Build's other APIs.
 
 A trusted identity is not a [trusted issuer](https://docs.grok.com/build/agents-window/security/trusted-issuers). A trusted identity lets one pool controller sign in to Grok Build as a service account. A trusted issuer lets a backend you run mint short-lived tokens for your own team and its members, for example to sign them in to the CLI.
 
