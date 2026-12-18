@@ -24,7 +24,7 @@ Each grant names exactly one principal.
 | --- | --- | --- |
 | `user` | `user.id` | A Grok Build user, by the encoded `user_…` id the organization API uses. |
 | `group` | `group.id` | A Grok Build group, by its public `grp_…` id: either a group the owner's team owns, or a group in that team's organization, returned as `publicId` by the [Organization API](https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api#organization-groups) group routes. The `g_…` `id` those routes take is a different identifier. |
-| `teamGroup` | `teamGroup.kind` | One of the owning team's built-in groups: `members` (every team member) or `admins` (team admins). |
+| `teamGroup` | `teamGroup.kind` | One of the owning team's built-in groups: `members` (every team member) or `admins` (team admins). Admins of the team's organization belong to both, whether or not they're on the team. |
 
 A team-group grant is the floor every member of that built-in group holds on the resource. On a namespace it is the team's namespace floor. On a repository it is the team's per-repository override, and deleting it returns the repository to the namespace floor.
 

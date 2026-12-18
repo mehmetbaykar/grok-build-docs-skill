@@ -8,11 +8,11 @@ path: /build/agents-window/help/ai-features/mobile-app
 
 # How do I use Grok Build for iOS?
 
-Grok Build for iOS is the Grok Build mobile app for controlling agents running [in the cloud](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents) and on your own computer. You start agents, watch them work in real time, and review and merge their pull requests from your iPhone or iPad. See the [Grok Build for iOS reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile) for a full feature tour.
+Grok Build for iOS is the Grok Build mobile app for controlling agents running [in the cloud](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents) and on your own computer. You start agents, watch them work in real time, and review and merge their pull requests from your iPhone or iPad. See the [Grok Build mobile reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile) for a full feature tour.
 
-Search the App Store for **Grok Build**. Updating the app keeps your sign-in and agents.
+Search the App Store for **Grok Build**. Updating the app keeps your sign-in and agents. On an Android phone or tablet, get Grok Build from Google Play and see [How do I use Grok Build for Android?](https://docs.grok.com/build/agents-window/help/ai-features/android-app)
 
-[Download on the App Store](https://apps.apple.com/app/cursor/id6767085653)
+[Download on the App Store](https://apps.apple.com/app/cursor/id6767085653) · [Get it on Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.build)
 
 ## Which devices and versions are supported?
 
@@ -55,7 +55,7 @@ Yes. Besides cloud agents, you can run agents on your own computer and steer the
 
 * **Remote Control.** Hand off an agent you're running on your computer, then keep directing it from your phone. Remote Control requires Grok Build client version 3.9.8 or later on your computer. It's only available in the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window). Turn on Remote Control in **Settings > Agents**, run `/remote-control` in the agent's input, and open the session in the app. The agent loop moves to the cloud while its tools keep running on your machine. Remote Control is in beta and needs a paid plan.
 
-Keep your computer awake, connected, and with the workspace open while a session runs. On Teams and Enterprise plans, an admin enables Remote Control before you can use it. See the [Grok Build for iOS reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile#remote-control) for the full setup.
+Keep your computer awake, connected, and with the workspace open while a session runs. On Teams and Enterprise plans, an admin enables Remote Control before you can use it. See the [Grok Build mobile reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile#remote-control) for the full setup.
 
 ## Why do my agents feel slow on mobile?
 
@@ -65,7 +65,7 @@ If an agent is clearly further along on the web than in the app, check your conn
 
 ## How do live activities work?
 
-Live Activities show your running agents on the lock screen and Dynamic Island, tracking up to eight at once with their current state. They need the system permission enabled in iOS Settings under Grok Build.
+Live Activities are iPhone-only. They show your running agents on the lock screen and Dynamic Island, tracking up to eight at once with their current state. They need the system permission enabled in iOS Settings under Grok Build. On Android, an ongoing notification shows your running agents instead; see [How do notifications work on Android?](https://docs.grok.com/build/agents-window/help/ai-features/android-app#how-do-notifications-work-on-android)
 
 ## The app is stuck or out of date. What should I do?
 
@@ -89,6 +89,6 @@ Include these details so support can help fast:
 * [Cloud Agents](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents)
 * [What are background agents?](https://docs.grok.com/build/agents-window/help/ai-features/background-agents)
 * [Automations](https://docs.grok.com/build/agents-window/help/ai-features/automations)
-* [Grok Build for iOS reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
+* [Grok Build mobile reference](https://docs.grok.com/build/agents-window/cloud-agent/mobile)
 * [How do I use Grok Build for Android?](https://docs.grok.com/build/agents-window/help/ai-features/android-app)
 * [Cloud Agent reference](https://docs.grok.com/build/agents-window/cloud-agent)

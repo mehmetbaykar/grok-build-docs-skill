@@ -83,8 +83,8 @@ While the organization's policy is on and enforced, it replaces each team's own 
 
 An enforced allowlist also covers Origin: git over SSH and HTTPS, the [Origin API](https://docs.grok.com/build/agents-window/api/origin), [Origin MCP](https://docs.grok.com/build/agents-window/api/origin/mcp), and file downloads. Origin checks requests against these lists:
 
-* **The owning team's list.** Every request must pass the list of the team that owns the repository or namespace it names, whoever sends it.
-* **The requester's own list.** Requests from a team's members and service accounts must also pass that team's own list, wherever they go.
+* **The owning team's list.** A request must pass the list of the team that owns the repository or namespace it names.
+* **The requester's own list.** Requests from a team's members and service accounts must also pass that team's own list, wherever they go. Git over SSH and HTTPS checks only the owning team's list.
 
 A refused Origin API request returns `PermissionDenied` (HTTP 403), as does one whose address Origin can't determine. If Origin can't read a list, it applies the last copy it read for up to ten minutes, then refuses the requests that list checks. Requests from Grok Build's own services, such as Cloud Agents on Grok Build's network, aren't checked.
 

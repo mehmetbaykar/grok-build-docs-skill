@@ -383,7 +383,7 @@ curl -X POST https://api.cursor.com/teams/daily-usage-data \
 
 `POST /teams/spend`
 
-Retrieve spending information for the current billing cycle with search, sorting, and pagination.
+Retrieve per-member spending information for the current billing cycle, a historical UTC month, or a custom date window, with search, directory group filtering, sorting, and pagination.
 
 > [!NOTE]
 >
@@ -391,11 +391,21 @@ Retrieve spending information for the current billing cycle with search, sorting
 
 #### Parameters
 
+`startDate` (number | string): Start of the spending window in UTC. Accepts epoch milliseconds, 10-digit Unix seconds, or ISO 8601 date strings. This bound is inclusive (`timestamp >= startDate`) and must be on or after `2025-08-01T00:00:00Z`. When neither `startDate` nor `endDate` is passed, the response covers the current billing cycle. When only `startDate` is passed, it must align with the 1st of a UTC month (`00:00:00.000Z`). By default, a `startDate`-only request covers 1 UTC calendar month starting at `startDate`, with two team-billing variations: for pooled Enterprise teams, the window resolves to the contract's monthly billing period containing `startDate` and may be clamped to the contract start or end dates on partial first or last contract months; for Stripe-anchored billing cycle teams (`membership_start`), on-demand spend (`spendCents`) and `period` use the UTC calendar month `[startDate, startDate + 1 UTC month)`, while cycle-scoped fields (`includedSpendCents`, `overallSpendCents`, and `subscriptionCycleStart`) resolve to the Stripe billing cycle containing `startDate`.
+
+`endDate` (number | string): End of the spending window in UTC. Accepts epoch milliseconds, 10-digit Unix seconds, or ISO 8601 date strings. This bound is exclusive (`timestamp < endDate`). Passing `endDate` requires `startDate` (omitting `startDate` returns `400`), requires `startDate < endDate`, and caps the window at 31 days (`endDate - startDate <= 31 days`). Passing both `startDate` and `endDate` applies the exact `[startDate, endDate)` window across both on-demand and cycle-scoped spend (including pooled Enterprise contracts and Stripe-anchored billing cycle teams).
+
+> [!NOTE]
+>
+> Spending windows use UTC half-open `[startDate, endDate)` bounds, matching events with `timestamp >= startDate` and `timestamp < endDate`. A date-only string such as `"2026-10-31"` parses as `2026-10-31T00:00:00Z` and excludes October 31. Pass `"2026-11-01"` or an explicit UTC timestamp as `endDate` to include October 31.
+
 `searchTerm` (string): Search in user names and emails
 
-`sortBy` (string): Sort by: `amount`, `date`, `user`. Default: `date`
+`directoryGroupIdpId` (string): Filter results to members of a Team directory group by its identity provider group ID
 
-`sortDirection` (string): Sort direction: `asc`, `desc`. Default: `desc`
+`sortBy` (string): Sort by `email`, `role`, `spendCents`, `includedSpendCents`, `overallSpendCents`, `autoPercentUsed`, `apiPercentUsed`, `includedPercentUsed`, `fastPremiumRequests`, `name`, `hardLimitOverrideDollars`, `monthlyLimitDollars`, or `limitProximity`. Default: `email`
+
+`sortDirection` (string): Sort direction: `asc` or `desc`. Default: `asc`
 
 `page` (number): Page number (1-indexed). Default: `1`
 
@@ -403,30 +413,52 @@ Retrieve spending information for the current billing cycle with search, sorting
 
 #### Response fields
 
+Top-level response fields:
+
+* `teamMemberSpend` (array) - Per-member spending objects
+* `period` (object) - Resolved UTC half-open `[startDate, endDate)` window for the response, with `startDate` and `endDate` in epoch milliseconds (on `startDate`-only requests, pooled Enterprise contracts may clamp this window to contract start or end dates; Stripe-anchored teams use `[startDate, startDate + 1 UTC month)`)
+* `subscriptionCycleStart` (number) - Start of the billing cycle in epoch milliseconds. When both `startDate` and `endDate` are passed, this echoes `startDate` (matching `period.startDate`) rather than the team's live billing cycle anchor. When only `startDate` is passed on a Stripe-anchored billing cycle team, this reflects the Stripe billing cycle containing `startDate`.
+* `totalMembers` (number) - Total number of matching members
+* `totalPages` (number) - Total number of pages
+* `limitedUsersCount` (number) - Count of members currently at their spending limit
+* `maxUserSpendCents` (number) - Highest member spend in cents in the result set
+
 Each object in `teamMemberSpend` contains:
 
 * `userId` (string) - Encoded user ID (e.g., `user_PDSPmvukpYgZEDXsoNirw3CFhy`). Shares the same identifier namespace as `teamMembers[].id` from [`/teams/members`](#get-team-members).
 * `name` (string) - Display name of the user
 * `email` (string) - Email address of the user
 * `role` (string) - Role in the team (e.g., `member`, `owner`)
-* `spendCents` (number) - On-demand spend in cents for the current billing cycle (excludes included usage)
-* `overallSpendCents` (number) - Total spend in cents for the current billing cycle, including both on-demand and included usage
-* `fastPremiumRequests` (number) - Number of usage-based premium requests made during the billing cycle
-* `hardLimitOverrideDollars` (number) - Custom hard spending limit override in dollars for this user (0 means no override)
-* `monthlyLimitDollars` (number | null) - Monthly spending limit in dollars set for this user, or `null` if no limit is set
+* `spendCents` (number) - On-demand spend in cents for the requested window (excludes included usage). On `startDate`-only requests for Stripe-anchored billing cycle teams, this uses the UTC calendar month `[startDate, startDate + 1 UTC month)`.
+* `includedSpendCents` (number) - Included spend in cents for the requested window (non-pooled teams). On `startDate`-only requests for Stripe-anchored billing cycle teams, this resolves to the Stripe billing cycle containing `startDate`; when both `startDate` and `endDate` are passed, it uses the exact `[startDate, endDate)` window.
+* `overallSpendCents` (number) - Total spend in cents for the requested window, including both on-demand and included usage (pooled teams). On `startDate`-only requests, this resolves to the contract's monthly billing period (clamped to contract start or end dates if partial) or, for Stripe-anchored billing cycle teams, the Stripe billing cycle containing `startDate`; when both `startDate` and `endDate` are passed, it uses the exact `[startDate, endDate)` window.
+* `fastPremiumRequests` (number) - Number of usage-based premium requests made during the requested window
+* `hardLimitOverrideDollars` (number) - Current custom hard spending limit override in dollars for this user (`0` means no override)
+* `monthlyLimitDollars` (number | null) - Current monthly spending limit in dollars set for this user, or `null` if no limit is set
 * `effectivePerUserLimitDollars` (number) - Currently enforced per-user spending limit in dollars, derived from `monthlyLimitDollars` and `hardLimitOverrideDollars`
 
 > [!NOTE]
 >
-> On June 4th, 2026, Grok Build added additional precision to the spendCents and overallSpendCents fields to avoid rounding errors when comparing results to invoice amounts.
+> Historical and custom windows change how several fields behave:
+>
+> * Live rate-limiter percentage fields (`autoPercentUsed`, `apiPercentUsed`, `totalPercentUsed`, `includedPercentUsed`) are omitted on historical and custom windows.
+> * Member limit fields (`hardLimitOverrideDollars`, `monthlyLimitDollars`, `effectivePerUserLimitDollars`, and `limitedUsersCount`) reflect current live settings, not historical snapshots.
+> * Custom `[startDate, endDate)` windows include legacy Enterprise shared credit-grant spend on mid-month slices as well as month-aligned windows.
+
+> [!NOTE]
+>
+> On June 4th, 2026, Grok Build added additional precision to the `spendCents` and `overallSpendCents` fields to avoid rounding errors when comparing results to invoice amounts.
 
 ```bash
 curl -X POST https://api.cursor.com/teams/spend \
   -u YOUR_API_KEY: \
   -H "Content-Type: application/json" \
   -d '{
-    "searchTerm": "alex@company.com",
-    "page": 2,
+    "startDate": "2026-10-01T00:00:00Z",
+    "endDate": "2026-11-01T00:00:00Z",
+    "sortBy": "spendCents",
+    "sortDirection": "desc",
+    "page": 1,
     "pageSize": 25
   }'
 ```
@@ -461,9 +493,15 @@ curl -X POST https://api.cursor.com/teams/spend \
       "effectivePerUserLimitDollars": 50
     }
   ],
-  "subscriptionCycleStart": 1708992000000,
+  "period": {
+    "startDate": 1790812800000,
+    "endDate": 1793491200000
+  },
+  "subscriptionCycleStart": 1790812800000,
   "totalMembers": 15,
-  "totalPages": 1
+  "totalPages": 1,
+  "limitedUsersCount": 0,
+  "maxUserSpendCents": 2450.125487
 }
 ```
 
