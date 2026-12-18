@@ -16,6 +16,32 @@ They use the same [environments](https://docs.grok.com/build/agents-window/cloud
 >
 > Windows Cloud Agents are in beta and available to all users. Please note that behavior, limits, and pricing may change.
 
+## Getting started
+
+[]()
+
+Start a Windows agent from the [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window).
+
+1. **Pick a project**
+
+   In a new agent, choose **Start from scratch**, a repository, or a cloud environment.
+
+2. **Run in the cloud**
+
+   In the menu next to the branch, select **Cloud** under **Run on**.
+
+3. **Choose Windows**
+
+   Select the OS button next to **Cloud** (it shows **Ubuntu** by default), then select **Windows**.
+
+4. **Send your task**
+
+   Type your task and send it.
+
+With **Start from scratch**, the agent's machine has no repository, because Grok Build doesn't create a draft repository on Windows. If you pick a repository that has no environment, Grok Build creates a Windows environment for it with no setup scripts, and agents started for that repository from Slack, GitHub, Linear, or automations can then run on Windows too.
+
+If the repository already has an environment, the OS selector shows that environment's OS. Switch it to **Windows** to reuse or create a Windows environment for the repository. If you pick a saved cloud environment instead of a repository, the OS selector is locked to that environment's OS; to change it, see [Create a Windows environment](#create-a-windows-environment).
+
 ## Create a Windows environment
 
 Set the platform in the dashboard or in a committed `.cursor/environment.json`. Either way, the environment needs a successful Build before agents get your setup.
@@ -24,19 +50,25 @@ Set the platform in the dashboard or in a committed `.cursor/environment.json`. 
 
 1. **Create the environment**
 
-   In the [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents), select **New environment**. Pick your repositories, name the environment, choose a scope, and select **Skip & save**. You choose Windows in the next step.
+   In the [Cloud Agents dashboard](https://grok.com/dashboard/cloud-agents), select **New environment**, pick your repositories, and name it.
 
-2. **Switch to Windows**
+2. **Set the platform**
 
-   Open the environment and set **Platform** to **Windows**. This removes any Dockerfile, image, or snapshot.
+   Set **Platform** to **Windows**. If you don't see **Platform**, set **environment.json location** to **None**.
 
-3. **Configure it**
+3. **Choose who sets it up**
 
-   Edit the scripts and add the credentials your scripts and tests need under **Secrets**; see [Scripts on Windows](#scripts-on-windows).
+   Select **Start agent** to let an agent set it up, or **Skip & save** to set it up yourself. If **Start agent** isn't shown, select **Save**.
 
-4. **Run a Build**
+4. **Add scripts and secrets**
 
-   Saving a change starts a Build. Follow it under **Builds**.
+   If you set it up yourself, add your scripts and secrets; see [Scripts on Windows](#scripts-on-windows).
+
+5. **Run a Build**
+
+   Save your changes to start a Build, and follow it under **Builds**.
+
+To switch an existing environment, open it and set **Platform** to **Windows**. This removes any Dockerfile, image, or snapshot.
 
 ### In code with environment.json
 
@@ -52,7 +84,7 @@ Commit a `.cursor/environment.json` that sets `"platform": "windows"`, then crea
 
 How `platform` works:
 
-* **Values**: `"ubuntu"` or `"windows"`. Without `platform`, the environment runs Ubuntu.
+* **Values**: `"ubuntu"`, `"windows"`, or `"macos"`. Without `platform`, the environment runs Ubuntu.
 * **Not allowed on Windows**: `build`, `image`, and `snapshot`. Put your setup in `baseInstall` and `install` instead; see [How Windows builds work](#how-windows-builds-work).
 * **`shell`** (Windows only): `"powershell"`, the default, or `"bash"` to run your commands in Git Bash.
 * **`baseInstall`**: the base layer of a Windows environment, in place of a Dockerfile, image, or snapshot.
@@ -65,7 +97,7 @@ Every Windows agent runs on its own virtual machine. The table shows what's inst
 | Area | Windows Cloud Agents |
 | :-- | :-- |
 | Operating system | Windows Server 2022 Datacenter |
-| Installed tools | Git for Windows and winget, plus Node.js (with pnpm and Yarn), Python 3, GNU make, and FFmpeg once a [Build](#how-windows-builds-work) succeeds |
+| Installed tools | Git for Windows, winget, 7-Zip, Node.js (with pnpm and Yarn), Python 3, GNU make, FFmpeg, GitHub CLI (`gh`), jq, ripgrep, CMake, Go, and Java 21 |
 | `baseInstall`, `install`, `start`, and `terminals` | Windows PowerShell 5.1 by default; Git Bash with `"shell": "bash"` |
 | Agent's shell | Windows PowerShell 5.1 |
 | Repositories | `C:\agent\repos\<repo>` |
@@ -114,7 +146,7 @@ Windows Builds work as they do on Linux; see [Cloud Agent builds](https://docs.g
 
 Considerations:
 
-* **Before the first successful Build:** Windows agents start from the plain image. They skip your `install` command and can't use computer use.
+* **Before the first successful Build:** Windows agents start from the plain image. They skip your `install` command until a Build succeeds, but the preinstalled tools and computer use still work.
 * **Incremental builds:** [incremental builds](https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental) work on Windows too, with one difference; see [Windows environments](https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental#windows-environments).
 * **Secrets:** `install` gets the same secrets as on Linux; see [Secrets and network](#secrets-and-network).
 
@@ -140,16 +172,17 @@ The table shows which Cloud Agent features work on Windows. For shells, scripts,
 | Hyper-V VMs and the Android emulator | Not yet | Use a Linux environment with [nested virtualization](https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization) |
 | HTTP secrets, team header rules, and extra trusted CA certificates | Not yet | Use ordinary secrets |
 | AWS IAM roles | Not yet | The agent doesn't start when a role applies |
+| Signed commits | Not yet | Pushes to a repository that requires signed commits fail |
 
 ## Troubleshooting
 
-**Why do I see "Windows environments boot a golden disk and cannot set build, image, or snapshot"?**
+**Why do I see "Windows environments boot a golden disk or a saved snapshot and cannot set build or image"?**
 
-Remove `build`, `image`, and `snapshot` from the environment's configuration or from `.cursor/environment.json`.
+Windows agents boot a prebuilt image, not a Dockerfile or a custom image. Remove `build`, `image`, and `snapshot` from the environment's configuration or from `.cursor/environment.json`, and put your setup commands in `baseInstall` and `install`.
 
 **Why do I see "Windows environments cannot be set up by an agent yet"?**
 
-The setup agent doesn't set up Windows environments yet. Configure the environment yourself; see [Create a Windows environment](#create-a-windows-environment).
+The setup agent can't set up this environment yet. Configure the environment yourself; see [Create a Windows environment](#create-a-windows-environment).
 
 **Why is the agent running Linux?**
 
@@ -157,14 +190,11 @@ Check that the environment's **Platform** is **Windows**, or that `.cursor/envir
 
 **Why is an agent running on Windows?**
 
-Agents started from Slack, GitHub, Linear, or automations use the [environment resolution order](https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code#environment-resolution-order). A personal Windows environment for a repository can make those agents run on Windows.
-
-**Why can't the agent use computer use?**
-
-The computer use helper comes from a Build. Run a successful Build, then start a new agent.
+Agents started from Slack, GitHub, Linear, or automations use the [environment resolution order](https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code#environment-resolution-order). A personal or team Windows environment for a repository can make those agents run on Windows. To stop this, open that environment and set **Platform** to **Ubuntu**.
 
 ## Related
 
+* [macOS Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent/macos)
 * [Cloud environment setup](https://docs.grok.com/build/agents-window/cloud-agent/setup)
 * [Cloud Agent builds](https://docs.grok.com/build/agents-window/cloud-agent/builds)
 * [Incremental builds](https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental)

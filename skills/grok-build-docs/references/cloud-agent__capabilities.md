@@ -14,6 +14,8 @@ Each cloud agent runs in its own isolated VM with a full desktop environment. Ag
 
 This means agents can start dev servers, open the app in a browser, click through UI flows, and verify their changes work before pushing a PR. Read more in the [announcement blog post](https://cursor.com/blog/agent-computer-use).
 
+A Cloud Agent's [subagents](https://docs.grok.com/build/agents-window/subagents) run on their parent agent's computer unless they're placed on a machine of their own, such as a [cloud subagent](https://docs.grok.com/build/agents-window/subagents#cloud-subagents) on its own VM. A subagent that shares its parent's computer also shares its screen: its screenshots show the parent's desktop, and its mouse and keyboard actions act on it.
+
 On [Self-Hosted Machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted), start the worker with `--computer-use` to let the agent drive that machine's desktop. macOS and x64 [Windows](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/computer-use#windows) workers use the Cursor Computer Use helper app; Linux workers use an X11 display. See [Computer use and desktop sharing](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/computer-use).
 
 ## Demos and artifacts

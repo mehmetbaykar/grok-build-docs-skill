@@ -159,6 +159,7 @@ Import each one from `@grok/agent-sdk/channels/<name>`.
 | `gitlabChannel()` | [GitLab](https://docs.grok.com/build/agents-window/agent-sdk/guides/gitlab) |
 | `bitbucketChannel()` | [Bitbucket](https://docs.grok.com/build/agents-window/agent-sdk/guides/bitbucket) |
 | `pagerdutyChannel()` | [PagerDuty](https://docs.grok.com/build/agents-window/agent-sdk/guides/pagerduty) |
+| `linearChannel()` | [Linear](https://docs.grok.com/build/agents-window/agent-sdk/guides/linear) |
 | `deploymentsChannel()` | Deployment events filtered by source, environment, or event name |
 
 Use `defineChannel` for other platforms, such as Discord.
