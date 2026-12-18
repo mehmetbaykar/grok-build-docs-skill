@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 374,
+    "pages_fetched_successfully": 384,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 374
+    "total_pages_discovered": 384
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -825,8 +825,8 @@
       "title": "Grok Build API overview"
     },
     "api__origin.md": {
-      "hash": "0e35a3e7bc1d5aac65b811f3d68273541bcfdee02a0b6b586ded04714fed2dc4",
-      "last_updated": "2026-12-18T00:35:49+00:00",
+      "hash": "223976b5e990548666e3a282c660fd120fe8e2bf087f399699d3a0d8d114ae4f",
+      "last_updated": "2026-12-18T21:20:08+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin",
       "path": "/build/agents-window/api/origin",
       "section": "agents-window",
@@ -845,8 +845,8 @@
       "title": "Acting on behalf of users"
     },
     "api__origin__changelog.md": {
-      "hash": "77e57ce57a27cf5fafd6bda53e1a07f5c826e120026c411c1f6bb8c18df63387",
-      "last_updated": "2026-12-18T00:35:49+00:00",
+      "hash": "f6b2c13f19c4849b736384437c7378938b4cee5ee6da27a472c8a33562795aac",
+      "last_updated": "2026-12-18T21:20:09+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/changelog",
       "path": "/build/agents-window/api/origin/changelog",
       "section": "agents-window",
@@ -965,8 +965,8 @@
       "title": "Cloud Agents"
     },
     "cloud-agent__api__endpoints.md": {
-      "hash": "c656de199dbc36bb5fc7e3c25f91d81686b6d1c18db6f3e6b3053381eeca062d",
-      "last_updated": "2026-12-11T21:22:03+00:00",
+      "hash": "ec63250c4c70ca83079b9108ef461085697205c8c823a379f879b4966ae37a95",
+      "last_updated": "2026-12-18T21:20:17+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
       "path": "/build/agents-window/cloud-agent/api/endpoints",
       "section": "agents-window",
@@ -3245,8 +3245,8 @@
       "title": "Modes and commands"
     },
     "origin.md": {
-      "hash": "04e38b8fc2e31d4b61c10fa45cf9a0715891c2aaad6480a4cd3a3f1956285428",
-      "last_updated": "2026-12-10T23:36:13+00:00",
+      "hash": "768b3231b9dea9fcb1529a9341bc22c26ccd1c027806112f71b8cd7b293dd382",
+      "last_updated": "2026-12-18T21:22:47+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin",
       "path": "/build/agents-window/origin",
       "section": "agents-window",
@@ -3314,6 +3314,106 @@
       "status": "live",
       "title": "Browse & search"
     },
+    "origin__ci.md": {
+      "hash": "93af621d17cf1fec1d36adf8429bf6a3390568d9b71df8a4d5332c1ac5c2b777",
+      "last_updated": "2026-12-18T21:22:52+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci",
+      "path": "/build/agents-window/origin/ci",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci",
+      "status": "live",
+      "title": "Origin CI"
+    },
+    "origin__ci__caching-and-outputs.md": {
+      "hash": "144478b1bcb2eaadee437e3c0a9f86892e49fef4453b9230943a0560adc23569",
+      "last_updated": "2026-12-18T21:22:52+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci/caching-and-outputs",
+      "path": "/build/agents-window/origin/ci/caching-and-outputs",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci/caching-and-outputs",
+      "status": "live",
+      "title": "Caching, outputs, and other features"
+    },
+    "origin__ci__choosing-jobs.md": {
+      "hash": "286c270f12544184788e1ba95c90f4272917d65f74aeaccb91db33fb985bc530",
+      "last_updated": "2026-12-18T21:22:52+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci/choosing-jobs",
+      "path": "/build/agents-window/origin/ci/choosing-jobs",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci/choosing-jobs",
+      "status": "live",
+      "title": "Choosing which jobs run"
+    },
+    "origin__ci__config-reference.md": {
+      "hash": "760217cd15b50f6e9a01c01bea1340e6ea345b5f9b1c0099bfd5d33114cf1c8a",
+      "last_updated": "2026-12-18T21:22:52+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci/config-reference",
+      "path": "/build/agents-window/origin/ci/config-reference",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci/config-reference",
+      "status": "live",
+      "title": "Config reference"
+    },
+    "origin__ci__getting-started.md": {
+      "hash": "74df7e41b7d156600ccf25b56735ee1589edc02483abfb5b228482c83700bdaf",
+      "last_updated": "2026-12-18T21:22:54+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci/getting-started",
+      "path": "/build/agents-window/origin/ci/getting-started",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci/getting-started",
+      "status": "live",
+      "title": "Get started with Origin CI"
+    },
+    "origin__ci__job-environment.md": {
+      "hash": "c1d5dd19af713dd3a43913db52ea5a8025b86dd629bbb7a7278bbd31d58a8624",
+      "last_updated": "2026-12-18T21:22:54+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci/job-environment",
+      "path": "/build/agents-window/origin/ci/job-environment",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci/job-environment",
+      "status": "live",
+      "title": "Inside a job"
+    },
+    "origin__ci__limits.md": {
+      "hash": "2554dc76b279626f05ed68655dcf01edb4d8269cc994bc7fe94972d4fb4d0bf5",
+      "last_updated": "2026-12-18T21:22:55+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci/limits",
+      "path": "/build/agents-window/origin/ci/limits",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci/limits",
+      "status": "live",
+      "title": "Limits"
+    },
+    "origin__ci__network-access.md": {
+      "hash": "c0881529e8cb627cc782e962d501d635869b5d3ee17a2f4844c44978713722a6",
+      "last_updated": "2026-12-18T21:22:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci/network-access",
+      "path": "/build/agents-window/origin/ci/network-access",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci/network-access",
+      "status": "live",
+      "title": "Network access"
+    },
+    "origin__ci__oidc.md": {
+      "hash": "4f6ee520908af5d2bba8d32e84301faba23171bf0c18e7959ae011fb7109f5d1",
+      "last_updated": "2026-12-18T21:22:56+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci/oidc",
+      "path": "/build/agents-window/origin/ci/oidc",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci/oidc",
+      "status": "live",
+      "title": "Cloud credentials with OIDC"
+    },
+    "origin__ci__results-and-reruns.md": {
+      "hash": "9fe072bf704e87bf550a4f3d36ec7b6fe48f606035dcea543b6f849ba4e3c92c",
+      "last_updated": "2026-12-18T21:22:57+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/origin/ci/results-and-reruns",
+      "path": "/build/agents-window/origin/ci/results-and-reruns",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/origin/ci/results-and-reruns",
+      "status": "live",
+      "title": "Results, logs, and reruns"
+    },
     "origin__cli.md": {
       "hash": "aeddec1b8ca935c094fdd167ede4f9fda9c4793eb9917847051fb5f8066fa2b3",
       "last_updated": "2026-12-09T23:32:05+00:00",
@@ -3325,8 +3425,8 @@
       "title": "Install the CLI"
     },
     "origin__cli__reference__commands.md": {
-      "hash": "1edb04fca13637604ab9a9658a97f599e114959a4a172005643904465cb54c83",
-      "last_updated": "2026-12-18T00:37:37+00:00",
+      "hash": "1fb89283f552dbba9bb3184c8ac7c093a873b5e62ea87673cb16f0ecf2157593",
+      "last_updated": "2026-12-18T21:22:58+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/commands",
       "path": "/build/agents-window/origin/cli/reference/commands",
       "section": "agents-window",
@@ -3335,8 +3435,8 @@
       "title": "Commands"
     },
     "origin__cli__reference__pull-requests.md": {
-      "hash": "17282e7a1791d9fbdbb489becdadc8847fe76f5d73cdec172646cea2d58a361a",
-      "last_updated": "2026-12-18T00:37:38+00:00",
+      "hash": "310eb69f723ef65399552a16316908cf946db0d1ed28770412676c17bb83e52f",
+      "last_updated": "2026-12-18T21:23:00+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests",
       "path": "/build/agents-window/origin/cli/reference/pull-requests",
       "section": "agents-window",
@@ -3770,7 +3870,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-18T18:23:29+00:00",
+  "last_updated": "2026-12-18T21:23:49+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

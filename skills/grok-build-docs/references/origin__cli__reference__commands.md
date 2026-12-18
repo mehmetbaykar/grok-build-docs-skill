@@ -64,18 +64,18 @@ Manage your session and the git credential helper.
 | `setup-git` | Reconfigure the git credential helper for the Origin host | `origin auth setup-git`   |
 | `status`    | Show the current authentication method and account       | `origin auth status`      |
 | `token`     | Print the token `origin` sends with requests             | `origin auth token`       |
-| `logout`    | Clear stored credentials                                 | `origin auth logout`      |
+| `logout`    | End the stored logins' sessions and clear stored credentials | `origin auth logout`  |
 
 | Command     | Option            | Description                                                                            |
 | ----------- | ----------------- | ---------------------------------------------------------------------------------------- |
-| `login`     | `--hostname <host>` | Origin host to sign in to, such as a single-tenant host (default: the host `CURSOR_ORIGIN_ENDPOINT` names) |
+| `login`     | `--hostname <host>` | Origin host to sign in to (default: the host `CURSOR_ORIGIN_ENDPOINT` names) |
 | `login`     | `--api-key <key>` | Sign in with an API key instead of the browser flow                                    |
 | `login`     | `--local`         | Configure the credential helper in this repository's git config instead of globally    |
 | `login`     | `--dpop`          | Bind the browser login's session to a key stored with the login (DPoP). On by default; `--no-dpop` or `ORIGIN_DPOP=0` turns it off |
 | `setup-git` | `--host <host>`   | Origin git host to configure (default: derived from `CURSOR_ORIGIN_ENDPOINT`)          |
 | `setup-git` | `--global`        | Apply to the global git config (default: `true`)                                       |
 | `setup-git` | `--local`         | Apply to this repository's git config instead of the global one                        |
-| `status`    | `--json <fields>` | Output JSON with the fields you list, for example `account,team,organization`          |
+| `status`    | `--json <fields>` | Output JSON with the fields you list, for example `account,team,organization`. `dpopKeyProtection`, `dpopKeyProvider`, and `dpopKeyFallbackReason` describe the key a browser login's session is bound to |
 
 The CLI uses the first credential it finds: `CURSOR_AUTH_TOKEN`, then `CURSOR_API_KEY`, then a login stored by `origin auth login`. `origin auth status` shows which one is in use. In CI, set `CURSOR_AUTH_TOKEN` or `CURSOR_API_KEY` instead of signing in.
 
@@ -83,7 +83,7 @@ When `CURSOR_API_KEY` is set and you omit `--api-key`, `origin auth login` asks 
 
 `origin auth login` also installs the git credential helper, so `git push` and `git pull` against Origin remotes work without further setup.
 
-`origin auth login --hostname <host>` signs in to another Origin host, such as a single-tenant host. Each login is stored under its host and sent to no other host, and `CURSOR_AUTH_TOKEN` and `CURSOR_API_KEY` are never sent to a single-tenant host.
+The CLI signs in to and sends credentials only to Origin's own hosts and loopback, and refuses any other `--hostname` or `CURSOR_ORIGIN_ENDPOINT`. Each login is stored under its host and sent to no other host.
 
 ## Repositories
 
@@ -113,6 +113,7 @@ In an Origin checkout of a repository GitHub owns, plain `gh` can't find the Git
 | `create`           | `--visibility <visibility>`       | Visibility of the new repository: `internal` or `private` (default: `internal`) |
 | `create-mirrored`  | `--namespace <namespace>`         | Namespace to create the mirror under (default: your account's namespace)    |
 | `create-mirrored`  | `--github-enterprise-id <uuid>`   | GitHub Enterprise Server app UUID. Omit it when mirroring from github.com   |
+| `create-mirrored`  | `--name <name>`                   | Name for the new repository (default: the GitHub repository's name). Letters, digits, hyphens, and underscores are allowed, and the name must not already be taken in the namespace |
 | `list`             | `--namespace <namespace>`         | List one namespace instead of every namespace you can access                |
 | `list`             | `--json <fields>`                 | Output JSON with the fields you list, for example `org,name,mirrorStatus`   |
 | `view`             | `--json <fields>`                 | Output JSON with the fields you list, for example `org,name,defaultBranch`  |
