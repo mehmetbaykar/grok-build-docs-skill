@@ -46,7 +46,7 @@ Each run then:
 * [Cloud credentials with OIDC](https://docs.grok.com/build/agents-window/origin/ci/oidc): short-lived cloud credentials in place of stored keys.
 * [Results, logs, and reruns](https://docs.grok.com/build/agents-window/origin/ci/results-and-reruns): reading checks, the CI pages and logs, custom spans, debugging failures, re-running, and cancelling.
 * [Caching, outputs, and other features](https://docs.grok.com/build/agents-window/origin/ci/caching-and-outputs): the action cache, outputs between jobs, Cloud Agent environments, and builtin steps.
-* [Limits](https://docs.grok.com/build/agents-window/origin/ci/limits): which jobs Origin CI refuses, using Docker, the CPU and memory quota, and size and time limits.
+* [Limits](https://docs.grok.com/build/agents-window/origin/ci/limits): which jobs Origin CI refuses, using Docker, and size and time limits.
 * [Config reference](https://docs.grok.com/build/agents-window/origin/ci/config-reference): every key a config, job, and step can set.
 
 ## Migrating an existing pipeline

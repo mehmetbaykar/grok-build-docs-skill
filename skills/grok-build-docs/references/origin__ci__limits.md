@@ -8,9 +8,8 @@ path: /build/agents-window/origin/ci/limits
 
 # Limits
 
-Origin CI checks every job before it starts, limits the CPU and memory a
-repository's jobs reserve at once, and caps the size and duration of runs and
-jobs. This page lists those checks and limits.
+Origin CI checks every job before it starts, and caps the size and duration of
+runs and jobs. This page lists those checks and limits.
 
 ## Jobs Origin CI refuses
 
@@ -46,22 +45,6 @@ capability, and `ecrPush()` and `artifactPush()` run `docker push`, so they
 need it too. To push without a Docker daemon, write a job with `oidc` whose
 steps push with a tool such as `crane`.
 
-## CPU and memory quota
-
-Each repository has a quota on the CPU and memory its jobs reserve at once.
-Every job that holds one of the repository's job slots counts against it, at
-its `platform.cpu` and `platform.memory`. Either one a job leaves out counts at
-the default reservation, 2 vCPU or 4 GiB. The quota is set per repository by
-Origin, so ask your Grok Build account team for your repository's numbers or to
-raise them.
-
-When the next job in the queue doesn't fit beside the jobs already running,
-it waits, and the jobs behind it wait too. If it waits an hour, its check
-reads `Timed out waiting to run` and the summary names the quota. A job that
-asks for more than the whole quota never starts: its check reads `Larger than
-the resource quota` and says how much it asked for. Lower the job's
-`platform.cpu` or `platform.memory`, or split the work across jobs.
-
 ## Errors that stop the whole run
 
 These fail the run while Origin prepares it, before any job starts. The rollup
@@ -91,8 +74,7 @@ Origin starts runs for pull requests and branch pushes only. See
 | One `origin.ci.ts` file                 | 2 MiB                                      |
 | Selected jobs in one run                | 256                                        |
 | Jobs running at once in one repository  | 40 by default                              |
-| A job's wait for a slot or quota room   | 1 hour, then `Timed out waiting to run`    |
-| CPU and memory reserved at once         | Per repository; see [CPU and memory quota](#cpu-and-memory-quota) |
+| A job's wait for a slot                 | 1 hour, then `Timed out waiting to run`    |
 | One run, including every job            | 6 hours                                    |
 | One job's outputs                       | 64,000 files, 64 MiB per file, 1 GiB total |
 | One job's log                           | 64 MiB; later output is dropped            |

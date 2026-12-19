@@ -1475,8 +1475,8 @@
       "title": "Terminal UI plan mode"
     },
     "features__project-rules.md": {
-      "hash": "02679eabf2e0e65016eedfaad230ba109bedbd7dd0e9ae6c962c17108f5faf37",
-      "last_updated": "2026-12-10T23:36:34+00:00",
+      "hash": "ef1c296add9e03b0e83293b36703c61ccf55b4be1250050cf8f70602ce4b068b",
+      "last_updated": "2026-12-19T00:36:54+00:00",
       "original_url": "https://docs.grok.com/build/features/project-rules",
       "path": "/build/features/project-rules",
       "section": "terminal",
@@ -3315,8 +3315,8 @@
       "title": "Browse & search"
     },
     "origin__ci.md": {
-      "hash": "93af621d17cf1fec1d36adf8429bf6a3390568d9b71df8a4d5332c1ac5c2b777",
-      "last_updated": "2026-12-18T21:22:52+00:00",
+      "hash": "6f85f175127a12c916eb768192297bc078f84640edbd07e1dc35bab6f6ddead8",
+      "last_updated": "2026-12-19T00:36:16+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/ci",
       "path": "/build/agents-window/origin/ci",
       "section": "agents-window",
@@ -3365,8 +3365,8 @@
       "title": "Get started with Origin CI"
     },
     "origin__ci__job-environment.md": {
-      "hash": "c1d5dd19af713dd3a43913db52ea5a8025b86dd629bbb7a7278bbd31d58a8624",
-      "last_updated": "2026-12-18T21:22:54+00:00",
+      "hash": "fa53d36981271f81d3849617b48f6d979c7dc1d5aa1fdf44405772d00a3c6a61",
+      "last_updated": "2026-12-19T00:36:18+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/ci/job-environment",
       "path": "/build/agents-window/origin/ci/job-environment",
       "section": "agents-window",
@@ -3375,8 +3375,8 @@
       "title": "Inside a job"
     },
     "origin__ci__limits.md": {
-      "hash": "2554dc76b279626f05ed68655dcf01edb4d8269cc994bc7fe94972d4fb4d0bf5",
-      "last_updated": "2026-12-18T21:22:55+00:00",
+      "hash": "d647afc413f567986eac01eb276bf8554fa392d2f345139da59ee4bfdd33389b",
+      "last_updated": "2026-12-19T00:36:18+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/ci/limits",
       "path": "/build/agents-window/origin/ci/limits",
       "section": "agents-window",
@@ -3405,8 +3405,8 @@
       "title": "Cloud credentials with OIDC"
     },
     "origin__ci__results-and-reruns.md": {
-      "hash": "9fe072bf704e87bf550a4f3d36ec7b6fe48f606035dcea543b6f849ba4e3c92c",
-      "last_updated": "2026-12-18T21:22:57+00:00",
+      "hash": "de28c6dbc7f9d18adc07b2b40945efbe67b4fb377d2915543e1c8ef44579fa99",
+      "last_updated": "2026-12-19T00:36:22+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/origin/ci/results-and-reruns",
       "path": "/build/agents-window/origin/ci/results-and-reruns",
       "section": "agents-window",
@@ -3635,8 +3635,8 @@
       "title": "Rollouts"
     },
     "rules.md": {
-      "hash": "c4d9077899bd2c6e711f4f12928ef84251360a8b2b6a5290dfe592150c59145f",
-      "last_updated": "2026-12-10T23:36:24+00:00",
+      "hash": "0e472c1732cfaaca9f5ade0a645ca519722fb765fc89937b3d49baebf5648c41",
+      "last_updated": "2026-12-19T00:36:36+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/rules",
       "path": "/build/agents-window/rules",
       "section": "agents-window",
@@ -3870,7 +3870,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-18T21:23:49+00:00",
+  "last_updated": "2026-12-19T00:37:01+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

@@ -44,7 +44,7 @@ Use project rules to:
 
 ### Rule file structure
 
-Each rule is an `.mdc` file that you can name anything you want. Project rules must use the `.mdc` extension. A plain `.md` file in `.cursor/rules` is ignored by the rules system because it has no frontmatter to specify `description`, `globs`, and `alwaysApply`. The Terminal UI treats the same directory differently: it reads every `*.md` file in `.grok/rules/`, and reads the `*.md` files in `.cursor/rules/` and `.claude/rules/` for compatibility, loading each one in full every session. So a `.md` file you put in `.cursor/rules` is ignored in the Agents Window and loaded in the Terminal UI, while the `.mdc` rules on this page are the reverse: they drive the Agents Window and the Terminal UI does not read them. Rules you want on both surfaces need a copy in `.grok/rules/` as `*.md`, or their content in an [AGENTS.md](#agentsmd), which both surfaces read. If you prefer plain markdown, use [AGENTS.md](#agentsmd) instead.
+Each rule is an `.mdc` file that you can name anything you want. Project rules must use the `.mdc` extension. A plain `.md` file in `.cursor/rules` is ignored by the rules system because it has no frontmatter to specify `description`, `globs`, and `alwaysApply`. The Terminal UI treats the same directory differently: it reads every `*.md` file in `.grok/rules/`, and reads the `*.md` files in `.cursor/rules/` and `.claude/rules/` for compatibility, loading each one in full every session. So a `.md` file you put in `.cursor/rules` is ignored in the Agents Window and loaded in the Terminal UI. The Terminal UI also reads the `.mdc` rules on this page, except those in subfolders. If you prefer plain markdown, use [AGENTS.md](#agentsmd) instead.
 
 ```bash
 .cursor/rules/
@@ -167,10 +167,10 @@ Rules work differently on each surface. These are real per-surface differences, 
 
 | | Agents Window | Terminal UI |
 |---|---|---|
-| Files read | `.mdc` files in `.cursor/rules` | `*.md` files in `.grok/rules/`, plus `*.md` files in `.cursor/rules/` and `.claude/rules/` for compatibility |
+| Files read | `.mdc` files in `.cursor/rules` | `*.md` files in `.grok/rules/`, plus `*.md` and `.mdc` files in `.cursor/rules/` and `*.md` files in `.claude/rules/` for compatibility |
 | Plain `.md` in `.cursor/rules` | Ignored: no frontmatter to carry `description`, `globs`, or `alwaysApply` | Read |
-| `.mdc` in `.cursor/rules` | Read | Not read, so a rule set written for the Agents Window needs copying to `.grok/rules/` as `*.md` |
-| Activation | Four rule types: always, auto-attached by `globs`, agent-requested by `description`, or manual | Every rule loads every session, in full |
+| `.mdc` in `.cursor/rules` | Read | Read, except in subfolders |
+| Activation | Four rule types: always, auto-attached by `globs`, agent-requested by `description`, or manual | `.md` and always-apply `.mdc` rules load every session, in full. `.mdc` rules with `globs` or a `description` load as a pointer to the file; manual ones don't load |
 
 ## Best practices
 
