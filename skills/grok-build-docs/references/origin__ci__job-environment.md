@@ -223,9 +223,7 @@ timeout: "30m",
 
 `cpu` is a core count, and `memory` and `disk` are byte quantities. Each one
 you omit gets the fleet default: 2 cores, 4 GiB of memory, and 32 GiB of
-disk. The CPU and memory a job reserves count against the repository's
-[CPU and memory quota](https://docs.grok.com/build/agents-window/origin/ci/limits#cpu-and-memory-quota) while it runs, so
-asking for more than a job needs can hold back other jobs. Every job runs on
+disk. Asking for more than a job needs can hold back other jobs. Every job runs on
 Linux on `amd64`.
 
 A job's `timeout` takes the same forms as a step's. Every run also has a

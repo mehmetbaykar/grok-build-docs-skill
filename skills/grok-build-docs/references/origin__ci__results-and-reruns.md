@@ -22,8 +22,7 @@ Each job's check is named by its job id. Its title says how the job ended:
 | `Failed`                 | The job failed without a failing step, for example when its outputs could not be collected. |
 | `Infrastructure failure` | The sandbox failed before the job finished. This is not the job's code.   |
 | `Timed out`              | The job ran past its `timeout` or the run's six-hour limit.               |
-| `Timed out waiting to run` | The job never started, because its wait for a job slot, room in the CPU and memory quota, or machine capacity ran out. The summary says which. |
-| `Larger than the resource quota` | The job asks for more CPU or memory than the repository's whole quota, so it never started. |
+| `Timed out waiting to run` | The job never started, because its wait for a job slot or machine capacity ran out. The summary says which. |
 | `Skipped`                | A job it `needs`, or a job before that one, did not pass, so it never started. |
 | `Not selected`           | The run did not select the job, and the job sets [`reportWhenUnselected`](https://docs.grok.com/build/agents-window/origin/ci/choosing-jobs#required-checks-on-every-pull-request). A required check counts it as passing. |
 | `Cancelled`              | The run stopped, a job it `needs` was cancelled, or a person cancelled it (`Cancelled by @handle`). |
@@ -32,9 +31,8 @@ A job that is waiting on `needs` shows `Waiting` and names the jobs it waits
 for. The check's details list how long each step took and end with the last
 48 KiB of the job's log.
 
-A repository runs a limited number of Origin CI jobs at once, within its
-[CPU and memory quota](https://docs.grok.com/build/agents-window/origin/ci/limits#cpu-and-memory-quota). The rest wait in its
-queue for up to an hour each. When a newer push or pull request head
+A repository runs a limited number of Origin CI jobs at once. The rest wait in
+its queue for up to an hour each. When a newer push or pull request head
 replaces a run, that run's waiting jobs leave the queue.
 
 The **Origin CI** rollup check lists every job with its outcome. When the run
