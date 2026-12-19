@@ -13,8 +13,9 @@ Cloud Agents can also run on Windows, each on its own isolated Windows virtual m
 They use the same [environments](https://docs.grok.com/build/agents-window/cloud-agent/setup), [Builds](https://docs.grok.com/build/agents-window/cloud-agent/builds), and secrets as Linux Cloud Agents; the environment's platform decides which one an agent runs.
 
 > [!NOTE]
+> Beta
 >
-> Windows Cloud Agents are in beta and available to all users. Please note that behavior, limits, and pricing may change.
+> Windows Cloud Agents are in beta. Behavior, [pricing, and limits](#pricing-and-limits) may change.
 
 ## Getting started
 
@@ -173,6 +174,10 @@ The table shows which Cloud Agent features work on Windows. For shells, scripts,
 | HTTP secrets, team header rules, and extra trusted CA certificates | Not yet | Use ordinary secrets |
 | AWS IAM roles | Not yet | The agent doesn't start when a role applies |
 | Signed commits | Not yet | Pushes to a repository that requires signed commits fail |
+
+## Pricing and limits
+
+Windows Cloud Agents are available on every [plan that includes Cloud Agents](https://docs.grok.com/build/agents-window/models-and-pricing#plans), at no extra cost during beta. Fair use and capacity limits apply, and Grok Build may throttle or restrict abusive usage.
 
 ## Troubleshooting
 

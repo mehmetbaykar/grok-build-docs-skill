@@ -13,7 +13,7 @@ Use macOS Cloud Agents to build and test Mac and iOS apps with Xcode and the iOS
 > [!NOTE]
 > Beta
 >
-> macOS Cloud Agents are in beta and available to all users. Please note that behavior, limits, and pricing may change.
+> macOS Cloud Agents are in beta. Behavior, [pricing, and limits](#pricing-and-limits) may change.
 
 ## Getting started
 
@@ -194,6 +194,10 @@ The table shows which Cloud Agent features work on macOS. For shells, scripts, B
 | Signed commits | Not yet | Pushes to a repository that requires signed commits fail |
 
 A macOS agent's machine runs for at most 7 days.
+
+## Pricing and limits
+
+macOS Cloud Agents are available on every [plan that includes Cloud Agents](https://docs.grok.com/build/agents-window/models-and-pricing#plans), at no extra cost during beta. Fair use and capacity limits apply, and Grok Build may throttle or restrict abusive usage.
 
 ## Troubleshooting
 
