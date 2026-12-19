@@ -12,7 +12,7 @@ Grok Build for iOS is the Grok Build mobile app for controlling agents running [
 
 Search the App Store for **Grok Build**. Updating the app keeps your sign-in and agents. On an Android phone or tablet, get Grok Build from Google Play and see [How do I use Grok Build for Android?](https://docs.grok.com/build/agents-window/help/ai-features/android-app)
 
-[Download on the App Store](https://apps.apple.com/app/cursor/id6767085653) · [Get it on Google Play](https://play.google.com/store/apps/details?id=ai.x.grok.build)
+[Download on the App Store](https://apps.apple.com/app/cursor/id6767085653)
 
 ## Which devices and versions are supported?
 

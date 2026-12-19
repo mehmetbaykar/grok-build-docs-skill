@@ -1105,8 +1105,8 @@
       "title": "OIDC tokens"
     },
     "cloud-agent__macos.md": {
-      "hash": "c6c0be2dc872deb086c2a75472500c55b3eaec7d194a961d39b5de9d747ea53d",
-      "last_updated": "2026-12-18T18:21:47+00:00",
+      "hash": "8a27f09636c01dbf5756294d31b042b47e6f730c33ca9b37d8d876ea1b079011",
+      "last_updated": "2026-12-19T09:19:41+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/macos",
       "path": "/build/agents-window/cloud-agent/macos",
       "section": "agents-window",
@@ -1305,8 +1305,8 @@
       "title": "VPN configuration"
     },
     "cloud-agent__windows.md": {
-      "hash": "7644940454b7d6b0be7a4080ade4f87daf908abbd9133b8681c192a408e78cca",
-      "last_updated": "2026-12-18T18:21:55+00:00",
+      "hash": "06ea60d44072d8fa49d5536e522c76036dc8b049602c913d77da7efa12028f9e",
+      "last_updated": "2026-12-19T09:19:49+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/windows",
       "path": "/build/agents-window/cloud-agent/windows",
       "section": "agents-window",
@@ -2075,8 +2075,8 @@
       "title": "Max mode on legacy plans"
     },
     "help__ai-features__mobile-app.md": {
-      "hash": "1b1cab451a53fe2b788e5c9eb31e65cbbf6593b17d90b5eb7c27f98b6348d061",
-      "last_updated": "2026-12-18T00:36:44+00:00",
+      "hash": "96e9f9beb15485679bbebdf856d01af918e506711fb456481d9c658d25a9bc70",
+      "last_updated": "2026-12-19T09:20:16+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/mobile-app",
       "path": "/build/agents-window/help/ai-features/mobile-app",
       "section": "agents-window",
@@ -3870,7 +3870,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-19T00:37:01+00:00",
+  "last_updated": "2026-12-19T09:23:23+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
