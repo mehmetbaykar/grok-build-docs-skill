@@ -166,9 +166,7 @@ Considerations:
 
 ## Secrets and network
 
-Secrets reach your scripts and the agent as environment variables, and `install` gets the same secrets as on Linux; see [How secrets work with builds](https://docs.grok.com/build/agents-window/cloud-agent/builds#how-secrets-work-with-builds). HTTP secrets don't apply; see [Feature support](#feature-support).
-
-During the beta, a macOS agent starts only with **Allow all network access** at every [network access](https://docs.grok.com/build/agents-window/cloud-agent/security-network#network-access) level: user, environment, and team. Network allowlists (**Default + allowlist** and **Allowlist only**) and team network blocklists aren't supported. A blocklist returns its own error; see [Troubleshooting](#troubleshooting).
+Secrets reach your scripts and the agent as environment variables, and `install` gets the same secrets as on Linux; see [How secrets work with builds](https://docs.grok.com/build/agents-window/cloud-agent/builds#how-secrets-work-with-builds). [Network access](https://docs.grok.com/build/agents-window/cloud-agent/security-network#network-access) modes and allowlists apply as they do on Linux. HTTP secrets don't apply; see [Feature support](#feature-support).
 
 Teams with Privacy Mode, [Customer Managed Encryption Keys (CMEK)](https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance#data-encryption), or a dedicated deployment can't run macOS agents yet.
 
@@ -189,7 +187,6 @@ The table shows which Cloud Agent features work on macOS. For shells, scripts, B
 | Snapshots, Dockerfiles, and custom images | Not yet | Use `baseInstall` and `install` |
 | Docker and nested virtualization | Not yet | Use a Linux environment |
 | HTTP secrets, team header rules, and extra trusted CA certificates | Not yet | Use ordinary secrets |
-| Network allowlists and blocklists | Not yet | The agent doesn't start when either applies |
 | AWS IAM roles | Not yet | The agent doesn't start when a role applies |
 | Signed commits | Not yet | Pushes to a repository that requires signed commits fail |
 
@@ -215,11 +212,7 @@ The setup agent can't set up this environment yet. Configure the environment you
 
 **Why do I see "macOS machines are not available for this account"?**
 
-Grok Build can't start a macOS machine for this agent. This happens with a network allowlist, Privacy Mode, or a dedicated deployment; see [Secrets and network](#secrets-and-network). Ask your team admin to set **Allow all network access**, or use a Linux environment. If your team uses Privacy Mode or a dedicated deployment, email [support@x.ai](mailto:support@x.ai).
-
-**Why do I see "This agent's Mac can't start because the Mac provider can't apply your team's network block list yet"?**
-
-Your team has a network blocklist, which macOS agents don't support yet. Ask your team admin to set **Allow all network access**, or use a Linux environment.
+Grok Build can't start a macOS machine for this agent. This happens with Privacy Mode or a dedicated deployment; see [Secrets and network](#secrets-and-network). Use a Linux environment, or email [support@x.ai](mailto:support@x.ai).
 
 **Why do I see "macOS cloud agents are not available for a team with a customer-managed encryption key"?**
 

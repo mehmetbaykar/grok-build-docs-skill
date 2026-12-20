@@ -1105,8 +1105,8 @@
       "title": "OIDC tokens"
     },
     "cloud-agent__macos.md": {
-      "hash": "8a27f09636c01dbf5756294d31b042b47e6f730c33ca9b37d8d876ea1b079011",
-      "last_updated": "2026-12-19T09:19:41+00:00",
+      "hash": "e4298e31909de9bead6657ef6ec501b528caad1da1c9617b2e8fba15f3967c04",
+      "last_updated": "2026-12-20T09:20:21+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/macos",
       "path": "/build/agents-window/cloud-agent/macos",
       "section": "agents-window",
@@ -3870,7 +3870,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-19T09:23:23+00:00",
+  "last_updated": "2026-12-20T09:22:28+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
