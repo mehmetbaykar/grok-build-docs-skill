@@ -73,13 +73,15 @@ Keys are event types from the [event vocabulary](https://docs.grok.com/build/age
 | Event | `event.data` |
 | - | - |
 | `message.received` | `{ text }` |
-| `turn.completed` | `{ result?, output?, usage?, cost? }`. `output` is the reply as data when the send set an [`outputSchema`](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#structured-output). `usage` has `inputTokens`, `outputTokens`, `cacheReadTokens`, `cacheWriteTokens`, and optional `reasoningTokens`. `cost` has `totalUsd` and the `model` it was priced against |
+| `turn.completed` | `{ result?, output?, usage? }`. `output` is the reply as data when the send set an [`outputSchema`](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#structured-output). `usage` has `inputTokens`, `outputTokens`, `cacheReadTokens`, `cacheWriteTokens`, and optional `reasoningTokens` |
 | `turn.failed` | `{ message, status?, code? }`. `status` is `"error"` or `"cancelled"` when present. `code` is the runner's stable error code, such as a Grok Build SDK `RunError.code`, when the failure supplied one |
 | `summary` | `{ status, fallback? }`. `status` is `"running"`, `"completed"`, or `"error"`, and `fallback` is `true` when compaction saved a trimmed transcript instead of a model summary |
 | `actions.requested` | `{ calls: [{ callId, toolName, args?, parentCallId? }], parentCallId? }`. One envelope per model step. `parentCallId` marks subagent work |
 | `actions.completed` | `{ results: [{ callId, toolName, output?, isError, stubbed?, parentCallId? }], parentCallId? }`. Emitted when every call in that batch has a result |
 | `action.result` | `{ callId, toolName, output?, isError, stubbed?, parentCallId? }`. Live per-call envelope. `stubbed` means a dry-run session answered a write without running it |
 | `action.tool_retry` | `{ callId, toolName, attempt, reason, connection? }`. A read is running again after a transient failure. `attempt` is the try about to run |
+
+Events report usage in tokens, not dollars. To meter a turn, read `usage` on `turn.completed`. A dollar amount exists only for a whole session, from [`GET /v1/session/:sessionId/cost`](https://docs.grok.com/build/agents-window/agent-sdk/reference/http-api#manage-sessions).
 
 The types are `SessionEvent`, `SessionEventType`, and `HookContext`, exported from `@grok/agent-sdk`.
 

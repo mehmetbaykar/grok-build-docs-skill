@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 385,
+    "pages_fetched_successfully": 388,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 385
+    "total_pages_discovered": 388
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -185,8 +185,8 @@
       "title": "Build with a coding agent"
     },
     "agent-sdk__changelog.md": {
-      "hash": "bbb2dd3cef5884687dc9429367cbffc61edc335204fa2cf560deb66dd08fd418",
-      "last_updated": "2026-12-21T15:19:12+00:00",
+      "hash": "aab5f4be97e50dac2e30c0afbe60ce8b0011f6b2f90bb7d46ef089fd57406a25",
+      "last_updated": "2026-12-21T21:19:03+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
       "path": "/build/agents-window/agent-sdk/changelog",
       "section": "agents-window",
@@ -385,8 +385,8 @@
       "title": "Microsoft Teams agents"
     },
     "agent-sdk__guides__webhooks.md": {
-      "hash": "d8de6d0606968b7c89f9d219e663ed2e84e39da20ccf5a2220a4fabd6bb062fc",
-      "last_updated": "2026-12-21T15:19:20+00:00",
+      "hash": "7d997fb9ca753bfb56dd598d64db78e3f9d0e18969d55a11fd518be2224245b6",
+      "last_updated": "2026-12-21T21:19:17+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/webhooks",
       "path": "/build/agents-window/agent-sdk/guides/webhooks",
       "section": "agents-window",
@@ -455,8 +455,8 @@
       "title": "Artifacts"
     },
     "agent-sdk__reference__channels.md": {
-      "hash": "6402e1a62a93531442190dc44fb5e81f01b1d26a9ef8339840bd2fd1c889a7b0",
-      "last_updated": "2026-12-21T15:19:22+00:00",
+      "hash": "44399a555b03b5aaebbcb327f82dea8a19c420087f94e104203ea500b09c4dba",
+      "last_updated": "2026-12-21T21:19:19+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/channels",
       "path": "/build/agents-window/agent-sdk/reference/channels",
       "section": "agents-window",
@@ -515,8 +515,8 @@
       "title": "Extensions"
     },
     "agent-sdk__reference__hooks.md": {
-      "hash": "da19d30102d4f1a40e064b958211a117c4e629411866c53e752e172def541af2",
-      "last_updated": "2026-12-21T15:19:25+00:00",
+      "hash": "b839407dca01720afed848ee7529d7d1b3ac981fa4f5b4b188b5fca1f25be085",
+      "last_updated": "2026-12-21T21:19:22+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/hooks",
       "path": "/build/agents-window/agent-sdk/reference/hooks",
       "section": "agents-window",
@@ -525,8 +525,8 @@
       "title": "Hooks"
     },
     "agent-sdk__reference__hosted-results.md": {
-      "hash": "24500ad5ac104f92b925ee76172834ed316716c883055df0fbf6288aff45033e",
-      "last_updated": "2026-12-21T15:19:26+00:00",
+      "hash": "86159f63f54db96e27dcc81edc3c172111b4be7c6b91f87a486d518984be6780",
+      "last_updated": "2026-12-21T21:19:23+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results",
       "path": "/build/agents-window/agent-sdk/reference/hosted-results",
       "section": "agents-window",
@@ -535,8 +535,8 @@
       "title": "Hosted route results"
     },
     "agent-sdk__reference__http-api.md": {
-      "hash": "3af142eb39343612d64219cdd4511641277d489171133c242cf20d9c9f8dd978",
-      "last_updated": "2026-12-21T15:19:26+00:00",
+      "hash": "a879a6a24bab6097b7ba1e4681e4d48480675ac160127f364a7024d3196b4195",
+      "last_updated": "2026-12-21T21:19:24+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/http-api",
       "path": "/build/agents-window/agent-sdk/reference/http-api",
       "section": "agents-window",
@@ -665,8 +665,8 @@
       "title": "Review and triage templates"
     },
     "agent-sdk__troubleshooting.md": {
-      "hash": "efb61c8021c1137a43bc2be04012d5ef0231bd73b17a4a00465dc142ef79115a",
-      "last_updated": "2026-12-09T23:30:29+00:00",
+      "hash": "0204d0b4049dafcb83161da5c22bb32ba67843b8c967b209ffff72ad73934b0f",
+      "last_updated": "2026-12-21T21:19:29+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/troubleshooting",
       "path": "/build/agents-window/agent-sdk/troubleshooting",
       "section": "agents-window",
@@ -885,8 +885,8 @@
       "title": "Origin MCP"
     },
     "api__origin__mcp__tools.md": {
-      "hash": "c538f5c3c684f66b2a201d343cfc4d1efea2151f995118a3aafe4896b7b07956",
-      "last_updated": "2026-12-18T00:35:51+00:00",
+      "hash": "f0ec1aa1d1339f30b890f1c155750e4e8fabaa31caf6c8fe1f3135507d14a3ae",
+      "last_updated": "2026-12-21T21:19:38+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/mcp/tools",
       "path": "/build/agents-window/api/origin/mcp/tools",
       "section": "agents-window",
@@ -2875,14 +2875,24 @@
       "title": "MCP install links"
     },
     "models-and-pricing.md": {
-      "hash": "894814d0eadad70c5d97dd9ac74a69f54758c2a8ce1ecf41f815fb47b0c79527",
-      "last_updated": "2026-12-18T18:22:44+00:00",
+      "hash": "839c886b79ab96700e500c22573d7a38be76047000f9f32e15f7c1f67e62f249",
+      "last_updated": "2026-12-21T21:20:59+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "path": "/build/agents-window/models-and-pricing",
       "section": "agents-window",
       "source_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "status": "live",
       "title": "Models & pricing"
+    },
+    "models__aws-bedrock-ergo-1-0.md": {
+      "hash": "c9d54e7819e764e315d1561b0982f8beaedfc5e7d0ebebba9fe223306053dab1",
+      "last_updated": "2026-12-21T21:20:59+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/aws-bedrock-ergo-1-0",
+      "path": "/build/agents-window/models/aws-bedrock-ergo-1-0",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/aws-bedrock-ergo-1-0",
+      "status": "live",
+      "title": "Amazon Ergo"
     },
     "models__claude-4-5-haiku.md": {
       "hash": "1310e2a57f4694f1a3e33d27ad4eecf6457c1d775a43b16263b0e39d3cc834c3",
@@ -2935,8 +2945,8 @@
       "title": "Claude Haiku 5.5"
     },
     "models__claude-opus-4-8.md": {
-      "hash": "0c559441d1cbd247169d28e25d4d2953f427d2b1bfaad9ebaddf590ad886622f",
-      "last_updated": "2026-12-09T23:31:48+00:00",
+      "hash": "925ce25f908cf2aea257453e92bd6d131b64ad9893ef99fcc56eedcc00ea3c96",
+      "last_updated": "2026-12-21T21:21:02+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models/claude-opus-4-8",
       "path": "/build/agents-window/models/claude-opus-4-8",
       "section": "agents-window",
@@ -2945,8 +2955,8 @@
       "title": "Claude Opus 4.8"
     },
     "models__claude-opus-5-5.md": {
-      "hash": "60968b78c2532381913717ceabbfb4f1c6c89ab0daa208d1ec420e29f423f002",
-      "last_updated": "2026-12-09T23:31:49+00:00",
+      "hash": "f31b9d3137fe385d19cf6f45465558b9207ac764cb83960541fafb428e21d878",
+      "last_updated": "2026-12-21T21:21:03+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models/claude-opus-5-5",
       "path": "/build/agents-window/models/claude-opus-5-5",
       "section": "agents-window",
@@ -2954,9 +2964,19 @@
       "status": "live",
       "title": "Claude Opus 5.5"
     },
+    "models__claude-opus-5-6.md": {
+      "hash": "00cc559e60e3d69edd13592389fdcf629035c90488d0d6eb96897961891d1b30",
+      "last_updated": "2026-12-21T21:21:03+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-opus-5-6",
+      "path": "/build/agents-window/models/claude-opus-5-6",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-opus-5-6",
+      "status": "live",
+      "title": "Claude Opus 5.6"
+    },
     "models__claude-opus-5.md": {
-      "hash": "9c01082702c3e639c285159a7e4c6c6e1f3289c47102af85ba483849f77f1090",
-      "last_updated": "2026-12-09T23:31:48+00:00",
+      "hash": "25c0297a39fa77068456b3454b99a58fae3c10bb06b5b38745cff89aea02d575",
+      "last_updated": "2026-12-21T21:21:03+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models/claude-opus-5",
       "path": "/build/agents-window/models/claude-opus-5",
       "section": "agents-window",
@@ -2965,8 +2985,8 @@
       "title": "Claude Opus 5"
     },
     "models__claude-sonnet-5-5.md": {
-      "hash": "6e2d2268527757378a53eeb1b560ea5ded6444364cd70b84ef158190eeac608e",
-      "last_updated": "2026-12-09T23:31:50+00:00",
+      "hash": "74377b94296ecc716f8d872f4e9f17019053bbd98dc9802cd45dfa9877487f9f",
+      "last_updated": "2026-12-21T21:21:05+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models/claude-sonnet-5-5",
       "path": "/build/agents-window/models/claude-sonnet-5-5",
       "section": "agents-window",
@@ -2974,9 +2994,19 @@
       "status": "live",
       "title": "Claude Sonnet 5.5"
     },
+    "models__claude-sonnet-5-6.md": {
+      "hash": "ba37790633e33a91026dac8d23a4ee9e97de3312dc6fcc9ac412a4fe6f7a0a03",
+      "last_updated": "2026-12-21T21:21:05+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/claude-sonnet-5-6",
+      "path": "/build/agents-window/models/claude-sonnet-5-6",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/claude-sonnet-5-6",
+      "status": "live",
+      "title": "Claude Sonnet 5.6"
+    },
     "models__claude-sonnet-5.md": {
-      "hash": "409c88f8f708d31a3b8c2cc1f4961c6147b0139be82b5b65a44f90246fd7095f",
-      "last_updated": "2026-12-09T23:31:49+00:00",
+      "hash": "b652606b8a55201c9c37fe02f53c2d75aae629e0bc3df2399e13a0fc0d060b7b",
+      "last_updated": "2026-12-21T21:21:05+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models/claude-sonnet-5",
       "path": "/build/agents-window/models/claude-sonnet-5",
       "section": "agents-window",
@@ -3880,7 +3910,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-21T18:23:51+00:00",
+  "last_updated": "2026-12-21T21:22:00+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

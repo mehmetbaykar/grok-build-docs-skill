@@ -55,26 +55,33 @@ curl -sS "$AGENT_ALIAS_URL/sessions/$SESSION_ID/events?afterEventIndex=-1&waitMs
 | Query parameter | Contract |
 | - | - |
 | `afterEventIndex` | Return events with a greater `index`. Defaults to `-1`, which reads from the first event |
-| `waitMs` | From `0` to `25000`. Hold the request until an event arrives after the cursor or this many milliseconds pass. Without it, the read answers at once |
+| `waitMs` | From `0` to `25000`. Hold the request until an event arrives after the cursor or this many milliseconds pass. Without it, the read answers at once. A read with it can return [shortened events](#shortened-events) |
 
 | Response field | Contract |
 | - | - |
 | `sessionId` | The session that was read |
 | `status` | The [session status](#session-status) |
+| `failure` | Present on a `failed` session whose [failure has a reason](#failure-reasons). Holds a `code` and a `message` |
 | `events` | Up to 500 events in `index` order, each in the [stream event](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#stream-events) envelope. Read again from the last `index` for the rest |
+| `execution` | The session's latest run on hosting, or `null`. One of the [diagnostic fields](#diagnostic-fields) |
+| `unreadableChunks` | How many batches of stored events this read couldn't load. One of the [diagnostic fields](#diagnostic-fields) |
 | `next` | Present only on a [session that gave up its key](#follow-a-session-that-gave-up-its-key) |
 
 ## Wait for a turn to finish
 
-A turn ends with `turn.completed` or `turn.failed`. The session's `status`
-stays `running` between turns, so watch the events to learn when a turn is
-done. This loop reads from the last event it saw until the turn ends, then
-returns the reply and the turn's token usage.
+A turn ends with `turn.completed` or `turn.failed`, so watch the events to
+learn when a turn is done. The session's `status` doesn't tell you. A session
+reads `idle` from the end of one turn until the next one starts, so a read can
+return `idle` before your request's turn begins. Keep polling through `idle`
+while you expect another turn, and stop at `ended`, because that session runs
+no more turns. This loop reads from the last event it saw until the turn ends,
+then returns the reply and the turn's token usage.
 
 ```typescript
 type SessionEvent = {
   index: number;
   type: string;
+  liveTruncated?: boolean;
   data: {
     result?: string;
     message?: string;
@@ -87,7 +94,11 @@ type SessionEvent = {
   };
 };
 
-type SessionRead = { status: string; events: SessionEvent[] };
+type SessionRead = {
+  status: string;
+  failure?: { code: string; message: string };
+  events: SessionEvent[];
+};
 
 const origin = new URL(process.env.AGENT_ALIAS_URL ?? "").origin;
 const headers = { "X-Agent-Alias-Token": process.env.AGENT_ALIAS_TOKEN ?? "" };
@@ -96,13 +107,9 @@ function sleep(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-export async function waitForTurn(followUrl: string) {
-  let after = -1;
+async function readSession(followUrl: string, query: string): Promise<SessionRead> {
   for (;;) {
-    const response = await fetch(
-      `${origin}${followUrl}?afterEventIndex=${after}&waitMs=20000`,
-      { headers }
-    );
+    const response = await fetch(`${origin}${followUrl}?${query}`, { headers });
     if (response.status === 429) {
       await sleep(Number(response.headers.get("retry-after") ?? "1") * 1000);
       continue;
@@ -110,18 +117,52 @@ export async function waitForTurn(followUrl: string) {
     if (!response.ok) {
       throw new Error(`Session read failed with ${response.status}`);
     }
-    const read = (await response.json()) as SessionRead;
+    return (await response.json()) as SessionRead;
+  }
+}
+
+// Hosting stores a turn's events after the agent's own handlers for the
+// turn's last event return. Raise this when those handlers are slow.
+const WHOLE_EVENT_TRIES = 120;
+
+// A read without waitMs returns the event whole once hosting has stored it.
+async function readWholeEvent(followUrl: string, index: number): Promise<SessionEvent> {
+  for (let attempt = 0; attempt < WHOLE_EVENT_TRIES; attempt += 1) {
+    const read = await readSession(followUrl, `afterEventIndex=${index - 1}`);
+    const whole = read.events.find(event => event.index === index);
+    if (whole !== undefined) {
+      return whole;
+    }
+    await sleep(1000);
+  }
+  throw new Error(`Event ${index} wasn't stored whole after ${WHOLE_EVENT_TRIES} tries`);
+}
+
+export async function waitForTurn(followUrl: string) {
+  let after = -1;
+  for (;;) {
+    const read = await readSession(followUrl, `afterEventIndex=${after}&waitMs=20000`);
     for (const event of read.events) {
       after = event.index;
-      if (event.type === "turn.completed") {
-        return { reply: event.data.result, usage: event.data.usage };
+      if (event.type !== "turn.completed" && event.type !== "turn.failed") {
+        continue;
       }
-      if (event.type === "turn.failed") {
-        throw new Error(event.data.message);
+      let ended = event;
+      if (event.liveTruncated === true) {
+        ended = await readWholeEvent(followUrl, event.index);
       }
+      if (ended.type === "turn.failed") {
+        throw new Error(ended.data.message);
+      }
+      return { reply: ended.data.result, usage: ended.data.usage };
     }
     if (read.status === "failed") {
-      throw new Error("The session failed before it finished a turn");
+      throw new Error(
+        read.failure?.message ?? "The session failed before it finished a turn"
+      );
+    }
+    if (read.status === "ended" && read.events.length === 0) {
+      throw new Error("The session ended before it finished the turn");
     }
     if (read.events.length === 0) {
       await sleep(1000);
@@ -130,8 +171,47 @@ export async function waitForTurn(followUrl: string) {
 }
 ```
 
-Pass it the `followUrl` from the `202`. For each model call's usage as the turn
-runs, read the `model_call.completed` events.
+Pass it the `followUrl` from the `202`. If the event that ends the turn arrives
+[shortened](#shortened-events), the loop reads that event again without
+`waitMs`, once a second for up to two minutes. For each model call's usage as
+the turn runs, read the `model_call.completed` events. This route reports
+usage as token counts only and returns no dollar amount.
+
+## Shortened events
+
+A read with `waitMs` can return an event shortened. It can do so when the
+event is larger than 16 KiB as JSON, and it marks the event with
+`"liveTruncated": true` beside `index` and `type`.
+
+```json
+{
+  "index": 7,
+  "type": "action.result",
+  "liveTruncated": true,
+  "data": { "callId": "call_1", "toolName": "read_file", "output": "…" }
+}
+```
+
+| Part of the event | What a shortened event holds |
+| - | - |
+| Strings in `data` | Each string over 4,096 characters is cut to that length and ends with a truncation marker. If the event is still too large, the limit drops to 1,024, then 256, then 64 characters |
+| Numbers and short strings in `data` | Unchanged, unless the event is too large even at 64 characters. `data` then keeps only the fields that identify the event, such as `callId` and `toolName` |
+| `index`, `type`, `turnId`, `at` | Unchanged |
+
+Check `liveTruncated` to find a shortened event, not the marker text.
+
+The event that ends a turn, `turn.completed` or `turn.failed`, arrives whole
+even when it's larger, because it carries the turn's reply. The route holds it
+back until hosting has stored it, so a read right after the turn ends can
+return without it, and a later read returns it. If hosting still hasn't stored
+the event two minutes after the turn ended, the route returns it shortened.
+
+A read without `waitMs` returns every event whole. To get a shortened event
+whole, read again without `waitMs` and with `afterEventIndex` set to the
+event's `index` minus one. That read returns an event once the turn it belongs
+to has ended and the agent's own handlers for the turn's last event have
+returned, so read again while it comes back without the event. An event
+shortened in the middle of a turn can't be read whole until the turn ends.
 
 ## Session status
 
@@ -139,9 +219,32 @@ runs, read the `model_call.completed` events.
 | - | - |
 | `allocated` | Hosting accepted the request and the deployment hasn't started on it |
 | `starting` | The session's compute is starting |
-| `running` | The session is live. It can be in a turn or waiting for the next request |
-| `ended` | The session stopped running. Its events stay readable |
-| `failed` | The session failed, or its first request never started a turn |
+| `running` | The session is working on a request or a wake |
+| `idle` | The session is between turns. It runs again when a request or a wake reaches it |
+| `ended` | The session is over. It takes no more requests or wakes, and its events stay readable |
+| `failed` | The session failed, or its first request never started a turn. A read can carry the [failure reason](#failure-reasons) |
+
+## Failure reasons
+
+A read of a `failed` session includes `failure` when hosting can name the
+reason. `code` is stable. `message` explains the failure in a sentence and can
+change. A failure with no listed reason returns no `failure` field.
+
+```bash
+curl -sS "$AGENT_ALIAS_URL/sessions/$SESSION_ID/events" \
+  -H "X-Agent-Alias-Token: $AGENT_ALIAS_TOKEN" | jq '{status, failure}'
+# {
+#   "status": "failed",
+#   "failure": {
+#     "code": "continuation_token_in_use",
+#     "message": "The handler's send() passed a continuationToken that another session already holds. Requests share a session only when they carry the same X-BDK-Session-Key."
+#   }
+# }
+```
+
+| Code | Meaning |
+| - | - |
+| `continuation_token_in_use` | The route's handler passed `send` a `continuationToken` that another session already holds. Send the requests with one [`X-BDK-Session-Key`](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels#hosted-session-keys) to run them in one session |
 
 ## Share one session between requests
 
@@ -190,6 +293,33 @@ curl -sS "$AGENT_ALIAS_URL/sessions/$SESSION_ID/events?afterEventIndex=5" \
 When a read has `next` and your request's turn isn't among the session's
 events, read `next.followUrl` from `afterEventIndex=-1`. A request sent after
 the key was given up gets the new session in its `202`.
+
+## Diagnostic fields
+
+`execution` and `unreadableChunks` report how hosting ran the session and
+loaded its events. Take a turn's end, its reply, and its token usage from
+`events`, and the session's state from `status`.
+
+| Field | Contract |
+| - | - |
+| `execution` | `{ executionId, turnStatus }` for the session's most recent run on hosting, or `null`. `turnStatus` is the last state recorded for that run: `running`, `finished`, `error`, or `cancelled`. The object holds no token usage and no cost |
+| `unreadableChunks` | How many batches of the session's stored events the read found and couldn't load. `0` when it loaded them all |
+
+`execution` is `null` on a `waitMs` read that returns events as the agent
+produces them, and on any read where hosting has no record of a run to return,
+as before the session's first run. Those `waitMs` reads also return
+`unreadableChunks: 0`. A `null` says nothing about what the session is doing,
+and one session can return an object on one read and `null` on the next.
+
+Don't wait on `execution` to learn that a turn finished. It describes the
+session's latest run and not one request, so requests that
+[share a session](#share-one-session-between-requests) see the same value. It
+is also recorded separately from the events and can disagree with them.
+
+When `unreadableChunks` is above `0`, `events` can have gaps, and an empty
+list can hide events the agent produced. Keep reading from your last `index`.
+The count covers the session's whole stored history, so it can stay above `0`
+on every later read. Don't wait for it to return to `0`.
 
 ## Status codes
 

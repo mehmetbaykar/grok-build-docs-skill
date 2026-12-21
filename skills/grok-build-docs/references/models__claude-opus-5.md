@@ -26,7 +26,7 @@ path: /build/agents-window/models/claude-opus-5
 
 > [!NOTE]
 >
-> Grok Build recommends using [Claude Opus 5.5](https://docs.grok.com/build/agents-window/models/claude-opus-5-5). It replaces Opus 5 with a higher CursorBench score at 20% lower input and output rates.
+> Grok Build recommends using [Claude Opus 5.6](https://docs.grok.com/build/agents-window/models/claude-opus-5-6). It's Anthropic's latest Opus model at 20% lower input and output rates than Opus 5.
 
 Claude Opus 5 is Anthropic's previous Opus model and replaces Opus 4.8. It is a step-change over Opus 4.8 on agentic coding, professional knowledge work, and long-horizon reasoning, and it lands on par with Fable 5 on [CursorBench](https://cursor.com/cursorbench) at Opus pricing. Grok Build recommends the high thinking variant for the best results.
 

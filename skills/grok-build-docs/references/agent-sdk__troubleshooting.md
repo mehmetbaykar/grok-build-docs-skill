@@ -59,6 +59,7 @@ Start with three checks:
 | A hosted schedule doesn't fire | Check that the deployment is running and that the schedule is in `bot/schedules/` on the deployed ref. |
 | The startup log shows `requires CURSOR_API_KEY` | This is expected. See [Startup runs before secrets are available](https://docs.grok.com/build/agents-window/agent-sdk/deployment#startup-runs-before-secrets-are-available). |
 | A custom route returns `429` | Wait for the time in `Retry-After`, then send it again. |
+| A custom route answers `202`, but from the second request with the same `continuationToken` the turn never runs and the session is `failed` | Send the same `X-BDK-Session-Key` on every request that reuses the token. See [Keep one hosted session per thread](https://docs.grok.com/build/agents-window/agent-sdk/guides/webhooks#keep-one-hosted-session-per-thread). |
 
 ## GitHub deliveries fail
 

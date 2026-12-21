@@ -40,7 +40,8 @@ export default defineChannel({
 
 This route is `POST /v1/channels/<id>/review`. Calls for the same pull request
 pass the same [continuation token](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#session-identifiers), so they
-share one conversation.
+share one conversation. On Grok Build hosting, they also need a shared
+[session key](#hosted-session-keys).
 
 ## Route responses
 
@@ -97,7 +98,7 @@ A handler receives the Fetch `Request` and these arguments:
 
 | Option | Contract |
 | - | - |
-| `continuationToken` | Channel-local key that resumes its session, or creates one when new |
+| `continuationToken` | Channel-local key that resumes its session, or creates one when new. On Grok Build hosting, reuse a token only across requests that share a [session key](#hosted-session-keys) |
 | `admission` | `"preempt"` (the default) interrupts a busy turn. `"coalesce"` queues behind it |
 | `workspaceFiles` | Relative files to add before the next turn |
 | `workspaceDir` | Absolute local working directory |
@@ -189,6 +190,11 @@ channel share one session, in arrival order. The handler's
 header. With the alias token, each of those requests gets the
 [same session ID](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results#share-one-session-between-requests) in
 its `202`.
+
+A `continuationToken` that a request in another session already used fails the
+turn. The caller gets `202`, the turn never runs, and the session's status
+becomes `failed`. Reuse a token only across requests that carry the same
+session key.
 
 | Rule | Contract |
 | - | - |
