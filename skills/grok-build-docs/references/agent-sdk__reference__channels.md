@@ -45,15 +45,20 @@ share one conversation.
 ## Route responses
 
 On Grok Build hosting, the deployment
-answers every custom route with an empty `202 Accepted` as soon as the request
+answers every custom route with `202 Accepted` as soon as the request
 arrives, then runs the handler. The caller never sees the handler's `Response`,
-so a route can't return a session ID, a result, or an error status. A request
+so a route can't return a result or an error status of its own. A request
 that fails the alias token, `sharedSecretAuth`, or `hmacSignatureAuth` check
 still gets `401`.
 
-Deliver results through [`events`](#events) handlers, a callback to the sender,
-or a tool the turn calls. Local `serve` returns the handler's response, so
-return `new Response(null, { status: 202 })` to match hosting.
+When the request carries the alias token, the `202` names the session the
+request runs in, and the caller can read that session's events with the same
+token. See [Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results).
+
+A handler can also deliver results through [`events`](#events) handlers, a
+callback to the sender, or a tool the turn calls. Local `serve` returns the
+handler's response, so return `new Response(null, { status: 202 })` to match
+hosting.
 
 ## Route verbs and schemas
 
@@ -76,7 +81,7 @@ A handler receives the Fetch `Request` and these arguments:
 
 | Member | Contract |
 | - | - |
-| `send(message, options?)` | Start or resume a session on this channel |
+| `send(message, options?)` | Start or resume a session on this channel. Pass `outputSchema` to get the reply as [structured output](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#structured-output) |
 | `getSession(sessionId)` | This channel's session, or `null` |
 | `receive(channel, input)` | Hand work to another channel |
 | `callTool(name, input, options?)` | [Call a server tool](https://docs.grok.com/build/agents-window/agent-sdk/reference/tools#call-a-tool-without-a-model-turn) without a model turn |
@@ -181,7 +186,9 @@ On Grok Build hosting, each request to a `defineChannel` route starts a new sess
 unless it carries `X-BDK-Session-Key`. Requests with the same value on one
 channel share one session, in arrival order. The handler's
 `continuationToken` doesn't change that choice, and local `serve` ignores the
-header.
+header. With the alias token, each of those requests gets the
+[same session ID](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results#share-one-session-between-requests) in
+its `202`.
 
 | Rule | Contract |
 | - | - |
@@ -193,4 +200,5 @@ header.
 ## Related
 
 * [Webhooks](https://docs.grok.com/build/agents-window/agent-sdk/guides/webhooks)
+* [Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results)
 * [Sessions](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions)

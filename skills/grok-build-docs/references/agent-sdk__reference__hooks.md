@@ -62,7 +62,7 @@ export default defineHook({
 
 Any module under `bot/hooks/` is a hook named by its path without the extension. `*.test.ts` and `*.spec.ts` are skipped. The default export must be `defineHook(...)`, names can't contain `__`, and an empty `events` map is skipped with a warning. `agent-sdk validate` reports all three. An extension mounts its hooks as `<ns>__<name>`, and `disableHook()` removes one. See [Adjust a mounted extension](https://docs.grok.com/build/agents-window/agent-sdk/reference/extensions#adjust-a-mounted-extension).
 
-`agent-sdk init` scaffolds `bot/hooks/memory.ts`. Delete it to opt out of the journal. See [Memory](https://docs.grok.com/build/agents-window/agent-sdk/reference/memory).
+`agent-sdk init` scaffolds `bot/hooks/memory.ts`, which saves each turn to memory. See [Memory](https://docs.grok.com/build/agents-window/agent-sdk/reference/memory) to change its scope or turn it off.
 
 Read hosted secrets inside the handler, not at module scope. See [Add egress and secrets](https://docs.grok.com/build/agents-window/agent-sdk/deployment#add-egress-and-secrets). Give outbound calls a timeout, because a stalled request blocks later handlers on that session.
 
@@ -73,7 +73,7 @@ Keys are event types from the [event vocabulary](https://docs.grok.com/build/age
 | Event | `event.data` |
 | - | - |
 | `message.received` | `{ text }` |
-| `turn.completed` | `{ result?, usage?, cost? }`. `usage` has `inputTokens`, `outputTokens`, `cacheReadTokens`, `cacheWriteTokens`, and optional `reasoningTokens`. `cost` has `totalUsd` and the `model` it was priced against |
+| `turn.completed` | `{ result?, output?, usage?, cost? }`. `output` is the reply as data when the send set an [`outputSchema`](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#structured-output). `usage` has `inputTokens`, `outputTokens`, `cacheReadTokens`, `cacheWriteTokens`, and optional `reasoningTokens`. `cost` has `totalUsd` and the `model` it was priced against |
 | `turn.failed` | `{ message, status?, code? }`. `status` is `"error"` or `"cancelled"` when present. `code` is the runner's stable error code, such as a Grok Build SDK `RunError.code`, when the failure supplied one |
 | `summary` | `{ status, fallback? }`. `status` is `"running"`, `"completed"`, or `"error"`, and `fallback` is `true` when compaction saved a trimmed transcript instead of a model summary |
 | `actions.requested` | `{ calls: [{ callId, toolName, args?, parentCallId? }], parentCallId? }`. One envelope per model step. `parentCallId` marks subagent work |
@@ -118,7 +118,7 @@ A hook runs after the event is recorded. It never delays the model.
 | Gate a change on behavior | [Evals](https://docs.grok.com/build/agents-window/agent-sdk/evals) |
 | Observe every session for audit, metrics, or a transcript mirror | A hook |
 
-To act on a turn's decision, such as a label or a ticket, have the model record it with an authored [tool](https://docs.grok.com/build/agents-window/agent-sdk/reference/tools). A `turn.completed` hook then reads the recorded decision and acts on it through `ctx.host`.
+To act on a turn's decision, such as a label or a ticket, send the message with an [`outputSchema`](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#structured-output). A `turn.completed` hook then reads the decision from `event.data.output` and acts on it through `ctx.host`. When you don't control the send, such as a Slack mention, have the model record the decision with an authored [tool](https://docs.grok.com/build/agents-window/agent-sdk/reference/tools) instead, and read that record in the hook.
 
 ## Test a hook
 

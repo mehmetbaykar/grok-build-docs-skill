@@ -57,6 +57,7 @@ Invoke this skill with a topic: `/grok-build-docs hooks` in Claude Code or Grok 
 - `agent-sdk__reference__evals` - [Evals](https://docs.grok.com/build/agents-window/agent-sdk/reference/evals)
 - `agent-sdk__reference__extensions` - [Extensions](https://docs.grok.com/build/agents-window/agent-sdk/reference/extensions)
 - `agent-sdk__reference__hooks` - [Hooks](https://docs.grok.com/build/agents-window/agent-sdk/reference/hooks)
+- `agent-sdk__reference__hosted-results` - [Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results)
 - `agent-sdk__reference__http-api` - [HTTP API](https://docs.grok.com/build/agents-window/agent-sdk/reference/http-api)
 - `agent-sdk__reference__instructions` - [Instructions](https://docs.grok.com/build/agents-window/agent-sdk/reference/instructions)
 - `agent-sdk__reference__limits` - [Limits](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits)

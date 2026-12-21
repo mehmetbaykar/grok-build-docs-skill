@@ -8,6 +8,22 @@ path: /build/agents-window/agent-sdk/changelog
 
 # Changelog
 
+## 0.8.4 (2026-12-18)
+
+### Behavior changes
+
+* `agent-sdk init` scaffolds per-user memory. A new project gets `bot/hooks/memory.ts` with `memoryHook({ scope: perUser })`, a `recall_memory` tool in `bot/tools/recall_memory.ts`, and a `## Memory` section in `bot/instructions.md` that points the model at the tool. Before, a new project kept one journal for every session and user, so what one person told the agent could surface in another person's session. Existing projects don't change, and `memoryHook()` without a scope still keeps the shared journal. See [Memory](https://docs.grok.com/build/agents-window/agent-sdk/reference/memory).
+
+### New
+
+* `send()` takes an `outputSchema`: a `zod/v3` or `zod/v4` object schema, or a JSON Schema with `type: "object"` at its root. The turn's final reply must match the schema. The parsed value is `output` on the turn result and `data.output` on `turn.completed`, and `result` still holds the reply text. A reply that doesn't match fails the turn with code `structured_output_not_json` or `structured_output_schema_mismatch`. `POST /v1/session` and `POST /v1/session/:sessionId` take `outputSchema` as JSON Schema. A turn in the cloud, or on a model other than Claude, GPT, or Grok, fails. See [Structured output](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#structured-output).
+* An eval case can fix what a tool returns. Pass `stubs` on the first `t.send` to map a tool name to `{ output }` or `{ error }`. A call to a stubbed tool returns that output or fails with that message, and the tool's code doesn't run. Tools the case doesn't name run for real. A stub can name a server tool, or an MCP tool from a connection with `advertiseTools: true`. `send()` and `POST /v1/session` accept `stubs` only for a session with `purpose: "eval"`. See [Pin what a tool returns](https://docs.grok.com/build/agents-window/agent-sdk/evals#pin-what-a-tool-returns).
+* `memoryHook` takes a `scope` that decides which sessions share a memory. `perUser` and `perChannel` from `@grok/agent-sdk/memory` keep one memory per person, or one per Slack channel, Slack DM, or Teams conversation. A scope can also be your own function of the session that returns a key. When a scope returns `null`, the session has no memory, and no shared memory stands in.
+* `perUser` gives a shared Slack or Teams thread no memory. On Slack and Teams it returns a key only in a DM, or in a thread that only its author can continue, because a session keeps the identity of whoever started it. To remember per channel in shared threads, use `perUser(session) ?? perChannel(session)`.
+* `memoryRecallTool({ scope })` defines a server tool that returns the calling session's memory records. The model reads scoped memory only through this tool, so pass it the same scope as the hook.
+* On Grok Build hosting, an agent whose memory hooks all have a scope isn't pointed at the shared journal in the first prompt of a session. Its model reads memory through the recall tool. Other agents get the same prompt as before.
+* On Grok Build hosting, a custom channel route's `202` names the session the request runs in when the request carries the alias token. The response has `sessionId` and `followUrl`, and `GET /v1/agent-sdk/:applicationId/sessions/:sessionId/events` returns that session's events to the same token. Your server can send work, then read the reply, the status, and the token usage with no other credential. The change is on the server and needs no SDK upgrade. See [Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results).
+
 ## 0.8.3 (2026-12-18)
 
 ### New
