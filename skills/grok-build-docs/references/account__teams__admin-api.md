@@ -1330,7 +1330,7 @@ Read and replace your team's [IP allowlist](https://docs.grok.com/build/agents-w
 > [!NOTE]
 >
 > * **Availability**: Enterprise teams with the ingress IP allowlist feature enabled. Both routes return `403` when the feature isn't available for your team.
-> * **Authentication**: Team API key (Basic auth). `GET` requires `read:*` (or `admin:*`) on a legacy key, or `team.settings.read` on a fine-grained key. `PUT` requires `admin:*` on a legacy key, or `team.settings.manage` on a fine-grained key. A fine-grained key that both reads and replaces the list needs both `team.settings.read` and `team.settings.manage`. Missing scopes or permissions return `401`. See [API key permissions](https://docs.grok.com/build/agents-window/security/api-keys#permissions).
+> * **Authentication**: Team API key (Basic auth). `GET` requires `read:*` (or `admin:*`) on a legacy key, or `team.settings.read` on a fine-grained key. `PUT` requires `admin:*` on a legacy key, or `team.security_settings.manage` on a fine-grained key. A fine-grained key that both reads and replaces the list needs both `team.settings.read` and `team.security_settings.manage`. Missing scopes or permissions return `401`. See [API key permissions](https://docs.grok.com/build/agents-window/security/api-keys#permissions).
 > * **Rate limit**: 20 requests per minute per team per route. Exceeding the limit returns `429` with a `Retry-After: 60` header. See [rate limits and best practices](https://docs.grok.com/build/agents-window/api#rate-limits).
 > * **Audit log**: Every `PUT` is recorded in your team's [audit log](https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring#audit-logs), with your API key's name as the actor.
 
@@ -1339,7 +1339,7 @@ IP allowlist routes share these error responses. Error bodies use the shape `{ "
 | Status | When |
 |--------|------|
 | `400` | Invalid request body, missing required field, unknown field, invalid CIDR or `/0` range, duplicate CIDR, more than 1,000 entries, description longer than 255 characters, team managed by an organization IP policy, or an enforcing list that would block the caller's own address |
-| `401` | Invalid API key, or missing required scope or permission (`read:*` / `team.settings.read` for `GET`; `admin:*` / `team.settings.manage` for `PUT`) |
+| `401` | Invalid API key, or missing required scope or permission (`read:*` / `team.settings.read` for `GET`; `admin:*` / `team.security_settings.manage` for `PUT`) |
 | `403` | The ingress IP allowlist isn't available for this team |
 | `429` | Rate limit exceeded. The response includes a `Retry-After: 60` header |
 
@@ -2819,6 +2819,8 @@ curl -X GET https://api.cursor.com/grok-bot/capabilities \
 `PATCH /grok-bot/capabilities`
 
 Update Grok Bot capabilities. Omitted fields stay unchanged. Returns **403** when a field is not available to the team.
+
+A fine-grained key needs `team.settings.manage`. Setting `localExecution`, `localEgressMode`, or `localEgressAllowed` also needs `team.security_settings.manage`, and a key without it returns **401**.
 
 > [!NOTE]
 >
