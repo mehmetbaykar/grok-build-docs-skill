@@ -158,15 +158,16 @@ working.
 Call a custom route on the stable alias URL with the alias token:
 
 ```bash
-curl -X POST "$AGENT_ALIAS_URL/v1/channels/tickets/ticket" \
+curl -X POST "$AGENT_ALIAS_URL/channels/tickets/ticket" \
   -H "X-Agent-Alias-Token: $AGENT_ALIAS_TOKEN" \
   -H 'content-type: application/json' \
   -d '{"ticketId":"ENG-142","message":"CSV export returns 500"}'
 ```
 
-See [Route responses](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels#route-responses) for what the
-caller gets back. To confirm the work started, run
-`agent-sdk session list --prod --slug weather-agent`.
+The `202` names the session the request runs in. To read its reply and token
+usage from your server, see
+[Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results). To confirm the work
+started, run `agent-sdk session list --prod --slug weather-agent`.
 
 ### Protect the alias token
 

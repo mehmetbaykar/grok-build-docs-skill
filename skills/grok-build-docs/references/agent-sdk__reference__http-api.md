@@ -50,7 +50,9 @@ curl -X POST http://127.0.0.1:3000/<slug>/v1/session \
 | `dryRun` | Run read tools and stub write tools |
 | `asOf` | ISO-8601 instant with a timezone. Sets `ctx.now()` and rejects omitted, relative, or later declared tool time arguments |
 | `workspaceFiles` | Relative files added to the session workspace |
+| `outputSchema` | JSON Schema with `type: "object"` at its root that the first turn's reply must match. The parsed reply is `data.output` on `turn.completed`. See [Structured output](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#structured-output) |
 | `purpose` | `"eval"` marks regression traffic |
+| `stubs` | Fixed tool answers by tool name for an eval session, each `{ "output": … }` or `{ "error": "…" }`. Rejected without `purpose: "eval"`. See [Send turns in a case](https://docs.grok.com/build/agents-window/agent-sdk/reference/evals#send-turns-in-a-case) |
 
 ## Send a follow-up
 
@@ -63,6 +65,8 @@ curl -X POST http://127.0.0.1:3000/<slug>/v1/session/ses_… \
 ```
 
 The route accepts any chat session, including one a custom channel created. Each accepted follow-up returns a new continuation token. A message to a busy session interrupts the active turn. A stale token or a task session returns `409`.
+
+Add `outputSchema` to the body to get that turn's reply as [structured output](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#structured-output).
 
 ## Stream or replay session events
 

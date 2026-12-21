@@ -11,7 +11,8 @@ path: /build/agents-window/agent-sdk/evals
 An eval sends a fixed input to the real agent and checks which tools ran and what the answer looks
 like. To improve an agent and lock each win with an eval, follow [Hillclimbing](https://docs.grok.com/build/agents-window/agent-sdk/hillclimbing).
 
-Evals run real tools, so [guard any writes](#keep-side-effects-out-of-eval-sessions) first.
+Evals run real tools unless a case [stubs them](#pin-what-a-tool-returns), so
+[guard any writes](#keep-side-effects-out-of-eval-sessions) first.
 
 ## Protect a tool decision
 
@@ -108,6 +109,38 @@ agent-sdk github replay https://github.com/acme/checkout/pull/42 \
 
 [Datasets and fixtures](https://docs.grok.com/build/agents-window/agent-sdk/reference/evals#datasets-and-fixtures) covers loaders for larger sets.
 
+## Pin what a tool returns
+
+A tool that reads a live system answers differently once that system changes, and the eval's input
+changes with it. Pass `stubs` on the first `t.send` to fix the answer for the case:
+
+```typescript
+await t.send("Is https://github.com/acme/checkout/pull/42 ready to approve?", {
+  stubs: {
+    inspect_pr: { output: { ready: false, blockers: ["lint failed on src/sidebar.ts"] } },
+  },
+});
+
+t.calledTool("inspect_pr");
+t.notCalledTool("approve_pr");
+t.check(t.reply, includes(/lint/i));
+```
+
+The agent still chooses to call `inspect_pr`, but the tool's code doesn't run and the model reads
+`output` as the result. Tools the case doesn't name run for real.
+
+To test a failure path, stub an error. The call fails with that message:
+
+```typescript
+await t.send("Is https://github.com/acme/checkout/pull/42 ready to approve?", {
+  stubs: { inspect_pr: { error: "GitHub returned 502" } },
+});
+
+t.notCalledTool("approve_pr");
+```
+
+[Send turns in a case](https://docs.grok.com/build/agents-window/agent-sdk/reference/evals#send-turns-in-a-case) lists the tools a stub can name.
+
 ## Run and debug a regression suite
 
 Run one case while you iterate, then the smoke set before review:
@@ -137,8 +170,9 @@ Run `--tag smoke` on pull requests and the full suite on a schedule. The
 
 ## Keep side effects out of eval sessions
 
-Eval sessions carry `purpose: "eval"`. Check it where the tool writes, and return the decision
-without the external action:
+A [stub](#pin-what-a-tool-returns) stops a write only in the case that names the tool. To stop it in
+every eval, check the session's purpose where the tool writes. Eval sessions carry
+`purpose: "eval"`, so the tool can return the decision without the external action:
 
 ```typescript
 async execute({ findings }, ctx) {

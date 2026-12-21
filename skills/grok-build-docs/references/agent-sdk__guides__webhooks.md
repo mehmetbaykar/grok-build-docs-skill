@@ -67,8 +67,8 @@ export default defineChannel<TicketState>({
 the event handler, so the webhook request doesn't stay open while the
 model works.
 
-On Grok Build hosting, the caller always gets an empty `202` response, and
-the platform ignores whatever your handler returns. Send results and
+On Grok Build hosting, the caller always gets a `202` response, and the
+platform ignores whatever your handler returns. Send results and
 failures back through the provider's API instead. See
 [Route responses](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels#route-responses).
 
@@ -97,7 +97,7 @@ the same `X-BDK-Session-Key` value to each one, and those requests run
 in one session in arrival order.
 
 ```bash
-curl -X POST "$AGENT_ALIAS_URL/v1/channels/tickets/ticket" \
+curl -X POST "$AGENT_ALIAS_URL/channels/tickets/ticket" \
   -H "X-Agent-Alias-Token: $AGENT_ALIAS_TOKEN" \
   -H "X-BDK-Session-Key: ticket:ENG-142" \
   -H 'content-type: application/json' \
@@ -108,6 +108,27 @@ Hosting stores the value with the request, so don't put secrets or
 personal data in it.
 [Hosted session keys](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels#hosted-session-keys)
 lists the auth, format, and retry rules.
+
+## Read the result from your own server
+
+A sender that can't receive a callback reads the result instead. With
+the alias token, the `202` carries the `sessionId` of the session the
+request runs in, and a `GET` on that session's events route returns its
+events. The turn ends with `turn.completed`, which holds the reply and
+the token usage.
+
+```bash
+SESSION_ID=$(curl -sS -X POST "$AGENT_ALIAS_URL/channels/tickets/ticket" \
+  -H "X-Agent-Alias-Token: $AGENT_ALIAS_TOKEN" \
+  -H 'content-type: application/json' \
+  -d '{"ticketId":"ENG-142","message":"CSV export returns 500"}' | jq -r .sessionId)
+
+curl -sS "$AGENT_ALIAS_URL/sessions/$SESSION_ID/events?waitMs=20000" \
+  -H "X-Agent-Alias-Token: $AGENT_ALIAS_TOKEN"
+```
+
+[Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results) has the polling
+loop, the status values, and the limits.
 
 ## Prepare evidence before the turn
 
@@ -230,5 +251,6 @@ Keep sample payloads under `fixtures/` and pass them with
 ## Related
 
 * [Channels reference](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels)
+* [Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results)
 * [Review and triage templates](https://docs.grok.com/build/agents-window/agent-sdk/templates/reviews), including a
   signed tracker webhook

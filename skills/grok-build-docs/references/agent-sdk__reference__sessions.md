@@ -110,6 +110,62 @@ when the context's turn is no longer running, or to
 `{ status: "not_delivered", reason }` when the running turn didn't take the
 message.
 
+## Structured output
+
+Pass `outputSchema` on `send()` when code acts on the reply. The turn's
+final reply must match the schema, and the parsed value comes back as
+`output` instead of text you parse yourself.
+
+```typescript
+import * as z from "zod/v4";
+
+const Triage = z.object({
+  severity: z.enum(["low", "medium", "high"]),
+  summary: z.string(),
+});
+
+const session = await send(`Triage this alert:\n${alert.text}`, {
+  outputSchema: Triage,
+});
+const outcome = await session.waitForCompletion();
+if (outcome.status !== "finished") {
+  return Response.json({ error: outcome.errorCode }, { status: 502 });
+}
+const triage = Triage.parse(outcome.output);
+if (triage.severity === "high") {
+  await pageOnCall(triage.summary);
+}
+```
+
+The schema is a `zod/v3` or `zod/v4` object schema, or a JSON Schema with
+`type: "object"` at its root. A value with any other root makes `send()`
+throw before a turn starts, and a JSON Schema that doesn't compile fails
+the turn. A zod schema is checked as the JSON Schema of its input, so
+refinements and transforms run only when you parse `output` with it.
+
+| Reply | Result |
+| - | - |
+| Matches the schema | `outcome.output` and `turn.completed` `data.output` hold the parsed value. `result` still holds the reply text |
+| Isn't JSON | The turn fails with code `structured_output_not_json` |
+| Is JSON that breaks the schema | The turn fails with code `structured_output_schema_mismatch` |
+
+Read the code from `outcome.errorCode`, or from `data.code` on
+`turn.failed`.
+
+A schema applies to the one turn its send starts, so pass it again on
+each follow-up that needs data back. Changing the schema between sends,
+or sending with and without one, rebuilds the prompt cache on the next
+model call, so keep one schema per agent where you can.
+
+| Limit | What happens |
+| - | - |
+| A turn in the cloud, or a model other than Claude, GPT, or Grok | The turn fails |
+| `admission: "coalesce"` | `send()` throws, because a coalesced send's handle reports the turn that was already running |
+
+On Grok Build hosting, a route's handler can't wait for the turn. Read
+`event.data.output` in a `turn.completed` handler of the channel's
+`events` map or in a [hook](https://docs.grok.com/build/agents-window/agent-sdk/reference/hooks).
+
 ## Stream events
 
 Each NDJSON line is a `{ type, index, sessionId, turnId?, at, data }`
@@ -120,7 +176,7 @@ ISO-8601 timestamp.
 | - | - | - |
 | Session | `session.started`, `session.waiting`, `session.completed`, `session.failed` | Creation, readiness, and task completion |
 | Input | `message.received`, `nudge.delivered` | A prompt was accepted or reached a running turn. Both carry [delivery IDs](#track-which-follow-up-reached-the-agent) |
-| Turn | `turn.queued`, `turn.started`, `turn.completed`, `turn.failed` | Queueing under [`maxRunningTurns`](https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config#concurrency), then status, result, and token usage |
+| Turn | `turn.queued`, `turn.started`, `turn.completed`, `turn.failed` | Queueing under [`maxRunningTurns`](https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config#concurrency), then status, result, [structured output](#structured-output), and token usage |
 | Summary | `summary` | Context compaction status (`running`, `completed`, or `error`) and optional `fallback` |
 | Steps | `step.started`, `step.completed` | Model step boundaries and duration |
 | Model calls | `model_call.completed` | One model call's token usage, as soon as the call finishes. Needs a Grok Build SDK that reports per-call usage |

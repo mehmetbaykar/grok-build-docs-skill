@@ -95,6 +95,26 @@ On the first send only, `workspaceFiles` seeds the session workspace
 from a map of relative paths to content, and `workspaceDir` sets an
 absolute working directory for a new local session.
 
+`stubs`, also on the first send only, maps tool names to fixed answers
+for the rest of the case:
+
+```typescript
+await t.send("Review checkout PR 42.", {
+  stubs: {
+    inspect_pr: { output: { ready: false, blockers: ["lint"] } },
+    list_checks: { error: "GitHub returned 502" },
+  },
+});
+```
+
+A call to a stubbed tool returns `output` as its result, or fails with
+the `error` message, and the tool doesn't run. The call's input is
+still checked against the tool's schema. A stub can name a server tool
+or an MCP tool from a connection with `advertiseTools: true`. It can't
+name an agent tool, a built-in tool such as the shell, or a tool on a
+connection without `advertiseTools`. The send fails when a name matches
+no tool, and a later send that passes `stubs` throws.
+
 `turn.expectOk()` throws when the turn failed, so later steps that
 depend on it don't run.
 
