@@ -149,6 +149,15 @@ One invalid line rejects the whole file. The error lists the problems by line.
 
 To update the list, upload the full file again. Each upload replaces the previous list.
 
+#### Browse the list
+
+To read the saved list without downloading it, select **View** on the **Browse entries** row under **Network blocklist**. The view is read-only and shows 50 entries per page, each with its line number in the file, the entry, its kind, and its comment. It also shows how many entries the list holds and when the list was last updated.
+
+* **Search.** Finds entries and comments that contain your text.
+* **Filter.** Under **Kind**, choose **Hosts** or **IP addresses**. The count then shows how many entries match.
+
+Anyone who can open the organization's **Security** page can browse the list: org admins, and members whose organization-level role includes [**Manage security settings**](https://docs.grok.com/build/agents-window/enterprise/custom-roles#organization-scopes). To download the list or import a new one, use the **Blocklist file** row.
+
 ### Self-hosted machines
 
 These settings apply to Grok Build-hosted Cloud Agents. Agents on [Self-Hosted Machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted) use the machine's own network, firewall, and proxy.
