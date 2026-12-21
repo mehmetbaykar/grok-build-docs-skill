@@ -24,7 +24,11 @@ path: /build/agents-window/models/claude-opus-5-5
 
 * Intelligence: frontier
 
-Claude Opus 5.5 is Anthropic's latest Opus model and replaces [Opus 5](https://docs.grok.com/build/agents-window/models/claude-opus-5). It sets a new high score on [CursorBench](https://cursor.com/cursorbench), ahead of Fable 5.1, and costs 20% less than Opus 5 per token. Grok Build recommends the high thinking variant for the best results.
+> [!NOTE]
+>
+> Grok Build recommends using [Claude Opus 5.6](https://docs.grok.com/build/agents-window/models/claude-opus-5-6). It's Anthropic's latest Opus model and costs the same. Claude Opus 5.5 remains available.
+
+Claude Opus 5.5 is Anthropic's previous Opus model and replaces [Opus 5](https://docs.grok.com/build/agents-window/models/claude-opus-5). It sets a new high score on [CursorBench](https://cursor.com/cursorbench), ahead of Fable 5.1, and costs 20% less than Opus 5 per token. Grok Build recommends the high thinking variant for the best results.
 
 ## Strengths
 

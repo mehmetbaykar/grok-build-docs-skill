@@ -88,13 +88,16 @@ waitUntil(
 );
 ```
 
+That is enough under `agent-sdk serve`. On Grok Build hosting, the requests
+also need a shared session key, as the next section explains.
+
 ## Keep one hosted session per thread
 
-On Grok Build hosting, each request to a custom route starts a new session,
-even when the handler passes the same `continuationToken`. To join
-requests, the sender or a small relay in front of the deployment adds
-the same `X-BDK-Session-Key` value to each one, and those requests run
-in one session in arrival order.
+On Grok Build hosting, the sender picks the session, not the handler. Each
+request to a custom route starts a new session unless it carries
+`X-BDK-Session-Key`, and requests with the same value run in one session
+in arrival order. The sender, or a small relay in front of the
+deployment, adds the header.
 
 ```bash
 curl -X POST "$AGENT_ALIAS_URL/channels/tickets/ticket" \
@@ -103,6 +106,19 @@ curl -X POST "$AGENT_ALIAS_URL/channels/tickets/ticket" \
   -H 'content-type: application/json' \
   -d '{"ticketId":"ENG-142","message":"CSV export returns 500"}'
 ```
+
+A `continuationToken` can't join hosted requests on its own. When the
+handler passes a token that a request in another session already used,
+hosting refuses the turn. The sender still gets its `202`, but the turn
+never runs, hosting doesn't retry it, and the session's status becomes
+`failed`. So the ticket example above fails from a ticket's second
+message unless every request for that ticket carries the same session
+key. Derive the key and the token from the same value, as both examples
+do with the ticket ID.
+
+A provider that can't send the header needs the relay. Without one,
+don't pass a `continuationToken` on hosting, and each request runs as
+its own session.
 
 Hosting stores the value with the request, so don't put secrets or
 personal data in it.

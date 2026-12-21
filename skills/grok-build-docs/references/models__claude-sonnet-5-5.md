@@ -24,7 +24,11 @@ path: /build/agents-window/models/claude-sonnet-5-5
 
 * Intelligence: frontier
 
-Claude Sonnet 5.5 is Anthropic's latest medium-tier model and the successor to [Sonnet 5](https://docs.grok.com/build/agents-window/models/claude-sonnet-5). It scores 55.5% on [CursorBench](https://cursor.com/cursorbench) at max effort, second only to [Opus 5.5](https://docs.grok.com/build/agents-window/models/claude-opus-5-5). It keeps Sonnet 5's input and output rates and halves the cache-read rate. Add it to the model picker from **Grok Build Settings > Models**.
+> [!NOTE]
+>
+> Grok Build recommends using [Claude Sonnet 5.6](https://docs.grok.com/build/agents-window/models/claude-sonnet-5-6). It's Anthropic's latest Sonnet model and costs the same. Claude Sonnet 5.5 remains available.
+
+Claude Sonnet 5.5 is Anthropic's previous medium-tier model and the successor to [Sonnet 5](https://docs.grok.com/build/agents-window/models/claude-sonnet-5). It scores 55.5% on [CursorBench](https://cursor.com/cursorbench) at max effort, second only to [Opus 5.5](https://docs.grok.com/build/agents-window/models/claude-opus-5-5). It keeps Sonnet 5's input and output rates and halves the cache-read rate. Add it to the model picker from **Grok Build Settings > Models**.
 
 ## Strengths
 

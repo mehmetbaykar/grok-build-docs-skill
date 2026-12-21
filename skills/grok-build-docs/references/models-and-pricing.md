@@ -82,7 +82,11 @@ All prices are per million tokens:
 
 * Claude Opus 5.5 (Anthropic): input $4/M, cache write $5/M, cache read $0.2/M, output $20/M
 
+* Claude Opus 5.6 (Anthropic): input $4/M, cache write $5/M, cache read $0.2/M, output $20/M
+
 * Claude Sonnet 5.5 (Anthropic): input $2/M, cache write $2.5/M, cache read $0.1/M, output $10/M
+
+* Claude Sonnet 5.6 (Anthropic): input $2/M, cache write $2.5/M, cache read $0.1/M, output $10/M
 
 * Gemini 3.1 Pro (Google): input $2/M, cache write -, cache read $0.2/M, output $12/M
 
@@ -123,6 +127,8 @@ Opting in to regional data residency incurs a 10% uplift on Model pricing for el
 ### Older models
 
 These third-party models no longer appear in the model list. Some are retired, and some you can still pick in the model picker. A model you can still pick bills at these rates, the same way as the models above. All prices are per million tokens:
+
+* Amazon Ergo (Amazon): input $1.1/M, cache write -, cache read $0.033/M, output $3.3/M
 
 * Claude 4 Sonnet (Anthropic): input $3/M, cache write $3.75/M, cache read $0.3/M, output $15/M
 

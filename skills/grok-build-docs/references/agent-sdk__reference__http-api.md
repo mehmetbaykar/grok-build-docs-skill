@@ -90,10 +90,18 @@ received plus one.
 | - | - |
 | `POST /v1/session/:sessionId/stop` | Interrupt the active turn without sending another message |
 | `GET /v1/sessions` | List sessions the caller owns |
-| `GET /v1/session/:sessionId/cost` | Per-turn token usage and estimated cost |
+| `GET /v1/session/:sessionId/cost` | The whole session's cost in USD |
 
 Under `serve --dev` on loopback, the list includes every principal's
 sessions.
+
+The cost route returns one total for the session and no amount per turn.
+`costUsd` is the charged amount, and `rawCostUsd` is the amount before
+credits and discounts. `source` is `"usage"` for billed usage, `"catalog"`
+for list prices applied to the session's token counts, or `"unavailable"`
+when the session couldn't be priced, and both amounts are then `0`. For one
+turn's token counts, read `data.usage` on its `turn.completed`
+[event](https://docs.grok.com/build/agents-window/agent-sdk/reference/sessions#stream-events).
 
 ## Call a tool without a model turn
 

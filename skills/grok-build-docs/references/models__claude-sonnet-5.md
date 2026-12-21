@@ -26,7 +26,7 @@ path: /build/agents-window/models/claude-sonnet-5
 
 > [!NOTE]
 >
-> Grok Build recommends using [Claude Sonnet 5.5](https://docs.grok.com/build/agents-window/models/claude-sonnet-5-5). It scores higher on CursorBench at the same input and output price, with cache reads at half the cost.
+> Grok Build recommends using [Claude Sonnet 5.6](https://docs.grok.com/build/agents-window/models/claude-sonnet-5-6). It's Anthropic's latest Sonnet model at the same input and output price, with cache reads at half the cost.
 
 Claude Sonnet 5 is Anthropic's previous Sonnet model and replaces Sonnet 4.6. It pushes quality close to Opus while keeping Sonnet's lower per-token price. It supports thinking mode and context windows up to 1M tokens, making it a strong default for everyday coding when you want frontier reasoning without Opus pricing.
 

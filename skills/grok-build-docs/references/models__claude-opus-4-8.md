@@ -26,7 +26,7 @@ path: /build/agents-window/models/claude-opus-4-8
 
 > [!NOTE]
 >
-> Grok Build recommends using [Claude Opus 5.5](https://docs.grok.com/build/agents-window/models/claude-opus-5-5). It is Anthropic's latest Opus release with stronger agentic coding and long-horizon reasoning at a lower price.
+> Grok Build recommends using [Claude Opus 5.6](https://docs.grok.com/build/agents-window/models/claude-opus-5-6). It is Anthropic's latest Opus release with stronger agentic coding and long-horizon reasoning at a lower price.
 
 Claude Opus 4.8 is Anthropic's previous Opus model and a meaningful jump over Opus 4.7 on [CursorBench](https://cursor.com/blog/cursorbench). It excels at autonomous, multi-step work: it holds intent across long sessions, self-corrects when it hits friction, and writes production-ready code without hand-holding. Grok Build recommends the high thinking variant for the best results.
 
