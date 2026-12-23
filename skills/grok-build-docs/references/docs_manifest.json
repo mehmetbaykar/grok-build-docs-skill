@@ -975,8 +975,8 @@
       "title": "Cloud Agents"
     },
     "cloud-agent__api__endpoints.md": {
-      "hash": "2410e79984d61b841cab9d79f29a6200a0a701f8ae0a9abe8bd1df0e08042343",
-      "last_updated": "2026-12-23T18:22:52+00:00",
+      "hash": "fcd3fadc000144c27d1dc2bcb6bef850de9168fa86c6234c6fcb5669442771ba",
+      "last_updated": "2026-12-23T21:19:38+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
       "path": "/build/agents-window/cloud-agent/api/endpoints",
       "section": "agents-window",
@@ -1015,8 +1015,8 @@
       "title": "Apps"
     },
     "cloud-agent__automations.md": {
-      "hash": "23fa0dda43b90d8f950b4d2856fa6eb345036d89e8b5351b2b6eff513e1a306d",
-      "last_updated": "2026-12-10T23:35:07+00:00",
+      "hash": "4eb54f38f4498bf532fb2cc746f0e2a2b17d9f387f84c1defbd1049af1896156",
+      "last_updated": "2026-12-23T21:19:40+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/automations",
       "path": "/build/agents-window/cloud-agent/automations",
       "section": "agents-window",
@@ -1995,8 +1995,8 @@
       "title": "Ask mode"
     },
     "help__ai-features__automations.md": {
-      "hash": "c1b6a5287546ffb1c4e5da2c6b59378550992edb06ed37075727a855b1413216",
-      "last_updated": "2026-12-10T23:35:33+00:00",
+      "hash": "18409c9345029c3efd5593d917db44fe06a4d0ec229f7354881f2ccc93787c73",
+      "last_updated": "2026-12-23T21:20:09+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/ai-features/automations",
       "path": "/build/agents-window/help/ai-features/automations",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-23T18:25:15+00:00",
+  "last_updated": "2026-12-23T21:21:31+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
