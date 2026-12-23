@@ -441,15 +441,15 @@ To open the pool again, choose **Everyone on the team** or **Follow team default
 For a person or service account who isn't on a restricted pool's list:
 
 * **The pool is hidden.** It's missing from the pools page and from pool pickers. Team admins still see every pool so they can manage it. A pool controller's service account API key still lists every pool, so it can scale them.
-* **Runs don't start.** Grok Build refuses the run before it creates an agent. Through the API, [Create an agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent) returns `400` with the code `validation_error` and a message that starts with "Pool access denied: ". The rest of the message names the pool, why the run went there, and who can fix it: "You're not on the gpu pool's list, so you can't use it. It was picked because it's your team's default pool. A Pool Admin or a team admin can add you."
-* **Follow-ups don't run.** Grok Build refuses their messages to agents on the pool. Through the API, [Send a follow-up or steer](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#send-a-follow-up-or-steer) answers the same `400` for their own agent, and `404` for someone else's.
+* **Runs don't start.** Grok Build refuses the run before it creates an agent. Through the API, [Create an agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent) returns `403` with the code `pool_access_denied` and a message that starts with "Pool access denied: ". The rest of the message names the pool, why the run went there, and who can fix it: "You're not on the gpu pool's list, so you can't use it. It was picked because it's your team's default pool. A Pool Admin or a team admin can add you." The legacy [v0 API](https://docs.grok.com/build/agents-window/cloud-agent/api/v0) answers `400` with the same message.
+* **Follow-ups don't run.** Grok Build refuses their messages to agents on the pool. Through the API, [Send a follow-up or steer](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#send-a-follow-up-or-steer) answers the same `403` for their own agent, and `404` for someone else's.
 * **No terminal, desktop, or files.** Grok Build refuses requests to open them for an agent on the pool.
 * **Their own agents stop there.** Grok Build refuses each later turn of an agent they own on the pool's workers, whoever starts the turn.
 * **Agents stay readable.** The list doesn't hide an agent or its conversation from teammates who can otherwise read it.
 
 A run that names no pool only gets workers from pools its owner can use. When no such pool can take it, the run ends with "You're not on the list of any pool whose workers could run this agent."
 
-When Grok Build can't complete the check, it refuses the request and asks you to try again in a few minutes. This applies to people on the list too.
+When Grok Build can't complete the check, it refuses the request and asks you to try again in a few minutes. This applies to people on the list too. Through the API, that returns `400 validation_error`.
 
 ### After you remove someone
 
@@ -928,6 +928,8 @@ Default mode. The controller lists pending requests, watches `GET /v0/private-wo
 cursor-agent worker controller --spawn ./spawn.sh --api-key "$CURSOR_API_KEY" --pool my-pool --pool default
 ```
 
+Each `--pool` opens one [pending-requests stream](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#watch-pending-pool-requests), and a service account can hold at most four streams across all its controllers. For more than four pools, run one controller with `--all-pools` instead.
+
 ### Warm pool
 
 `--warm-idle <count>` keeps `<count>` idle workers connected in each `--pool` by pre-spawning unclaimed workers. It never calls claim. Grok Build assigns queued agents to those warm workers.
@@ -1099,7 +1101,7 @@ curl --request GET \
 
 Returns durable pools with `connectedWorkerCount`, `inUseWorkerCount`, `isStale`, and optional repo fields. Any-repo pools omit repo fields. Use this for connected and in-use counts per pool; the team-wide worker summary below is not a substitute for pool-specific demand.
 
-The list holds at most a team's newest 1,000 entries. To look up specific pools from a script, repeat `pool` up to 100 times, as in `?scope=team_pool&pool=gpu&pool=sandbox`; see [List pools](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#list-pools).
+Results come in pages of up to 1,000 team pools via `nextPageToken` and `page_token`. To look up specific pools from a script, repeat `pool` up to 100 times (for example, `?scope=team_pool&pool=gpu&pool=sandbox`); see [List pools](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#list-pools) for paging and the full response.
 
 ### Get worker summary
 
