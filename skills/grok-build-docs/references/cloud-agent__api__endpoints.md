@@ -62,7 +62,7 @@ Repositories can come from any source control provider Grok Build supports: GitH
 
 `env.type` string (required if \`env\` provided) — Execution environment type. cloud uses managed VMs; pool and machine route to your own workers.
 
-`env.name` string (optional) — Named managed environment, pool, or machine name. For env.type: "pool", this is the pool name (defaults to default when omitted). An unknown pool name returns 400 instead of queueing forever. A restricted pool also returns 400 when the caller isn't on its list, or when Grok Build can't confirm the caller's access. Name an any-repo pool to send more than one entry in repos.
+`env.name` string (optional) — Named managed environment, pool, or machine name. For env.type: "pool", this is the pool name (defaults to default when omitted). An unknown pool name returns 400 instead of queueing forever. A restricted pool returns 403 pool\_access\_denied when the caller isn't on its list, and 400 validation\_error when Grok Build can't confirm the caller's access. Name an any-repo pool to send more than one entry in repos.
 
 `repos` array (optional) — Repository configuration. Mutually exclusive with a named cloud environment. Omit both repos and env to start a no-repo agent. You can also omit repos when env.type is pool to target an any-repo pool. Maximum 500 repositories.
 
@@ -356,6 +356,8 @@ Send a follow-up prompt to an existing active agent. Without `delivery`, the pro
 This endpoint returns `400 validation_error` when the agent is a subagent that only its parent agent can drive, with the message "Follow-ups and steers to subagents are not supported. Send them to the parent agent." Send the follow-up or steer to the parent agent instead.
 
 For a [Project chat](#project-chats), or one of its workers, in a Project whose owner turned off its **Service Accounts** switch or made it private, this endpoint returns `403 service_accounts_not_allowed` to the chat's own service account and `404 agent_not_found` to every other caller.
+
+On a [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access), this endpoint returns `403 pool_access_denied` when the caller isn't on its list, and `400 validation_error` when Grok Build can't confirm access.
 
 #### Path parameters
 
@@ -3873,6 +3875,8 @@ List durable pools for the authenticated service account's team. Pools remain re
 
 A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access) appears only for callers on its list, team admins, and service account API keys with the `agent` scope.
 
+Pools are returned most recently seen first, in fixed pages of up to 1,000 team pools (plus up to 1,000 personal pools for a user API key).
+
 #### Query parameters
 
 `scope` string (optional) — Filter by pool list scope. One of all, team\_pool, or personal.
@@ -3880,6 +3884,8 @@ A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-h
 `include_stale` boolean (optional, default: false) — When true, include pools marked stale after long inactivity.
 
 `pool` string (optional, repeatable) — Return only the pools with this name. Repeat the parameter to name up to 100 pools. Names are exact and case-sensitive. A name that doesn't exist, or that belongs to a pool the caller can't see, is left out, so the answer can be 200 with an empty pools array. More than 100 names returns 400 with \{ "error": "One list names at most 100 pools" }. An empty name returns 400 with \{ "error": "pool must be a pool name" }.
+
+`page_token` string (optional) — Pagination cursor from nextPageToken on the previous response. Send it with the same scope and caller; invalid tokens or combining page\_token with pool return 400.
 
 #### Response fields
 
@@ -3894,6 +3900,10 @@ A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-h
 * `isStale` *boolean*: Whether the pool is marked stale after long inactivity.
 * `repoOwner`, `repoName`, `repoUrl` *string (optional)*—Repository metadata when the pool is tied to a repo. Omitted for [any-repo pools](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#any-repo-pools).
 * `workerReadyTimeoutSeconds` *integer*: Seconds a claimed request waits for this pool's offline worker to reconnect before the claim expires. `0` means follow-ups for an offline worker reacquire from the pool immediately.
+
+`nextPageToken` string (optional) — Pagination cursor for the next page. Omitted, not returned as null, when there are no more pages.
+
+A page can be empty or partial while `nextPageToken` is still set; keep paging until `nextPageToken` is absent. A pool can appear on more than one page, so deduplicate by `scope`, `ownerId`, `poolName`, `repoOwner`, and `repoName` and keep the last copy.
 
 ```bash
 curl --request GET \

@@ -45,8 +45,8 @@
       "title": "Request-based pricing (legacy)"
     },
     "account__teams__admin-api.md": {
-      "hash": "5a596184e303c95da155401de3b2aaa4894b2ff8a27001b579d4d96b881093ca",
-      "last_updated": "2026-12-23T03:20:40+00:00",
+      "hash": "75be95f0bc4618b8584a1a4f9228005a35aef65b2f898aa1e5dbf8c57cec3c9f",
+      "last_updated": "2026-12-23T18:21:54+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/admin-api",
       "path": "/build/agents-window/account/teams/admin-api",
       "section": "agents-window",
@@ -975,8 +975,8 @@
       "title": "Cloud Agents"
     },
     "cloud-agent__api__endpoints.md": {
-      "hash": "9c12d3f5727ca4079a2ab163c8cc05ce1b8ba9d59f2ebe2aeee0d40b1e251329",
-      "last_updated": "2026-12-23T03:21:19+00:00",
+      "hash": "2410e79984d61b841cab9d79f29a6200a0a701f8ae0a9abe8bd1df0e08042343",
+      "last_updated": "2026-12-23T18:22:52+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
       "path": "/build/agents-window/cloud-agent/api/endpoints",
       "section": "agents-window",
@@ -1265,8 +1265,8 @@
       "title": "My machines"
     },
     "cloud-agent__self-hosted__pool.md": {
-      "hash": "7841aca3964fe51c1a575e3e07d74c286d45a978c7c9b1c18a03ff526ce47fe8",
-      "last_updated": "2026-12-23T03:21:29+00:00",
+      "hash": "ec612dce92d60f1a5bb70c2c81b6bb12ad5bb48f7cc8a85579fc7e8604e4795d",
+      "last_updated": "2026-12-23T18:23:05+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool",
       "path": "/build/agents-window/cloud-agent/self-hosted/pool",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-23T03:23:33+00:00",
+  "last_updated": "2026-12-23T18:25:15+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
