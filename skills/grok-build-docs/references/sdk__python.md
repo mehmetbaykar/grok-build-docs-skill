@@ -1532,7 +1532,7 @@ Artifact support is runtime-dependent. Local SDK agents return an empty list fro
 
 ## Resource management
 
-Always close agents when done. The cleanest sync pattern is a context manager:
+Always close agents when done. Closing a local agent also stops the [background commands](https://docs.grok.com/build/agents-window/sdk/background-commands) its runs started, which otherwise keep running after each run ends. The cleanest sync pattern is a context manager:
 
 ```pythonWithoutSDK
 from cursor_sdk import Agent, LocalAgentOptions

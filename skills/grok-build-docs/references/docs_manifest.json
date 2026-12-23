@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 388,
+    "pages_fetched_successfully": 389,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 388
+    "total_pages_discovered": 389
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -185,8 +185,8 @@
       "title": "Build with a coding agent"
     },
     "agent-sdk__changelog.md": {
-      "hash": "aab5f4be97e50dac2e30c0afbe60ce8b0011f6b2f90bb7d46ef089fd57406a25",
-      "last_updated": "2026-12-21T21:19:03+00:00",
+      "hash": "82e88538dd764a3730c456f9a8b8b1a570e8a781c5d15412a5b3568315f3147a",
+      "last_updated": "2026-12-23T00:35:44+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
       "path": "/build/agents-window/agent-sdk/changelog",
       "section": "agents-window",
@@ -3684,6 +3684,16 @@
       "status": "live",
       "title": "Rules"
     },
+    "sdk__background-commands.md": {
+      "hash": "b39ee6b39d5420520e6940abe917bef31ae17c943d7a9e400ed390ddd0652529",
+      "last_updated": "2026-12-23T00:37:57+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/sdk/background-commands",
+      "path": "/build/agents-window/sdk/background-commands",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/sdk/background-commands",
+      "status": "live",
+      "title": "Background commands"
+    },
     "sdk__bridge.md": {
       "hash": "4194d72fe661e27db736d81ba5038cf7f52cd5f63d7c0920a5b6234b643d5554",
       "last_updated": "2026-12-09T23:32:13+00:00",
@@ -3705,8 +3715,8 @@
       "title": "Grok Build SDK changelog"
     },
     "sdk__python.md": {
-      "hash": "c261ee8c4ab6717a31baa967a29ad8ae233600d5511916152a2d3e115326a5ef",
-      "last_updated": "2026-12-10T23:36:25+00:00",
+      "hash": "ee90dc6e5aa24dea4b31c8f6aa2d9fde2b653635dacc082066254c0d0d2d6cdd",
+      "last_updated": "2026-12-23T00:37:58+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/sdk/python",
       "path": "/build/agents-window/sdk/python",
       "section": "agents-window",
@@ -3715,8 +3725,8 @@
       "title": "Grok Build Python SDK"
     },
     "sdk__typescript.md": {
-      "hash": "7e45c80e684b6a9d99ac1325bcb0751bb76375868c5fcc469e4d8ef24bb7e00d",
-      "last_updated": "2026-12-10T23:36:25+00:00",
+      "hash": "767a34cbfc3e7bf844d7ec3279f447a9bf2e32ae7ba370e4c7be6a6c45b6c36d",
+      "last_updated": "2026-12-23T00:37:59+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/sdk/typescript",
       "path": "/build/agents-window/sdk/typescript",
       "section": "agents-window",
@@ -3910,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-21T21:22:00+00:00",
+  "last_updated": "2026-12-23T00:38:21+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
