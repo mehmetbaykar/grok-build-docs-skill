@@ -127,7 +127,7 @@ To revoke, delete the identity under **Trusted identities**. Grok Build refuses 
 
 To stop pool workers and controllers from signing in with a stored key, turn on **Require trusted identities** under **Pool credentials**.
 
-Once it's on, Grok Build refuses pool workers and controllers that sign in with a service account API key, or with a token made from one. Scripts that call the `/v0/private-workers` endpoints with a service account key are refused too. My Machines workers aren't affected unless they sign in with a token made from a team service account key.
+Once it's on, Grok Build refuses pool workers and controllers that sign in with a service account API key, or with a token made from one. Scripts that call the `/v0/private-workers` endpoints with a service account key are refused too. So is every API key on the Admin API's [pool access routes](https://docs.grok.com/build/agents-window/account/teams/admin-api#self-hosted-pool-access); manage pool access in the dashboard instead. My Machines workers aren't affected unless they sign in with a token made from a team service account key.
 
 Move every controller to a trusted identity first. Controllers that use `--warm-idle` or `--all-pools` can't use a trusted identity, so with a service account key they're refused too.
 

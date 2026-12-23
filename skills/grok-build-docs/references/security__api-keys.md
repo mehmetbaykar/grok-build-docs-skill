@@ -32,7 +32,7 @@ You choose a key's permissions when you create it. The permissions offered depen
 | Owner | Permission areas |
 | :--- | :--- |
 | **Personal** | Run agents. Sign in to the legacy CLI and the SDK. |
-| **Team** | Members, member sign-ins, usage and spend, groups, analytics, audit logs, settings, repositories, Bugbot, security findings, automations, Cloud Agents, and Grok Bot. |
+| **Team** | Members, member sign-ins, usage and spend, groups, analytics, audit logs, settings, repositories, Bugbot, security findings, automations, Cloud Agents, self-hosted pools, and Grok Bot. |
 | **Organization** | Members, member sign-ins, groups, usage, audit logs, and models. |
 | **Service account** | Team permission areas, except automations. **Run Cloud Agents** is selected by default. You can also limit the repositories the key can reach. |
 
@@ -45,6 +45,8 @@ A few permissions grant more than one route:
 * **Run Cloud Agents.** Launches and manages Cloud Agents as the team. Usage is billed to the team.
 * **Sign in to the Grok Build CLI and SDK.** Lets the legacy CLI (`cursor-agent`) and the SDK sign in as you with the key, with the same access as a CLI login. This key does not authenticate the Grok Build Terminal UI (`grok`), which signs in with `grok login` or `XAI_API_KEY`.
 * **Sign members out.** Ends a member's session on one client or everywhere. See [Session management](https://docs.grok.com/build/agents-window/security/sessions#automate-member-sign-out).
+
+Two permissions under **Self-hosted pools** cover [pool access](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#manage-pool-access-with-the-api). **View pool access** reads who can use a pool. **Manage pool access** changes it on every pool of the team, and can add and remove Pool Admins. To name people by email in a change, the key also needs **View members**. For a pool that uses hidden groups, it also needs **Manage directory groups**: see [Choose the keys](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#choose-the-keys). No other permission opens pool access, and a service account key limited to specific repositories can't use either one. A service account key with **Manage pool access** can add its own service account to a restricted pool, so keep that key off machines that run agents.
 
 API reference pages name the scope each route requires. See the [Admin API](https://docs.grok.com/build/agents-window/account/teams/admin-api) and the [Organization API](https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api#scopes).
 
@@ -207,7 +209,7 @@ curl https://api.cursor.com/v1/me \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
-A missing, expired, or revoked key returns `401`. A valid key without the permission a route needs returns `401` on the Admin API and the Organization API, and `403` on the Cloud Agents API. See [Common error responses](https://docs.grok.com/build/agents-window/api#common-error-responses).
+A missing, expired, or revoked key returns `401`. A valid key without the permission a route needs returns `401` or `403` on the Admin API, `401` on the Organization API, and `403` on the Cloud Agents API. In a script, treat both Admin API answers as a key that can't make that call. See [Common error responses](https://docs.grok.com/build/agents-window/api#common-error-responses).
 
 ## Keep keys least-privilege
 

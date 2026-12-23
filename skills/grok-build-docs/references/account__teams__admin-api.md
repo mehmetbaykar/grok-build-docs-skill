@@ -21,7 +21,7 @@ For org-wide actions across your teams, see [Organizations](https://docs.grok.co
 
 `GET /teams/members`
 
-Retrieve all team members and their details.
+Retrieve all team members and their details. A [fine-grained key](https://docs.grok.com/build/agents-window/security/api-keys#fine-grained-and-legacy-keys) needs **View members**. A key without it returns `401` or `403`. In a script, treat both as a key that can't make this call.
 
 #### Response fields
 
@@ -1643,7 +1643,7 @@ These routes are a different API from [billing groups](#billing-groups). Use thi
 
 > [!NOTE]
 >
-> * **Authentication**: Team API key (Basic auth). Reads require **`read:*`**. Writes require **`admin:*`**. Keys with **`admin:*`** work for both. A write with a `read:*` key returns `401`.
+> * **Authentication**: Team API key or service account API key (Basic auth). On a fine-grained key, reads need **View directory groups** and writes need **Manage directory groups**. On a legacy key, reads require **`read:*`** and writes require **`admin:*`**. Keys with **`admin:*`** work for both. A key without the permission or scope a route needs, such as a `read:*` key on a write, returns `401` or `403`. In a script, treat both as a key that can't make this call.
 > * **Group IDs**: Every `:groupId` takes the group's `id` with the `team_group_…` prefix, such as `team_group_01k2ja2000e0080000000000n2`. [Get Team directory group](#get-team-directory-group) and [List Team directory group members](#list-team-directory-group-members) also take the group's `publicId` with the `grp_` prefix. Write routes take only the `team_group_…` id. Organization Groups use `g_`. Billing Groups use `group_…`.
 > * **Pagination**: List routes accept `page` and `pageSize`. Both values must be positive integers.
 > * **Rate limit**: Each route allows 20 requests per minute per team. See [rate limits and best practices](https://docs.grok.com/build/agents-window/api#rate-limits).
@@ -1654,7 +1654,8 @@ Group routes share these error responses:
 | Status | When |
 |--------|------|
 | `400` | Malformed group ID, pagination value, or request body |
-| `401` | Invalid API key, or the key is missing the `read:*` (reads) or `admin:*` (writes) scope |
+| `401` | Invalid API key |
+| `401` or `403` | The key is missing what the route needs: **View directory groups** or the `read:*` scope for reads, **Manage directory groups** or the `admin:*` scope for writes. Treat both as a key that can't make this call |
 | `404` | Group does not exist on this team |
 | `429` | Rate limit exceeded. The response includes a `Retry-After: 60` header |
 
@@ -1662,7 +1663,7 @@ Group routes share these error responses:
 
 `GET /teams/directory-groups`
 
-Retrieve Team directory groups for the team attached to your API key.
+Retrieve Team directory groups for the team attached to your API key. A group starts out hidden: only team admins can see it. A fine-grained key gets hidden groups only when it also has **Manage directory groups**. A legacy key gets every group.
 
 #### Query parameters
 
@@ -1679,6 +1680,7 @@ Each object in `groups` contains:
 * `name` (string) - Group name
 * `memberCount` (number) - Number of members in the group
 * `monthlySpendingLimitDollars` (number | null) - Monthly spending limit in whole dollars for each group member. `null` means the group has no limit.
+* `visibility` (string) - `team_admin` for a hidden group, which only team admins can see. `team` for a group every member can see
 * `createdAt` (string) - Creation time in ISO 8601 format
 * `updatedAt` (string) - Last update time in ISO 8601 format
 
@@ -1700,6 +1702,7 @@ curl -X GET "https://api.cursor.com/teams/directory-groups?page=1&pageSize=50" \
       "name": "Engineering",
       "memberCount": 12,
       "monthlySpendingLimitDollars": 500,
+      "visibility": "team",
       "createdAt": "2026-01-15T10:30:00.000Z",
       "updatedAt": "2026-01-20T14:22:00.000Z"
     },
@@ -1709,6 +1712,7 @@ curl -X GET "https://api.cursor.com/teams/directory-groups?page=1&pageSize=50" \
       "name": "Design",
       "memberCount": 8,
       "monthlySpendingLimitDollars": null,
+      "visibility": "team_admin",
       "createdAt": "2026-01-16T09:00:00.000Z",
       "updatedAt": "2026-01-16T09:00:00.000Z"
     }
@@ -1736,7 +1740,7 @@ Retrieve one Team directory group.
 
 #### Response fields
 
-The `group` object contains `id`, `publicId`, `name`, `memberCount`, `monthlySpendingLimitDollars`, `createdAt`, and `updatedAt`. These fields match the [List Team directory groups](#list-team-directory-groups) response.
+The `group` object contains `id`, `publicId`, `name`, `memberCount`, `monthlySpendingLimitDollars`, `visibility`, `createdAt`, and `updatedAt`. These fields match the [List Team directory groups](#list-team-directory-groups) response.
 
 ```bash
 curl -X GET https://api.cursor.com/teams/directory-groups/team_group_01k2ja2000e0080000000000n2 \
@@ -1753,6 +1757,7 @@ curl -X GET https://api.cursor.com/teams/directory-groups/team_group_01k2ja2000e
     "name": "Engineering",
     "memberCount": 12,
     "monthlySpendingLimitDollars": 500,
+    "visibility": "team",
     "createdAt": "2026-01-15T10:30:00.000Z",
     "updatedAt": "2026-01-20T14:22:00.000Z"
   }
@@ -1769,9 +1774,11 @@ Create a Team directory group with manually managed membership. To create a SCIM
 
 `name` (string, required): Group name. Must be unique among the team's active directory groups. Grok Build removes leading and trailing whitespace.
 
+`visibility` (string): Who can see the group. `team_admin`, the default, shows it to team admins only. `team` shows it to every member of the team.
+
 #### Response fields
 
-Returns `201 Created` with the new `group` object. The object contains `id`, `publicId`, `name`, `memberCount`, `monthlySpendingLimitDollars`, `createdAt`, and `updatedAt`. The `id` uses the `team_group_…` prefix, and `publicId` uses the `grp_` prefix.
+Returns `201 Created` with the new `group` object. The object contains `id`, `publicId`, `name`, `memberCount`, `monthlySpendingLimitDollars`, `visibility`, `createdAt`, and `updatedAt`. The `id` uses the `team_group_…` prefix, and `publicId` uses the `grp_` prefix.
 
 #### Errors
 
@@ -1796,6 +1803,7 @@ curl -X POST https://api.cursor.com/teams/directory-groups \
     "name": "Engineering",
     "memberCount": 0,
     "monthlySpendingLimitDollars": null,
+    "visibility": "team_admin",
     "createdAt": "2026-01-15T10:30:00.000Z",
     "updatedAt": "2026-01-15T10:30:00.000Z"
   }
@@ -1806,7 +1814,7 @@ curl -X POST https://api.cursor.com/teams/directory-groups \
 
 `PATCH /teams/directory-groups/:groupId`
 
-Update a group's name or monthly spending limit. Updates are partial: include at least one field, and any field you omit keeps its current value.
+Update a group's name, monthly spending limit, or visibility. Updates are partial: include at least one field, and any field you omit keeps its current value.
 
 #### Parameters
 
@@ -1820,9 +1828,11 @@ Update a group's name or monthly spending limit. Updates are partial: include at
 
 `clearMonthlySpendingLimitDollars` (boolean): Set to `true` to remove the group spending limit. Do not include `monthlySpendingLimitDollars` in the same request.
 
+`visibility` (string): `team_admin` or `team`. See [Create team directory group](#create-team-directory-group).
+
 #### Response fields
 
-Returns the updated `group` object with `id`, `publicId`, `name`, `memberCount`, `monthlySpendingLimitDollars`, `createdAt`, and `updatedAt`.
+Returns the updated `group` object with `id`, `publicId`, `name`, `memberCount`, `monthlySpendingLimitDollars`, `visibility`, `createdAt`, and `updatedAt`.
 
 #### Errors
 
@@ -1848,6 +1858,7 @@ curl -X PATCH https://api.cursor.com/teams/directory-groups/team_group_01k2ja200
     "name": "Platform Engineering",
     "memberCount": 12,
     "monthlySpendingLimitDollars": 500,
+    "visibility": "team",
     "createdAt": "2026-01-15T10:30:00.000Z",
     "updatedAt": "2026-01-20T14:22:00.000Z"
   }
@@ -2023,6 +2034,247 @@ curl -X POST https://api.cursor.com/teams/directory-groups/team_group_01k2ja2000
 ```json
 {
   "removedCount": 1
+}
+```
+
+## Self-hosted pool access
+
+Read and replace who can use a [self-hosted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access): the pool's access setting and its list of people, groups, and service accounts. [Manage pool access with the API](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#manage-pool-access-with-the-api) walks through the whole job in one script, from creating a pool to retiring it.
+
+> [!NOTE]
+>
+> * **Authentication**: A team API key or a service account API key (Basic auth). `GET` needs the **View pool access** permission (`team.pool_access.read`). `PUT` needs **Manage pool access** (`team.pool_access.manage`). Both are under **Self-hosted pools** when you create the key. Neither includes the other, and no other permission opens these routes. A legacy key needs the `admin:*` scope for both routes. See [API key permissions](https://docs.grok.com/build/agents-window/security/api-keys#permissions).
+> * **Keys these routes refuse**: A personal API key returns `401`. A service account key limited to specific repositories returns `403`, and so does a [service token](https://docs.grok.com/build/agents-window/security/api-keys#service-tokens) from an OAuth application or a trusted issuer. Every API key returns `403` on a team that has [**Require trusted identities**](https://docs.grok.com/build/agents-window/security/workload-identity#require-trusted-identities) turned on.
+> * **Pools**: Both routes take the name of a team pool, the name its workers pass to `--pool`. Access belongs to the name, so a pool registered for several repositories has one setting and one list.
+> * **Hidden groups**: A [directory group](#team-directory-groups) starts out hidden: only team admins can see it, and its `visibility` is `team_admin`. A key needs **Manage directory groups** to add a hidden group to a pool, and to read or change a pool whose list has a hidden or deleted group on it. Without it, a `PUT` that adds a hidden group returns `400` with the code `invalid_entries`, the same answer as for a group that doesn't exist. Both routes return `403` with the code `token_not_allowed` for a pool that already lists a hidden or deleted group. A legacy `admin:*` key needs nothing more.
+> * **Rate limit**: Each route allows 60 requests per minute per team, counted separately and shared by all of the team's keys. See [rate limits and best practices](https://docs.grok.com/build/agents-window/api#rate-limits).
+
+Both routes share these error responses. Error bodies use the shape `{ "code": "…", "message": "…" }`. Branch on `code`; the message is written for a person. `401` and `429` carry the code `error`, and `503` carries `unavailable`, so branch on the status for those.
+
+| Status | `code` | When | What to do |
+|--------|--------|------|------------|
+| `400` | `invalid_request` | The query or body fails validation: a missing or empty `poolName`, an unknown field, an unknown `mode` or `role`, a malformed ID or email, or an entry that doesn't name exactly one person, group, or service account | Fix the fields the message names, such as `entries.0.role`. It names the first 20, then counts the rest |
+| `400` | `invalid_entries` | One or more entries can't be saved. [Refused entries](#refused-entries) lists the reasons | Nothing was saved. Fix or remove the entries the message names |
+| `400` | `list_too_long` | The list has more entries than a pool's list holds, or the body has more than 163 | Replace people with a group. See [List size](#list-size) |
+| `401` | `error` | No API key, an invalid key, a personal API key, or a key without the permission the route needs | Use a team API key or a service account API key with **View pool access** for `GET` and **Manage pool access** for `PUT`. The message names a missing permission by its ID, such as `team.pool_access.manage` |
+| `403` | `token_not_allowed` | A service token from an OAuth application or a trusted issuer, a service account key limited to specific repositories, a person named by `email` alone with a key that lacks **View members**, or a pool that lists a hidden or deleted group with a key that lacks **Manage directory groups**. The message says which | Use a team key or a service account key with no repository limit. For the email case, add **View members** or name people by `userId`. For the group case, add **Manage directory groups** |
+| `403` | `pool_access_not_enabled` | Grok Build couldn't confirm that pool access is on for your team | Try again in a few minutes |
+| `403` | `static_credentials_disabled` | Your team has **Require trusted identities** turned on, so no API key can read or change pool access | Manage access on the [pools page](https://grok.com/dashboard/cloud-agents/machines/pools) of the dashboard |
+| `404` | `pool_not_found` | No team pool has this name | Check the name. Create the pool first with [Register a pool](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#register-a-pool) and `"scope": "team"`, or start a worker under the name |
+| `409` | `state_token_mismatch` | Another save replaced this pool's access after your read, or while your save was in progress | Read the pool again, apply your change to the new list, and send it with the new `stateToken` |
+| `429` | `error` | More than 60 requests in a minute for your team on this route | Wait for the number of seconds in the `Retry-After` header, which is `60` |
+| `503` | `unavailable` | Grok Build couldn't check the key, or couldn't read or save the pool's access | Wait for the number of seconds in the `Retry-After` header, or a few seconds when the response has none, and send the same request again. Sending a save twice is safe |
+
+### Get pool access
+
+`GET /teams/private-workers/pools/access`
+
+Retrieve one pool's access setting and list. A deleted pool whose access was ever saved still answers `200`, with the setting and list it had when it was deleted. See [Retire a pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#retire-a-pool). A deleted pool whose access was never saved answers `404`.
+
+#### Query parameters
+
+`poolName` (string, required): Name of one team pool, URL-encoded. Each call reads one pool. The route takes no wildcard, and it can't read several pools or look up a person. A tool that needs those views reads each pool and keeps its own record.
+
+#### Response fields
+
+`poolName` (string): Name of the pool.
+
+`mode` (string): The pool's own setting. `team_default` is **Follow team default** in the dashboard, `everyone` is **Everyone on the team**, and `restricted` is **Restricted**. A pool whose setting has never been changed returns `team_default`.
+
+`effectiveMode` (string): The setting that applies now, `everyone` or `restricted`. It differs from `mode` only when `mode` is `team_default`, where it shows the team default. Read-only.
+
+`entries` (array): The pool's list, with groups first, then service accounts, then people, whatever order they were saved in. Grok Build applies the list while `effectiveMode` is `restricted`; an open pool can store a list it isn't using. Each entry has a `role` and names one person, group, or service account:
+
+* `userId` (string) - A person, as the `user_…` ID that [Get team members](#get-team-members) returns
+* `email` (string) - That person's current email. Omitted for someone who has left the team
+* `groupId` (string) - A [team directory group](#team-directory-groups), as its `id` with the `team_group_…` prefix
+* `serviceAccountId` (string) - A service account, as its `sa_…` ID
+* `role` (string) - `can_run` is **Can run** in the dashboard and `pool_admin` is **Pool Admin**. A Pool Admin can also run agents on the pool
+
+People who have left the team, deleted groups, and archived service accounts stay in `entries` until a save removes them.
+
+`stateToken` (string): An opaque value computed from the pool's setting and list. It changes when either changes, and the same setting and list always give the same token. Send it as `expectedStateToken` on a save. Read-only.
+
+```bash
+curl -G https://api.cursor.com/teams/private-workers/pools/access \
+  -u YOUR_API_KEY: \
+  --data-urlencode "poolName=payments-gpu"
+```
+
+**Response:**
+
+```json
+{
+  "poolName": "payments-gpu",
+  "mode": "restricted",
+  "effectiveMode": "restricted",
+  "entries": [
+    {
+      "groupId": "team_group_01k2ja2000e0080000000000n2",
+      "role": "can_run"
+    },
+    {
+      "serviceAccountId": "sa_abc123",
+      "role": "can_run"
+    },
+    {
+      "userId": "user_PDSPmvukpYgZEDXsoNirw3CFhy",
+      "email": "platform-lead@example.com",
+      "role": "pool_admin"
+    },
+    {
+      "userId": "user_kljUvI0ASZORvSEXf9hV0ydcso",
+      "role": "can_run"
+    }
+  ],
+  "stateToken": "v1:9f2c4e1a5f3d"
+}
+```
+
+The last entry is someone who has left the team, so it has no `email`.
+
+### Replace pool access
+
+`PUT /teams/private-workers/pools/access`
+
+Replace one pool's access setting and its whole list. The response is what Grok Build stored, in the shape and entry order [Get pool access](#get-pool-access) returns. Unknown fields at the top level or inside an entry return `400`. A deleted pool that still answers `200` on a read also takes a save, and comes back with that list when it's registered again.
+
+#### Request body
+
+`poolName` (string, required): Name of the team pool.
+
+`mode` (string, required): `team_default`, `everyone`, or `restricted`.
+
+`entries` (array, required): The complete list. Send `[]` for an empty list. Each entry takes a `role` and names exactly one person, group, or service account:
+
+* `email` (string) - A current member's email, up to 254 characters. Case doesn't matter. An invited person who hasn't joined isn't a member. When two members share an email, the call returns `400` and asks you to name that person by `userId`. An `email` sent without a `userId` needs **View members** on the key, or a legacy `admin:*` key. Without it, the save returns `403` with the code `token_not_allowed`
+* `userId` (string) - A person, as the `user_…` ID that [Get team members](#get-team-members) returns. Send `email`, `userId`, or both for a person. With both, `userId` names the person, so an entry a read returned goes back as it is. A key with **View members**, or a legacy `admin:*` key, must send that person's current email. For any other key, Grok Build doesn't compare the email
+* `groupId` (string) - A team directory group's `id` with the `team_group_…` prefix, from [List team directory groups](#list-team-directory-groups). The group's `publicId` with the `grp_` prefix, Organization Group IDs, and Billing Group IDs aren't accepted. A hidden group needs **Manage directory groups** on the key
+* `serviceAccountId` (string) - A service account's `sa_…` ID. Copy the **Service account ID** from the service account's edit dialog on the [API Keys](https://grok.com/dashboard/api-keys) page. Any other value returns `400` with the message `expected a "sa_…" id: the Service account ID in the service account's edit dialog`
+* `role` (string, required) - `can_run` or `pool_admin`
+
+`expectedStateToken` (string, optional): The `stateToken` from your last read. With it, Grok Build saves only if the pool's access hasn't changed since that read, and returns `409` otherwise. Without it, the body replaces whatever is stored, and the call can still return `409` if another save lands while yours is in progress. After a `409`, read the pool again before you send your change: two saves that meet can leave the pool with one save's `mode` and the other's `entries`.
+
+`effectiveMode` and `stateToken` are read-only. Sending either returns `400`.
+
+#### How a save works
+
+A save replaces the whole list: Grok Build removes every entry you leave out. To add or remove one entry, read the list, edit it, and send all of it back. Every entry a read returns is valid to send back unchanged, including one for a former member, a deleted group, or an archived service account.
+
+Grok Build checks only the entries that are new or whose role changed. Each must be a current member, a group, or an active service account of your team. When any entry is refused, nothing is saved.
+
+A request that asks for what is already stored returns `200` without writing, whatever `expectedStateToken` it carries, so send a save again after a timeout or a `503`.
+
+`"mode": "restricted"` with an empty list closes the pool to everyone, team admins and service accounts included. `"mode": "everyone"` with an empty list deletes the stored list. To open a pool and keep its list for later, send `"mode": "everyone"` with the entries.
+
+A key with **Manage pool access** can add and remove Pool Admins on every pool. The Pool Admin role works in the dashboard; it gives no access to these routes.
+
+A save applies at once. [After you remove someone](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#after-you-remove-someone) describes what happens to work in progress.
+
+#### Refused entries
+
+When any entry can't be saved, the call returns `400` with the code `invalid_entries` and saves nothing. An entry is refused when:
+
+* Its `email` belongs to no member of your team, or to more than one.
+* Its `userId` comes with an `email` that isn't that person's current one, and the key has **View members** or is a legacy `admin:*` key.
+* It names a person, group, or service account that an earlier entry names.
+* It's new or its role changed, and it isn't a current member, a group, or an active service account of your team.
+* It's a hidden group, and the key lacks **Manage directory groups**.
+
+With **View members** on the key, or a legacy `admin:*` key, the message names each refused entry by its position in `entries` and the ID or email you sent, with the reason. It names the first 20, then counts the rest, as in "and 5 more". An entry sent with both `userId` and `email` is named by its `userId`.
+
+Without **View members**, a refused list that names a person gets one fixed message, whatever is wrong in it. It names no entry and says to use a key that also has **View members**. A list of groups and service accounts alone is still answered entry by entry.
+
+Grok Build checks emails and repeated entries first, then IDs, groups, and service accounts. A request with both kinds of fault is refused twice before every fault is named. When two members share an email, the message names no email, so name those people by `userId`.
+
+#### List size
+
+A list holds at most 147 entries when every entry is `can_run`, or 105 when every entry is `pool_admin`. A mixed list falls between the two. A longer list returns `400` with the code `list_too_long`, and its message gives the number of entries you sent. A body with more than 163 entries returns `list_too_long` before any entry is checked. A group counts as one entry however many members it has, so to admit more people, add a group.
+
+```bash
+curl -X PUT https://api.cursor.com/teams/private-workers/pools/access \
+  -u YOUR_API_KEY: \
+  -H "Content-Type: application/json" \
+  -d '{
+    "poolName": "payments-gpu",
+    "mode": "restricted",
+    "entries": [
+      { "userId": "user_PDSPmvukpYgZEDXsoNirw3CFhy", "email": "platform-lead@example.com", "role": "pool_admin" },
+      { "email": "release-engineer@example.com", "role": "can_run" },
+      { "groupId": "team_group_01k2ja2000e0080000000000n2", "role": "can_run" },
+      { "serviceAccountId": "sa_abc123", "role": "can_run" }
+    ],
+    "expectedStateToken": "v1:9f2c4e1a5f3d"
+  }'
+```
+
+This save keeps the first person as the read returned them, adds a second by email, and leaves out the person who left the team.
+
+**Response:**
+
+```json
+{
+  "poolName": "payments-gpu",
+  "mode": "restricted",
+  "effectiveMode": "restricted",
+  "entries": [
+    {
+      "groupId": "team_group_01k2ja2000e0080000000000n2",
+      "role": "can_run"
+    },
+    {
+      "serviceAccountId": "sa_abc123",
+      "role": "can_run"
+    },
+    {
+      "userId": "user_PDSPmvukpYgZEDXsoNirw3CFhy",
+      "email": "platform-lead@example.com",
+      "role": "pool_admin"
+    },
+    {
+      "userId": "user_Tn4QbX7aLrW2mHc9VkEy6JdSzu",
+      "email": "release-engineer@example.com",
+      "role": "can_run"
+    }
+  ],
+  "stateToken": "v1:b81d07c3e6a2"
+}
+```
+
+**Error responses:**
+
+```json
+{
+  "code": "invalid_entries",
+  "message": "These entries can't be saved. entries.1 (nobody@example.com): is not the email of a member of this team; entries.3 (user_PDSPmvukpYgZEDXsoNirw3CFhy): is already on the list, as entries.0"
+}
+```
+
+```json
+{
+  "code": "token_not_allowed",
+  "message": "Naming a person by email needs a key that also has the View members permission. Name each person by userId instead."
+}
+```
+
+```json
+{
+  "code": "state_token_mismatch",
+  "message": "Another save replaced this pool's access, so what you sent is not what is stored now. Read it again, then send your change again."
+}
+```
+
+```json
+{
+  "code": "pool_not_found",
+  "message": "No team pool is named \"payments-gpu\". Register it with POST /v0/private-workers/pools (scope \"team\") first."
+}
+```
+
+```json
+{
+  "code": "list_too_long",
+  "message": "This list has 160 entries, which is more than a pool's list holds: at most 147 that can run, or 105 Pool Admins. To give more people access, add a group."
 }
 ```
 

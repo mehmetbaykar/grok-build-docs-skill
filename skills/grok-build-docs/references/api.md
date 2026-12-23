@@ -67,7 +67,7 @@ Team administrators can create and manage API keys from the API Keys page in the
 
 Key format: `crsr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
 
-Required scope: `admin:*`
+Required scope on a [legacy key](https://docs.grok.com/build/agents-window/security/api-keys#fine-grained-and-legacy-keys): `read:*` for most reads and `admin:*` for writes; each route's reference names its scope. A fine-grained key needs the permission each route names, such as **View members** for `GET /teams/members`.
 
 #### Analytics API
 
@@ -98,6 +98,7 @@ All APIs implement rate limiting to ensure fair usage and system stability. Limi
 | **Admin API** | `/v2/teams/billing-items` | 60 requests/minute |
 | **Admin API** | `/teams/user-spend-limit` | 250 requests/minute |
 | **Admin API** | `/teams/user-spend-limits` | 20 requests/minute |
+| **Admin API** | `GET` and `PUT /teams/private-workers/pools/access` | 60 requests/minute each, per team, shared by all of the team's keys |
 | **Organization API** | Most endpoints | 20 requests/minute per endpoint |
 | **Organization API** | `GET /organizations/teams/{teamId}/grok-bot/operations/*` | 120 requests/minute per endpoint |
 | **Analytics API** | Most team-level endpoints | 100 requests/minute |
@@ -165,7 +166,7 @@ Each Cloud Agents API endpoint has its own budget, and a request must fit under 
 | `GET /v0/private-workers/{id}` with a team service account | 600 | 24,000 |
 | `GET /v0/private-workers/pools` | 300 | 6,000 |
 | `POST /v0/private-workers/pools` | 300 | 6,000 |
-| `DELETE /v0/private-workers/pools` | 30 | 600 |
+| `DELETE /v0/private-workers/pools` | 300 | 6,000 |
 | `GET /v0/private-workers/pending-requests` | 300 | 6,000 |
 | `GET /v0/private-workers/pending-requests/stream` | 200 | 6,000 |
 | `POST /v0/private-workers/claim` | 600 | 12,000 |
