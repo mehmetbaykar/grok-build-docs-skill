@@ -347,6 +347,7 @@ Invoke this skill with a topic: `/grok-build-docs hooks` in Claude Code or Grok 
 - `reference__third-party-hooks` - [Third party hooks](https://docs.grok.com/build/agents-window/reference/third-party-hooks)
 - `rollouts` - [Rollouts](https://docs.grok.com/build/agents-window/rollouts)
 - `rules` - [Rules](https://docs.grok.com/build/agents-window/rules)
+- `sdk__background-commands` - [Background commands](https://docs.grok.com/build/agents-window/sdk/background-commands)
 - `sdk__bridge` - [Grok Build SDK Bridge](https://docs.grok.com/build/agents-window/sdk/bridge)
 - `sdk__changelog` - [Grok Build SDK changelog](https://docs.grok.com/build/agents-window/sdk/changelog)
 - `sdk__python` - [Grok Build Python SDK](https://docs.grok.com/build/agents-window/sdk/python)

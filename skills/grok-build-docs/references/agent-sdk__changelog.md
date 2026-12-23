@@ -8,6 +8,44 @@ path: /build/agents-window/agent-sdk/changelog
 
 # Changelog
 
+## 0.8.7 (2026-12-22)
+
+### Minimum versions
+
+* `@grok/agent-sdk` requires `@cursor/sdk` 1.7.0. A remote MCP server over HTTP or SSE now has 30 seconds to connect, and a server that takes longer fails with `MCP server connection timed out`. Before, the connection waited with no limit. A background command that a local agent starts now keeps running after the turn that started it ends or is cancelled, until the agent closes.
+
+### Behavior changes
+
+* The Slack channel downloads an attachment only from an `https` link on a Slack file host, and sends the bot token only there. The Slack file hosts are `slack.com`, `slack-gov.com`, `slack-files.com` and their subdomains. The channel skips an attachment whose link is on any other host, and follows a redirect only while it stays on those hosts. Before, the channel sent the bot token to whatever host the attachment's link named.
+
+### Fixes
+
+* The `agent-sdk mcp oauth` callback page shows the error value as plain text. Before, the page inserted that value as HTML. The callback pages also send a Content-Security-Policy that blocks scripts and framing, and the SDK drops control characters from the error value before the page or the CLI shows it. See [Authorize MCP OAuth](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#authorize-mcp-oauth).
+* A follow-up turn runs on the model the agent is configured with now. Before, a follow-up sent to a cloud agent kept the model that cloud agent was created with, so every follow-up failed after a deployment moved to another model or the old model left the team's allowlist. When the Cloud Agents API refuses a model as unknown or retired, the turn now moves to the next model in `fallbacks`.
+* The `cursor-cloud-agents` extension lists a cloud agent whose launch reply was lost, once that agent's status webhook arrives. The agent appears with its name in the list of the conversation that launched it. Before, the extension could read that agent but left it out of the list. See [Cloud agents](https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents#what-the-agent-can-do).
+* `agent-sdk deployment update` changes the event repositories of a regular deployment. Before, it failed with `Deployment "<slug>" was not found` for a regular deployment and worked only for a multi-tenant install. A later `deploy` of a regular deployment still sets the list again, from `--cursor-events-repo` or from the source repository. The fix is on the server and needs no SDK upgrade. See [Replace event repositories](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#replace-event-repositories).
+* On Grok Build hosting, a link to a session opens that session in the playground. This covers a session that is starting or stopped, and a session of a multi-tenant install. Before, such a link could open an empty overview with no session selected. The playground selects the session's row in Runs and loads its chat. The change is on the server and needs no SDK upgrade.
+
+## 0.8.6 (2026-12-22)
+
+### Behavior changes
+
+* A third-party MCP connection can no longer show a sign-in page on a Grok Build or xAI domain. The SDK declines such a URL sign-in request, whether the connection puts the page in the request's URL or mentions the domain in its message. This covers `cursor.com`, `grok.com`, `x.ai` and their related domains. Before, the SDK passed those requests on. Connections to Grok Build's own MCP service, including `defineConnection({ cursorAccount: true })`, are unchanged. A connection to another Grok Build or xAI service through a plain URL counts as third-party, so a sign-in link it sends to one of these domains is declined.
+* On Grok Build hosting, `createReminder` now rejects when the session it is bound to cannot be read from storage. Before, the create succeeded and the reminder woke a second session. This applies only to a reminder created outside its conversation's turn. Catch the rejection in a route handler if the request should still succeed.
+
+### New
+
+* On Grok Build hosting, the playground shows a Stop button while a session works. Stop asks first, then ends the session. It needs the permission to manage agent deployments. A session that was stopped reads Stopped in the session list. The change is on the server and needs no SDK upgrade.
+
+### Fixes
+
+* On Grok Build hosting, an agent's connection that uses each person's own account (`credentials: "individual"`) sends that person a Connect card with a sign-in link when they have not connected. Before, the agent could not get a sign-in link, so it sent no card. The change is on the server and needs no SDK upgrade or redeploy. See [Run MCP connectors as the signed-in user](https://docs.grok.com/build/agents-window/agent-sdk/guides/per-user-connections).
+* When the agent cannot get a sign-in link for such a connection, it now links the agent's own dashboard page and tells the person to connect their account in the Individual section of its MCP connectors. Before, it had no place to send them. An agent gets the change at its next deploy on this release.
+* Sign-in messages on hosted agents link the agent's own dashboard page. A message that asks the agent's owner to reconnect a connection used to link the list of all deployed agents. An agent gets the change at its next deploy on this release.
+* On Grok Build hosting, a reminder created outside its conversation's turn wakes that conversation's own session, also when the server has not loaded that session. Before, it woke a second session. An agent gets the change at its next deploy on this release.
+* On Grok Build hosting, a reminder that fires while its session's turn still runs now fires again about a minute after it gives up waiting, instead of staying pending for up to 100 minutes. The session's running turn is no longer marked failed. A recurring reminder behind such a turn moves to its next occurrence. The change is on the server and needs no SDK upgrade.
+* On Grok Build hosting, the playground shows a running session in Chat, Trace and Runs, also when an earlier session was stopped. Before, one stopped session emptied the session list, Chat and Trace stayed empty, and Runs said `0 runs`. A session the page cannot read no longer hides the others. The change is on the server and needs no SDK upgrade.
+
 ## 0.8.5 (2026-12-21)
 
 ### Behavior changes

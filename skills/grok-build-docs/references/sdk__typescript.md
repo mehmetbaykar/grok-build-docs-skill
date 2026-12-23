@@ -440,7 +440,7 @@ interface SDKAgent {
 | `agentId` | Stable agent identifier. `agent-<uuid>` for local, `bc-<uuid>` for cloud. |
 | `model` | Current model selection. Updates after every successful `send({ model })`. `undefined` until something sets it (including resumed agents whose caller did not pass `model`). |
 | `send` | Start a new run with the given prompt. Returns a `Run` handle. |
-| `close` | Begin disposal without awaiting. Fire-and-forget. |
+| `close` | Begin disposal without awaiting. Fire-and-forget. On a local agent, it stops the agent's [background commands](https://docs.grok.com/build/agents-window/sdk/background-commands). |
 | `reload` | Re-read filesystem config (hooks, project MCP, subagents) without disposing. |
 | `[Symbol.asyncDispose]` | Async disposal. Pair with `await using` for automatic cleanup. |
 | `listArtifacts` | List files produced by the agent (cloud only; local returns empty). |
@@ -603,7 +603,7 @@ console.log(lastAssistant?.message.text);
 await run.cancel();
 ```
 
-Cancels the run. The status moves to `"cancelled"`, the live stream aborts, in-flight tool calls stop, and `run.wait()` resolves with `status: "cancelled"`. Partial output (assistant text written so far) stays on the Run object.
+Cancels the run. The status moves to `"cancelled"`, the live stream aborts, in-flight tool calls stop, and `run.wait()` resolves with `status: "cancelled"`. Partial output (assistant text written so far) stays on the Run object. On a local agent, cancelling a run doesn't stop the [background commands](https://docs.grok.com/build/agents-window/sdk/background-commands) it started.
 
 Cancel is supported on running local and cloud runs and is a no-op if the run already finished.
 
@@ -1853,7 +1853,7 @@ Cloud runs always execute inside an isolated VM, so `sandboxOptions` doesn't app
 
 ## Auto-review
 
-By default a local agent runs every tool call without restriction, since headless runs have no human to approve them. Set `local.autoReview: true` to route local tool calls through [Auto-review](https://docs.grok.com/build/agents-window/agent/security/run-modes) instead, the same classifier the IDE uses to allow or block Shell, MCP, and Fetch calls based on safety and how well each call matches the run's intent.
+By default a local agent runs every tool call without restriction, since headless runs have no human to approve them. Set `local.autoReview: true` to route local tool calls through [Auto-review](https://docs.grok.com/build/agents-window/agent/security/run-modes) instead, the same classifier the editor uses to allow or block Shell, MCP, and Fetch calls based on safety and how well each call matches the run's intent. Include `settingSources: ["project"]` on trusted checkouts to load workspace `.cursor/permissions.json` `autoRun` instructions:
 
 ```typescript
 const agent = await Agent.create({
@@ -1862,11 +1862,28 @@ const agent = await Agent.create({
   local: {
     cwd: process.cwd(),
     autoReview: true,
+    settingSources: ["project"],
   },
 });
 ```
 
-Auto-review needs the classifier enabled on the connected backend; when it isn't available, runs fall back to the default behavior. Because there's no interactive approval in a headless run, a call the classifier blocks is denied rather than escalated, and the agent gets the block reason and can try another approach. Steer the classifier with a `permissions.json` `autoRun` block in the workspace, the same as in the IDE. See [permissions.json](https://docs.grok.com/build/agents-window/reference/permissions) for the format.
+> [!WARNING]
+> Only enable project settings on trusted checkouts
+>
+> `settingSources: ["project"]` loads the entire project `.cursor/` settings
+> layer, including `.cursor/mcp.json`, which launches `stdio` commands on the
+> host at server startup outside Auto-review, and workspace `allow_instructions`
+> that can loosen the review. Leave `settingSources` unset on untrusted
+> checkouts; team dashboard Auto-review instructions still apply without it.
+
+Auto-review needs the classifier enabled on the connected backend; when it isn't available, runs fall back to the default behavior. Because there's no interactive approval in a headless run, a call the classifier blocks is denied rather than escalated, and the agent gets the block reason and can try another approach.
+
+Steer the classifier with [`permissions.json`](https://docs.grok.com/build/agents-window/reference/permissions) `autoRun` instructions or team dashboard Auto-review instructions:
+
+* `local.settingSources` defaults to empty (`[]`), so local `permissions.json` files aren't loaded unless you opt in. Include `"project"` to load `autoRun` instructions from `<cwd>/.cursor/permissions.json` and any configured `local.dirs`, and `"user"` to load `~/.cursor/permissions.json`.
+* When an API key is configured and your team allows Auto-review, non-empty team dashboard Auto-review instructions take precedence and replace local `permissions.json` `autoRun` instructions, regardless of `settingSources`, matching the editor.
+* When your team disables Auto-review, `local.autoReview: true` falls back to the first mode your team leaves enabled, matching the editor: **Allowlist**, then **Run Everything**, then **Ask Every Time**.
+* If team settings can't be fetched, Auto-review stays on, and the SDK fails closed for local instructions: only `block_instructions` are sent, while `allow_instructions` are stripped.
 
 Auto-review is local agents only. Cloud runs already execute in an isolated VM. The classifier is best-effort convenience, not a security boundary; combine it with [`sandboxOptions`](#sandbox-options) or an [allowlist](https://docs.grok.com/build/agents-window/agent/security/run-modes) for strict control.
 
@@ -1896,7 +1913,7 @@ Artifact support is runtime-dependent. Local SDK agents currently return no arti
 
 ## Resource management
 
-Always dispose agents when done. The cleanest pattern is `await using`:
+Always dispose agents when done. Closing a local agent also stops the [background commands](https://docs.grok.com/build/agents-window/sdk/background-commands) its runs started, which otherwise keep running after each run ends. The cleanest pattern is `await using`:
 
 ```typescript
 await using agent = await Agent.create({ /* ... */ });
