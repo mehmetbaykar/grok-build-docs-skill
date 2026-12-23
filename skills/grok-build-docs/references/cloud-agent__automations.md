@@ -290,17 +290,19 @@ Team accounts set visibility and identity from **Share** on the automation detai
 ### Run as
 
 * **Me**: The automation runs with your auth. Usage is billed to you. Other members see this option as **Creator**.
-* **Service account**: The automation runs as its own dedicated service account. Usage is billed to the team's usage pool. Only team admins can choose this.
+* **Service account**: The automation runs as its own dedicated service account. Usage is billed to the team's usage pool. Only team admins and members with **Manage automations** can choose this.
 
 ### Access
 
-* **Private**: Other team members cannot see the automation. Only you can manage it. Team admins can view and disable it.
-* **Members can view**: Team members can view the automation. You manage it when it runs as you. Team admins manage it when it runs as the service account. Admins can turn it on or off, or delete it, in either case.
+* **Private**: Other team members cannot see the automation. Only you can manage it. Team admins and members with **Manage automations** can view, disable, or delete it.
+* **Members can view**: Team members can view the automation. You manage it when it runs as you. Team admins and members with **Manage automations** manage it when it runs as the service account. They can turn it on or off, or delete it, in either case.
 * **Members can edit**: Team members can view and edit the automation.
+
+**Manage automations** is a scope a team [custom role](https://docs.grok.com/build/agents-window/enterprise/custom-roles) can include. Members whose role includes it get these controls in the [Automations dashboard](https://cursor.com/automations). Testing a teammate's **Members can view** automation that runs as the service account stays with team admins.
 
 The menu also includes **Copy link**.
 
-Changing **Run as** to **Service account** changes the identity the automation uses. It stops using your auth and starts using a service account dedicated to that automation. If the automation uses webhook triggers, [generate a new webhook API key](#webhook-triggers) after the change. If it uses MCPs or other integrations that rely on personal OAuth credentials, make sure those are configured for the team's service account instead. Only team admins can switch an automation to the service account. They can switch one set to **Members can view** or **Members can edit**. For a **Private** automation, only the creator can change **Share**, so the creator picks **Members can view** or **Members can edit** first. Once it runs as the service account, team admins can edit it.
+Changing **Run as** to **Service account** changes the identity the automation uses. It stops using your auth and starts using a service account dedicated to that automation. If the automation uses webhook triggers, [generate a new webhook API key](#webhook-triggers) after the change. If it uses MCPs or other integrations that rely on personal OAuth credentials, make sure those are configured for the team's service account instead. Only team admins and members with **Manage automations** can switch an automation to the service account. They can switch one set to **Members can view** or **Members can edit**. For a **Private** automation, only the creator can change **Share**, so the creator picks **Members can view** or **Members can edit** first. Once it runs as the service account, they can edit it.
 
 ### Service accounts for automations
 
