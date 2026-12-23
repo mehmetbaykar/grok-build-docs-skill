@@ -45,8 +45,8 @@
       "title": "Request-based pricing (legacy)"
     },
     "account__teams__admin-api.md": {
-      "hash": "831bb5c909583fbec3631b1a400b5d0d7b173caf6a89872376a06ce414adac33",
-      "last_updated": "2026-12-21T18:20:26+00:00",
+      "hash": "5a596184e303c95da155401de3b2aaa4894b2ff8a27001b579d4d96b881093ca",
+      "last_updated": "2026-12-23T03:20:40+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/admin-api",
       "path": "/build/agents-window/account/teams/admin-api",
       "section": "agents-window",
@@ -825,8 +825,8 @@
       "title": "Voice chat"
     },
     "api.md": {
-      "hash": "d645542e2f24d39aa33f3573912d5b36dbedcefa7bd17cb57a44010d795eab58",
-      "last_updated": "2026-12-09T23:30:37+00:00",
+      "hash": "b6460cedaa0fb58772d294eadfc83386dfd3340a7a0f53e7c203e4b6d0a906c2",
+      "last_updated": "2026-12-23T03:21:15+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api",
       "path": "/build/agents-window/api",
       "section": "agents-window",
@@ -975,8 +975,8 @@
       "title": "Cloud Agents"
     },
     "cloud-agent__api__endpoints.md": {
-      "hash": "ec63250c4c70ca83079b9108ef461085697205c8c823a379f879b4966ae37a95",
-      "last_updated": "2026-12-18T21:20:17+00:00",
+      "hash": "9c12d3f5727ca4079a2ab163c8cc05ce1b8ba9d59f2ebe2aeee0d40b1e251329",
+      "last_updated": "2026-12-23T03:21:19+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
       "path": "/build/agents-window/cloud-agent/api/endpoints",
       "section": "agents-window",
@@ -1265,8 +1265,8 @@
       "title": "My machines"
     },
     "cloud-agent__self-hosted__pool.md": {
-      "hash": "f1d776632bbaf86ea611f02bd1ed2f6b50424ae5404e6a034941b1331aa2a992",
-      "last_updated": "2026-12-10T23:35:14+00:00",
+      "hash": "7841aca3964fe51c1a575e3e07d74c286d45a978c7c9b1c18a03ff526ce47fe8",
+      "last_updated": "2026-12-23T03:21:29+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool",
       "path": "/build/agents-window/cloud-agent/self-hosted/pool",
       "section": "agents-window",
@@ -3755,8 +3755,8 @@
       "title": "Security overview"
     },
     "security__api-keys.md": {
-      "hash": "2a95b632f0b26a046e46aa81f82ee468d74bd0682331a0f6628c0b4b36f6a332",
-      "last_updated": "2026-12-10T23:36:27+00:00",
+      "hash": "0f5819ae08d2bf45832e6aba11429c9ccbcd24f12bd6518176221fc083223deb",
+      "last_updated": "2026-12-23T03:23:19+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/api-keys",
       "path": "/build/agents-window/security/api-keys",
       "section": "agents-window",
@@ -3825,8 +3825,8 @@
       "title": "Trusted issuer token exchange"
     },
     "security__workload-identity.md": {
-      "hash": "f65a1682d10032a9ecdb1939b87ed7c158ccd2e72b22e9a25daa792e8155fc00",
-      "last_updated": "2026-12-18T18:23:17+00:00",
+      "hash": "11b73a68d415082519803872f0c4c8f20c8514edbafe98acb407aa679ee42ca6",
+      "last_updated": "2026-12-23T03:23:22+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/workload-identity",
       "path": "/build/agents-window/security/workload-identity",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-23T00:38:21+00:00",
+  "last_updated": "2026-12-23T03:23:33+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

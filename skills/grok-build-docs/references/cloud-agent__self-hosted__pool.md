@@ -142,7 +142,7 @@ cursor-agent worker --pool my-pool --connect-workspace start
 
 Register several roots when a worker should serve checkouts you clone before it starts. Pass `--worker-dir` once for each local repo root. The first root is the primary repository for assignment identity and dashboard display. All roots are exposed to the agent runtime, and roots with valid git origins register repository routing metadata.
 
-Extra roots don't add repositories to a request. [Create An Agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent) takes one repo for the `default` pool or a repo-backed pool. The agent can work in the other roots, but git there uses the credentials already on the worker. A minted GitHub token covers only the repos in the request. To start one agent with several repos, send them to an [any-repo pool](#any-repo-pools) whose workers run with `--clone-git-repos`.
+Extra roots don't add repositories to a request. [Create an agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent) takes one repo for the `default` pool or a repo-backed pool. The agent can work in the other roots, but git there uses the credentials already on the worker. A minted GitHub token covers only the repos in the request. To start one agent with several repos, send them to an [any-repo pool](#any-repo-pools) whose workers run with `--clone-git-repos`.
 
 `--worker-dir` is repeatable up to 20 paths. Each path must already exist and be a directory. If you don't pass `--worker-dir`, the CLI uses the current working directory.
 
@@ -270,7 +270,7 @@ If clone fails, the request stays in the queue. Operators see a generic clone fa
 
 `--clone-git-repos`, `--mint-scm-token`, and `--sync-dashboard-secrets` assume one worker per container or OS user. Co-locating multiple credential-enabled workers under the same user is unsupported.
 
-Any-repo pools omit `repo=` routing labels. Start agents against them with `env.type: "pool"` and `env.name` set to the pool name (see [Create An Agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent)). Omit `repos`, or pass one or more repositories for the agent to work in. They don't narrow which worker claims the run. A worker started with `--clone-git-repos` checks out each of them. The agent can open and update pull requests on those repositories if you have write access to them. This doesn't apply to agents created by a service account. Pick the pool under **Any repo** in [the Grok Build web app](https://cursor.com/agents). In Slack, an any-repo pool set as the [team default pool](https://docs.grok.com/build/agents-window/integrations/slack#team-default-pool) or a [channel default pool](https://docs.grok.com/build/agents-window/integrations/slack#channel-default-pool) lets `@Build` start an agent even when no repository resolves from the message or defaults.
+Any-repo pools omit `repo=` routing labels. Start agents against them with `env.type: "pool"` and `env.name` set to the pool name (see [Create an agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent)). Omit `repos`, or pass one or more repositories for the agent to work in. They don't narrow which worker claims the run. A worker started with `--clone-git-repos` checks out each of them. The agent can open and update pull requests on those repositories if you have write access to them. This doesn't apply to agents created by a service account. Pick the pool under **Any repo** in [the Grok Build web app](https://cursor.com/agents). In Slack, an any-repo pool set as the [team default pool](https://docs.grok.com/build/agents-window/integrations/slack#team-default-pool) or a [channel default pool](https://docs.grok.com/build/agents-window/integrations/slack#channel-default-pool) lets `@Build` start an agent even when no repository resolves from the message or defaults.
 
 ## Manage pools
 
@@ -278,7 +278,7 @@ Pools are durable. A pool stays registered and selectable after the last worker 
 
 * [`POST /v0/private-workers/pools`](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#register-a-pool) registers a pool up front, before any worker connects. Include `repoOwner`, `repoName`, and `repoUrl` for a repo-backed pool, or omit them for an any-repo pool.
 * [`GET /v0/private-workers/pools`](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#list-pools) lists pools with connected and in-use worker counts.
-* [`DELETE /v0/private-workers/pools`](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#deregister-a-pool) soft-deletes a pool. It does **not** affect machines currently connected to the pool.
+* [`DELETE /v0/private-workers/pools`](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#deregister-a-pool) soft-deletes a pool. It does **not** disconnect machines currently connected to the pool, and it keeps a team pool's access setting and list, so [close the pool first](#retire-a-pool).
 
 Use [List Pools](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#list-pools) and [pending requests](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#list-pending-pool-requests) to decide when to scale workers back up.
 
@@ -412,11 +412,11 @@ Each entry has one role:
 | **Can run** | Start runs on the pool |
 | **Pool Admin** | Start runs on the pool, change its access setting, and add or remove **Can run** entries |
 
-Team admins can change every pool's setting and list. Only team admins can add or remove Pool Admins and set the team default. They can also add service accounts and groups other members can't see. A team admin still runs on a restricted pool only when they're on its list. An Unpaid Admin can manage access but can't run agents on any pool.
+Team admins can change every pool's setting and list. Only team admins and API keys with **Manage pool access** can add or remove Pool Admins. Only team admins can set the team default. They can also add service accounts and groups other members can't see. A team admin still runs on a restricted pool only when they're on its list. An Unpaid Admin can manage access but can't run agents on any pool.
 
 Members on a restricted pool's list see its setting and how many entries the list has, without the names.
 
-Change access from a signed-in browser session in the dashboard. API keys and service accounts can't change it.
+Change access in the dashboard, or from a script with an API key that holds **Manage pool access**. See [Manage pool access with the API](#manage-pool-access-with-the-api). A Pool Admin's role works in the dashboard only; it gives no API access.
 
 ### Restrict a pool
 
@@ -441,10 +441,11 @@ To open the pool again, choose **Everyone on the team** or **Follow team default
 For a person or service account who isn't on a restricted pool's list:
 
 * **The pool is hidden.** It's missing from the pools page and from pool pickers. Team admins still see every pool so they can manage it. A pool controller's service account API key still lists every pool, so it can scale them.
-* **Runs don't start.** Grok Build refuses the run before it creates an agent. The message names the pool, why the run went there, and who can fix it: "You're not on the gpu pool's list, so you can't use it. It was picked because it's your team's default pool. A Pool Admin or a team admin can add you."
-* **Follow-ups don't run.** Grok Build refuses their messages to agents on the pool.
+* **Runs don't start.** Grok Build refuses the run before it creates an agent. Through the API, [Create an agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent) returns `400` with the code `validation_error` and a message that starts with "Pool access denied: ". The rest of the message names the pool, why the run went there, and who can fix it: "You're not on the gpu pool's list, so you can't use it. It was picked because it's your team's default pool. A Pool Admin or a team admin can add you."
+* **Follow-ups don't run.** Grok Build refuses their messages to agents on the pool. Through the API, [Send a follow-up or steer](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#send-a-follow-up-or-steer) answers the same `400` for their own agent, and `404` for someone else's.
 * **No terminal, desktop, or files.** Grok Build refuses requests to open them for an agent on the pool.
 * **Their own agents stop there.** Grok Build refuses each later turn of an agent they own on the pool's workers, whoever starts the turn.
+* **Agents stay readable.** The list doesn't hide an agent or its conversation from teammates who can otherwise read it.
 
 A run that names no pool only gets workers from pools its owner can use. When no such pool can take it, the run ends with "You're not on the list of any pool whose workers could run this agent."
 
@@ -470,12 +471,219 @@ Add them back and their next request works.
 ### Limits
 
 * **An empty list admits no one.** That includes team admins and service accounts. A restricted pool never opens on its own.
-* **List size.** A list holds at most 147 entries, and fewer when some are Pool Admins. To admit more people, add a group.
+* **List size.** A list holds at most 147 entries when every entry is **Can run**, or 105 when every entry is **Pool Admin**. A mixed list falls between the two. A group counts as one entry, so to admit more people, add a group.
 * **Repository access is separate.** People on the list still need access to the repositories the pool serves.
 * **Former members stay listed.** People who leave the team, deleted groups, and removed service accounts stay on the list, marked as such, until you remove them.
 * **Default pools.** A restricted [default pool](#default-pool) or Slack default pool refuses runs from people who aren't on its list instead of routing them elsewhere.
 
 Pool access limits who can run agents on a pool. It doesn't limit the [service account API key](#authenticate-workers) that starts workers. That key works for every pool on your team, so anyone who holds it can connect a worker to a restricted pool. Share it only with the people who operate your workers. See [Creating a service account](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts#creating-a-service-account) for how the key is created.
+
+## Manage pool access with the API
+
+Create a pool, set who can use it, change the list, and retire the pool from a script. Two [Admin API](https://docs.grok.com/build/agents-window/account/teams/admin-api#self-hosted-pool-access) routes read and replace a pool's access: `GET` and `PUT /teams/private-workers/pools/access`. The [Cloud Agents API](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#workers-and-pools) creates and deletes the pool itself.
+
+Access belongs to the pool's name. A name registered for several repositories has one setting and one list.
+
+### Choose the keys
+
+Creating pools and setting who can use them take separate permissions, and they can sit on separate keys:
+
+| Job | Key | Permission |
+|---|---|---|
+| Create and delete pools, start workers | A service account API key | **Run Cloud Agents** |
+| Read who can use a pool | A team API key or a service account API key | **View pool access** |
+| Change who can use a pool | A team API key or a service account API key | **Manage pool access**, and **View members** to name people by `email` |
+| Read or change a pool that uses hidden groups | The key that reads or changes the pool | **Manage directory groups**, on top of the pool access permission |
+
+Start with a team key that holds **View pool access**, **Manage pool access**, and **View members**. On the [API Keys](https://grok.com/dashboard/api-keys) page, create a key on the **Team** tab and select those three permissions; the first two are under **Self-hosted pools**. **Manage pool access** doesn't include **View pool access**, so a script that reads a list before it changes it needs both. Without **View members**, a save that names a person by `email` alone returns `403`, so name people by `userId` instead. To look up group IDs, add **View directory groups**.
+
+A [directory group](https://docs.grok.com/build/agents-window/account/teams/admin-api#team-directory-groups) starts out hidden: only team admins can see it. A pool that uses a hidden group needs **Manage directory groups** on the key that reads or changes it. That permission also lets the key create, change, and delete the team's groups. The [pool access reference](https://docs.grok.com/build/agents-window/account/teams/admin-api#self-hosted-pool-access) has the full rule.
+
+A key with **Manage pool access** can put any person or service account on any pool's list, so keep it off the machines that run agents. One service account key can hold **Run Cloud Agents** and the pool access permissions together. That key can then add its own service account to a restricted pool and run agents there.
+
+The pool access routes refuse some keys whatever permissions they hold: a service account key limited to specific repositories, for example, and every API key on a team that has [**Require trusted identities**](https://docs.grok.com/build/agents-window/security/workload-identity#require-trusted-identities) turned on. The [pool access reference](https://docs.grok.com/build/agents-window/account/teams/admin-api#self-hosted-pool-access) lists them all.
+
+The examples use `CURSOR_API_KEY` for the service account key and `POOL_ACCESS_KEY` for the key with the pool access permissions.
+
+### Create a pool and set who can use it
+
+A new pool follows the team default. With the default on **Everyone on the team**, the pool is open to the whole team until your first save. The register call can't close it: it ignores `mode` and `entries` in its body and still answers `200`. With the default on **Restricted**, a new pool admits no one until you give it a list, so set that default if you create pools from a script. A team admin sets it on the [pools page](https://grok.com/dashboard/cloud-agents/machines/pools); no API changes it.
+
+Register the pool, set its access, then start workers. A run queued before your save is checked again when a worker takes it, and it ends with an error if its owner isn't on the list by then. A name you've used before isn't new: it comes back with the setting and list it had when it was deleted, so read its access before you start workers.
+
+```bash
+curl -X POST https://api.cursor.com/v0/private-workers/pools \
+  -u "$CURSOR_API_KEY:" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "scope": "team",
+    "poolName": "payments-gpu",
+    "repoOwner": "acme",
+    "repoName": "payments-service"
+  }'
+```
+
+Then send the setting and the full list in one call:
+
+```bash
+curl -X PUT https://api.cursor.com/teams/private-workers/pools/access \
+  -u "$POOL_ACCESS_KEY:" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "poolName": "payments-gpu",
+    "mode": "restricted",
+    "entries": [
+      { "email": "platform-lead@example.com", "role": "pool_admin" },
+      { "groupId": "team_group_01k2ja2000e0080000000000n2", "role": "can_run" },
+      { "serviceAccountId": "sa_abc123", "role": "can_run" }
+    ]
+  }'
+```
+
+The response is the stored setting and list. The API's values match the dashboard's labels:
+
+| Dashboard | API |
+|---|---|
+| **Follow team default** | `"mode": "team_default"` |
+| **Everyone on the team** | `"mode": "everyone"` |
+| **Restricted** | `"mode": "restricted"` |
+| **Can run** | `"role": "can_run"` |
+| **Pool Admin** | `"role": "pool_admin"` |
+
+Each entry names one person, group, or service account:
+
+| Entry | Field | Where the value comes from |
+|---|---|---|
+| Person | `email` or `userId` | The member's email, or their `id` from [Get team members](https://docs.grok.com/build/agents-window/account/teams/admin-api#get-team-members). `email` needs **View members** on the key |
+| Group | `groupId` | The group's `id`, with the `team_group_` prefix, from [List team directory groups](https://docs.grok.com/build/agents-window/account/teams/admin-api#list-team-directory-groups). A hidden group needs **Manage directory groups**: see [Choose the keys](#choose-the-keys) |
+| Service account | `serviceAccountId` | The **Service account ID** in the service account's edit dialog on the [API Keys](https://grok.com/dashboard/api-keys) page |
+
+For a pool many people share, list a group and change the group's members instead of the pool's list. A group is one entry however many members it has, and a membership change needs no call to the pool access routes.
+
+### Change who can use a pool
+
+`PUT` replaces the pool's setting and its whole list, so a change is a read, an edit, and a write. Read the pool, edit `entries`, and send the full list back with the `stateToken` from the read as `expectedStateToken`:
+
+```bash
+current=$(curl -sS -G https://api.cursor.com/teams/private-workers/pools/access \
+  -u "$POOL_ACCESS_KEY:" \
+  --data-urlencode "poolName=payments-gpu")
+
+echo "$current" | jq '{
+    poolName,
+    mode,
+    entries: (.entries + [{ email: "release-engineer@example.com", role: "can_run" }]),
+    expectedStateToken: .stateToken
+  }' | curl -X PUT https://api.cursor.com/teams/private-workers/pools/access \
+  -u "$POOL_ACCESS_KEY:" \
+  -H "Content-Type: application/json" \
+  -d @-
+```
+
+Every entry a read returns is valid to send back as it is. Leave `effectiveMode` and `stateToken` out of the body: they're read-only, and sending either returns `400`. With `expectedStateToken`, the save happens only if nothing changed since your read. When someone else saved first, the API answers `409` with the code `state_token_mismatch`: read again, apply your change, and send it again. Without `expectedStateToken` the call can still answer `409` if another change is saved while yours is in progress; read the pool again before you send yours again.
+
+To remove someone, send the list without their entry. [After you remove someone](#after-you-remove-someone) describes when their access ends. To open the pool and keep its list for later, send `"mode": "everyone"` with the entries. `"mode": "everyone"` with an empty `entries` array deletes the stored list. `"mode": "restricted"` with an empty array closes the pool to everyone.
+
+### Retire a pool
+
+1. **Stop the pool's workers**
+
+   Deleting a pool doesn't disconnect workers or stop running agents. A worker that stays connected keeps running agents for whoever is on the pool's list, even though the deleted pool is in no pool list. A worker that reconnects registers the pool again. If you reuse the name, workers that never stopped run the new users' agents on the old machines.
+
+2. **Close the pool**
+
+   With the pool access key, send `"mode": "restricted"` and an empty list:
+
+   ```bash
+   curl -X PUT https://api.cursor.com/teams/private-workers/pools/access \
+     -u "$POOL_ACCESS_KEY:" \
+     -H "Content-Type: application/json" \
+     -d '{ "poolName": "payments-gpu", "mode": "restricted", "entries": [] }'
+   ```
+
+   A delete keeps the pool's access setting and list, and a pool registered again under the name has both back. A pool closed first comes back admitting no one.
+
+3. **Delete the pool**
+
+   Use the service account key. It needs no pool access permission for this call. Each call deletes the pool's entry for one repository, so send one for each:
+
+   ```bash
+   curl -X DELETE "https://api.cursor.com/v0/private-workers/pools?scope=team&pool_name=payments-gpu&repo_owner=acme&repo_name=payments-service" \
+     -u "$CURSOR_API_KEY:"
+   ```
+
+After the delete, the name's access still reads `200` if it was ever saved. A save to it is stored, and applies when the pool is registered again.
+
+### The whole job in one script
+
+This script creates a pool, restricts it, adds one person, and retires the pool. It needs `curl` 7.76 or later and `jq`. Set `CURSOR_API_KEY` and `POOL_ACCESS_KEY` in your shell, and replace the repository owner and name, the two emails, the group ID, and the service account ID with your team's before you run it. With the example emails and IDs left in, step 2 stops with a `400` that names the entries to fix.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# CURSOR_API_KEY: service account API key with Run Cloud Agents.
+# POOL_ACCESS_KEY: API key with View pool access, Manage pool access, and View members.
+# It also needs Manage directory groups if the group in step 2 is hidden.
+API="https://api.cursor.com"
+POOL="payments-gpu"
+REPO_OWNER="acme"
+REPO_NAME="payments-service"
+
+# 1. Create the pool.
+jq -n --arg pool "$POOL" --arg owner "$REPO_OWNER" --arg repo "$REPO_NAME" \
+  '{ scope: "team", poolName: $pool, repoOwner: $owner, repoName: $repo }' |
+  curl -sS --fail-with-body -X POST "$API/v0/private-workers/pools" \
+    -u "$CURSOR_API_KEY:" \
+    -H "Content-Type: application/json" \
+    -d @-
+
+# 2. Set who can use it, before any worker starts.
+jq -n --arg pool "$POOL" '{
+    poolName: $pool,
+    mode: "restricted",
+    entries: [
+      { email: "platform-lead@example.com", role: "pool_admin" },
+      { groupId: "team_group_01k2ja2000e0080000000000n2", role: "can_run" },
+      { serviceAccountId: "sa_abc123", role: "can_run" }
+    ]
+  }' |
+  curl -sS --fail-with-body -X PUT "$API/teams/private-workers/pools/access" \
+    -u "$POOL_ACCESS_KEY:" \
+    -H "Content-Type: application/json" \
+    -d @-
+
+# Start workers here: cursor-agent worker --pool "$POOL" start
+
+# 3. Change it: read the list, add one person, send the whole list back.
+current=$(curl -sS --fail-with-body -G "$API/teams/private-workers/pools/access" \
+  -u "$POOL_ACCESS_KEY:" \
+  --data-urlencode "poolName=$POOL")
+
+echo "$current" | jq '{
+    poolName,
+    mode,
+    entries: (.entries + [{ email: "release-engineer@example.com", role: "can_run" }]),
+    expectedStateToken: .stateToken
+  }' |
+  curl -sS --fail-with-body -X PUT "$API/teams/private-workers/pools/access" \
+    -u "$POOL_ACCESS_KEY:" \
+    -H "Content-Type: application/json" \
+    -d @-
+
+# 4. Retire it, after its workers have stopped: close the pool, then delete it.
+jq -n --arg pool "$POOL" '{ poolName: $pool, mode: "restricted", entries: [] }' |
+  curl -sS --fail-with-body -X PUT "$API/teams/private-workers/pools/access" \
+    -u "$POOL_ACCESS_KEY:" \
+    -H "Content-Type: application/json" \
+    -d @-
+
+curl -sS --fail-with-body -X DELETE \
+  "$API/v0/private-workers/pools?scope=team&pool_name=$POOL&repo_owner=$REPO_OWNER&repo_name=$REPO_NAME" \
+  -u "$CURSOR_API_KEY:"
+```
+
+`--fail-with-body` prints the error and stops the script on any refusal. The [pool access reference](https://docs.grok.com/build/agents-window/account/teams/admin-api#self-hosted-pool-access) lists every field, every error with what to do about it, and the limits.
 
 ## Hooks
 
@@ -891,6 +1099,8 @@ curl --request GET \
 
 Returns durable pools with `connectedWorkerCount`, `inUseWorkerCount`, `isStale`, and optional repo fields. Any-repo pools omit repo fields. Use this for connected and in-use counts per pool; the team-wide worker summary below is not a substitute for pool-specific demand.
 
+The list holds at most a team's newest 1,000 entries. To look up specific pools from a script, repeat `pool` up to 100 times, as in `?scope=team_pool&pool=gpu&pool=sandbox`; see [List pools](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#list-pools).
+
 ### Get worker summary
 
 ```bash
@@ -1139,6 +1349,12 @@ enterprise-managed hooks. See [Hooks](#hooks).
 Everyone on the team, until you restrict the pool. A restricted pool admits
 only the people, groups, and service accounts on its list. Team admins need
 an entry too. See [Pool access](#pool-access).
+
+**Can a script change who can use a pool?**
+
+Yes. An API key with **Manage pool access** replaces a pool's setting and
+list through the Admin API. See [Manage pool access with the
+API](#manage-pool-access-with-the-api).
 
 **Can multiple agents use one pool worker?**
 

@@ -3877,7 +3877,9 @@ A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-h
 
 `scope` string (optional) — Filter by pool list scope. One of all, team\_pool, or personal.
 
-`includeStale` boolean (optional, default: false) — When true, include pools marked stale after long inactivity.
+`include_stale` boolean (optional, default: false) — When true, include pools marked stale after long inactivity.
+
+`pool` string (optional, repeatable) — Return only the pools with this name. Repeat the parameter to name up to 100 pools. Names are exact and case-sensitive. A name that doesn't exist, or that belongs to a pool the caller can't see, is left out, so the answer can be 200 with an empty pools array. More than 100 names returns 400 with \{ "error": "One list names at most 100 pools" }. An empty name returns 400 with \{ "error": "pool must be a pool name" }.
 
 #### Response fields
 
@@ -3895,7 +3897,7 @@ A [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-h
 
 ```bash
 curl --request GET \
-  --url "https://api.cursor.com/v0/private-workers/pools?scope=team_pool&includeStale=false" \
+  --url "https://api.cursor.com/v0/private-workers/pools?scope=team_pool&include_stale=false" \
   -u "$CURSOR_API_KEY:"
 ```
 
@@ -3935,11 +3937,21 @@ curl --request GET \
 
 The `sandbox` entry is any-repo: repo fields are omitted, and the pool stays selectable with zero connected workers.
 
+To list pools by name, repeat `pool`:
+
+```bash
+curl --request GET \
+  --url "https://api.cursor.com/v0/private-workers/pools?scope=team_pool&pool=gpu&pool=sandbox" \
+  -u "$CURSOR_API_KEY:"
+```
+
 ### Register a pool
 
 **POST /v0/private-workers/pools**
 
 Register a durable pool without starting a worker. Use this to make a pool selectable before any worker connects, for example when a controller provisions capacity on demand. Starting a worker with `--pool` registers the pool implicitly; this endpoint is only needed to create the pool up front.
+
+A team pool takes a service account API key with **Run Cloud Agents**, or a team admin's user API key. A service account key without **Run Cloud Agents** returns `403`, and one limited to specific repositories can register only pools for those repositories. The body takes no access fields: `mode` and `entries` are ignored. A new team pool follows the team's default [access setting](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access). To choose who can use it before its workers start, see [Create a pool and set who can use it](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#create-a-pool-and-set-who-can-use-it).
 
 #### Request body
 
@@ -3985,7 +3997,11 @@ curl --request POST \
 
 **DELETE /v0/private-workers/pools**
 
-Deregister (soft-delete) a durable pool so it no longer appears in pool pickers or [List Pools](#list-pools). Workers currently connected to the pool are not affected. Team pools require a team admin; user pools require their owner.
+Deregister (soft-delete) a durable pool so it no longer appears in pool pickers or [List pools](#list-pools). Each call deletes the pool's entry for one repository, or its any-repo entry when you omit the repository. Workers currently connected to the pool stay connected, and a worker that connects under the name later registers the pool again.
+
+A team pool takes a service account API key with **Run Cloud Agents**, or a team admin's user API key. A service account key without **Run Cloud Agents** returns `403`, and one limited to specific repositories can deregister only the pools registered for those repositories. A user pool takes its owner's key.
+
+Deleting a team pool keeps its access setting and its [access list](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access). A pool registered again under the same name has both back, so close the pool before you delete it. See [Retire a pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#retire-a-pool).
 
 #### Query parameters
 
@@ -3996,6 +4012,10 @@ Deregister (soft-delete) a durable pool so it no longer appears in pool pickers 
 `repo_owner` string (optional) — Repository owner when deregistering a repo-scoped pool record.
 
 `repo_name` string (optional) — Repository name when deregistering a repo-scoped pool record. Provide repo\_owner and repo\_name together, or omit both for an any-repo pool.
+
+#### Response fields
+
+`deregistered` boolean — Whether a pool was deregistered. false when no registered pool matches the name and repository.
 
 ```bash
 curl --request DELETE \
