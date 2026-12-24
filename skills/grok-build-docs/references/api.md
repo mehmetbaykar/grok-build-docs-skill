@@ -206,6 +206,14 @@ These v0 routes have budgets of their own:
 | `GET /v0/agents/{id}/logs/stream` | 10 | 600 |
 | `POST /v0/agents/{id}/stop` | 100 | 1,000 |
 
+### Concurrent cloud agents
+
+Your plan also caps how many cloud agents you can run at once. This cap counts agents, not requests, and it counts the agents you start wherever you start them. Every user API key you hold shares the cap, so another key adds no room.
+
+An agent holds a slot while it's running or waiting to start, and for about 10 minutes after its last run ends. [Archive the agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#archive-an-agent) to free its slot sooner. Subagents that an agent starts don't take slots.
+
+At the cap, `POST /v1/agents` answers `400` and creates no agent. Grok Build doesn't queue the request, so keep your own queue and create the next agent once a slot frees. The TypeScript SDK throws a [`ConfigurationError`](https://docs.grok.com/build/agents-window/sdk/typescript#errors) whose `isRetryable` is `false`.
+
 ### Rate limit response
 
 When you exceed the rate limit, you'll receive a `429 Too Many Requests` response. Admin and Organization API responses include `Retry-After: 60` and this body:

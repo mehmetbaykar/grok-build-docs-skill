@@ -16,7 +16,7 @@ Effective development environments give agents full context on your codebase and
 
 ## Why use Cloud Agents?
 
-You can run as many agents as you want in parallel, and they do not require your local machine to be connected to the internet. Cloud Agents are built to be multiplayer, so teammates can collaboratively steer the same agent from shared surfaces like Slack, Microsoft Teams, Jira, Linear, and GitHub.
+You can run many agents in parallel, up to [your plan's cap on concurrent cloud agents](https://docs.grok.com/build/agents-window/api#concurrent-cloud-agents), and they do not require your local machine to be connected to the internet. Cloud Agents are built to be multiplayer, so teammates can collaboratively steer the same agent from shared surfaces like Slack, Microsoft Teams, Jira, Linear, and GitHub.
 
 Because they have access to their own virtual machine, cloud agents can build, test, and interact with the changed software. They can also use computers to control the desktop and browser. Cloud agents support [MCP servers](https://docs.grok.com/build/agents-window/mcp), giving them access to external tools and data sources like databases, APIs, and third-party services.
 
@@ -136,6 +136,7 @@ Cloud Agents use your plan's usage like other agent work, at the selected model'
 * Ensure you're logged in and have connected your GitHub, GitLab, Azure DevOps, or Bitbucket account.
 * Check that you have the necessary repository permissions.
 * You need a plan that includes Cloud Agents: Premium and higher, Teams, Enterprise, or a legacy paid plan. Free and Plus don't include them.
+* Check whether you've reached [your plan's cap on concurrent cloud agents](https://docs.grok.com/build/agents-window/api#concurrent-cloud-agents). Archive agents you've finished with to free their slots.
 
 **My secrets aren't available to the cloud agent**
 
