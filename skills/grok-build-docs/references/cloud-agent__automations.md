@@ -40,7 +40,7 @@ Automations create cloud agents and are billed based on cloud agent usage. See [
 
 > [!NOTE]
 >
-> Automations use each model's maximum supported context window because they run as cloud agents. There is no context-window toggle.
+> Choose the context window from the model picker on models that offer one. Claude Opus 5.5 offers `300k` and `1m`. A saved model slug with no `context` parameter runs in Max Mode and uses the largest window. A larger window can use more tokens.
 
 How usage is billed depends on **Run as** in [Share](#share):
 
@@ -309,6 +309,8 @@ Changing **Run as** to **Service account** changes the identity the automation u
 Each automation set to **Run as: Service account** gets its own service account. Grok Build creates it the first time the automation is saved with that setting, whether from the automation editor or through the API or Terraform provider.
 
 The [Grok Build Terraform provider](https://registry.terraform.io/providers/cursor/cursor/latest/docs) manages automations as `cursor_platform_workflow` resources. Authenticate it with a team service account's API key (the provider's `token`, or the `CURSOR_TOKEN` environment variable) and leave `team_id` unset. A workflow's `scope` sets its Share options: `team` runs as the service account and team admins manage it, `team_editable` runs as the service account and members can edit it, and `team_visible` runs as its owner and members can view it.
+
+Set `model_selection` when you want a specific model. `model_id` is the catalog id, such as `claude-opus-5-5` or `auto-smart`, not a legacy slug. `parameters` carries `context` (`300k` or `1m` on Claude Opus 5.5; other models use their own sizes) and `effort` (`low`, `medium`, `high`, `xhigh`, or `max`, when the model offers that level). On `auto-smart`, `optimize_for` is `cost`, `balanced`, or `intelligence`. A legacy `model` slug runs in Max Mode and uses the largest context window. Leave `max_mode` unset. The provider rejects `false`, and the `context` parameter is what picks the window.
 
 On Enterprise teams, these accounts are listed in Dashboard → Settings → API Keys → Service Accounts with names like `automation-<id>`. Neither the ID in the name nor the service account ID (`sa_...`) is the automation's ID.
 

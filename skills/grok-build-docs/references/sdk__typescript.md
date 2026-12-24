@@ -1316,6 +1316,8 @@ await Agent.unarchive(agentId);   // restore an archived agent
 await Agent.delete(agentId);      // permanent; subsequent reads return 404
 ```
 
+Archiving also frees the agent's slot under [your plan's cap on concurrent cloud agents](https://docs.grok.com/build/agents-window/api#concurrent-cloud-agents). Past that cap, the SDK throws a `ConfigurationError` whose `isRetryable` is `false` when it tries to create another cloud agent. Nothing queues the agent for you, so hold the work in your own queue and create the agent once a slot frees.
+
 ### SDKAgentInfo
 
 The metadata shape returned by `Agent.list()` and `Agent.get()`.
