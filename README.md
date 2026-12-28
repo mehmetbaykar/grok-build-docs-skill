@@ -24,18 +24,18 @@ With no topic, the skill shows what the mirror covers. [`skills/grok-build-docs/
 
 ## Update
 
-The mirror refreshes automatically. To update your installed copy:
-
-| Install type | Update |
+| Installed with | Update |
 | --- | --- |
 | `npx skills` | `npx skills update grok-build-docs` |
 | Claude Code plugin | `claude plugin marketplace update grok-build-docs-skill`, then `claude plugin update grok-build-docs@grok-build-docs-skill` |
-| Codex plugin | Update the marketplace in the Codex plugin manager, then update the plugin |
+| Codex plugin | `codex plugin marketplace upgrade` |
 | Grok Build plugin | Import the repository again from **Customize**; team marketplaces can turn on **Enable Auto Refresh** |
 
-## What the mirror covers
+Every refresh sets the plugin version to the time of the mirror's last change (`2026.1103.1534` is November 3, 15:34 UTC), so plugin managers see each update.
 
-The fetcher reads https://docs.grok.com/sitemap.xml and https://docs.grok.com/llms.txt and merges the lists. It mirrors the Grok Build documentation under `/build`:
+## What's mirrored
+
+The fetcher reads https://docs.grok.com/sitemap.xml and https://docs.grok.com/llms.txt and merges both lists, because neither is complete on its own. It mirrors the Grok Build documentation under `/build`:
 
 - **Agents Window** under `/build/agents-window`: the editor documentation. File names drop the `/build/agents-window` prefix, so `/build/agents-window/agent/overview` becomes `agent__overview.md`.
 - **Terminal UI and shared pages** under `/build`: the terminal and product overview documentation. File names drop the `/build` prefix, so `/build/features/hooks` becomes `features__hooks.md`.
@@ -44,46 +44,43 @@ Enterprise administration (`/build/agents-window/enterprise`, `/build/agents-win
 
 [`references/INDEX.md`](skills/grok-build-docs/references/INDEX.md) lists every page by section. [`references/docs_manifest.json`](skills/grok-build-docs/references/docs_manifest.json) records each page's upstream URL, content hash, and `live` or `stale` status.
 
-## Why trust it
+## Freshness guarantees
 
-- **Fetches upstream Markdown.** docs.grok.com serves the documentation source as Markdown when the request prefers Markdown, so conversion does not depend on a page layout.
-- **Never deletes silently.** If a page disappears upstream or fails completely, the run fails rather than publishing a partial mirror.
-- **Keeps working offline.** A page that fails while an earlier copy exists keeps that copy and is marked `stale`.
-- **Fails on a redesign.** Converted pages must keep a heading and real text, so a docs.grok.com redesign fails the run instead of publishing empty pages.
-- **Auditable.** The manifest records each page's hash and status, and the mirror is rebuilt by a public GitHub Actions workflow.
+A refresh builds the whole mirror in memory and publishes it only when every check passes, so a failed run never leaves a half-written mirror. The run fails without publishing when:
 
-## Develop
+- discovery finds no pages, or fewer than 80% of the pages already mirrored
+- no page could be fetched live
+- more than 20% of pages are stale, have no usable Markdown, or fail cleaning
+- a page fails and has no earlier copy to fall back on
+
+A page that fails while an earlier copy exists keeps that copy and is marked `stale`. When cleaning fails, the raw upstream source is kept under `references/_raw/`.
+
+## For maintainers
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r scripts/requirements-dev.txt
-python -m pytest -q
-python scripts/fetch_docs.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r scripts/requirements-dev.txt
+.venv/bin/python -m pytest -q
+.venv/bin/python scripts/fetch_docs.py
 ```
-
-## Repository layout
-
-```
-├── plugin.json                          # Agent Plugins manifest (Codex, Grok Build)
-├── .claude-plugin/                      # Claude Code plugin and marketplace
-├── .cursor-plugin/                      # Grok Build plugin and marketplace
-├── skills/grok-build-docs/
-│   ├── SKILL.md                         # What the agent reads
-│   └── references/                      # The mirrored pages
-├── scripts/
-│   ├── docs_mirror.py                   # Shared mirror engine
-│   └── fetch_docs.py                    # Grok Build settings
-├── tests/
-│   ├── test_docs_mirror.py              # Shared engine tests
-│   ├── test_fetch_docs.py               # Grok Build settings tests
-│   └── test_repository.py               # Skill, plugin, and mirror checks
-└── .github/workflows/update-docs.yml    # Refreshes every 3 hours
-```
-
-## Shared maintenance
 
 [`scripts/fetch_docs.py`](scripts/fetch_docs.py) holds the Grok Build settings. Everything else in `scripts/`, `tests/`, and `.github/` is shared, byte for byte, with [claude-code-docs-skill](https://github.com/mehmetbaykar/claude-code-docs-skill) and [codex-docs-skill](https://github.com/mehmetbaykar/codex-docs-skill); `SHARED_FILES` in [`scripts/docs_mirror.py`](scripts/docs_mirror.py) lists the files. Change shared files in all three repositories on branches with the same name: CI's drift check (`python scripts/fetch_docs.py --check-drift`) compares against that branch in the other repositories, or their `main`, and fails while the files differ.
+
+```text
+.
+├── plugin.json                          # Agent Plugins manifest (Codex, Grok Build)
+├── .claude-plugin/                      # Claude Code plugin and marketplace (Codex and npx skills read these too)
+├── .cursor-plugin/                      # Grok Build plugin and marketplace
+├── skills/grok-build-docs/
+│   ├── SKILL.md                         # instructions the agent follows
+│   ├── agents/openai.yaml               # Codex and ChatGPT app metadata
+│   └── references/                      # mirrored pages, INDEX.md, docs_manifest.json
+├── scripts/
+│   ├── fetch_docs.py                    # Grok Build settings
+│   └── docs_mirror.py                   # shared engine
+├── tests/                               # offline tests
+└── .github/workflows/update-docs.yml    # tests, refresh every 3 hours, drift check, failure alerts
+```
 
 ## Troubleshooting
 
@@ -91,7 +88,7 @@ python scripts/fetch_docs.py
 - **A scheduled refresh failed:** the workflow opens or updates an issue titled "Docs mirror update failures" and closes it after the next successful run.
 - **A page shows `stale`:** upstream could not be reached on the last run, so the previous copy is still served.
 
-## Legal
+## Legal notice
 
 - **Unofficial.** This is an unofficial community project. It is not affiliated with, endorsed by, or sponsored by SpaceX Super Intelligence LLC, xAI, or Anysphere.
 - **Documentation.** The mirrored pages belong to their respective owners and are subject to the owners' terms. Every page names its source, and https://docs.grok.com/build is the authoritative version.

@@ -10,5 +10,8 @@
       "source": "./",
       "description": "Unofficial: answers Grok Build questions from a local mirror of its documentation, refreshed every 3 hours."
     }
-  ]
+  ],
+  "renames": {
+    "cursor-docs": "grok-build-docs"
+  }
 }
