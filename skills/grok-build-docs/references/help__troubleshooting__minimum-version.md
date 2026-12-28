@@ -23,17 +23,16 @@ Keeping everyone on a recent version means reliability fixes, security updates, 
 
 ## What is the current minimum version schedule?
 
-Current schedule as of December 4, 2026. These dates may change.
+Current schedule as of December 24, 2026. These dates may change.
 
 | Date | Change | What it means for users |
 |------|--------|-------------------------|
-| Dec 4, 2026 | Minimum supported version is now 3.24 | Versions older than 3.24 show the update warning |
-| Dec 14, 2026 | Minimum allowed version becomes 3.18 | Versions older than 3.18 stop working |
-| Jan 14, 2027 | Minimum allowed version becomes 3.24 | Versions older than 3.24 stop working |
+| Dec 14, 2026 | Minimum allowed version is now 3.18. Minimum supported version is 3.24. | Versions older than 3.18 stop working. Versions older than 3.24 show the update warning. |
+| Jan 14, 2027 | Minimum allowed version becomes 3.24. Minimum supported version becomes 3.31. | Versions older than 3.24 stop working. Versions older than 3.31 show the update warning. |
 
 ## How will I know my Grok Build version is about to stop working?
 
-Grok Build shows an "Update recommended" message shortly after the editor opens, and an "Update Available" notice below the response after agent requests. The message says when your version stops working, for example "This version of Grok Build stops working on December 14, 2026." Each message has an **Update** button.
+Grok Build shows an "Update recommended" message shortly after the editor opens, and an "Update Available" notice below the response after agent requests. The message says when your version stops working, for example "This version of Grok Build stops working on January 14, 2027." Each message has an **Update** button.
 
 * If you're on a team, the message also asks you to contact your IT admin
 * Enterprise accounts with many users on an affected version hear from their account team ahead of time

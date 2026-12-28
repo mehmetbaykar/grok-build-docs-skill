@@ -2515,8 +2515,8 @@
       "title": "Installation and startup"
     },
     "help__troubleshooting__minimum-version.md": {
-      "hash": "6cdeba1e1c9ea932f41de62cbade6b4c1e065461f3b5863f1d6be505a98f14ee",
-      "last_updated": "2026-12-10T23:35:50+00:00",
+      "hash": "060669215e24df48c00fefa9d4d44733bf925e34cc2a6e43d426ea282b0c9e52",
+      "last_updated": "2026-12-28T18:23:06+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version",
       "path": "/build/agents-window/help/troubleshooting/minimum-version",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-24T00:38:23+00:00",
+  "last_updated": "2026-12-28T18:24:33+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
