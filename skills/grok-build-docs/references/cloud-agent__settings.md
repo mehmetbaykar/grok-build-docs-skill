@@ -51,6 +51,7 @@ All security options require admin privileges.
 
 * **Display agent summary** – controls whether Grok Build shows the agent's file-diff images and code snippets. Disable this if you prefer not to expose file paths or code in the sidebar.
 * **Display agent summary in external channels** – extends the previous toggle to Slack or any external channel you've connected.
+* **Cloud Agent chat visibility** – controls whether members' new Cloud Agent chats start private or visible to the team, and whether members can change it. See [chat visibility](#chat-visibility) below.
 * **Team follow-ups** – controls whether team members can send follow-up messages to cloud agents created by other users on the team. See [team follow-ups](#team-follow-ups) below.
 * **Automatically allow agents to use self-hosted machines** – lets agents in a [Project](https://docs.grok.com/build/agents-window/agent/projects) start work on any [self-hosted](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted) machine or pool the Project owner can reach, without asking first. When it's off, the agent asks for approval in the Project's chat before it uses a new machine or pool. It's off by default for every team. Cloud Agents and Projects get other repos and environments without asking you to approve each one; see [Access Other Repositories](https://docs.grok.com/build/agents-window/cloud-agent/repo-access#how-it-works).
 
@@ -63,6 +64,19 @@ Team admins can enable or disable these features for their team:
 Changes save instantly and affect new agents immediately.
 
 For long-running work, use [`/goal`](https://docs.grok.com/build/agents-window/agent/overview#goals-with-goal) in the composer. In the Grok Build app, `/goal` needs a recent version.
+
+### Chat visibility
+
+Team admins choose how members' new Cloud Agent chats start with **Cloud Agent chat visibility** in the [Cloud Agents security settings](https://grok.com/dashboard/cloud-agents). Members change a chat's visibility with the **Private** and **Team** switch in its header, when the setting allows it.
+
+| Setting | Behavior |
+|---|---|
+| **Visible to team by default** | Chats members start in Grok Build are visible to the team. Members can make a chat private. |
+| **Private by default** | Chats members start in Grok Build are private. Chats from integrations, automations, the API, and Projects they join stay visible to the team. Members can share a chat with the team. |
+| **Always visible to team** | Every new chat a member owns is visible to the team. Members can't make a chat private. |
+| **Always private** | Every new chat a member owns is private. Members can't share a chat with the team. |
+
+The setting applies to new chats only. Existing chats keep their visibility. Workers and side chats follow their parent chat, and agents that run under a service account aren't affected. Until an admin picks an option, the setting shows **Deployment default** and your team's existing default applies.
 
 ### Team follow-ups
 

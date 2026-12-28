@@ -112,6 +112,8 @@ Agents started from multiplayer surfaces run under a team-owned service account 
 
 Agents are visible to members of the Grok Build team they were started under. Grok Build also verifies each person's repository access: to view or follow up on a teammate's agent, connect your own source control account under [Integrations](https://grok.com/dashboard/integrations) and make sure you have access to the repository the agent worked in. Team membership alone doesn't grant access.
 
+A member can make their chat private with the **Private** and **Team** switch in its header. Team admins choose how new chats start, and whether members can change them, with [chat visibility](https://docs.grok.com/build/agents-window/cloud-agent/settings#chat-visibility).
+
 Who can send follow-up messages to an agent is controlled by [team follow-ups](https://docs.grok.com/build/agents-window/cloud-agent/settings#team-follow-ups).
 
 ## Related pages

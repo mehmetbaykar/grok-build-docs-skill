@@ -130,7 +130,7 @@ A service account key rotates from the service account's row, with **Rotate API 
 
 ## Revoke a key
 
-To revoke a key, open its menu on the API Keys page and select **Delete key**. Requests that use a deleted key fail. On older keys without custom permissions, the action is **Delete API Key** or **Revoke key**.
+To revoke a key, open its menu on the API Keys page and select **Delete key**. Requests that use a deleted key fail. Deleting a personal key also stops the Cloud Agents it launched. On older keys without custom permissions, the action is **Delete API Key** or **Revoke key**.
 
 Admins can also act on keys they didn't create:
 

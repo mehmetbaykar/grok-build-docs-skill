@@ -965,8 +965,8 @@
       "title": "Terminal support"
     },
     "cloud-agent.md": {
-      "hash": "ef60ddd8b5614bcad0f81a58547a2f58cedb28c5122e2ed3478739992cd59bd7",
-      "last_updated": "2026-12-24T00:36:28+00:00",
+      "hash": "be436cb4abdc39604a68ed36dd1292a20ecaee03b0a98b2828cbd04f33a0bbf0",
+      "last_updated": "2026-12-28T19:18:38+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent",
       "path": "/build/agents-window/cloud-agent",
       "section": "agents-window",
@@ -1285,8 +1285,8 @@
       "title": "Worker command reference"
     },
     "cloud-agent__settings.md": {
-      "hash": "b0540b867cf4ca40183fc2bc7948ea43cc1cd94bc32e7dc6ad293dc390db260e",
-      "last_updated": "2026-12-09T23:30:56+00:00",
+      "hash": "1c0a60a1abb4dc39477380ed48e9143b2812878d1442fb73863757d393cebf54",
+      "last_updated": "2026-12-28T19:19:08+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/settings",
       "path": "/build/agents-window/cloud-agent/settings",
       "section": "agents-window",
@@ -3755,8 +3755,8 @@
       "title": "Security overview"
     },
     "security__api-keys.md": {
-      "hash": "0f5819ae08d2bf45832e6aba11429c9ccbcd24f12bd6518176221fc083223deb",
-      "last_updated": "2026-12-23T03:23:19+00:00",
+      "hash": "8ffbc6d160da30c3f091a45c6b7ca0d365ad5a8e092ca1439a741ef1b8a8f6b5",
+      "last_updated": "2026-12-28T19:21:07+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/api-keys",
       "path": "/build/agents-window/security/api-keys",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-28T18:24:33+00:00",
+  "last_updated": "2026-12-28T19:21:39+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
