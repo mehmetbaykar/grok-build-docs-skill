@@ -65,7 +65,7 @@ Team administrators can create and manage API keys from the API Keys page in the
 3. Give your key a descriptive name (e.g., "Usage Dashboard Integration")
 4. Copy the generated key immediately. You won't see it again
 
-Key format: `crsr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
+Key format: `crsr_` followed by 64 lowercase hex characters.
 
 Required scope on a [legacy key](https://docs.grok.com/build/agents-window/security/api-keys#fine-grained-and-legacy-keys): `read:*` for most reads and `admin:*` for writes; each route's reference names its scope. A fine-grained key needs the permission each route names, such as **View members** for `GET /teams/members`.
 

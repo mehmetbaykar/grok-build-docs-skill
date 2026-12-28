@@ -127,6 +127,17 @@ authentication. `--allow-anonymous` admits every caller as one principal, so
 use it only behind a trusted network boundary. The slugs `v1`, `channels`,
 `playground`, and `docs` are reserved.
 
+#### Usage data
+
+When signed in, `serve` and `dev` send Grok Build a short usage record about ten
+seconds after start and then at most once an hour. It lists the runtime mode
+(`local` or `self_hosted`), a `NODE_ENV` bucket, the SDK and Node versions,
+which `@grok/agent-sdk/extensions/*` extensions and SDK features the agents
+use, and a count of other extensions. It never includes tool, extension,
+repository, or secret names, or any message content. A failed send is dropped
+without retry and never delays the server. Set `AGENT_SERVE_NO_TELEMETRY=1` or
+`DO_NOT_TRACK=1` to turn it off.
+
 ### Develop locally
 
 `dev` is `serve --dev` with an optional project path:

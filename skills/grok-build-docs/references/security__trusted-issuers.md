@@ -57,7 +57,7 @@ A member-mode token is scoped to one member:
 
 * **Membership is required.** On a team's issuer, the member must belong to that team, or be an admin of the organization the team belongs to. On an organization's issuer, the member must belong to that organization. A CLI session checks this again while it runs.
 * **The team comes from the issuer.** A token from a team's issuer always works in that team, whatever other teams the member belongs to. A CLI session can't switch to another team.
-* **Team policy applies.** If a team the member belongs to turns off **Allow personal API key creation**, the issuer can't mint tokens on behalf of that member.
+* **Team policy applies.** While the issuer's team has **Allow personal API key creation** turned off, the issuer can't mint tokens on behalf of its members, and tokens it already issued are refused when they're used. A `cli:session` token is also refused while any team the member belongs to has the setting off. See [Turn off personal API key creation](https://docs.grok.com/build/agents-window/security/api-keys#turn-off-personal-api-key-creation).
 
 ## Before you start
 

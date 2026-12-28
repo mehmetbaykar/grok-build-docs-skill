@@ -8,6 +8,24 @@ path: /build/agents-window/agent-sdk/changelog
 
 # Changelog
 
+## 0.8.8 (2026-12-28)
+
+### Behavior changes
+
+* `agent-sdk serve --allow-anonymous` accepts only requests whose `Host` header names a loopback address or the host and port in `--public-url`. The server rejects other requests with `403 forbidden_host`. If you reach an anonymous server over a local network, Tailscale, or a proxy, pass `--public-url` with the address that callers use.
+* When you are signed in, `agent-sdk serve` and `agent-sdk dev` send Grok Build usage data about the SDK features and built-in extensions your agents use. Grok Build hosting also records which features and extensions hosted agents use. This data excludes message content, secrets, and the names of your tools, custom extensions, and repositories. Set `AGENT_SERVE_NO_TELEMETRY=1` or `DO_NOT_TRACK=1` to turn off usage data for a local or self-hosted server. See [Usage data](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#usage-data).
+* The browser extension's `watch_video` tool uses `gemini-3.5-flash-lite` by default for Gemini video analysis. Before, it used `gemini-2.5-flash`. Set `video.model` to use another model.
+
+### New
+
+* The `cursor-cloud-agents` extension's `cloud__get` tool returns `latestRun` with the ID and status of the cloud agent's latest run. See [Cloud agents](https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents).
+
+### Fixes
+
+* On hosted v2 deployments, the SDK loads your agent's code and its dependencies after it binds the deployment secrets. Code that reads a secret from `process.env` when its module loads now gets the current value. When a secret changes, new work uses the new value, and the previous process finishes the turns it already started. Redeploy your agent on this release to get the change.
+* Hosted deployments on architecture v1 start accepting requests sooner. The server syncs schedules, restores reminders, and restores stored sessions in the background. Session reads and writes wait until the server restores stored sessions. Redeploy your agent on this release to get the change.
+* When you convert an automation, the generated GitHub channel takes the user name from an allowlist entry that stores both a name and a Bitbucket account ID. Before, the generated channel copied the whole entry. See [Convert a Grok Build Automation](https://docs.grok.com/build/agents-window/agent-sdk/guides/convert-automation).
+
 ## 0.8.7 (2026-12-22)
 
 ### Minimum versions

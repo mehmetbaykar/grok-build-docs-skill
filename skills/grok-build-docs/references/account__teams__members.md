@@ -152,7 +152,9 @@ Each key shows when it was last used, under **Last used**. A dash means no use h
 
 Revoke one key, or revoke all of a member's keys. Requests that use a revoked key fail, and the member can create new keys unless the team blocks personal key creation. Revocations appear in the [audit log](https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring#api-keys-and-service-accounts) as `user_api_key` events with the `revoke` action.
 
-To block new personal keys, turn off **Allow personal API key creation** in [Team Settings](https://grok.com/dashboard/workspace-settings?section=security-and-automation), under **Security & automation** or **Security & identity**. While it's off, members of the team can't create or rotate personal Grok Build API keys in any workspace, and the dashboard shows "Personal API key creation is disabled by a team you belong to." Existing keys keep working until they're revoked.
+You can revoke keys only for current members, and removing a member doesn't revoke their personal keys. Revoke a departing member's keys before you remove them.
+
+To block new personal keys, turn off **Allow personal API key creation** in [Team Settings](https://grok.com/dashboard/workspace-settings?section=security-and-automation), under **Security & automation** or **Security & identity**. While it's off, members of the team can't create or rotate personal Grok Build API keys on any team they belong to, and the dashboard shows "Personal API key creation is disabled by a team you belong to." OAuth applications and trusted issuers can't act for members on the team, and new machine setup and SDK browser login fail. Existing keys keep working until they're revoked. See [Turn off personal API key creation](https://docs.grok.com/build/agents-window/security/api-keys#turn-off-personal-api-key-creation).
 
 ## Domain settings
 

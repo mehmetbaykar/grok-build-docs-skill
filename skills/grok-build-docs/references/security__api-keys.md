@@ -135,10 +135,30 @@ To revoke a key, open its menu on the API Keys page and select **Delete key**. R
 Admins can also act on keys they didn't create:
 
 * **Members' personal keys.** On Enterprise teams, admins can list the personal keys of members on the team's verified domains and revoke any of them. See [Review members' API keys](https://docs.grok.com/build/agents-window/account/teams/members#review-members-api-keys).
-* **Keys from former members.** The API Keys page lists keys and service accounts created by people who have left the team. Review or revoke them there.
+* **Team keys from former members.** The API Keys page lists team keys, service accounts, and service account keys created by people who have left the team. Review or revoke them there. It doesn't list former members' personal keys, so revoke those before you remove a member. See [Before turning this off](#before-turning-this-off).
 * **All of your own keys.** When you [sign out everywhere](https://docs.grok.com/build/agents-window/security/sessions#sign-out-everywhere), you can also revoke every personal key you created.
 
-Team admins can turn off **Allow personal API key creation** for the team. While it's off, members can't create or rotate personal keys. Existing keys keep working until they're revoked. See [Review members' API keys](https://docs.grok.com/build/agents-window/account/teams/members#review-members-api-keys).
+## Turn off personal API key creation
+
+Team admins can turn off **Allow personal API key creation** in [Team Settings](https://grok.com/dashboard/workspace-settings?section=security-and-automation), under **Security & automation** or **Security & identity**.
+
+While it's off:
+
+* **Key creation follows the person.** A member can't create or rotate personal keys on any team they belong to while one of their teams has the setting off. Organization admins are included. The dashboard shows "Personal API key creation is disabled by a team you belong to."
+* **OAuth applications and trusted issuers.** Tokens that act for a member are refused on the team when they're used, including tokens issued before the setting was turned off. Refreshes and new connections for the team are refused too.
+* **Personal account access.** OAuth applications can't reach a member's Personal account while any team the member belongs to has the setting off.
+* **New machines and SDK logins.** Setting up a new personal machine in the desktop app or the editor fails, and so does browser login in the SDK, because both create a personal key. Machines already set up keep working, and interactive `cursor-agent login` keeps working.
+
+These keep working:
+
+* **Existing personal keys.** They work until they expire or are revoked. For a full cutoff, revoke members' personal keys from **Members** on the API Keys page. See [Review members' API keys](https://docs.grok.com/build/agents-window/account/teams/members#review-members-api-keys).
+* **Delegated tokens.** Tokens a service account key creates for a member aren't affected. See [Service tokens](#service-tokens).
+
+### Before turning this off
+
+* **Check integrations.** List the OAuth applications and trusted issuers that act for members on the team. Move team automation to [service account](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts) keys or delegated tokens.
+* **Set up machines and SDK logins first.** Set up the personal machines and SDK logins people need before you turn the setting off.
+* **Plan offboarding.** Removing a member doesn't revoke their personal keys, and admins can revoke keys only for current members. Revoke a member's personal keys and [sessions](https://docs.grok.com/build/agents-window/security/sessions#revoke-a-members-session) before you remove them. After removal, their keys lose access to the team.
 
 ## Review key activity
 
@@ -168,6 +188,8 @@ For the events keys produce, see [API keys and service accounts](https://docs.gr
 
 A service token is the same kind of credential as an API key. It has an owner and a set of permissions, and it can do only what those permissions allow, never more than its owner can. You don't create a service token yourself. Grok Build issues it automatically in exchange for another credential, and it expires much sooner than a key.
 
+Service tokens start with `grok_`: `grok_`, 32 lowercase hex characters, `_`, then 64 lowercase hex characters.
+
 Grok Build issues service tokens in three ways:
 
 | Issued through | Acts as | Lifetime |
@@ -179,7 +201,7 @@ Grok Build issues service tokens in three ways:
 Service tokens follow the same rules as API keys:
 
 * **Permissions.** Tokens use the same permissions as keys. A token from an OAuth application holds only the scopes the user approved. A token from a trusted issuer holds only scopes an admin chose for the issuer. A delegated token holds only what its service account key allows.
-* **Team policy.** An enforced [IP allowlist](https://docs.grok.com/build/agents-window/security/network-controls#ip-allowlist) covers API requests made with a token, as it covers requests made with a key. While a team has **Allow personal API key creation** turned off, OAuth applications and trusted issuers can't get tokens for that team.
+* **Team policy.** An enforced [IP allowlist](https://docs.grok.com/build/agents-window/security/network-controls#ip-allowlist) covers API requests made with a token, as it covers requests made with a key. While a team has **Allow personal API key creation** turned off, tokens from OAuth applications and trusted issuers are refused on that team, including tokens issued earlier. Delegated tokens aren't affected. See [Turn off personal API key creation](#turn-off-personal-api-key-creation).
 
 Two things work differently, because Grok Build issues the token and you don't:
 

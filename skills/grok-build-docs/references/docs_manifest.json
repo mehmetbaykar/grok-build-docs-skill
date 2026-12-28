@@ -105,8 +105,8 @@
       "title": "Dashboard"
     },
     "account__teams__members.md": {
-      "hash": "615b879a70007174a669b4d52e309a3399bf208d9c09de75893fdda666995dec",
-      "last_updated": "2026-12-16T00:37:49+00:00",
+      "hash": "08acfbe0c3a98b75e25e5fcef5556dff72c88b955e29b1442d5db28038b8c896",
+      "last_updated": "2026-12-28T21:19:16+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/members",
       "path": "/build/agents-window/account/teams/members",
       "section": "agents-window",
@@ -185,8 +185,8 @@
       "title": "Build with a coding agent"
     },
     "agent-sdk__changelog.md": {
-      "hash": "82e88538dd764a3730c456f9a8b8b1a570e8a781c5d15412a5b3568315f3147a",
-      "last_updated": "2026-12-23T00:35:44+00:00",
+      "hash": "5b1ea1bf5c7b5ad4b195fd2d3f30f0eb3346949f4dea603ed39b1fafaeb68435",
+      "last_updated": "2026-12-28T21:19:19+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
       "path": "/build/agents-window/agent-sdk/changelog",
       "section": "agents-window",
@@ -465,8 +465,8 @@
       "title": "Channels"
     },
     "agent-sdk__reference__cli.md": {
-      "hash": "df9946e4468dd91abd5ebaef5e469a3b2b259221d6b44218c85a934b540d08d0",
-      "last_updated": "2026-12-09T23:30:18+00:00",
+      "hash": "9588db2f0d52de13766722a55276ca69d4494a74e6f83c412ce405f16e70c5cf",
+      "last_updated": "2026-12-28T21:19:31+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/cli",
       "path": "/build/agents-window/agent-sdk/reference/cli",
       "section": "agents-window",
@@ -825,8 +825,8 @@
       "title": "Voice chat"
     },
     "api.md": {
-      "hash": "0e08fa2b7cb7a1b4401c619613034ca132b5105a992c6782493416080fbaae6d",
-      "last_updated": "2026-12-24T00:36:20+00:00",
+      "hash": "ea58cd79b7ef348667a74905e71a63f6505f9df1a6b30cfaab4b5d157dea2690",
+      "last_updated": "2026-12-28T21:19:47+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api",
       "path": "/build/agents-window/api",
       "section": "agents-window",
@@ -3755,8 +3755,8 @@
       "title": "Security overview"
     },
     "security__api-keys.md": {
-      "hash": "8ffbc6d160da30c3f091a45c6b7ca0d365ad5a8e092ca1439a741ef1b8a8f6b5",
-      "last_updated": "2026-12-28T19:21:07+00:00",
+      "hash": "6733272f05f5c1b9524d6035929276253bf7d3c7491fa70004437a20883229ed",
+      "last_updated": "2026-12-28T21:22:20+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/api-keys",
       "path": "/build/agents-window/security/api-keys",
       "section": "agents-window",
@@ -3795,8 +3795,8 @@
       "title": "Session management"
     },
     "security__trusted-issuers.md": {
-      "hash": "2e003a9be4be6b93463f9a8fe5a57ca64b7ca89cd43177039a83f88f63185d4b",
-      "last_updated": "2026-12-10T23:36:28+00:00",
+      "hash": "bc128f7bd9ef3c48bb1b1b22232334d160ee174bab35fedcf65949f1ce8d15e4",
+      "last_updated": "2026-12-28T21:22:25+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/trusted-issuers",
       "path": "/build/agents-window/security/trusted-issuers",
       "section": "agents-window",
@@ -3815,8 +3815,8 @@
       "title": "Sign in to the CLI with a trusted issuer"
     },
     "security__trusted-issuers__token-exchange.md": {
-      "hash": "571ac3becbd03b23050e356a6f88cee4cab3a058208b0d9c3292f67b0833b208",
-      "last_updated": "2026-12-09T23:32:18+00:00",
+      "hash": "3e042492ceb1ff8cd292ba7bab0621921697034a9cd3a671211f9b15d0bbd43f",
+      "last_updated": "2026-12-28T21:22:29+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/trusted-issuers/token-exchange",
       "path": "/build/agents-window/security/trusted-issuers/token-exchange",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-28T19:21:39+00:00",
+  "last_updated": "2026-12-28T21:23:07+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
