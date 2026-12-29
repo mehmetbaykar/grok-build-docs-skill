@@ -82,12 +82,14 @@ Create and manage API keys for programmatic access to Grok Build's admin feature
 
 See where members are signed in and end sessions you don't recognize.
 
-**Member sessions** on the team's **Security** page lists each member's
-sessions, with the client, **Created**, **Last active**, **IP / location**,
-and **Expires**. The expiry is shown in its own column or when you hover
-**Created**. Admins can select **Revoke** to end one session, or
-**Sign out everywhere** to end all of a member's sessions. That signs the
-member out of every team, every organization, and personal use.
+For teams in an organization, **Member sessions** on the team's
+**Security** page lists each member's sessions, with the client,
+**Created**, **Last active**, **IP / location**, and **Expires**. The
+expiry is shown in its own column or when you hover **Created**. Admins
+can select **Revoke** to end one session, or **Sign out everywhere** to
+end all of a member's sessions. That signs the member out of every team,
+every organization, and personal use. Teams not in an organization don't
+have a **Member sessions** section in the dashboard.
 
 Removing a member from the team also ends every session on their account,
 unless they still belong to another team in your organization.

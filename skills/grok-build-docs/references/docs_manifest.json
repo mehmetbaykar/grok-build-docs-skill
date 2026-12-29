@@ -55,8 +55,8 @@
       "title": "Admin API"
     },
     "account__teams__agentic-settings.md": {
-      "hash": "dfc0b466790bb3faf418347c52f2993506216f86cb461df749cc779ebd067d18",
-      "last_updated": "2026-12-16T03:19:29+00:00",
+      "hash": "d1f0b7dd98afeb8167ddbd887e1ce79e341f45b6e731b6a8cead204755325249",
+      "last_updated": "2026-12-29T21:19:04+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/agentic-settings",
       "path": "/build/agents-window/account/teams/agentic-settings",
       "section": "agents-window",
@@ -95,8 +95,8 @@
       "title": "Usage analytics"
     },
     "account__teams__dashboard.md": {
-      "hash": "a3ff0e396fb9d3a51cac471b9674248988ccb6b9e6933844df62a50eb52c0f46",
-      "last_updated": "2026-12-16T03:19:31+00:00",
+      "hash": "ff8eb6e6dc106c7797a01616359b4f3608f8a24f801d0963afb2940769366351",
+      "last_updated": "2026-12-29T21:19:06+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/dashboard",
       "path": "/build/agents-window/account/teams/dashboard",
       "section": "agents-window",
@@ -3745,8 +3745,8 @@
       "title": "Security review"
     },
     "security.md": {
-      "hash": "4b6267fea18c50c4d22c1b02ebd5a3289adaeb41940e678d571fba026b0cff7c",
-      "last_updated": "2026-12-29T18:24:11+00:00",
+      "hash": "b1bcc407959773451801369dd17ca123c39f6bd9be516c0bf35c983ec8eda806",
+      "last_updated": "2026-12-29T21:21:29+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security",
       "path": "/build/agents-window/security",
       "section": "agents-window",
@@ -3765,8 +3765,8 @@
       "title": "API keys and service tokens"
     },
     "security__network-controls.md": {
-      "hash": "bf94552f56b6bf916d04e3d7cf02f35aaa87728895277344eca6d710a0d1ed3d",
-      "last_updated": "2026-12-21T18:23:34+00:00",
+      "hash": "caab67bc8e76780c7be8063345853752f217f269f77875d25a18d0c2536a7974",
+      "last_updated": "2026-12-29T21:21:31+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/network-controls",
       "path": "/build/agents-window/security/network-controls",
       "section": "agents-window",
@@ -3785,8 +3785,8 @@
       "title": "OAuth applications"
     },
     "security__sessions.md": {
-      "hash": "aed414a2bf03f7e1a1f6a9730926ba1298ca809fcd638e843a3843cc5d3e7dfb",
-      "last_updated": "2026-12-09T23:32:17+00:00",
+      "hash": "98bba62520527bec4ff2fb996ff257d95393b69cbf9da20cb0f4165dce79224c",
+      "last_updated": "2026-12-29T21:21:31+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/sessions",
       "path": "/build/agents-window/security/sessions",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-29T18:24:26+00:00",
+  "last_updated": "2026-12-29T21:21:43+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

@@ -10,7 +10,7 @@ path: /build/agents-window/security
 
 Grok Build's access controls answer four questions: who a person is, what a credential can do, where a request comes from, and what happened afterward. Team and organization admins manage these controls from the dashboard and the APIs that back them.
 
-Most of these controls live on the **Security** and **API Keys** pages of the organization or team [dashboard](https://grok.com/dashboard). You need the admin role on that team or organization to change them.
+Most of these controls live on the **Security** and **API Keys** pages of the organization or team [dashboard](https://grok.com/dashboard). The team **Security** page appears only for teams in an organization; teams not in an organization manage their available security controls in **Team settings**. You need the admin role on that team or organization to change them.
 
 ## How the controls fit together
 

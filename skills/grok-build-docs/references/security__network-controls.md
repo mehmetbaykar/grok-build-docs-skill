@@ -8,7 +8,7 @@ path: /build/agents-window/security/network-controls
 
 # Network controls
 
-Grok Build has two kinds of network controls. The IP allowlist limits where your members can reach Grok Build from. Network access settings limit what agents can reach. Both are on the **Security** page of the organization or team [dashboard](https://grok.com/dashboard).
+Grok Build has two kinds of network controls. The IP allowlist limits where your members can reach Grok Build from. Network access settings limit what agents can reach. Both are on the **Security** page of the organization or team [dashboard](https://grok.com/dashboard); for a team that isn't in an organization, find them in **Team settings**.
 
 The IP allowlist and the team network access lists are available on Enterprise plans.
 
@@ -96,7 +96,7 @@ Agents run commands that make network requests. Network access settings decide w
 
 ### Team lists
 
-Enterprise team admins manage these lists under **Network access control** on the team's **Security** page:
+Enterprise team admins manage these lists under **Network access control** on the team's **Security** page, or in **Team settings** if the team isn't in an organization:
 
 | List | Applies to | Effect |
 | :--- | :--- | :--- |

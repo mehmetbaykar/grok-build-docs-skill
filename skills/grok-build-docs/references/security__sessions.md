@@ -49,13 +49,13 @@ Keys held by authorized applications and service accounts stay active, and so do
 
 Team admins can view and revoke the sessions of team members, and organization admins can do the same for members of every team in the organization.
 
-Member sessions appear on the **Security** page.
+In the dashboard, **Member sessions** appears only on the **Security** page, which for teams exists only when the team belongs to an organization. Teams not in an organization don't have a **Member sessions** section in the dashboard.
 
 ### View a member's sessions
 
 1. **Open member sessions**
 
-   On the team's **Security** page, find **Member sessions**. Organization admins find the same section on the organization's **Security** page, where they can also filter by team.
+   On a team in an organization, open the team's **Security** page and find **Member sessions**. Organization admins find the same section on the organization's **Security** page, where they can also filter by team.
 
 2. **Find the member**
 

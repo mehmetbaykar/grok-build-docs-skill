@@ -31,7 +31,7 @@ Non-admins can't read or update admin settings. Check your role and permissions 
 
 ## Turn agentic settings on or off
 
-Toggle Agentic Settings under **Security** in the dashboard:
+Toggle Agentic Settings under **Security** in the dashboard, or under **Advanced** in **Team settings** for an Enterprise team that isn't in an organization:
 
 * **Org admins:** Allow teams to use Agentic Settings, or lock it off for every team in the org.
 * **Team admins:** Turn Agentic Settings on or off for their team when the org allows it.
