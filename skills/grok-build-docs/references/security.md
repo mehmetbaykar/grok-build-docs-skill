@@ -64,7 +64,7 @@ See [Workload identity](https://docs.grok.com/build/agents-window/security/workl
 
 ## Audit
 
-Audit logs record supported sign-in, credential, and security-setting events. Changes to trusted identities don't appear in audit logs yet. Review available events in the dashboard, pull them through the Admin API, or stream them to your SIEM. See [Audit logs](https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring#audit-logs).
+Audit logs record supported sign-in, credential, and security-setting events. Review available events in the dashboard, pull them through the Admin API, or stream them to your SIEM. See [Audit logs](https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring#audit-logs).
 
 ## Related
 

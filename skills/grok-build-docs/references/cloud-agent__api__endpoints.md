@@ -4149,7 +4149,7 @@ Every cursor in a watch chain expires **five minutes after the list that issued 
 
 Delivery is best-effort, and the list is the source of truth. Events are published after each transition commits, with retries, but a rare failure can drop one, and a dropped event is never redelivered. Between re-lists, treat events as low-latency hints: apply them idempotently (upsert `created` and `claimed_offline` requests, remove `claimed` and `expired` requests by `id`) and let the next list correct any drift. A `claimed` event for a request you never saw is a no-op. Claims stay atomic server-side regardless of your local view.
 
-Do not persist cursors. A service account can hold at most four concurrent streams; use one stream per controller and fan out locally.
+Do not persist cursors. A service account can hold at most 32 concurrent streams; use one stream per controller and fan out locally. Opening a stream past the limit returns `429`. Pools without a stream still work: the `cursor-agent` controller lists each pool about once a minute.
 
 ```bash
 curl --request GET --no-buffer \
@@ -4542,7 +4542,7 @@ Each item in `items` describes one model:
 
 `parameters` array (optional) — Per-model parameter definitions. Each entry has an id, optional displayName, and a values array of permitted \{ value, displayName? } entries. Use these to populate model.params on the create request.
 
-`variants` array (optional) — Concrete id+params combinations the model accepts. Each entry has a params array (which may be empty), a displayName, an optional description, and an optional isDefault flag.
+`variants` array (optional) — Concrete id+params combinations the model accepts. Each entry has a params array (which may be empty), a displayName, an optional description, an optional isDefault flag, and an optional isMaxMode flag (true when the variant requires Max Mode).
 
 ```bash
 curl --request GET \

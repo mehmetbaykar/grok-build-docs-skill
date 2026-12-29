@@ -975,8 +975,8 @@
       "title": "Cloud Agents"
     },
     "cloud-agent__api__endpoints.md": {
-      "hash": "fcd3fadc000144c27d1dc2bcb6bef850de9168fa86c6234c6fcb5669442771ba",
-      "last_updated": "2026-12-23T21:19:38+00:00",
+      "hash": "d908153c94a7fa72c2533af852369086f3261c5286ae4f95c8096491accb4ea4",
+      "last_updated": "2026-12-29T18:22:53+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
       "path": "/build/agents-window/cloud-agent/api/endpoints",
       "section": "agents-window",
@@ -1265,8 +1265,8 @@
       "title": "My machines"
     },
     "cloud-agent__self-hosted__pool.md": {
-      "hash": "ec612dce92d60f1a5bb70c2c81b6bb12ad5bb48f7cc8a85579fc7e8604e4795d",
-      "last_updated": "2026-12-23T18:23:05+00:00",
+      "hash": "03bcc7579cc88021764c5390aec0e4d21ba6487872c5d9a6c7bdc4d4568feb84",
+      "last_updated": "2026-12-29T18:23:03+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool",
       "path": "/build/agents-window/cloud-agent/self-hosted/pool",
       "section": "agents-window",
@@ -3725,8 +3725,8 @@
       "title": "Grok Build Python SDK"
     },
     "sdk__typescript.md": {
-      "hash": "309c689e7562c501069aac13768c46745a47f9f28e9cd54b0debe6198c0be153",
-      "last_updated": "2026-12-24T00:38:04+00:00",
+      "hash": "8b27f30a4e32799970bd8af9e388cb68b3a38ab34adc36db6bfe3603aadf5d4d",
+      "last_updated": "2026-12-29T18:24:11+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/sdk/typescript",
       "path": "/build/agents-window/sdk/typescript",
       "section": "agents-window",
@@ -3745,8 +3745,8 @@
       "title": "Security review"
     },
     "security.md": {
-      "hash": "a1e0beb9ee1011eb9d646abaac50643f5c83bbd82df4a78f222fb3f01fd864ec",
-      "last_updated": "2026-12-16T03:22:51+00:00",
+      "hash": "4b6267fea18c50c4d22c1b02ebd5a3289adaeb41940e678d571fba026b0cff7c",
+      "last_updated": "2026-12-29T18:24:11+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security",
       "path": "/build/agents-window/security",
       "section": "agents-window",
@@ -3825,8 +3825,8 @@
       "title": "Trusted issuer token exchange"
     },
     "security__workload-identity.md": {
-      "hash": "11b73a68d415082519803872f0c4c8f20c8514edbafe98acb407aa679ee42ca6",
-      "last_updated": "2026-12-23T03:23:22+00:00",
+      "hash": "74b44ef2a8a61f56c11028d49ef88447123bf31908d97997ebb56c83865f6ec5",
+      "last_updated": "2026-12-29T18:24:14+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/workload-identity",
       "path": "/build/agents-window/security/workload-identity",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-29T15:21:49+00:00",
+  "last_updated": "2026-12-29T18:24:26+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

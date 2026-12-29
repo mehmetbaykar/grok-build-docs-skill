@@ -254,7 +254,9 @@ const agent = await Agent.create({
 
 ### Model parameters
 
-Use `model.params` to pass per-model options such as reasoning effort. Parameter ids and values vary by model. Use [`Cursor.models.list()`](#cursormodelslist) to discover supported parameters and preset variants for your account.
+Use `model.params` to pass per-model options such as reasoning effort or context window size. Parameter ids and values vary by model. Use [`Cursor.models.list()`](#cursormodelslist) to discover supported parameters and preset variants for your account.
+
+On token-based plans, Claude models default to the 300k non-max context window. Pass `{ id: "context", value: "1m" }` in `model.params` to select the 1M context window. On local runs, you can also set `maxMode: true` on [`ModelSelection`](#modelselection); the SDK sets it automatically when every catalog variant matching `model.params` has `isMaxMode: true`.
 
 On legacy request-based plans, Grok Build enables [Max Mode](https://docs.grok.com/build/agents-window/help/ai-features/max-mode) automatically when the selected model requires it.
 
@@ -1460,6 +1462,7 @@ interface ModelVariant {
   displayName: string;
   description?: string;
   isDefault?: boolean;
+  isMaxMode?: boolean;
 }
 ```
 
@@ -1484,7 +1487,7 @@ console.log(composer?.parameters);
 // ]
 ```
 
-Pass selected parameter values through `model.params`. Preset `variants` already contain valid `params`, so you can copy them into a model selection.
+Pass selected parameter values through `model.params`. Preset `variants` already contain valid `params`, so you can copy them into a model selection. A variant sets `isMaxMode: true` when it cannot run outside Max Mode (for example, a 1M context window with `{ id: "context", value: "1m" }`). See [Model parameters](#model-parameters).
 
 ```typescript
 const agent = await Agent.create({
@@ -2157,6 +2160,7 @@ Config for local agents, passed as `local` on `Agent.create()`. Also exported as
 interface ModelSelection {
   id: string;
   params?: ModelParameterValue[];
+  maxMode?: boolean;
 }
 
 interface ModelParameterValue {
@@ -2165,7 +2169,7 @@ interface ModelParameterValue {
 }
 ```
 
-`id` is the model identifier (for example, `"composer-2.5"` or `"auto-smart"`). `params` carries per-model parameters such as reasoning effort or Router's `optimize_for`. Use [`Cursor.models.list()`](#cursormodelslist) to discover valid ids, parameter definitions, and preset variants for your account. See [Grok Build Router](#grok-build-router) for the Router selection contract.
+`id` is the model identifier (for example, `"composer-2.5"` or `"auto-smart"`). `params` carries per-model parameters such as reasoning effort, context window (`{ id: "context", value: "1m" }`), or Router's `optimize_for`. `maxMode` applies to local runs only: set it to `true` to send Max Mode explicitly, or omit it to let the SDK infer Max Mode from catalog variants with `isMaxMode: true`. Cloud runs infer Max Mode from `params` on the server; see [Model parameters](#model-parameters). Use [`Cursor.models.list()`](#cursormodelslist) to discover valid ids, parameter definitions, and preset variants for your account. See [Grok Build Router](#grok-build-router) for the Router selection contract.
 
 ### McpServerConfig
 

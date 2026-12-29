@@ -77,7 +77,7 @@ cursor-agent --version
 
 ## Authenticate workers
 
-Pool workers authenticate with a [service account API key](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts), or with a [session token](#session-tokens) minted from that key for a single claim.
+Pool workers authenticate with a [service account API key](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts), or with a [session token](#session-tokens) for a single claim.
 
 User, personal, team, and organization API keys can't start pool workers. Use personal or user API keys with personal workers on [My Machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/my-machines).
 
@@ -248,7 +248,7 @@ To have the worker check out the claimed agent's repos on claim, pass `--clone-g
 cursor-agent worker --pool my-pool --clone-git-repos start
 ```
 
-`--clone-git-repos` implies `--mint-scm-token`. Clones and fetches use the minted short-lived SCM token, which covers every repository in the request. A team admin must turn on **SCM token minting** in [Cloud Agents → Self-hosted Machines](https://grok.com/dashboard/cloud-agents/machines). The worker flag and the team setting are both required, and `git` must be on `PATH`.
+`--clone-git-repos` implies `--mint-scm-token`. Clones and fetches use the minted short-lived SCM token, which covers every repository in the request. A team admin must turn on **SCM token minting** in [Cloud Agents → Self-hosted Machines](https://grok.com/dashboard/cloud-agents/machines). The worker flag and the team setting are both required, and `git` must be on `PATH`. The [Cursor GitHub App](https://docs.grok.com/build/agents-window/integrations/github) must be installed in each organization whose repositories the runs name.
 
 Use this flag only on any-repo pool workers: a named `--pool` other than `default`, with no bound repository (`repo=`) and no bound machine (`name=`). The CLI exits with a clear error on a bound-repo worker, a named machine, the `default` pool, or a personal [My Machines](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/my-machines) worker.
 
@@ -270,7 +270,7 @@ If clone fails, the request stays in the queue. Operators see a generic clone fa
 
 `--clone-git-repos`, `--mint-scm-token`, and `--sync-dashboard-secrets` assume one worker per container or OS user. Co-locating multiple credential-enabled workers under the same user is unsupported.
 
-Any-repo pools omit `repo=` routing labels. Start agents against them with `env.type: "pool"` and `env.name` set to the pool name (see [Create an agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent)). Omit `repos`, or pass one or more repositories for the agent to work in. They don't narrow which worker claims the run. A worker started with `--clone-git-repos` checks out each of them. The agent can open and update pull requests on those repositories if you have write access to them. This doesn't apply to agents created by a service account. Pick the pool under **Any repo** in [the Grok Build web app](https://cursor.com/agents). In Slack, an any-repo pool set as the [team default pool](https://docs.grok.com/build/agents-window/integrations/slack#team-default-pool) or a [channel default pool](https://docs.grok.com/build/agents-window/integrations/slack#channel-default-pool) lets `@Build` start an agent even when no repository resolves from the message or defaults.
+Any-repo pools omit `repo=` routing labels. Start agents against them with `env.type: "pool"` and `env.name` set to the pool name (see [Create an agent](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-an-agent)). Omit `repos`, or pass one or more repositories for the agent to work in. They don't narrow which worker claims the run, unless the pool has registered the repository: a run that names it then needs a worker inside a checkout of it (see [Worker controller](#worker-controller)). A worker started with `--clone-git-repos` checks out each repository the run names. The agent can open and update pull requests on those repositories if you have write access to them. This doesn't apply to agents created by a service account. Pick the pool under **Any repo** in [the Grok Build web app](https://cursor.com/agents). In Slack, an any-repo pool set as the [team default pool](https://docs.grok.com/build/agents-window/integrations/slack#team-default-pool) or a [channel default pool](https://docs.grok.com/build/agents-window/integrations/slack#channel-default-pool) lets `@Build` start an agent even when no repository resolves from the message or defaults.
 
 ## Manage pools
 
@@ -501,7 +501,7 @@ A [directory group](https://docs.grok.com/build/agents-window/account/teams/admi
 
 A key with **Manage pool access** can put any person or service account on any pool's list, so keep it off the machines that run agents. One service account key can hold **Run Cloud Agents** and the pool access permissions together. That key can then add its own service account to a restricted pool and run agents there.
 
-The pool access routes refuse some keys whatever permissions they hold: a service account key limited to specific repositories, for example, and every API key on a team that has [**Require trusted identities**](https://docs.grok.com/build/agents-window/security/workload-identity#require-trusted-identities) turned on. The [pool access reference](https://docs.grok.com/build/agents-window/account/teams/admin-api#self-hosted-pool-access) lists them all.
+The pool access routes refuse some keys whatever permissions they hold: a service account key limited to specific repositories, for example, and every API key on a team that has [**Require trusted identities**](https://docs.grok.com/build/agents-window/security/workload-identity#require-trusted-identities) turned on. That switch also stops a service account key from creating or deleting pools. The [pool access reference](https://docs.grok.com/build/agents-window/account/teams/admin-api#self-hosted-pool-access) lists them all.
 
 The examples use `CURSOR_API_KEY` for the service account key and `POOL_ACCESS_KEY` for the key with the pool access permissions.
 
@@ -865,9 +865,9 @@ Other hosts work the same way: any VM, container, or bare-metal machine that can
 
 ## Worker controller
 
-`cursor-agent worker controller` starts workers from a `--spawn` hook. The hook can fork a process, start a container, or create a Kubernetes Pod, as the [k8s-workers template](https://github.com/anysphere/k8s-workers) does. `--warm-idle` is the warm-capacity path: the controller runs the hook once per missing idle worker instead of patching a Deployment or HPA. `WorkerDeployment.spec.readyReplicas` belongs to the deprecated [Kubernetes operator](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/kubernetes#scaling); only clusters that already run it need that control.
+`cursor-agent worker controller` starts workers from a `--spawn` hook. The hook can start a container or VM, or create a Kubernetes Pod, as the [k8s-workers template](https://github.com/anysphere/k8s-workers) does. `--warm-idle` is the warm-capacity path: the controller runs the hook once per missing idle worker instead of patching a Deployment or HPA. `WorkerDeployment.spec.readyReplicas` belongs to the deprecated [Kubernetes operator](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/kubernetes#scaling); only clusters that already run it need that control.
 
-`--spawn <path>` is required. The hook runs once after a successful claim, or once per missing warm worker. Hook environment includes `CURSOR_API_KEY` (`CURSOR_AUTH_TOKEN` instead with [`--session-token`](#session-tokens)), `CURSOR_API_URL`, `CURSOR_API_ENDPOINT`, `CURSOR_AGENT_WORKER_ID`, and request fields. Authenticate with a [service account](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts) key via `--api-key` or `CURSOR_API_KEY`. The key binds the team. Session login is not used.
+`--spawn <path>` is required. The hook runs once after a successful claim, or once per missing warm worker. Hook environment includes `CURSOR_API_KEY` (`CURSOR_AUTH_TOKEN` instead with [`--session-token`](#session-tokens) or a [trusted identity](https://docs.grok.com/build/agents-window/security/workload-identity#run-the-controller)), `CURSOR_API_URL`, `CURSOR_AGENT_WORKER_ID`, and request fields. Authenticate with a [service account](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts) key via `--api-key` or `CURSOR_API_KEY`, or with a trusted identity. The key binds the team. Session login is not used.
 
 | Flag | Description |
 |---|---|
@@ -878,7 +878,9 @@ Other hosts work the same way: any VM, container, or bare-metal machine that can
 | `--warm-idle <count>` | Keep `count` idle workers per `--pool` and skip claiming. |
 | `--session-token` | Claim mode only. Give the spawn hook a [session token](#session-tokens) for its claim instead of the API key. Can't be combined with `--warm-idle`. |
 | `--identity-audience <aud>` | Claim mode only. Request a signed [identity token](#identity-tokens) with this audience on every claim and give it to the spawn hook. Can't be combined with `--warm-idle`. |
-| `--repository <url>` | Filter pending requests by repository. Required for repo-scoped keys. In warm mode, also pins the pool idle-count to that repo's row. |
+| `--identity-token-file <path>` | Claim mode only. Sign in with a [trusted identity](https://docs.grok.com/build/agents-window/security/workload-identity#run-the-controller) instead of an API key. Needs `--team-id`. |
+| `--team-id <id>` | Team ID for `--identity-token-file`. |
+| `--repository <url>` | Filter pending requests by repository. Required for repo-scoped keys and for a trusted identity that lists repositories. In warm mode, also pins the pool idle-count to that repo's row. |
 | `--endpoint <url>` | Public API base (default `https://api.cursor.com`). Also readable from `CURSOR_API_ENDPOINT`. |
 
 The spawn hook receives everything it needs as environment variables:
@@ -887,48 +889,67 @@ The spawn hook receives everything it needs as environment variables:
 |---|---|---|
 | `CURSOR_REQUEST_ID` | Claim mode | Agent id of the claimed request. |
 | `CURSOR_USER_ID` | Claim mode | Grok Build user id that created the request. |
-| `CURSOR_REPO_URL`, `CURSOR_REPO_OWNER`, `CURSOR_REPO_NAME` | Claim mode | Repository metadata when the request targets a repo. Unset for any-repo requests. |
-| `CURSOR_REPO_URLS` | Claim mode | JSON array of repository URLs for multi-repo requests. |
+| `CURSOR_REPO_URL`, `CURSOR_REPO_OWNER`, `CURSOR_REPO_NAME` | Claim mode | Set when the worker must start inside a checkout of this repository. `CURSOR_REPO_URL` can come with or without `https://`. |
+| `CURSOR_REPO_URLS` | Claim mode | JSON array of every repository the run names, whether or not `CURSOR_REPO_URL` is set. |
 | `CURSOR_POOL` | Both | Pool the worker should join. |
 | `CURSOR_AGENT_WORKER_ID` | Both | Worker id the machine must start with. The worker CLI reads this automatically. |
 | `CURSOR_WORKER_NAME` | Both | Display name for the worker. |
-| `CURSOR_API_KEY` | Both | The controller's API key, for the worker process. Unset with `--session-token`. |
-| `CURSOR_AUTH_TOKEN`, `CURSOR_AUTH_TOKEN_EXPIRES_AT` | Claim mode with `--session-token` | [Session token](#session-tokens) for this claim, and its expiry as an ISO 8601 timestamp. |
+| `CURSOR_API_KEY` | Both | The controller's API key, for the worker process. Unset with `--session-token` or a trusted identity. |
+| `CURSOR_AUTH_TOKEN`, `CURSOR_AUTH_TOKEN_EXPIRES_AT` | Claim mode with `--session-token` or a trusted identity | [Session token](#session-tokens) for this claim, and its expiry as an ISO 8601 timestamp. |
 | `CURSOR_IDENTITY_TOKEN`, `CURSOR_IDENTITY_TOKEN_EXPIRES_AT` | Claim mode with `--identity-audience` | [Identity token](#identity-tokens) for this claim, and its expiry. |
 | `CURSOR_IDENTITY_NONCE` | Claim mode with `--identity-audience` | Nonce the controller sent with this claim. Compare it with the token's `nonce`. |
-| `CURSOR_API_URL`, `CURSOR_API_ENDPOINT` | Both | API base the controller is using. |
+| `CURSOR_API_URL` | Both | API base the controller is using. |
+| `CURSOR_API_ENDPOINT` | Both | The same base. Unset with a trusted identity unless you pass `--worker-endpoint`. |
 
-The spawn hook should start a worker with the same worker id:
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-cursor-agent worker --pool "$CURSOR_POOL" --worker-id "$CURSOR_AGENT_WORKER_ID" start
-```
-
-The worker CLI also reads `CURSOR_AGENT_WORKER_ID` from the environment, so a spawn hook that boots a container can pass the variables through instead:
+The spawn hook should start one container for each run and return at once. Run the controller with [`--session-token`](#session-tokens) or a [trusted identity](https://docs.grok.com/build/agents-window/security/workload-identity#run-the-controller), so the hook gets a token that serves only that run:
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
-
-docker run -d \
-  -e CURSOR_API_KEY \
-  -e CURSOR_AGENT_WORKER_ID \
-  -e CURSOR_WORKER_POOL_NAME="$CURSOR_POOL" \
-  your-worker-image \
-  cursor-agent worker --pool start
+docker run -d --rm --name "$CURSOR_AGENT_WORKER_ID" \
+  -e CURSOR_AUTH_TOKEN -e CURSOR_AGENT_WORKER_ID -e CURSOR_POOL -e CURSOR_REPO_URL \
+  your-worker-image
 ```
+
+`-e` with a name and no value copies that variable from the hook, so the token is never on a command line. Mount nothing from the host into the container: no home folder, no key or token file, no git login, no Docker socket. An agent can run any command in its container, so it can read whatever the container can.
+
+`--rm` deletes the container when it exits, and its logs with it. Leave `--rm` off while you set the hook up, so you can read why a container stopped.
+
+The image's entrypoint saves the token, puts the worker in the right folder, and starts it:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+printf '%s' "$CURSOR_AUTH_TOKEN" > /run/cursor-token
+unset CURSOR_AUTH_TOKEN
+set --
+if [ -n "${CURSOR_REPO_URL:-}" ]; then
+  git clone "https://${CURSOR_REPO_URL#https://}" /work
+else
+  mkdir /work
+  [ "$CURSOR_POOL" = default ] || set -- --clone-git-repos
+fi
+exec cursor-agent worker --pool "$CURSOR_POOL" --auth-token-file /run/cursor-token --worker-dir /work "$@" start
+```
+
+With `CURSOR_REPO_URL`, the run needs a worker inside a checkout of that repository. Without it, the worker starts in an empty folder and [`--clone-git-repos`](#any-repo-pools) clones the repositories the run names with a short-lived token, except on the `default` pool, where the flag doesn't work. For each repo-backed pool the controller serves, have the hook set `CURSOR_REPO_URL` to the pool's repository when a run comes without it, for example from a map of pool names to repositories.
+
+To clone a private repository by `CURSOR_REPO_URL`, have the hook pass the container a git credential for that one repository, and only for runs on that repository. The run's agent can read it. Keep git credentials out of the image, where every run's agent could read them.
+
+Don't start workers as processes on the controller's own machine: they would share one OS user and could read each other's files and the controller's credentials. The controller also stops a hook, and everything it started, after 60 seconds.
+
+The [k8s-workers template](https://github.com/anysphere/k8s-workers) doesn't support trusted identities yet: it needs a service account key and one named pool. Set the chart value `auth.sessionToken=true` so that worker Pods don't hold that key.
 
 ### Claim-then-spawn
 
 Default mode. The controller lists pending requests, watches `GET /v0/private-workers/pending-requests/stream`, claims each request, and execs `--spawn` once per claim.
 
 ```bash
-cursor-agent worker controller --spawn ./spawn.sh --api-key "$CURSOR_API_KEY" --pool my-pool --pool default
+cursor-agent worker controller --spawn ./spawn.sh --api-key "$CURSOR_API_KEY" --pool my-pool --pool default --session-token
 ```
 
-Each `--pool` opens one [pending-requests stream](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#watch-pending-pool-requests), and a service account can hold at most four streams across all its controllers. For more than four pools, run one controller with `--all-pools` instead.
+Each `--pool` opens one [pending-requests stream](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#watch-pending-pool-requests), and a service account can hold at most 32 streams across all its controllers, including controllers that act as it through a [trusted identity](https://docs.grok.com/build/agents-window/security/workload-identity#your-systems-to-grok-build). Pools past the limit still work: the controller checks them for requests about once a minute, not as each request arrives. For more than 32 pools, run one controller with `--all-pools` instead.
 
 ### Warm pool
 
@@ -942,6 +963,8 @@ Warm mode requires `--pool`. You cannot combine it with `--all-pools`. Run one w
 cursor-agent worker controller --spawn ./spawn.sh --api-key "$CURSOR_API_KEY" --pool my-pool --warm-idle 5
 ```
 
+The [spawn hook example](#worker-controller) is for claim mode. A warm worker's hook gets `CURSOR_API_KEY` and no `CURSOR_AUTH_TOKEN`, so pass `-e CURSOR_API_KEY` to its container. In its entrypoint, leave out the two `CURSOR_AUTH_TOKEN` lines and `--auth-token-file`.
+
 ### Session tokens
 
 By default, every machine the spawn hook starts holds the service account API key. With `--session-token`, the controller asks each claim for a session token and hands the hook that token instead, so the key stays on the controller.
@@ -950,19 +973,12 @@ By default, every machine the spawn hook starts holds the service account API ke
 cursor-agent worker controller --spawn ./spawn.sh --api-key "$CURSOR_API_KEY" --pool my-pool --session-token
 ```
 
-The hook gets `CURSOR_AUTH_TOKEN` and `CURSOR_AUTH_TOKEN_EXPIRES_AT` in place of `CURSOR_API_KEY`. Write the token to a file and start the worker with `--auth-token-file`:
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-printf '%s' "$CURSOR_AUTH_TOKEN" > /run/cursor/token
-cursor-agent worker --pool "$CURSOR_POOL" --auth-token-file /run/cursor/token start
-```
+The hook gets `CURSOR_AUTH_TOKEN` and `CURSOR_AUTH_TOKEN_EXPIRES_AT` in place of `CURSOR_API_KEY`. Pass the token into the run's container and start the worker there with `--auth-token-file`, as the [spawn hook example](#worker-controller) does.
 
 A session token:
 
 * **Serves one claim.** It can connect only the claimed worker id, and Grok Build refuses it on every endpoint a worker doesn't call.
-* **Ends with its claim.** It stops working when the claim is released, or when the service account key that minted it is deleted or expires. The 7-day expiry in `CURSOR_AUTH_TOKEN_EXPIRES_AT` is a backstop.
+* **Ends with its claim.** It stops working when the claim is released, when the service account key that minted it is deleted or expires, or when the trusted identity that claimed it is edited or deleted. The 7-day expiry in `CURSOR_AUTH_TOKEN_EXPIRES_AT` is a backstop.
 * **Can be replaced.** A worker that needs a token for a claim you already hold, such as a revived [hibernated](#hibernation) machine or a run that outlasts its token, gets one from [Create A Session Token](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#create-a-session-token). The controller does this for you when it wakes a hibernated machine. Write a replacement to the same file; the worker re-reads the file when it reconnects.
 
 Warm workers start before any claim exists, so `--warm-idle` controllers still hand the hook the API key. When Grok Build refuses a session token, the worker exits and prints the reason, such as the token's expiry time or that its claim has ended.
@@ -1269,7 +1285,7 @@ Diagram: the Agents Window, the agent loop and inference run in Grok Build’s c
 
 **Privacy mode.** Self-hosted Cloud Agents respect Grok Build's [Privacy Mode settings](https://cursor.com/data-use). When Privacy Mode is enabled, none of your code is used for training.
 
-**Isolation.** Each agent session gets its own dedicated worker. Sessions are not shared across workers.
+**Isolation.** Each agent session gets its own dedicated worker. Sessions are not shared across workers. Workers that run on one machine as one OS user are not isolated from each other, so run each in its own container or VM and mount nothing from the host into it.
 
 **Authentication.** Pool workers authenticate with a [service account API key](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts), or with a [session token](#session-tokens) that serves one claim so the key never reaches the worker. Other API key types are rejected.
 
