@@ -352,9 +352,9 @@ Request only the minimum scopes your app needs. `repository:metadata:read` and a
 | `repository:metadata:read` | Read repository metadata. Added automatically. |
 | `repository:members:read` | Read a collaborator's permission on a repository. See user email addresses in pull request, review, comment, check run, requested reviewer, and merge eligibility responses. Filter pull requests by author email. |
 | `repository:contents:read` | Read commits, branches, contents, comparison files, and low-level Git objects. Search file text. Download a repository archive. Clone, fetch, and pull over Git HTTPS. |
-| `repository:contents:write` | Push over Git HTTPS. Merge pull requests and turn on their auto-merge. Create branches and commit file changes through the Git data endpoints. Re-request a check run. Restore a merged or closed pull request's head branch. Dismiss another reviewer's `request_changes` review, together with `repository:pull_requests:reviews:write`. |
+| `repository:contents:write` | Push over Git HTTPS. Merge pull requests and turn on their auto-merge. Create branches and commit file changes through the Git data endpoints. Together with `repository:pull_requests:write`, re-request a passing check run, or an Origin CI run that is unfinished or that a pull request didn't trigger. Restore a merged or closed pull request's head branch. Dismiss another reviewer's `request_changes` review, together with `repository:pull_requests:reviews:write`. |
 | `repository:pull_requests:read` | Read pull requests, changed files, pull request commits, assigned labels, and merge eligibility. Refresh a pull request's test merge against the current tip of its base branch. |
-| `repository:pull_requests:write` | Create and update pull requests. Record a pull request's current head and base branch tips as a new version. Assign and remove pull request labels. Turn off a pull request's auto-merge. |
+| `repository:pull_requests:write` | Create and update pull requests. Record a pull request's current head and base branch tips as a new version. Assign and remove pull request labels. Turn off a pull request's auto-merge. Re-request a check run that didn't pass. |
 | `repository:pull_requests:reviews:read` | Read pull request comments, comment threads, submitted reviews, and requested reviewers. |
 | `repository:pull_requests:reviews:write` | Create and update comments; add and remove comment reactions; resolve and reopen comment threads; create, update, and dismiss reviews; request and remove reviewers. |
 | `repository:checks:read` | Read check suites, runs, and check run annotations. |
@@ -363,12 +363,12 @@ Request only the minimum scopes your app needs. `repository:metadata:read` and a
 | `repository:labels:write` | Create, update, and delete repository label definitions. Together with `repository:pull_requests:write`, create the missing labels a pull request is assigned with `createMissing`. |
 | `repository:rulesets:read` | Read repository rulesets. |
 | `repository:rulesets:write` | Create, update, and delete repository rulesets. |
-| `repository:settings:read` | Read the grants held directly on a repository. |
+| `repository:settings:read` | Read the grants held directly on a repository and the custom access policies that can be granted on it. |
 | `repository:settings:write` | Update repository settings: the default branch, visibility, merge methods, and automatic head-branch deletion. Upsert and delete grants on a repository. |
 | `repository:mirror:read` | Read a repository's mirror source and direction from `mirror` on [Get Repo](#get-repo). |
 | `repository:mirror:sync` | Sync a mirrored repository from its upstream source. |
-| `namespace:settings:read` | Read the grants held directly on an owner. Read the SSH certificate authorities an owner trusts and whether it requires certificates. |
-| `namespace:settings:write` | Upsert and delete grants on an owner. Add and remove SSH certificate authorities and set whether the owner requires certificates. The certificate authority writes are carried by a Grok Build user credential. |
+| `namespace:settings:read` | Read the grants held directly on an owner and the owner's custom access policies. Read the SSH certificate authorities an owner trusts and whether it requires certificates. |
+| `namespace:settings:write` | Upsert and delete grants on an owner. Create, update, and delete custom access policies. Add and remove SSH certificate authorities and set whether the owner requires certificates. The custom access policy and certificate authority writes are carried by a Grok Build user credential. |
 | `namespace:user_tokens:write` | Mint installation user tokens that act as a member of the installation's namespace. A token can't carry this scope. See [Acting on behalf of users](https://docs.grok.com/build/agents-window/api/origin/acting-as-users). |
 | `namespace:repositories:create` | Create repositories in the installation's namespace with [Create Repo](#create-repo). Only an installation with the `all` repository-selection mode can use it. |
 
@@ -5306,13 +5306,19 @@ curl --request POST \
 
 `/v1/origin/repos///check-runs//rerequest`
 
-**Scope:** `repository:contents:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
+**Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
 Asks the app that reported a check run to run it again. Origin records the request on the run as `rerequestedAt` and notifies the owning app with [`repository.check_run.rerequested`](#events). The app answers by posting a fresh run for the same head SHA and `key`, either a new run or an update of this one, which clears `rerequestedAt` and stores the posted status. While the request is outstanding the run's `status` is `rerequested`; its `conclusion` and timings keep describing the superseded attempt. The call returns the run with `rerequestedAt` set and `status` `rerequested`.
 
-The run must be `completed`, must carry `isRerequestable`, must be the current attempt for its `key`, and must sit on the current head of an open pull request. Anything else returns `FailedPrecondition` (HTTP 400).
+The run must be `completed`, must carry `isRerequestable`, must be the current attempt for its `key`, and must sit on the current head of an open pull request. Anything else, including a `queued`, `in_progress`, or `failing` run, returns `FailedPrecondition` (HTTP 400).
 
-One re-request can be outstanding per run. A repeat request while `rerequestedAt` is set returns `AlreadyExists` (HTTP 409 Conflict), and the run becomes re-requestable again once the owning app has answered. Any principal holding [`repository:contents:write`](#scopes) can re-request any re-requestable run, whichever app reported it. A `checkRunId` that is unknown, or that belongs to another repository, returns `404`.
+With [`repository:pull_requests:write`](#scopes) alone, you can re-request only a run that completed without passing: `failure`, `cancelled`, `timed_out`, `action_required`, or `stale`. These runs also need [`repository:contents:write`](#scopes), and return `FailedPrecondition` (HTTP 400) without it:
+
+* A passing run, with the conclusion `success`, `neutral`, or `skipped`.
+* An Origin CI run that a pull request didn't trigger, such as a push, schedule, or review run.
+* An Origin CI run whose suite has an unfinished check, or whose pull request has an Origin CI run in progress, even when every posted check has completed.
+
+One re-request can be outstanding per run. A repeat request while `rerequestedAt` is set returns `AlreadyExists` (HTTP 409 Conflict), and the run becomes re-requestable again once the owning app has answered. Any principal holding [`repository:pull_requests:write`](#scopes) can re-request any eligible run, whichever app reported it. A `checkRunId` that is unknown, or that belongs to another repository, returns `404`.
 
 #### Path parameters
 
@@ -8522,7 +8528,7 @@ curl --request GET \
 
 ## Grants
 
-A grant binds one principal to one repository or one owner with one permission. These endpoints read, set, and remove the grants held directly on a resource, so access changes can be scripted and reviewed like code. Writes reuse the checks behind the Codebase permissions UI and record the same `repository.access_changed` and `namespace.access_changed` audit events. For the principal kinds, the two permission ladders, and how owner-level grants interact with repository-level ones, read [Origin Grants API](https://docs.grok.com/build/agents-window/api/origin/grants-api).
+A grant binds one principal to one repository or one owner with one permission or one [custom access policy](#custom-access-policies). These endpoints read, set, and remove the grants held directly on a resource, so access changes can be scripted and reviewed like code. Writes reuse the checks behind the Codebase permissions UI and record the same `repository.access_changed` and `namespace.access_changed` audit events. For the principal kinds, the two permission ladders, and how owner-level grants interact with repository-level ones, read [Origin Grants API](https://docs.grok.com/build/agents-window/api/origin/grants-api).
 
 ### List repository grants
 
@@ -8596,7 +8602,19 @@ Which built-in group holds the grant. Allowed values: `members`, `admins`.
 
 `grants[].permission` string
 
-Permission the principal holds on the repository. Allowed values: `read`, `write`, `admin`, `custom`. `custom` reports a custom policy, which [Upsert Repository Grant](#upsert-repository-grant) does not accept.
+Permission the principal holds on the repository. Allowed values: `read`, `write`, `admin`, `custom`. `custom` means the grant holds a custom access policy, named in `grants[].accessPolicy`.
+
+`grants[].accessPolicy` object
+
+The repository custom access policy the grant holds. Present when `permission` is `custom`.
+
+`grants[].accessPolicy.id` string
+
+Policy ID, prefixed `apol_`.
+
+`grants[].accessPolicy.name` string
+
+The policy's current name.
 
 `repository` object
 
@@ -8640,7 +8658,11 @@ curl --request GET \
         "id": "user_01k2ja2000e0080000000000c3",
         "email": "jane@acme.dev"
       },
-      "permission": "read"
+      "permission": "custom",
+      "accessPolicy": {
+        "id": "apol_01k2ja2000e0080000000000p2",
+        "name": "Label Triage"
+      }
     }
   ],
   "repository": {
@@ -8662,7 +8684,7 @@ curl --request GET \
 
 **Scope:** `repository:settings:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
-Sets the permission a user, group, or owning-team group holds directly on a repository, replacing any permission granted directly to that principal before. Repeating a grant the principal already holds succeeds without change. A user must be an active member of the repository owner's team or organization. A group must be one the owner's team owns, or an active group in that team's organization; otherwise the request returns `FailedPrecondition` (HTTP 400).
+Sets the permission or custom access policy a user, group, or owning-team group holds directly on a repository, replacing any grant that principal held there before. Pass either a preset `permission` or an `accessPolicyId`. Repeating a grant the principal already holds succeeds without change. A user must be an active member of the repository owner's team or organization. A group must be one the owner's team owns, or an active group in that team's organization; otherwise the request returns `FailedPrecondition` (HTTP 400).
 
 #### Path parameters
 
@@ -8712,9 +8734,13 @@ One of the owning team's built-in groups, granted on the repository itself and d
 
 Which built-in group holds the grant. Allowed values: `members`, `admins`.
 
-`permission` string Required
+`permission` string
 
-Permission to grant. Allowed values: `read`, `write`, `admin`. `custom` returns `InvalidArgument` (HTTP 400); custom policies are outside this API.
+Preset permission to grant. Allowed values: `read`, `write`, `admin`. Omit it, or pass `custom`, when you set `accessPolicyId`.
+
+`accessPolicyId` string
+
+ID of a `repository` [custom access policy](#custom-access-policies) the owner holds, prefixed `apol_`. Can't be combined with a preset `permission`. Any principal can hold one, owning-team groups included.
 
 #### Response fields
 
@@ -8756,7 +8782,19 @@ Which built-in group holds the grant. Allowed values: `members`, `admins`.
 
 `permission` string
 
-Permission the principal now holds on the repository.
+Permission the principal now holds on the repository, or `custom` for a custom access policy.
+
+`accessPolicy` object
+
+The repository custom access policy the grant holds. Present when `permission` is `custom`.
+
+`accessPolicy.id` string
+
+Policy ID, prefixed `apol_`.
+
+`accessPolicy.name` string
+
+The policy's current name.
 
 ```bash
 curl --request POST \
@@ -8929,7 +8967,23 @@ Which built-in group holds the grant. Allowed values: `members`, `admins`.
 
 `grants[].permission` string
 
-Permission the principal holds on every repository under the owner. Allowed values: `PERMISSION_READ`, `PERMISSION_CONTRIBUTOR`, `PERMISSION_WRITE`, `PERMISSION_ADMIN`, `PERMISSION_CUSTOM`. `PERMISSION_CUSTOM` reports a custom policy, which [Upsert Namespace Grant](#upsert-namespace-grant) does not accept.
+Permission the principal holds on every repository under the owner. Allowed values: `PERMISSION_READ`, `PERMISSION_CONTRIBUTOR`, `PERMISSION_WRITE`, `PERMISSION_ADMIN`, `PERMISSION_CUSTOM`. `PERMISSION_CUSTOM` means the grant holds a custom access policy, named in `grants[].accessPolicy`.
+
+`grants[].accessPolicy` object
+
+The namespace custom access policy the grant holds. Present when `permission` is `PERMISSION_CUSTOM`.
+
+`grants[].accessPolicy.id` string
+
+Policy ID, prefixed `apol_`.
+
+`grants[].accessPolicy.name` string
+
+The policy's current name.
+
+`grants[].grantTarget` string
+
+Which repositories the grant covers: `namespace` covers every repository under the owner, Private ones included, and `all_internal_repos` covers Internal repositories only. Allowed values: `namespace`, `all_internal_repos`.
 
 `nextPageToken` string
 
@@ -8950,26 +9004,34 @@ curl --request GET \
       "group": {
         "id": "grp_01k2ja2000e0080000000000n2"
       },
-      "permission": "PERMISSION_ADMIN"
+      "permission": "PERMISSION_ADMIN",
+      "grantTarget": "namespace"
     },
     {
       "teamGroup": {
         "kind": "admins"
       },
-      "permission": "PERMISSION_ADMIN"
+      "permission": "PERMISSION_ADMIN",
+      "grantTarget": "namespace"
     },
     {
       "teamGroup": {
         "kind": "members"
       },
-      "permission": "PERMISSION_CONTRIBUTOR"
+      "permission": "PERMISSION_CONTRIBUTOR",
+      "grantTarget": "all_internal_repos"
     },
     {
       "user": {
         "id": "user_01k2ja2000e0080000000000c3",
         "email": "jane@acme.dev"
       },
-      "permission": "PERMISSION_WRITE"
+      "permission": "PERMISSION_CUSTOM",
+      "accessPolicy": {
+        "id": "apol_01k2ja2000e0080000000000p1",
+        "name": "Release Coordinator"
+      },
+      "grantTarget": "all_internal_repos"
     }
   ],
   "nextPageToken": ""
@@ -8982,7 +9044,7 @@ curl --request GET \
 
 **Scope:** `namespace:settings:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
-Sets the permission a user, group, or owning-team group holds directly on an owner, replacing any permission granted directly to that principal before. Repeating a grant the principal already holds succeeds without change. The request returns `FailedPrecondition` (HTTP 400) when the user is not an active member of the owning team or its organization, when the group is neither owned by that team nor an active group in its organization, or when the write would leave the owner without an admin.
+Sets the permission or custom access policy a user, group, or owning-team group holds directly on an owner, replacing any grant that principal held there before. Pass either a preset `permission` or an `accessPolicyId`; owning-team groups take presets only. Repeating a grant the principal already holds succeeds without change. The request returns `FailedPrecondition` (HTTP 400) when the user is not an active member of the owning team or its organization, when the group is neither owned by that team nor an active group in its organization, or when the write would leave the owner without an admin.
 
 #### Path parameters
 
@@ -9028,9 +9090,17 @@ One of the owning team's built-in groups: the team's default access to the owner
 
 Which built-in group holds the grant. Allowed values: `members`, `admins`.
 
-`permission` string Required
+`permission` string
 
-Permission to grant. Allowed values: `PERMISSION_READ`, `PERMISSION_CONTRIBUTOR`, `PERMISSION_WRITE`, `PERMISSION_ADMIN`. `PERMISSION_READ`, `PERMISSION_CONTRIBUTOR`, and `PERMISSION_WRITE` confer that level on the owner's internal repositories, and `PERMISSION_ADMIN` administers the owner itself. `PERMISSION_CUSTOM` returns `InvalidArgument` (HTTP 400).
+Preset permission to grant. Allowed values: `PERMISSION_READ`, `PERMISSION_CONTRIBUTOR`, `PERMISSION_WRITE`, `PERMISSION_ADMIN`. `PERMISSION_READ`, `PERMISSION_CONTRIBUTOR`, and `PERMISSION_WRITE` confer that level on the owner's internal repositories, and `PERMISSION_ADMIN` administers the owner itself. Omit it, or pass `PERMISSION_CUSTOM`, when you set `accessPolicyId`.
+
+`accessPolicyId` string
+
+ID of a `namespace` [custom access policy](#custom-access-policies) the owner holds, prefixed `apol_`. Can't be combined with a preset `permission`, and only `user` and `group` principals can hold one.
+
+`grantTarget` string
+
+Which repositories the grant covers: `namespace` for every repository under the owner, Private ones included, or `all_internal_repos` for Internal repositories only. With a preset, omit it or pass the preset's own target. With a custom access policy, it defaults to `all_internal_repos` when the policy allows it and to `namespace` when the policy requires it. Allowed values: `namespace`, `all_internal_repos`.
 
 #### Response fields
 
@@ -9072,7 +9142,23 @@ Which built-in group holds the grant. Allowed values: `members`, `admins`.
 
 `permission` string
 
-Permission the principal now holds on every repository under the owner.
+Permission the principal now holds on every repository under the owner, or `PERMISSION_CUSTOM` for a custom access policy.
+
+`accessPolicy` object
+
+The namespace custom access policy the grant holds. Present when `permission` is `PERMISSION_CUSTOM`.
+
+`accessPolicy.id` string
+
+Policy ID, prefixed `apol_`.
+
+`accessPolicy.name` string
+
+The policy's current name.
+
+`grantTarget` string
+
+Which repositories the grant covers: `namespace` covers every repository under the owner, Private ones included, and `all_internal_repos` covers Internal repositories only. Allowed values: `namespace`, `all_internal_repos`.
 
 ```bash
 curl --request POST \
@@ -9095,7 +9181,8 @@ curl --request POST \
     "id": "user_01k2ja2000e0080000000000c3",
     "email": "jane@acme.dev"
   },
-  "permission": "PERMISSION_WRITE"
+  "permission": "PERMISSION_WRITE",
+  "grantTarget": "all_internal_repos"
 }
 ```
 
@@ -9171,6 +9258,540 @@ curl --request DELETE \
 
 ```text
 204 No Content
+```
+
+## Custom access policies
+
+A custom access policy is a named set of scopes an owner defines, for access the preset permissions don't cover. A `repository` policy is granted on individual repositories, and a `namespace` policy on the owner. Grant a policy with [Upsert Repository Grant](#upsert-repository-grant) or [Upsert Namespace Grant](#upsert-namespace-grant) by passing its `accessPolicyId`. An owner holds at most 20 active policies of each kind, and personal owners hold none. Creating, updating, and deleting a policy takes a Grok Build user credential.
+
+### List namespace access policies
+
+`/v1/origin/namespaces//access-policies`
+
+**Scope:** `namespace:settings:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
+
+Lists the active custom access policies an owner holds. The list isn't paginated: an owner holds at most 40 (20 of each kind). A personal owner returns an empty list.
+
+#### Path parameters
+
+`namespaceSlug` string Required
+
+Slug of the namespace whose custom access policies to list.
+
+#### Query parameters
+
+`appliesTo` string
+
+Returns only policies of this kind. When unset, returns both kinds. Allowed values: `repository`, `namespace`.
+
+#### Response fields
+
+`accessPolicies` array
+
+Active custom access policies, ordered by `appliesTo` (`namespace` first, then `repository`) and then by `name`.
+
+`accessPolicies[].id` string
+
+Stable policy ID, prefixed `apol_`. Renaming the policy leaves it unchanged.
+
+`accessPolicies[].name` string
+
+Policy name, unique within the namespace regardless of case.
+
+`accessPolicies[].appliesTo` string
+
+Where the policy is granted: `repository` on individual repositories, or `namespace` on the owner. Set at creation and never changes. Allowed values: `repository`, `namespace`.
+
+`accessPolicies[].scopes` array
+
+Scopes the policy grants, in canonical order. Includes the base scopes, paired scopes, and write-implied read scopes Origin adds to the ones you asked for.
+
+`accessPolicies[].allowedGrantTargets` array
+
+Namespace grant targets the policy can be granted with: `all_internal_repos`, `namespace`, or both. Empty for `repository` policies.
+
+`accessPolicies[].createdAt` string
+
+When the policy was created.
+
+`accessPolicies[].updatedAt` string
+
+When the policy was last changed.
+
+```bash
+curl --request GET \
+  --url 'https://api.cursor.com/v1/origin/namespaces/{namespaceSlug}/access-policies' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN'
+```
+
+**Response shape:**
+
+```json
+{
+  "accessPolicies": [
+    {
+      "id": "apol_01k2ja2000e0080000000000p1",
+      "name": "Release Coordinator",
+      "appliesTo": "namespace",
+      "scopes": [
+        "namespace:repositories:create",
+        "repository:metadata:read",
+        "repository:contents:read",
+        "namespace:repositories:read"
+      ],
+      "allowedGrantTargets": [
+        "all_internal_repos",
+        "namespace"
+      ],
+      "createdAt": "2026-08-01T09:30:00Z",
+      "updatedAt": "2026-08-02T14:45:00Z"
+    },
+    {
+      "id": "apol_01k2ja2000e0080000000000p2",
+      "name": "Label Triage",
+      "appliesTo": "repository",
+      "scopes": [
+        "repository:metadata:read",
+        "repository:labels:read",
+        "repository:labels:write"
+      ],
+      "allowedGrantTargets": [],
+      "createdAt": "2026-08-01T10:15:00Z",
+      "updatedAt": "2026-08-02T14:45:00Z"
+    }
+  ]
+}
+```
+
+### Create namespace access policy
+
+`/v1/origin/namespaces//access-policies`
+
+**Scope:** `namespace:settings:write`. **Auth:** Grok Build user credential
+
+Creates a custom access policy on a team owner and returns it. Returns `AlreadyExists` (HTTP 409) when the owner already has a policy with the same name, ignoring case, `InvalidArgument` (HTTP 400) for an invalid name or scope, and `FailedPrecondition` (HTTP 400) for a personal owner or when the owner already holds 20 active policies of that kind.
+
+#### Path parameters
+
+`namespaceSlug` string Required
+
+Namespace slug.
+
+#### Request body
+
+`name` string Required
+
+Policy name: 1 to 100 ASCII letters, digits, spaces, hyphens, or underscores, with no leading or trailing space. Must be unique within the namespace regardless of case.
+
+`appliesTo` string Required
+
+Where the policy is granted. Set at creation and never changes. Allowed values: `repository`, `namespace`.
+
+`scopes` array Required
+
+At least one grantable scope. Origin adds the base scopes, paired scopes, and write-implied read scopes, and returns the stored set.
+
+#### Response fields
+
+`id` string
+
+Stable policy ID, prefixed `apol_`. Renaming the policy leaves it unchanged.
+
+`name` string
+
+Policy name, unique within the namespace regardless of case.
+
+`appliesTo` string
+
+Where the policy is granted: `repository` on individual repositories, or `namespace` on the owner. Set at creation and never changes. Allowed values: `repository`, `namespace`.
+
+`scopes` array
+
+Scopes the policy grants, in canonical order. Includes the base scopes, paired scopes, and write-implied read scopes Origin adds to the ones you asked for.
+
+`allowedGrantTargets` array
+
+Namespace grant targets the policy can be granted with: `all_internal_repos`, `namespace`, or both. Empty for `repository` policies.
+
+`createdAt` string
+
+When the policy was created.
+
+`updatedAt` string
+
+When the policy was last changed.
+
+```bash
+curl --request POST \
+  --url 'https://api.cursor.com/v1/origin/namespaces/NAMESPACE_SLUG/access-policies' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "name": "Label Triage",
+  "appliesTo": "repository",
+  "scopes": [
+    "repository:labels:write"
+  ]
+}'
+```
+
+**Response shape:**
+
+```json
+{
+  "id": "apol_01k2ja2000e0080000000000p2",
+  "name": "Label Triage",
+  "appliesTo": "repository",
+  "scopes": [
+    "repository:metadata:read",
+    "repository:labels:read",
+    "repository:labels:write"
+  ],
+  "allowedGrantTargets": [],
+  "createdAt": "2026-08-02T14:45:00Z",
+  "updatedAt": "2026-08-02T14:45:00Z"
+}
+```
+
+### Get namespace access policy
+
+`/v1/origin/namespaces//access-policies/`
+
+**Scope:** `namespace:settings:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
+
+Returns one of an owner's custom access policies by ID. Returns `NotFound` (HTTP 404) when the policy doesn't exist, belongs to another owner, or is no longer active.
+
+#### Path parameters
+
+`namespaceSlug` string Required
+
+Namespace slug.
+
+`accessPolicyId` string Required
+
+Policy ID, prefixed `apol_`.
+
+#### Response fields
+
+`id` string
+
+Stable policy ID, prefixed `apol_`. Renaming the policy leaves it unchanged.
+
+`name` string
+
+Policy name, unique within the namespace regardless of case.
+
+`appliesTo` string
+
+Where the policy is granted: `repository` on individual repositories, or `namespace` on the owner. Set at creation and never changes. Allowed values: `repository`, `namespace`.
+
+`scopes` array
+
+Scopes the policy grants, in canonical order. Includes the base scopes, paired scopes, and write-implied read scopes Origin adds to the ones you asked for.
+
+`allowedGrantTargets` array
+
+Namespace grant targets the policy can be granted with: `all_internal_repos`, `namespace`, or both. Empty for `repository` policies.
+
+`createdAt` string
+
+When the policy was created.
+
+`updatedAt` string
+
+When the policy was last changed.
+
+```bash
+curl --request GET \
+  --url 'https://api.cursor.com/v1/origin/namespaces/{namespaceSlug}/access-policies/{accessPolicyId}' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN'
+```
+
+**Response shape:**
+
+```json
+{
+  "id": "apol_01k2ja2000e0080000000000p1",
+  "name": "Release Coordinator",
+  "appliesTo": "namespace",
+  "scopes": [
+    "namespace:repositories:create",
+    "repository:metadata:read",
+    "repository:contents:read",
+    "namespace:repositories:read"
+  ],
+  "allowedGrantTargets": [
+    "all_internal_repos",
+    "namespace"
+  ],
+  "createdAt": "2026-08-01T09:30:00Z",
+  "updatedAt": "2026-08-02T14:45:00Z"
+}
+```
+
+### Update namespace access policy
+
+`/v1/origin/namespaces//access-policies/`
+
+**Scope:** `namespace:settings:write`. **Auth:** Grok Build user credential
+
+Renames a custom access policy, replaces its scopes, or both, and returns the result. Omitted fields keep their stored values, and a request that changes nothing succeeds. Grants that hold the policy pick up the new scopes. Returns `NotFound` (HTTP 404) for a policy the owner doesn't hold, `AlreadyExists` (HTTP 409) when the new name is taken, `InvalidArgument` (HTTP 400) for an invalid name or scope, and `FailedPrecondition` (HTTP 400) when a scope that only applies to the owner is added while the policy has `all_internal_repos` grants.
+
+#### Path parameters
+
+`namespaceSlug` string Required
+
+Namespace slug.
+
+`accessPolicyId` string Required
+
+Policy ID, prefixed `apol_`.
+
+#### Request body
+
+`name` string
+
+New policy name, under the same rules as [Create Namespace Access Policy](#create-namespace-access-policy). Omit to keep the stored name.
+
+`scopes` object
+
+Replacement scope set. Omit to keep the stored scopes.
+
+`scopes.scopes` array
+
+Scopes that replace the policy's scopes. They must suit the policy's `appliesTo` kind, and an empty list returns `InvalidArgument` (HTTP 400) because a policy grants at least one scope.
+
+#### Response fields
+
+`id` string
+
+Stable policy ID, prefixed `apol_`. Renaming the policy leaves it unchanged.
+
+`name` string
+
+Policy name, unique within the namespace regardless of case.
+
+`appliesTo` string
+
+Where the policy is granted: `repository` on individual repositories, or `namespace` on the owner. Set at creation and never changes. Allowed values: `repository`, `namespace`.
+
+`scopes` array
+
+Scopes the policy grants, in canonical order. Includes the base scopes, paired scopes, and write-implied read scopes Origin adds to the ones you asked for.
+
+`allowedGrantTargets` array
+
+Namespace grant targets the policy can be granted with: `all_internal_repos`, `namespace`, or both. Empty for `repository` policies.
+
+`createdAt` string
+
+When the policy was created.
+
+`updatedAt` string
+
+When the policy was last changed.
+
+```bash
+curl --request PATCH \
+  --url 'https://api.cursor.com/v1/origin/namespaces/NAMESPACE_SLUG/access-policies/ACCESS_POLICY_ID' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "name": "Label Maintainer",
+  "scopes": {
+    "scopes": [
+      "repository:contents:read",
+      "repository:labels:write"
+    ]
+  }
+}'
+```
+
+**Response shape:**
+
+```json
+{
+  "id": "apol_01k2ja2000e0080000000000p2",
+  "name": "Label Maintainer",
+  "appliesTo": "repository",
+  "scopes": [
+    "repository:metadata:read",
+    "repository:contents:read",
+    "repository:labels:read",
+    "repository:labels:write"
+  ],
+  "allowedGrantTargets": [],
+  "createdAt": "2026-08-01T10:15:00Z",
+  "updatedAt": "2026-08-02T15:10:00Z"
+}
+```
+
+### Delete namespace access policy
+
+`/v1/origin/namespaces//access-policies/`
+
+**Scope:** `namespace:settings:write`. **Auth:** Grok Build user credential
+
+Deletes a custom access policy, and removes or rebinds the grants that hold it in the same operation. When the policy has active grants, set exactly one of `removeAccess`, `replacementAccessPolicyId`, `replacementRepositoryPermission`, or `replacementNamespacePermission`; without one the request returns `InvalidArgument` (HTTP 400). Set `validateOnly` to preview how many grants would change without changing anything. Returns `NotFound` (HTTP 404) for a policy the owner doesn't hold, `FailedPrecondition` (HTTP 400) when the replacement can't hold the existing grants, and `Aborted` (HTTP 409) when the grants change while the request runs.
+
+#### Path parameters
+
+`namespaceSlug` string Required
+
+Namespace slug.
+
+`accessPolicyId` string Required
+
+Policy ID, prefixed `apol_`.
+
+#### Request body
+
+`removeAccess` boolean
+
+Remove every grant that holds the policy.
+
+`replacementAccessPolicyId` string
+
+Rebind every grant to another of the owner's custom access policies, with the same `appliesTo` kind.
+
+`replacementRepositoryPermission` string
+
+Rebind every grant of a `repository` policy to a preset. Allowed values: `read`, `write`.
+
+`replacementNamespacePermission` string
+
+Rebind every grant of a `namespace` policy to a preset. Allowed values: `PERMISSION_READ`, `PERMISSION_CONTRIBUTOR`, `PERMISSION_WRITE`.
+
+`validateOnly` boolean
+
+When `true`, checks permissions, the replacement, and grant targets, and returns the grant counts without deleting the policy or changing any grant.
+
+#### Response fields
+
+`reassignedGrantCount` integer
+
+Grants rebound to the replacement, or that would be under `validateOnly`.
+
+`removedGrantCount` integer
+
+Grants removed by `removeAccess`, or that would be under `validateOnly`.
+
+`validateOnly` boolean
+
+Echoes the request's `validateOnly`.
+
+```bash
+curl --request DELETE \
+  --url 'https://api.cursor.com/v1/origin/namespaces/NAMESPACE_SLUG/access-policies/ACCESS_POLICY_ID' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN' \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "replacementRepositoryPermission": "read",
+  "validateOnly": false
+}'
+```
+
+**Response shape:**
+
+```json
+{
+  "reassignedGrantCount": 3,
+  "removedGrantCount": 0,
+  "validateOnly": false
+}
+```
+
+### List repository access policies
+
+`/v1/origin/repos///access-policies`
+
+**Scope:** `repository:settings:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
+
+Lists the `repository` custom access policies that can be granted on a repository: the active ones its owner holds. The list isn't paginated and holds at most 20. A repository under a personal owner returns an empty list.
+
+#### Path parameters
+
+`ownerSlug` string Required
+
+Owning entity's unique slug.
+
+`repoName` string Required
+
+Repo name, unique to the owner entity.
+
+#### Response fields
+
+`accessPolicies` array
+
+Active `repository` custom access policies held by the repository's owner, ordered by `name`.
+
+`accessPolicies[].id` string
+
+Stable policy ID, prefixed `apol_`. Renaming the policy leaves it unchanged.
+
+`accessPolicies[].name` string
+
+Policy name, unique within the namespace regardless of case.
+
+`accessPolicies[].appliesTo` string
+
+Where the policy is granted: `repository` on individual repositories, or `namespace` on the owner. Set at creation and never changes. Allowed values: `repository`, `namespace`.
+
+`accessPolicies[].scopes` array
+
+Scopes the policy grants, in canonical order. Includes the base scopes, paired scopes, and write-implied read scopes Origin adds to the ones you asked for.
+
+`accessPolicies[].allowedGrantTargets` array
+
+Namespace grant targets the policy can be granted with: `all_internal_repos`, `namespace`, or both. Empty for `repository` policies.
+
+`accessPolicies[].createdAt` string
+
+When the policy was created.
+
+`accessPolicies[].updatedAt` string
+
+When the policy was last changed.
+
+`repository` object
+
+The repository every policy in this response can be granted on. Carries the same fields as [Get Repo](#get-repo).
+
+```bash
+curl --request GET \
+  --url 'https://api.cursor.com/v1/origin/repos/{ownerSlug}/{repoName}/access-policies' \
+  --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN'
+```
+
+**Response shape:**
+
+```json
+{
+  "accessPolicies": [
+    {
+      "id": "apol_01k2ja2000e0080000000000p2",
+      "name": "Label Triage",
+      "appliesTo": "repository",
+      "scopes": [
+        "repository:metadata:read",
+        "repository:labels:read",
+        "repository:labels:write"
+      ],
+      "allowedGrantTargets": [],
+      "createdAt": "2026-08-01T10:15:00Z",
+      "updatedAt": "2026-08-02T14:45:00Z"
+    }
+  ],
+  "repository": {
+    "id": "repo_01k2ja2000e0080000000000q4",
+    "name": "rocket",
+    "owner": {
+      "slug": "acme",
+      "id": "ns_01k2ja2000e0080000000000p3",
+      "type": "team"
+    }
+  }
+}
 ```
 
 ## Labels

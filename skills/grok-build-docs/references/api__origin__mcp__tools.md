@@ -15,6 +15,9 @@ Every tool the Origin MCP server at `https://api.origin.cursor.com/mcp` lists, i
 | [`get_repository`](#get_repository) | Read-only | Get one Origin repository by owner and name, including default branch, mirror state, visibility, and merge settings. |
 | [`list_repositories`](#list_repositories) | Read-only | List Origin repositories belonging to an owner slug. |
 | [`list_namespaces`](#list_namespaces) | Read-only | List the Origin namespaces (owner slugs) the caller can list repositories in, ordered by slug. |
+| [`list_marketplace_apps`](#list_marketplace_apps) | Read-only | List the apps published in the Origin app marketplace, which any namespace can install, ordered by display name. |
+| [`list_namespace_installations`](#list_namespace_installations) | Read-only | List the apps installed on an Origin namespace (owner slug). |
+| [`list_repository_installations`](#list_repository_installations) | Read-only | List the app installations that apply to an Origin-hosted repository. |
 | [`list_group_members`](#list_group_members) | Read-only | List the direct user members of one Origin review or ownership group visible to the caller for a repository. |
 | [`create_repository`](#create_repository) | Writes | Create an empty Origin-hosted repository. |
 | [`get_file_contents`](#get_file_contents) | Read-only | Read one path at a ref in an Origin-hosted repository. |
@@ -30,7 +33,6 @@ Every tool the Origin MCP server at `https://api.origin.cursor.com/mcp` lists, i
 | [`compare_commits`](#compare_commits) | Read-only | Compare two refs of an Origin-hosted repository relative to their merge base. |
 | [`sync_mirror`](#sync_mirror) | Destructive, reaches outside Origin | Sync a mirrored repository from upstream, waiting for a ref or optional SHA. |
 | [`list_pull_requests`](#list_pull_requests) | Read-only | List pull requests in an Origin-hosted repository, filtered by state, head, author, authorPerformedVia, base, stackId, mergeCommitShas, or inclusive mergedSince/mergedUntil bounds on mergedAt, and sorted by creation or update time in either direction. |
-| [`search_pull_requests`](#search_pull_requests) | Read-only | Search pull requests across the Origin-hosted repositories the caller can read, written in GitHub's pull request search syntax. |
 | [`pull_request_read`](#pull_request_read) | Read-only | Read one Origin-hosted pull request through a single view: summary, files, commits, reviews, comments, threads, or timeline. |
 | [`get_pull_request_requirements`](#get_pull_request_requirements) | Read-only | Read what an open Origin-hosted pull request needs before it can merge, as Origin evaluates it at headSha. |
 | [`get_pull_request_attachment`](#get_pull_request_attachment) | Read-only | Fetch one image, recording, or file attached to an Origin-hosted pull request. |
@@ -51,11 +53,10 @@ Every tool the Origin MCP server at `https://api.origin.cursor.com/mcp` lists, i
 | [`create_label`](#create_label) | Writes | Create a repository label so update\_pull\_request\_labels can apply it. |
 | [`request_pull_request_reviewers`](#request_pull_request_reviewers) | Writes content other people see | Request reviewers on a pull request. |
 | [`remove_pull_request_reviewers`](#remove_pull_request_reviewers) | Writes content other people see | Remove requested reviewers from a pull request. |
+| [`add_pull_request_assignees`](#add_pull_request_assignees) | Writes content other people see | Assign users or groups to a pull request. |
+| [`remove_pull_request_assignees`](#remove_pull_request_assignees) | Writes content other people see | Remove assigned users or groups from a pull request. |
 | [`checks_read`](#checks_read) | Read-only | Read checks for one target in an Origin-hosted repository: a pull request, commit, suite, or run. |
 | [`rerun_checks`](#rerun_checks) | Writes content other people see | Ask the CI app that reported a check run to run it again. |
-| [`list_rulesets`](#list_rulesets) | Read-only | List the rulesets on an Origin-hosted repository as summaries: id, name, kind, enforcement, included and excluded ref name patterns, the rule types present, and the bypass actor count. |
-| [`get_ruleset`](#get_ruleset) | Read-only | Read one ruleset on an Origin-hosted repository by its id from list\_rulesets: name, description, kind, enforcement, included and excluded ref name patterns, each rule as its ruleType and JSON parameters, and each bypass actor as its kind (user, group, or app), id, and bypassMode. |
-| [`get_repository_access`](#get_repository_access) | Read-only | Read who can access an Origin-hosted repository. |
 
 ## get\_repository
 
@@ -125,6 +126,83 @@ List the Origin namespaces (owner slugs) the caller can list repositories in, or
 ### list\_namespaces returns
 
 `namespaces` (paged), `nextPageToken`
+
+## list\_marketplace\_apps
+
+List the apps published in the Origin app marketplace, which any namespace can install, ordered by display name. Each app is its app\_… id, display name and description. tag narrows the list to one marketplace category. The list is the same for every caller. Continuation calls must resend tag with pageToken.
+
+| Access | Asks for confirmation | On the read-only endpoint | Required scopes |
+| --- | --- | --- | --- |
+| Read-only | No | Yes |  |
+
+### list\_marketplace\_apps parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `pageSize` | number | No |  |
+| `pageToken` | string | No |  |
+| `tag` | "Analytics" | "CI" | "Code Review" | "Deployment" | "Monitoring" | "Project Management" | "Security" | No | Only apps whose listing carries this tag: Analytics, CI, Code Review, Deployment, Monitoring, Project Management, Security. Omit for every listed app. When paginating with pageToken, resend the exact tag from the first page; omit tag only when the first page omitted it. |
+
+### list\_marketplace\_apps limits
+
+* `pageSize` defaults to 30 and is at most 100.
+* Pass the previous response's `nextPageToken` as `pageToken` to read the next page.
+* `tag` is one of `Analytics`, `CI`, `Code Review`, `Deployment`, `Monitoring`, `Project Management`, `Security`.
+
+### list\_marketplace\_apps returns
+
+`apps` (paged), `nextPageToken`
+
+## list\_namespace\_installations
+
+List the apps installed on an Origin namespace (owner slug). Each item carries installation (its stable inst\_… id and target owner) and app (its app\_… id, display name, and description; displayName and description are omitted when the app has been deleted). Needs namespace installations read.
+
+| Access | Asks for confirmation | On the read-only endpoint | Required scopes |
+| --- | --- | --- | --- |
+| Read-only | No | Yes | `namespace:installations:read` |
+
+### list\_namespace\_installations parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `owner` | string | Yes | Origin namespace (owner) slug, taken from list\_namespaces or an earlier Origin result. A GitHub owner or org name is not an Origin namespace unless list\_namespaces returns it. |
+| `pageSize` | number | No |  |
+| `pageToken` | string | No |  |
+
+### list\_namespace\_installations limits
+
+* `pageSize` defaults to 30 and is at most 100.
+* Pass the previous response's `nextPageToken` as `pageToken` to read the next page.
+
+### list\_namespace\_installations returns
+
+`installations` (paged), `nextPageToken`
+
+## list\_repository\_installations
+
+List the app installations that apply to an Origin-hosted repository. Each item carries installation (its stable inst\_… id and target owner) and app (its app\_… id, display name, and description; displayName and description are omitted when the app has been deleted). Needs repository installations read.
+
+| Access | Asks for confirmation | On the read-only endpoint | Required scopes |
+| --- | --- | --- | --- |
+| Read-only | No | Yes | `repository:installations:read` |
+
+### list\_repository\_installations parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `owner` | string | Yes | Origin namespace (owner) slug, taken from list\_namespaces or an earlier Origin result. A GitHub owner or org name is not an Origin namespace unless list\_namespaces returns it. |
+| `name` | string | Yes | Origin repository name within that namespace |
+| `pageSize` | number | No |  |
+| `pageToken` | string | No |  |
+
+### list\_repository\_installations limits
+
+* `pageSize` defaults to 30 and is at most 100.
+* Pass the previous response's `nextPageToken` as `pageToken` to read the next page.
+
+### list\_repository\_installations returns
+
+`installations` (paged), `nextPageToken`
 
 ## list\_group\_members
 
@@ -576,38 +654,9 @@ List pull requests in an Origin-hosted repository, filtered by state, head, auth
 
 `pullRequests` (paged), `nextPageToken`
 
-## search\_pull\_requests
-
-Search pull requests across the Origin-hosted repositories the caller can read, written in GitHub's pull request search syntax. A query combines qualifiers (is:open, is:merged, is:draft, author:, review-requested:, reviewed-by:, label:, base:, head:, and created:, updated:, merged: or closed: with a date or range), bare words and quoted phrases matched against text, the operators AND, OR and NOT (or a leading -), parentheses, and one sort: such as sort:updated-desc. repo:owner/name, org: or user: choose the repositories searched; otherwise owner and name choose one. A search reads one namespace (one org or user) at a time: a query whose repo:, org: and user: name more than one is refused, and so is one that names none without owner and name, so add org:NAME. A session limited to specific repositories, such as a cloud agent's, searches only those repositories; if a search is refused for not naming them, name them with repo:owner/name or with owner and name. Results come from a search index and are eventually consistent: a pull request created or changed moments ago can be missing or stale, so read your own writes with list\_pull\_requests or pull\_request\_read. Items are the compact list\_pull\_requests summaries plus each pull request's repository, without stack.parent, so each carries authorDisplayName and authorHandle beside the opaque author id when Origin resolves them. author: matches that author and never the app or service account in authorPerformedVia; to find what was opened through one, call list\_pull\_requests with authorPerformedVia. totalCount is exact unless totalCountIsLowerBound is set. A query Origin cannot answer fails with its problems, each with its query\[start:end] span when it has one: every qualifier the parser rejects before it stops is named, along with at most one conflict across the whole search such as a second sort:, and a malformed query (such as one with an unclosed quote) names only how it is written. A query that parses is then checked in stages, and only the first stage that finds a problem is named: a second namespace, then a person Origin does not know, then a qualifier that search cannot answer, such as is:queued. Continuation calls must resend the same query, owner and name with pageToken. Examples: org:acme is:open review-requested:@me, or repo:acme/web is:merged merged:>=2026-09-01.
-
-| Access | Asks for confirmation | On the read-only endpoint | Required scopes |
-| --- | --- | --- | --- |
-| Read-only | No | Yes | `repository:pull_requests:read`, `repository:pull_requests:reviews:read` |
-
-### search\_pull\_requests parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `query` | string | Yes | GitHub pull request search query, at most 1024 characters, such as org:acme is:open review-requested:@me |
-| `owner` | string | No | Origin namespace (owner) slug, taken from list\_namespaces or an earlier Origin result. A GitHub owner or org name is not an Origin namespace unless list\_namespaces returns it. |
-| `name` | string | No | Origin repository name within that namespace |
-| `pageSize` | number | No |  |
-| `pageToken` | string | No |  |
-
-### search\_pull\_requests limits
-
-* `pageSize` defaults to 30 and is at most 100.
-* Pass the previous response's `nextPageToken` as `pageToken` to read the next page.
-* `query` must be set.
-* `query` is at most 1024 characters.
-
-### search\_pull\_requests returns
-
-`pullRequests` (paged), `totalCount`, `totalCountIsLowerBound`, `nextPageToken`
-
 ## pull\_request\_read
 
-Read one Origin-hosted pull request through a single view: summary, files, commits, reviews, comments, threads, or timeline. view defaults to summary. Summary includes labels, requested reviewers, webUrl, a cursor.com link to the pull request page, and stack membership (stack id and parent pull request) when the pull request is stacked. The summary, reviews, and comments views carry authorDisplayName and authorHandle beside the opaque author id when Origin resolves them, so say the name rather than the id; a requested reviewer carries displayName and handle when Origin resolves them, and a group's are its name and organization/slug from the repository's reviewer roster, so a group missing from the roster is a bare grp\_… id. A pull request, review, or comment a user authored through an app or service account keeps the user as author and adds that app\_… or sa\_… id and name as authorPerformedVia and authorPerformedViaDisplayName when Origin has them. The files view shows the latest version, or the one versionNumber names; an earlier version is shown as it was recorded, against the base it had then. It carries versionNumber and headSha, the version its files and patch are the diff of. Continuation calls must resend versionNumber with pageToken. The threads view pages comments grouped by thread: every thread on the pull request, or only those in threadIds. pageSize counts comments, so a thread can continue on the next page; join its parts by id. Comments and threads carry url, a cursor.com link to that thread or comment on the pull request page, and reactions (at most 100 per comment, omitted when empty) with each reaction's emoji, standard content name when it has one, and reactor identity when Origin resolves it. Images and recordings pasted into the description, a review, or a comment appear as cursor.com user-attachments URLs, and a cloud agent's screenshots and recordings as cursor.com artifact links; fetch one with get\_pull\_request\_attachment. Summary also includes assignees (at most 100), with group assignees named from the repository's reviewer roster the same way as requested reviewers. The timeline view pages the pull request's activity events in ascending createdAt order, with each event's eventType, actor, subject or subjectGroup, and event-specific fields.
+Read one Origin-hosted pull request through a single view: summary, files, commits, reviews, comments, threads, or timeline. view defaults to summary. Summary includes labels, requested reviewers, webUrl, a cursor.com link to the pull request page, stack membership (stack id and parent pull request) when the pull request is stacked, and autoMerge when auto-merge is armed (enabledBy, enabledAt, mergeMethod, and optional commit text). The summary, reviews, and comments views carry authorDisplayName and authorHandle beside the opaque author id when Origin resolves them, so say the name rather than the id; a requested reviewer carries displayName and handle when Origin resolves them, and a group's are its name and organization/slug from the repository's reviewer roster, so a group missing from the roster is a bare grp\_… id. On any user actor (author, autoMerge.enabledBy, and review, comment, or reaction actors), an absent \*PerformedVia field means the person acted directly; when a user acted through an app, bot, or service account, the user stays the primary actor and that app\_… or sa\_… id and name appear as \*PerformedVia and \*PerformedViaDisplayName (such as authorPerformedVia or enabledByPerformedVia) when Origin has them. The files view shows the latest version, or the one versionNumber names; an earlier version is shown as it was recorded, against the base it had then. It carries versionNumber and headSha, the version its files and patch are the diff of. Continuation calls must resend versionNumber with pageToken. The threads view pages comments grouped by thread: every thread on the pull request, or only those in threadIds. pageSize counts comments, so a thread can continue on the next page; join its parts by id. Comments and threads carry url, a cursor.com link to that thread or comment on the pull request page, and reactions (at most 100 per comment, omitted when empty) with each reaction's emoji, standard content name when it has one, and reactor identity when Origin resolves it. Images and recordings pasted into the description, a review, or a comment appear as cursor.com user-attachments URLs, and a cloud agent's screenshots and recordings as cursor.com artifact links; fetch one with get\_pull\_request\_attachment. Summary also includes assignees (at most 100), with group assignees named from the repository's reviewer roster the same way as requested reviewers. The timeline view pages the pull request's activity events in ascending createdAt order, with each event's eventType, actor (with actorPerformedVia and actorPerformedViaDisplayName present when a user acted through an app, bot, or service account, and absent when the person acted directly), subject or subjectGroup, and event-specific fields.
 
 | Access | Asks for confirmation | On the read-only endpoint | Required scopes |
 | --- | --- | --- | --- |
@@ -643,7 +692,7 @@ Set `view` to choose what comes back:
 
 | View | Fields |
 | --- | --- |
-| `summary` | `number`, `title`, `state`, `draft`, `merged`, `author`, `authorDisplayName`, `authorHandle`, `authorPerformedVia`, `authorPerformedViaDisplayName`, `base`, `head`, `createdAt`, `updatedAt`, `closedAt`, `mergedAt`, `body`, `additions`, `deletions`, `changedFiles`, `stack`, `webUrl`, `labels` (at most 100), `requestedReviewers` (at most 100), `assignees` (at most 100) |
+| `summary` | `number`, `title`, `state`, `draft`, `merged`, `author`, `authorDisplayName`, `authorHandle`, `authorPerformedVia`, `authorPerformedViaDisplayName`, `base`, `head`, `createdAt`, `updatedAt`, `closedAt`, `mergedAt`, `body`, `additions`, `deletions`, `changedFiles`, `stack`, `webUrl`, `autoMerge`, `labels` (at most 100), `requestedReviewers` (at most 100), `assignees` (at most 100) |
 | `files` | `files` (paged), `path`, `status`, `additions`, `deletions`, `changes`, `patch` (chunked), `truncated`, `versionNumber`, `headSha` |
 | `commits` | `commits` (paged) |
 | `reviews` | `reviews` (paged), `id`, `body`, `verdict`, `author`, `authorDisplayName`, `authorHandle`, `authorPerformedVia`, `authorPerformedViaDisplayName`, `submittedAt` |
@@ -654,7 +703,7 @@ Set `view` to choose what comes back:
 
 ## get\_pull\_request\_requirements
 
-Read what an open Origin-hosted pull request needs before it can merge, as Origin evaluates it at headSha. Each requirement has a stable id, a status (satisfied, unsatisfied, pending or unknown) and a reason; owner rules also say, in humanReviewRequired, when a risk rating cannot pass them. Only an owner's approval clears such a rule, from a human owner or from a bot the policy lists as an owner. When anyHuman is set, any person but the author may approve the rule. An Agentic Owners policy's owner rule takes its id from its policy file, scope and the owners it lists, not from the files it covers, so the id changes when the owners it lists change, for example when the rule starts waiting on anyone but the author. Rules that share all three are told apart by a #n suffix, which happens only when this pull request's rules are joined with those of an open pull request below it in its stack, so the suffix can appear, go or move when either pull request changes. A satisfied requirement says what satisfied it in satisfiedBy.kind: person\_approval (a person approved with their own credentials), bot\_approval (a bot or an app did), delegated\_approval (a user approved through an app's or a bot's credentials), automation\_approval (an automation the policy delegates its review to), approval (approved, and the evaluation does not say by which kind of approver), risk\_rating (its risk rating passed it without a review), author\_owned, nothing\_required, exemption, checks, gate\_report, and, on agentic\_owners and code\_review\_gate, owner\_rules (requirementIds names the owner rules that decided it and kinds lists what satisfied them) or not\_itemized (Origin lists no owner rules that say how). satisfiedBy.approvals names each approval the rule credits by actor (user, bot or app, with its user\_, sa\_ or app\_ id), with performedVia for a user who approved through an app or a bot, and the version it was given on: versionNumber, versionHeadSha, and atHead, which is whether that version's head is headSha. It is absent when a person other than an owner or a delegated automation cleared the rule, since the evaluation does not name them. A bot's approval can satisfy an Agentic Owners policy: one the policy lists as a bot owner satisfies it even when it requires human review, and a delegated automation only when it does not. approvalSummary reads this pull request's own review records, not those of pull requests below it, so it holds whether or not any owner rule is listed: personApprovalCounted is whether Origin counts an approval a person gave with their own credentials, personApprovalAtHead is whether one was given on headSha, and approvals lists every counted approval with the requirements that credit it. An approval stays counted across pushes until it is dismissed or replaced, so one given on an earlier version is counted and reads atHead false. A caller that cannot read the pull request's reviews still gets every satisfiedBy.kind, personApprovalCounted and personApprovalAtHead, and no approver: approvalSummary.identitiesWithheld is then reviews\_read\_required, and approvals is left out there and on every satisfiedBy, which says nothing about whether an approval counts. requirements covers everything a merge enforces, read from the evaluation merge\_pull\_request runs: when every requirement is satisfied, a merge of this head is not refused for a rule, a blocker or a bypass it would have to ask for; the merge queue's own state is not part of it. A status\_checks requirement is one required status checks rule, with every check it requires in checks: its name, its status at headSha (passing, pending, failing, action\_required, missing when no run reported at this head, or never\_passes for the Code Review Gate, which is not a status check) and the run's detailsUrl when it has one and you can read the repository's checks. When a check reads never\_passes, do not rerun it or try to fix it: tell the person that the rule has to stop requiring that check. A blocker requirement is any other mergeability blocker, such as a draft, a merge conflict, a requested change, an unresolved review thread, a branch behind its base, a stack that needs a restack or a merge freeze, with its kind in blockerKind. A ruleset\_bypass requirement is a rule that fails and that only your ruleset bypass lifts; it stays unsatisfied, since a merge has to ask for the bypass. Requirements of open pull requests below this one carry their own pullNumber. actors pages the users and bots who can clear each open requirement, and excludedFrom says why someone cannot, such as being the author. Policies name users by @handle and group rosters by user\_ id, so one person can appear once each way. completeness is complete, partial or pending, and incomplete says what is missing. Owners named by email are withheld. Pass expectedHeadSha to be refused if the head has moved. Call it once per pull request in a stack.
+Read what an open Origin-hosted pull request needs before it can merge, as Origin evaluates it at headSha. Each requirement has a stable id, a status (satisfied, unsatisfied, pending or unknown) and a reason; owner rules also say, in humanReviewRequired, when a risk rating cannot pass them. Only an owner's approval clears such a rule, from a human owner or from a bot the policy lists as an owner. When anyHuman is set, any person but the author may approve the rule. An Agentic Owners policy's owner rule takes its id from its policy file, scope and the owners it lists, not from the files it covers, so the id changes when the owners it lists change, for example when the rule starts waiting on anyone but the author. Rules that share all three are told apart by a #n suffix, which happens only when this pull request's rules are joined with those of an open pull request below it in its stack, so the suffix can appear, go or move when either pull request changes. A satisfied requirement says what satisfied it in satisfiedBy.kind: person\_approval (a person approved with their own credentials), bot\_approval (a bot or an app did), delegated\_approval (a user approved through an app's or a bot's credentials), automation\_approval (an automation the policy delegates its review to), approval (approved, and the evaluation does not say by which kind of approver), risk\_rating (its risk rating passed it without a review), author\_owned, nothing\_required, exemption, checks, gate\_report, and, on agentic\_owners and code\_review\_gate, owner\_rules (requirementIds names the owner rules that decided it and kinds lists what satisfied them) or not\_itemized (Origin lists no owner rules that say how). satisfiedBy.approvals names each approval the rule credits by actor (user, bot or app, with its user\_, sa\_ or app\_ id), with performedVia for a user who approved through an app or a bot, and the version it was given on: versionNumber, versionHeadSha, and atHead, which is whether that version's head is headSha. It is absent when a person other than an owner or a delegated automation cleared the rule, since the evaluation does not name them. A bot's approval can satisfy an Agentic Owners policy: one the policy lists as a bot owner satisfies it even when it requires human review, and a delegated automation only when it does not. approvalSummary reads this pull request's own review records, not those of pull requests below it, so it holds whether or not any owner rule is listed: personApprovalCounted is whether Origin counts an approval a person gave with their own credentials, personApprovalAtHead is whether one was given on headSha, and approvals lists every counted approval with the requirements that credit it. An approval stays counted across pushes until it is dismissed or replaced, so one given on an earlier version is counted and reads atHead false. A caller that cannot read the pull request's reviews still gets every satisfiedBy.kind, personApprovalCounted and personApprovalAtHead, and no approver: approvalSummary.identitiesWithheld is then reviews\_read\_required, and approvals is left out there and on every satisfiedBy, which says nothing about whether an approval counts. requirements covers everything a merge enforces, read from the evaluation merge\_pull\_request runs: when every requirement is satisfied, a merge of this head is not refused for a rule, a blocker or a bypass it would have to ask for. A status\_checks requirement is one required status checks rule, with every check it requires in checks: its name, its status at headSha (passing, pending, failing, action\_required, missing when no run reported at this head, or never\_passes for the Code Review Gate, which is not a status check) and the run's detailsUrl when it has one and you can read the repository's checks. When a check reads never\_passes, do not rerun it or try to fix it: tell the person that the rule has to stop requiring that check. A blocker requirement is any other mergeability blocker, such as a draft, a merge conflict, a requested change, an unresolved review thread, a branch behind its base, a stack that needs a restack or a merge freeze, with its kind in blockerKind. A ruleset\_bypass requirement is a rule that fails and that only your ruleset bypass lifts; it stays unsatisfied, since a merge has to ask for the bypass. Requirements of open pull requests below this one carry their own pullNumber. actors pages the users and bots who can clear each open requirement, and excludedFrom says why someone cannot, such as being the author. Policies name users by @handle and group rosters by user\_ id, so one person can appear once each way. completeness is complete, partial or pending, and incomplete says what is missing. Owners named by email are withheld. Pass expectedHeadSha to be refused if the head has moved. Call it once per pull request in a stack.
 
 | Access | Asks for confirmation | On the read-only endpoint | Required scopes |
 | --- | --- | --- | --- |
@@ -804,7 +853,7 @@ Retarget a pull request's base branch, stack it on another pull request, or move
 
 ## merge\_pull\_request
 
-Merge a pull request, or a stack up to and including it. On a stacked pull request this lands every open pull request from the stack root through this one in one commit (one squash commit with squash, one merge commit otherwise); Origin checks every member first and lands nothing if one is blocked. Where a merge queue owns the branch, a single pull request is queued instead, and nothing lands yet. If Origin queues a stack as one merge queue entry instead, its members land in one commit or none do. When the call queues, mergeCommitSha and mergedPrefix are empty, because nothing has landed yet. To land a stack one pull request at a time, merge the lowest open one each time; each becomes its own commit, and the ones above usually need a restack after each landing. Requires the expected head SHA of this pull request. Optional mergeMethod (merge or squash); omit it and Origin picks a method the repository accepts. mergedPrefix lists every pull request that landed. Pull requests above the target stay open; skippedDescendants is currently always empty.
+Merge a pull request, or a stack up to and including it. On a stacked pull request this lands every open pull request from the stack root through this one in one commit (one squash commit with squash, one merge commit otherwise); Origin checks every member first and lands nothing if one is blocked. To land a stack one pull request at a time, merge the lowest open one each time; each becomes its own commit, and the ones above usually need a restack after each landing. Requires the expected head SHA of this pull request. Optional mergeMethod (merge or squash); omit it and Origin picks a method the repository accepts. mergedPrefix lists every pull request that landed. Pull requests above the target stay open; skippedDescendants is currently always empty.
 
 | Access | Asks for confirmation | On the read-only endpoint | Required scopes |
 | --- | --- | --- | --- |
@@ -1134,6 +1183,56 @@ Remove requested reviewers from a pull request. users take a public user\_… id
 
 `status`: one of `completed`.
 
+## add\_pull\_request\_assignees
+
+Assign users or groups to a pull request. assignees take \{ kind, id } entries, the shape pull\_request\_read returns in assignees: kind user or group, with a public user\_… or grp\_… id. A user or group that is not an assignee candidate for the repository is refused, and adding one that is already assigned changes nothing. Returns every assignee the call named, including any already assigned, each with displayName and handle when Origin resolves them; a group's are its name and organization/slug from the repository's reviewer roster.
+
+| Access | Asks for confirmation | On the read-only endpoint | Required scopes |
+| --- | --- | --- | --- |
+| Writes content other people see | No | No | `repository:pull_requests:reviews:write` |
+
+### add\_pull\_request\_assignees parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `owner` | string | Yes | Origin namespace (owner) slug, taken from list\_namespaces or an earlier Origin result. A GitHub owner or org name is not an Origin namespace unless list\_namespaces returns it. |
+| `name` | string | Yes | Origin repository name within that namespace |
+| `number` | number | Yes |  |
+| `assignees` | object\[] | Yes | Assignees by kind and public id, the shape pull\_request\_read returns in assignees |
+
+### add\_pull\_request\_assignees limits
+
+* `assignees` takes at most 100 items.
+
+### add\_pull\_request\_assignees returns
+
+`assignees` (at most 100)
+
+## remove\_pull\_request\_assignees
+
+Remove assigned users or groups from a pull request. assignees take \{ kind, id } entries, the shape pull\_request\_read returns in assignees: kind user or group, with a public user\_… or grp\_… id. Removing a user or group that is not assigned does nothing.
+
+| Access | Asks for confirmation | On the read-only endpoint | Required scopes |
+| --- | --- | --- | --- |
+| Writes content other people see | No | No | `repository:pull_requests:reviews:write` |
+
+### remove\_pull\_request\_assignees parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `owner` | string | Yes | Origin namespace (owner) slug, taken from list\_namespaces or an earlier Origin result. A GitHub owner or org name is not an Origin namespace unless list\_namespaces returns it. |
+| `name` | string | Yes | Origin repository name within that namespace |
+| `number` | number | Yes |  |
+| `assignees` | object\[] | Yes | Assignees by kind and public id, the shape pull\_request\_read returns in assignees |
+
+### remove\_pull\_request\_assignees limits
+
+* `assignees` takes at most 100 items.
+
+### remove\_pull\_request\_assignees returns
+
+`status`: one of `completed`.
+
 ## checks\_read
 
 Read checks for one target in an Origin-hosted repository: a pull request, commit, suite, or run. A top-level ref, sha, or pull number is accepted in place of target. Rollup covers materialized check runs on the current page only and is omitted when nextPageToken is present. A run with isRerequestable can be run again with rerun\_checks. Does not fetch external provider logs.
@@ -1169,11 +1268,11 @@ Read checks for one target in an Origin-hosted repository: a pull request, commi
 
 ## rerun\_checks
 
-Ask the CI app that reported a check run to run it again. Use it after checks\_read shows a failure that looks like infrastructure trouble or a flaky test, not a problem in the change; investigate instead of re-running a check the change breaks or one whose re-run failed too. target takes the same shapes as checks\_read. A run target re-requests that one run. A pull\_request, commit, or suite target re-requests every run there that checks\_read lists in failing and whose app declared it re-requestable (isRerequestable), at most 20 per call. Origin re-requests a run only when it is completed, is the latest run of its check, and is on the current head of an open pull request, with one re-request outstanding per run at a time. rerequested lists the runs this call re-requested: each reads status rerequested, which is pending and blocks a merge that requires it, until its app posts a new run, so follow it with checks\_read. skipped lists the failing runs this call did not re-request, each with a message and a reason: not\_rerequestable when its app does not accept re-runs, otherwise the error category Origin refused it with. truncated means the lists leave failing runs out; call again while calls keep re-requesting runs. For a run target, a refusal is the tool's error: not\_found, or conflict when the run is still running, its app does not accept re-runs, it already has a re-request outstanding, or it is not on the current head of an open pull request. Other targets stop at a refusal that would repeat for every run, such as a permission or quota error or a commit that is not the current head of an open pull request; it is the tool's error when nothing was re-requested. Needs repository contents write, the same access as pushing.
+Ask the CI app that reported a check run to run it again. Use it after checks\_read shows a failure that looks like infrastructure trouble or a flaky test, not a problem in the change; investigate instead of re-running a check the change breaks or one whose re-run failed too. target takes the same shapes as checks\_read. A run target re-requests that one run. A pull\_request, commit, or suite target re-requests every run there that checks\_read lists in failing and whose app declared it re-requestable (isRerequestable), at most 20 per call. Origin re-requests a run only when it is completed, is the latest run of its check, and is on the current head of an open pull request, with one re-request outstanding per run at a time; re-requesting a passing check run (conclusion success, neutral, or skipped), a non-pull-request Origin CI check run (push, schedule, review, or other non-PR trigger), or an Origin CI check run while its suite has an unfinished check or the pull request has an in-progress Origin CI run (pending, running, or cancelling, even when every posted check has completed) also requires repository contents write permission, so callers holding only repository pull requests write may re-request only checks that completed without passing. rerequested lists the runs this call re-requested: each reads status rerequested, which is pending and blocks a merge that requires it, until its app posts a new run, so follow it with checks\_read. skipped lists the failing runs this call did not re-request, each with a message and a reason: not\_rerequestable when its app does not accept re-runs, otherwise the error category Origin refused it with. truncated means the lists leave failing runs out; call again while calls keep re-requesting runs. For a run target, a refusal is the tool's error: not\_found, or conflict when the run is still running, its app does not accept re-runs, it already has a re-request outstanding, it passed, is a non-pull-request Origin CI check run, or its Origin CI run is still in progress and the caller lacks repository contents write, or it is not on the current head of an open pull request. Other targets stop at a refusal that would repeat for every run, such as a permission or quota error or a commit that is not the current head of an open pull request; it is the tool's error when nothing was re-requested. Needs repository pull requests write.
 
 | Access | Asks for confirmation | On the read-only endpoint | Required scopes |
 | --- | --- | --- | --- |
-| Writes content other people see | No | No | `repository:contents:write`, `repository:checks:read`, `repository:pull_requests:read` |
+| Writes content other people see | Yes | No | `repository:pull_requests:write`, `repository:checks:read`, `repository:pull_requests:read` |
 
 ### rerun\_checks parameters
 
@@ -1195,61 +1294,3 @@ Ask the CI app that reported a check run to run it again. Use it after checks\_r
 ### rerun\_checks returns
 
 `rerequested` (at most 20), `skipped` (at most 100), `reason`, `message`, `truncated`
-
-## list\_rulesets
-
-List the rulesets on an Origin-hosted repository as summaries: id, name, kind, enforcement, included and excluded ref name patterns, the rule types present, and the bypass actor count. Rulesets past the cap are dropped and truncated is set. get\_ruleset reads one ruleset in full.
-
-| Access | Asks for confirmation | On the read-only endpoint | Required scopes |
-| --- | --- | --- | --- |
-| Read-only | No | Yes | `repository:rulesets:read` |
-
-### list\_rulesets parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `owner` | string | Yes | Origin namespace (owner) slug, taken from list\_namespaces or an earlier Origin result. A GitHub owner or org name is not an Origin namespace unless list\_namespaces returns it. |
-| `name` | string | Yes | Origin repository name within that namespace |
-
-### list\_rulesets returns
-
-`rulesets` (at most 100), `id`, `name`, `kind`, `enforcement`, `includedRefNames` (at most 64), `excludedRefNames` (at most 64), `ruleTypes` (at most 50), `bypassActorCount`, `truncated`
-
-## get\_ruleset
-
-Read one ruleset on an Origin-hosted repository by its id from list\_rulesets: name, description, kind, enforcement, included and excluded ref name patterns, each rule as its ruleType and JSON parameters, and each bypass actor as its kind (user, group, or app), id, and bypassMode. A group is a Grok Build organization group, named by its grp\_… id; a pull\_request rule's requiredReviewers name their groups the same way.
-
-| Access | Asks for confirmation | On the read-only endpoint | Required scopes |
-| --- | --- | --- | --- |
-| Read-only | No | Yes | `repository:rulesets:read` |
-
-### get\_ruleset parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `owner` | string | Yes | Origin namespace (owner) slug, taken from list\_namespaces or an earlier Origin result. A GitHub owner or org name is not an Origin namespace unless list\_namespaces returns it. |
-| `name` | string | Yes | Origin repository name within that namespace |
-| `rulesetId` | string | Yes | Ruleset id from list\_rulesets |
-
-### get\_ruleset returns
-
-`id`, `name`, `description`, `kind`, `enforcement`, `includedRefNames` (at most 64), `excludedRefNames` (at most 64), `rules` (at most 50), `ruleType`, `parameters`, `bypassActors` (at most 100), `bypassMode`
-
-## get\_repository\_access
-
-Read who can access an Origin-hosted repository. teamAdmins and teamMembers are the team floor. grants has one row per user or group principal with its kind, id, display name (omitted for a user with no name), and policy names: namespacePolicy is the inherited floor, repoPolicy the repository override, and effectivePolicy the broader of the two. A layer with no grant is omitted. Grants past the cap are dropped and truncated is set.
-
-| Access | Asks for confirmation | On the read-only endpoint | Required scopes |
-| --- | --- | --- | --- |
-| Read-only | No | Yes | `repository:settings:read` |
-
-### get\_repository\_access parameters
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `owner` | string | Yes | Origin namespace (owner) slug, taken from list\_namespaces or an earlier Origin result. A GitHub owner or org name is not an Origin namespace unless list\_namespaces returns it. |
-| `name` | string | Yes | Origin repository name within that namespace |
-
-### get\_repository\_access returns
-
-`teamAdmins`, `teamMembers`, `grants` (at most 100), `kind`, `id`, `display`, `namespacePolicy`, `repoPolicy`, `effectivePolicy`, `truncated`
