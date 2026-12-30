@@ -12,15 +12,17 @@ path: /build/agents-window/api/origin/migrations
 >
 > Origin is in Early Beta and subject to change. Review the OpenAPI specification when updating an integration.
 
-The Origin Migration API is for operators migrating repositories between GitHub and Origin mirrors. Call these endpoints from a migration script you run as a Grok Build user, not from an Origin App.
+The Origin Migration API retries a GitHub mirror whose initial sync failed, detaches a mirror, and reads mirror transition jobs. To transition or detach a mirror, call these endpoints with a Grok Build user credential, for example from a migration script. An Origin App can read transition jobs with an [installation access token](https://docs.grok.com/build/agents-window/api/origin#installation-access-token).
 
-Sign in with `origin auth login`, or pass a Grok Build API key through `origin api`. See [User-authenticated CLI requests](https://docs.grok.com/build/agents-window/api/origin#user-authenticated-cli-requests).
+To call them as a user, sign in with `origin auth login`, or pass a Grok Build API key through `origin api`. See [User-authenticated CLI requests](https://docs.grok.com/build/agents-window/api/origin#user-authenticated-cli-requests).
 
 The endpoints use the [Origin API](https://docs.grok.com/build/agents-window/api/origin) base URL, `https://api.cursor.com/v1/origin`, and the same [error model](https://docs.grok.com/build/agents-window/api/origin#errors).
 
 ## Scopes
 
-`repository:mirror:write`, `repository:mirror:delete`, and `repository:mirror:read` are user policy scopes. [Transition Repo Mirror](#transition-repo-mirror) requires Write (`repository:mirror:write`). [Detach Repo Mirror](#detach-repo-mirror) requires Admin (`repository:mirror:delete`). [Get Mirror Transition Job](#get-mirror-transition-job) and [Get Active Mirror Transition Job](#get-active-mirror-transition-job) require `repository:mirror:read`. You must also administer the repository on its upstream GitHub source.
+[Transition Repo Mirror](#transition-repo-mirror) requires `repository:mirror:write` and [Detach Repo Mirror](#detach-repo-mirror) requires `repository:mirror:delete`. The Admin role includes both. [Get Mirror Transition Job](#get-mirror-transition-job) and [Get Active Mirror Transition Job](#get-active-mirror-transition-job) require `repository:mirror:read`.
+
+To transition a mirror, you also need GitHub admin access on its upstream source. For a repository in a team codebase, be an admin of the GitHub repository or its organization. For a repository in your personal account, be an admin of the GitHub organization. In both cases, your connected GitHub account must be able to access the repository. Detaching a mirror and reading transition jobs don't need GitHub admin access.
 
 An Origin App can't request `repository:mirror:write` or `repository:mirror:delete` during installation, so it can't transition or detach a mirror. An app can request `repository:mirror:read` to read `mirror` on [Get Repo](https://docs.grok.com/build/agents-window/api/origin#get-repo) and to call the two transition job lookups with an installation access token.
 
@@ -28,13 +30,13 @@ An Origin App can't request `repository:mirror:write` or `repository:mirror:dele
 
 ### Transition repo mirror
 
-`/v1/origin/repos///mirror:transition`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/mirror:transition`
 
 **Scope:** `repository:mirror:write`. **Auth:** Grok Build user credential
 
 Starts a mirror-state transition on a mirrored repository and returns the job tracking it. The repository enters a transitioning mirror status while the job runs, so poll [Get Active Mirror Transition Job](#get-active-mirror-transition-job) or [Get Mirror Transition Job](#get-mirror-transition-job) until the job reaches a terminal status.
 
-A repository that is not in the transition's expected start state, or that already has an active transition job, returns `FailedPrecondition` (HTTP 400). The caller must administer the repository on the mirror's upstream source; a caller without that access returns `403`.
+A repository that is not in the transition's expected start state, or that already has an active transition job, returns `FailedPrecondition` (HTTP 400). The caller needs [GitHub admin access](#scopes) on the mirror's upstream source. When Origin finds the caller doesn't have it, the request returns `403`.
 
 #### Path parameters
 
@@ -112,7 +114,7 @@ curl --request POST \
 
 ### Detach repo mirror
 
-`/v1/origin/repos///mirror`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/mirror`
 
 **Scope:** `repository:mirror:delete`. **Auth:** Grok Build user credential
 
@@ -150,9 +152,9 @@ curl --request DELETE \
 
 ### Get mirror transition job
 
-`/v1/origin/repos///mirror/transition-jobs/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/mirror/transition-jobs/{jobId}`
 
-**Scope:** `repository:mirror:read`. **Auth:** Grok Build user credential
+**Scope:** `repository:mirror:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
 Returns one mirror transition job by id. An unknown job id returns `404`.
 
@@ -244,9 +246,9 @@ curl --request GET \
 
 ### Get active mirror transition job
 
-`/v1/origin/repos///mirror/transition-jobs:active`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/mirror/transition-jobs:active`
 
-**Scope:** `repository:mirror:read`. **Auth:** Grok Build user credential
+**Scope:** `repository:mirror:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
 Returns the repository's currently active mirror transition job and its most recent terminal one. Both fields are optional, so a repository that has never transitioned returns an empty object. Poll this endpoint to follow a transition: once `activeJob` disappears, `lastJob` tells you how it ended.
 

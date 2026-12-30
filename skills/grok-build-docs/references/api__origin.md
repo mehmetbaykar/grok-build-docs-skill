@@ -365,7 +365,7 @@ Request only the minimum scopes your app needs. `repository:metadata:read` and a
 | `repository:rulesets:write` | Create, update, and delete repository rulesets. |
 | `repository:settings:read` | Read the grants held directly on a repository and the custom access policies that can be granted on it. |
 | `repository:settings:write` | Update repository settings: the default branch, visibility, merge methods, and automatic head-branch deletion. Upsert and delete grants on a repository. |
-| `repository:mirror:read` | Read a repository's mirror source and direction from `mirror` on [Get Repo](#get-repo). |
+| `repository:mirror:read` | Read a repository's mirror source and direction from `mirror` on [Get Repo](#get-repo). Read mirror transition jobs. |
 | `repository:mirror:sync` | Sync a mirrored repository from its upstream source. |
 | `namespace:settings:read` | Read the grants held directly on an owner and the owner's custom access policies. Read the SSH certificate authorities an owner trusts and whether it requires certificates. |
 | `namespace:settings:write` | Upsert and delete grants on an owner. Create, update, and delete custom access policies. Add and remove SSH certificate authorities and set whether the owner requires certificates. The custom access policy and certificate authority writes are carried by a Grok Build user credential. |
@@ -376,7 +376,7 @@ Requesting a `:write` scope also grants the matching `:read` scope, so `reposito
 
 The installation token can only narrow these grants. It cannot add a scope or repository the workspace admin did not approve.
 
-Mirror-state changes sit outside this table. [Transition Repo Mirror](https://docs.grok.com/build/agents-window/api/origin/migrations#transition-repo-mirror) and [Detach Repo Mirror](https://docs.grok.com/build/agents-window/api/origin/migrations#detach-repo-mirror) take `repository:mirror:write` or `repository:mirror:delete`, which an app cannot request at installation: they are carried by a Grok Build user credential, and the caller must also administer the repository on the mirror's upstream source. [Get Mirror Transition Job](https://docs.grok.com/build/agents-window/api/origin/migrations#get-mirror-transition-job) and [Get Active Mirror Transition Job](https://docs.grok.com/build/agents-window/api/origin/migrations#get-active-mirror-transition-job), which read those transitions, take `repository:mirror:read`, which an installation access token can also carry.
+Mirror-state changes sit outside this table. [Transition Repo Mirror](https://docs.grok.com/build/agents-window/api/origin/migrations#transition-repo-mirror) and [Detach Repo Mirror](https://docs.grok.com/build/agents-window/api/origin/migrations#detach-repo-mirror) take `repository:mirror:write` or `repository:mirror:delete`, which an app cannot request at installation: they're carried by a Grok Build user credential. Transition Repo Mirror also requires [GitHub admin access](https://docs.grok.com/build/agents-window/api/origin/migrations#scopes) on the mirror's upstream source. [Get Mirror Transition Job](https://docs.grok.com/build/agents-window/api/origin/migrations#get-mirror-transition-job) and [Get Active Mirror Transition Job](https://docs.grok.com/build/agents-window/api/origin/migrations#get-active-mirror-transition-job), which read those transitions, take `repository:mirror:read`, which an installation access token can also carry.
 
 Installation management sits outside it too. [Add App Installation Repositories](#add-app-installation-repositories) takes `namespace:installations:write`, which an app cannot request at installation: a namespace admin holds it on a Grok Build user credential, and the same credential kind that consented to the installation is the one that can extend it. [Delete Installation](#delete-installation) takes the same scope.
 
@@ -603,7 +603,7 @@ The JSON snippets show schema-shaped placeholder values. Response field descript
 
 ### Get rate limit
 
-`/v1/origin/rate_limit`
+`GET /v1/origin/rate_limit`
 
 **Auth:** App JWT, Installation token, Installation user token, Grok Build user credential
 
@@ -670,7 +670,7 @@ curl --request GET \
 
 ### Get authenticated app
 
-`/v1/origin/app`
+`GET /v1/origin/app`
 
 **Auth:** App JWT
 
@@ -756,7 +756,7 @@ curl --request GET \
 
 ### List app installations
 
-`/v1/origin/app/installations`
+`GET /v1/origin/app/installations`
 
 **Auth:** App JWT
 
@@ -883,7 +883,7 @@ curl --request GET \
 
 ### Get app installation
 
-`/v1/origin/app/installations/`
+`GET /v1/origin/app/installations/{installationId}`
 
 **Auth:** App JWT
 
@@ -996,7 +996,7 @@ curl --request GET \
 
 ### Delete app installation
 
-`/v1/origin/app/installations/`
+`DELETE /v1/origin/app/installations/{installationId}`
 
 **Auth:** App JWT
 
@@ -1026,7 +1026,7 @@ curl --request DELETE \
 
 ### Create installation access token
 
-`/v1/origin/app/installations//access_tokens`
+`POST /v1/origin/app/installations/{installationId}/access_tokens`
 
 **Auth:** App JWT
 
@@ -1089,7 +1089,7 @@ curl --request POST \
 
 ### Create installation user token
 
-`/v1/origin/app/installations//user_access_tokens`
+`POST /v1/origin/app/installations/{installationId}/user_access_tokens`
 
 **Installation scope:** `namespace:user_tokens:write`. **Auth:** App JWT
 
@@ -1160,7 +1160,7 @@ curl --request POST \
 
 ### List app installation repositories
 
-`/v1/origin/installation/repos`
+`GET /v1/origin/installation/repos`
 
 **Auth:** Installation token
 
@@ -1302,7 +1302,7 @@ curl --request GET \
 
 ### List installation user repositories
 
-`/v1/origin/user/installations//repos`
+`GET /v1/origin/user/installations/{installationId}/repos`
 
 **Scope:** `repository:metadata:read`. **Auth:** Installation user token
 
@@ -1454,7 +1454,7 @@ curl --request GET \
 
 ### List webhook deliveries
 
-`/v1/origin/app/webhook/deliveries`
+`GET /v1/origin/app/webhook/deliveries`
 
 **Auth:** App JWT
 
@@ -1624,7 +1624,7 @@ curl --request GET \
 
 ### Batch redeliver webhook deliveries
 
-`/v1/origin/app/webhook/deliveries:batchRedeliver`
+`POST /v1/origin/app/webhook/deliveries:batchRedeliver`
 
 **Auth:** App JWT
 
@@ -1679,7 +1679,7 @@ curl --request POST \
 
 ### Ping webhook
 
-`/v1/origin/app/webhook/pings`
+`POST /v1/origin/app/webhook/pings`
 
 **Auth:** App JWT
 
@@ -1734,7 +1734,7 @@ curl --request POST \
 
 ### Get app
 
-`/v1/origin/apps/`
+`GET /v1/origin/apps/{appId}`
 
 **Scope:** `namespace:apps:read`. **Auth:** Grok Build user credential
 
@@ -1826,7 +1826,7 @@ curl --request GET \
 
 ### Update app
 
-`/v1/origin/apps/`
+`PATCH /v1/origin/apps/{appId}`
 
 **Scope:** `app:settings:write`. **Auth:** Grok Build user credential
 
@@ -1972,7 +1972,7 @@ curl --request PATCH \
 
 ### Add app signing key
 
-`/v1/origin/apps//signing_keys`
+`POST /v1/origin/apps/{appId}/signing_keys`
 
 **Scope:** `app:settings:write`. **Auth:** Grok Build user credential
 
@@ -2021,7 +2021,7 @@ curl --request POST \
 
 ### Revoke app signing key
 
-`/v1/origin/apps//signing_keys/`
+`DELETE /v1/origin/apps/{appId}/signing_keys/{kid}`
 
 **Scope:** `app:settings:write`. **Auth:** Grok Build user credential
 
@@ -2055,7 +2055,7 @@ curl --request DELETE \
 
 ### List namespace apps
 
-`/v1/origin/namespaces//apps`
+`GET /v1/origin/namespaces/{namespaceSlug}/apps`
 
 **Scope:** `namespace:apps:read`. **Auth:** Grok Build user credential
 
@@ -2127,7 +2127,7 @@ curl --request GET \
 
 ### Create app
 
-`/v1/origin/namespaces//apps`
+`POST /v1/origin/namespaces/{namespaceSlug}/apps`
 
 **Scope:** `namespace:apps:create`. **Auth:** Grok Build user credential
 
@@ -2274,7 +2274,7 @@ curl --request POST \
 
 ### Add app installation repositories
 
-`/v1/origin/namespaces//installations//repos`
+`POST /v1/origin/namespaces/{namespaceSlug}/installations/{installationId}/repos`
 
 **Scope:** `namespace:installations:write`. **Auth:** Grok Build user credential
 
@@ -2407,7 +2407,7 @@ curl --request POST \
 
 ### Delete installation
 
-`/v1/origin/namespaces//installations/`
+`DELETE /v1/origin/namespaces/{namespaceSlug}/installations/{installationId}`
 
 **Scope:** `namespace:installations:write`. **Auth:** Grok Build user credential
 
@@ -2449,7 +2449,7 @@ Partners discover their repositories through [List App Installation Repositories
 
 ### List namespaces
 
-`/v1/origin/namespaces`
+`GET /v1/origin/namespaces`
 
 **Auth:** Grok Build user credential
 
@@ -2532,7 +2532,7 @@ curl --request GET \
 
 ### List repos
 
-`/v1/origin/repos/`
+`GET /v1/origin/repos/{ownerSlug}`
 
 **Scope:** `namespace:repositories:read`. **Auth:** Grok Build user credential
 
@@ -2685,7 +2685,7 @@ curl --request GET \
 
 ### Get repo
 
-`/v1/origin/repos//`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}`
 
 **Scope:** `repository:metadata:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -2818,7 +2818,7 @@ curl --request GET \
 
 ### Update repo
 
-`/v1/origin/repos//`
+`PATCH /v1/origin/repos/{ownerSlug}/{repoName}`
 
 **Scope:** `repository:settings:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -2991,7 +2991,7 @@ curl --request PATCH \
 
 ### Create repo
 
-`/v1/origin/repos/`
+`POST /v1/origin/repos/{ownerSlug}`
 
 **Scope:** `namespace:repositories:create`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -3145,7 +3145,7 @@ curl --request POST \
 
 ### List branches
 
-`/v1/origin/repos///branches`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/branches`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -3216,7 +3216,7 @@ curl --request GET \
 
 ### Get repository collaborator permission
 
-`/v1/origin/repos///collaborators//permission`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/collaborators/{userId}/permission`
 
 **Scope:** `repository:members:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -3283,7 +3283,7 @@ curl --request GET \
 
 ### List user repository invites
 
-`/v1/origin/user/invites`
+`GET /v1/origin/user/invites`
 
 **Auth:** Grok Build user credential
 
@@ -3395,7 +3395,7 @@ curl --request GET \
 
 ### List user external repositories
 
-`/v1/origin/user/external-repos`
+`GET /v1/origin/user/external-repos`
 
 **Auth:** Grok Build user credential
 
@@ -3488,7 +3488,7 @@ curl --request GET \
 
 ### Get repo tarball
 
-`/v1/origin/repos///tarball/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/tarball/{ref}`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -3541,7 +3541,7 @@ curl --request GET --location --output repo.tar.gz \
 
 ### Sync mirror
 
-`/v1/origin/repos//:syncMirror`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}:syncMirror`
 
 **Scope:** `repository:mirror:sync`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -3630,7 +3630,7 @@ See [Transition repo mirror](https://docs.grok.com/build/agents-window/api/origi
 
 ### Post check run
 
-`/v1/origin/repos///check-runs`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/check-runs`
 
 **Scope:** `repository:checks:write`. **Auth:** Installation token
 
@@ -4159,7 +4159,7 @@ curl --request POST \
 
 ### Batch upsert check runs
 
-`/v1/origin/repos///check-runs:batchUpsert`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/check-runs:batchUpsert`
 
 **Scope:** `repository:checks:write`. **Auth:** Installation token
 
@@ -4738,7 +4738,7 @@ curl --request POST \
 
 ### Get check run
 
-`/v1/origin/repos///check-runs/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/check-runs/{checkRunId}`
 
 **Scope:** `repository:checks:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -4987,7 +4987,7 @@ curl --request GET \
 
 ### List check run annotations
 
-`/v1/origin/repos///check-runs//annotations`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/check-runs/{checkRunId}/annotations`
 
 **Scope:** `repository:checks:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -5120,7 +5120,7 @@ curl --request GET \
 
 ### Create check run annotations
 
-`/v1/origin/repos///check-runs//annotations`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/check-runs/{checkRunId}/annotations`
 
 **Scope:** `repository:checks:write`. **Auth:** Installation token
 
@@ -5304,7 +5304,7 @@ curl --request POST \
 
 ### Rerequest check run
 
-`/v1/origin/repos///check-runs//rerequest`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/check-runs/{checkRunId}/rerequest`
 
 **Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -5576,7 +5576,7 @@ curl --request POST \
 
 ### Get check suite
 
-`/v1/origin/repos///check-suites/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/check-suites/{checkSuiteId}`
 
 **Scope:** `repository:checks:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -5752,7 +5752,7 @@ curl --request GET \
 
 ### List check runs for suite
 
-`/v1/origin/repos///check-suites//check-runs`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/check-suites/{checkSuiteId}/check-runs`
 
 **Scope:** `repository:checks:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -6023,7 +6023,7 @@ curl --request GET \
 
 ### List check runs for commit
 
-`/v1/origin/repos///commits//check-runs`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/commits/{sha}/check-runs`
 
 **Scope:** `repository:checks:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -6304,7 +6304,7 @@ curl --request GET \
 
 ### List check suites for commit
 
-`/v1/origin/repos///commits//check-suites`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/commits/{sha}/check-suites`
 
 **Scope:** `repository:checks:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -6508,7 +6508,7 @@ A comparison is a summary only: it never embeds commit lists or file diffs. `sta
 
 ### List commits
 
-`/v1/origin/repos///commits`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/commits`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -6681,7 +6681,7 @@ curl --request GET \
 
 ### Get commit
 
-`/v1/origin/repos///commits/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/commits/{sha}`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -6828,7 +6828,7 @@ curl --request GET \
 
 ### List commit files
 
-`/v1/origin/repos///commits//files`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/commits/{sha}/files`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -6931,7 +6931,7 @@ curl --request GET \
 
 ### Compare commits
 
-`/v1/origin/repos///compare/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/compare/{basehead}`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -7279,7 +7279,7 @@ curl --request GET \
 
 ### List comparison files
 
-`/v1/origin/repos///compare//files`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/compare/{basehead}/files`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -7382,7 +7382,7 @@ curl --request GET \
 
 ### Get contents
 
-`/v1/origin/repos///contents`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/contents`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -7466,7 +7466,7 @@ curl --request GET \
 
 ### Batch get contents
 
-`/v1/origin/repos///contents:batchGet`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/contents:batchGet`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -7584,7 +7584,7 @@ curl --request POST \
 
 ### Grep contents
 
-`/v1/origin/repos//:grep`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}:grep`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -7739,7 +7739,7 @@ Besides branches and tags, [Get Git Ref](#get-git-ref) reads a pull request's me
 
 ### Get blob
 
-`/v1/origin/repos///git/blobs/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/git/blobs/{sha}`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -7796,7 +7796,7 @@ curl --request GET \
 
 ### Get Git commit
 
-`/v1/origin/repos///git/commits/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/git/commits/{sha}`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -7909,7 +7909,7 @@ curl --request GET \
 
 ### Create commit from files
 
-`/v1/origin/repos///git/commits:createFromFiles`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/git/commits:createFromFiles`
 
 **Scope:** `repository:contents:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8050,7 +8050,7 @@ curl --request POST \
 
 ### Get Git ref
 
-`/v1/origin/repos///git/ref/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/git/ref/{ref}`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8112,7 +8112,7 @@ curl --request GET \
 
 ### Create Git ref
 
-`/v1/origin/repos///git/refs`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/git/refs`
 
 **Scope:** `repository:contents:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8183,7 +8183,7 @@ curl --request POST \
 
 ### Delete Git ref
 
-`/v1/origin/repos///git/refs/`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/git/refs/{ref}`
 
 **Scope:** `repository:contents:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8223,7 +8223,7 @@ curl --request DELETE \
 
 ### List matching Git refs
 
-`/v1/origin/repos///git/matching-refs`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/git/matching-refs`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8289,7 +8289,7 @@ curl --request GET \
 
 ### List matching Git refs by path
 
-`/v1/origin/repos///git/matching-refs/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/git/matching-refs/{ref}`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8353,7 +8353,7 @@ curl --request GET \
 
 ### Get tag
 
-`/v1/origin/repos///git/tags/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/git/tags/{sha}`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8442,7 +8442,7 @@ curl --request GET \
 
 ### Get tree
 
-`/v1/origin/repos///git/trees/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/git/trees/{sha}`
 
 **Scope:** `repository:contents:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8532,7 +8532,7 @@ A grant binds one principal to one repository or one owner with one permission o
 
 ### List repository grants
 
-`/v1/origin/repos///grants`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/grants`
 
 **Scope:** `repository:settings:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8680,7 +8680,7 @@ curl --request GET \
 
 ### Upsert repository grant
 
-`/v1/origin/repos///grants`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/grants`
 
 **Scope:** `repository:settings:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8823,7 +8823,7 @@ curl --request POST \
 
 ### Delete repository grant
 
-`/v1/origin/repos///grants`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/grants`
 
 **Scope:** `repository:settings:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -8901,7 +8901,7 @@ curl --request DELETE \
 
 ### List namespace grants
 
-`/v1/origin/namespaces//grants`
+`GET /v1/origin/namespaces/{namespaceSlug}/grants`
 
 **Scope:** `namespace:settings:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -9040,7 +9040,7 @@ curl --request GET \
 
 ### Upsert namespace grant
 
-`/v1/origin/namespaces//grants`
+`POST /v1/origin/namespaces/{namespaceSlug}/grants`
 
 **Scope:** `namespace:settings:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -9188,7 +9188,7 @@ curl --request POST \
 
 ### Delete namespace grant
 
-`/v1/origin/namespaces//grants`
+`DELETE /v1/origin/namespaces/{namespaceSlug}/grants`
 
 **Scope:** `namespace:settings:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -9266,7 +9266,7 @@ A custom access policy is a named set of scopes an owner defines, for access the
 
 ### List namespace access policies
 
-`/v1/origin/namespaces//access-policies`
+`GET /v1/origin/namespaces/{namespaceSlug}/access-policies`
 
 **Scope:** `namespace:settings:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -9365,7 +9365,7 @@ curl --request GET \
 
 ### Create namespace access policy
 
-`/v1/origin/namespaces//access-policies`
+`POST /v1/origin/namespaces/{namespaceSlug}/access-policies`
 
 **Scope:** `namespace:settings:write`. **Auth:** Grok Build user credential
 
@@ -9455,7 +9455,7 @@ curl --request POST \
 
 ### Get namespace access policy
 
-`/v1/origin/namespaces//access-policies/`
+`GET /v1/origin/namespaces/{namespaceSlug}/access-policies/{accessPolicyId}`
 
 **Scope:** `namespace:settings:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -9531,7 +9531,7 @@ curl --request GET \
 
 ### Update namespace access policy
 
-`/v1/origin/namespaces//access-policies/`
+`PATCH /v1/origin/namespaces/{namespaceSlug}/access-policies/{accessPolicyId}`
 
 **Scope:** `namespace:settings:write`. **Auth:** Grok Build user credential
 
@@ -9628,7 +9628,7 @@ curl --request PATCH \
 
 ### Delete namespace access policy
 
-`/v1/origin/namespaces//access-policies/`
+`DELETE /v1/origin/namespaces/{namespaceSlug}/access-policies/{accessPolicyId}`
 
 **Scope:** `namespace:settings:write`. **Auth:** Grok Build user credential
 
@@ -9703,7 +9703,7 @@ curl --request DELETE \
 
 ### List repository access policies
 
-`/v1/origin/repos///access-policies`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/access-policies`
 
 **Scope:** `repository:settings:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -9800,7 +9800,7 @@ A label definition belongs to one repository and is addressed by its name. Assig
 
 ### List labels
 
-`/v1/origin/repos///labels`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/labels`
 
 **Scope:** `repository:labels:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -9877,7 +9877,7 @@ curl --request GET \
 
 ### Create label
 
-`/v1/origin/repos///labels`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/labels`
 
 **Scope:** `repository:labels:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -9952,7 +9952,7 @@ curl --request POST \
 
 ### Get label
 
-`/v1/origin/repos///labels/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/labels/{labelName}`
 
 **Scope:** `repository:labels:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -10011,7 +10011,7 @@ curl --request GET \
 
 ### Delete label
 
-`/v1/origin/repos///labels/`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/labels/{labelName}`
 
 **Scope:** `repository:labels:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -10051,7 +10051,7 @@ curl --request DELETE \
 
 ### Update label
 
-`/v1/origin/repos///labels/`
+`PATCH /v1/origin/repos/{ownerSlug}/{repoName}/labels/{labelName}`
 
 **Scope:** `repository:labels:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -10144,7 +10144,7 @@ Comments expose a `thread` reference for grouping. Create-comment requests still
 
 ### List pull requests
 
-`/v1/origin/repos///pulls`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls`
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -10564,7 +10564,7 @@ curl --request GET \
 
 ### Get pull request
 
-`/v1/origin/repos///pulls/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}`
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -10907,7 +10907,7 @@ curl --request GET \
 
 ### Batch get pull requests
 
-`/v1/origin/repos///pulls:batchGet`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls:batchGet`
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -11115,7 +11115,7 @@ curl --request POST \
 
 ### Create pull request
 
-`/v1/origin/repos///pulls`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls`
 
 **Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -11481,7 +11481,7 @@ curl --request POST \
 
 ### Update pull request
 
-`/v1/origin/repos///pulls/`
+`PATCH /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}`
 
 **Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -11853,7 +11853,7 @@ curl --request PATCH \
 
 ### Refresh pull request
 
-`/v1/origin/repos///pulls//refresh`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/refresh`
 
 **Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -11950,7 +11950,7 @@ curl --request POST \
 
 ### Enable pull request auto merge
 
-`/v1/origin/repos///pulls//auto_merge`
+`PUT /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/auto_merge`
 
 **Scope:** `repository:contents:write`. **Auth:** Installation token, Grok Build user credential
 
@@ -12314,7 +12314,7 @@ curl --request PUT \
 
 ### Disable pull request auto merge
 
-`/v1/origin/repos///pulls//auto_merge`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/auto_merge`
 
 **Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -12642,7 +12642,7 @@ curl --request DELETE \
 
 ### Restore pull request branch
 
-`/v1/origin/repos///pulls//restore_branch`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/restore_branch`
 
 **Scope:** `repository:contents:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -12692,7 +12692,7 @@ curl --request POST \
 
 ### List pull request comments
 
-`/v1/origin/repos///pulls//comments`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/comments`
 
 **Scope:** `repository:pull_requests:reviews:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -12998,7 +12998,7 @@ curl --request GET \
 
 ### Get pull request comment
 
-`/v1/origin/repos///pulls/comments/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls/comments/{commentId}`
 
 **Scope:** `repository:pull_requests:reviews:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -13215,7 +13215,7 @@ curl --request GET \
 
 ### Delete pull request comment
 
-`/v1/origin/repos///pulls/comments/`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/pulls/comments/{commentId}`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -13255,7 +13255,7 @@ curl --request DELETE \
 
 ### Create pull request comment
 
-`/v1/origin/repos///pulls//comments`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/comments`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -13501,7 +13501,7 @@ curl --request POST \
 
 ### Update pull request comment
 
-`/v1/origin/repos///pulls/comments/`
+`PATCH /v1/origin/repos/{ownerSlug}/{repoName}/pulls/comments/{commentId}`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -13730,7 +13730,7 @@ curl --request PATCH \
 
 ### Add pull request comment reaction
 
-`/v1/origin/repos///pulls/comments//reactions`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls/comments/{commentId}/reactions`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -13780,7 +13780,7 @@ curl --request POST \
 
 ### Remove pull request comment reaction
 
-`/v1/origin/repos///pulls/comments//reactions/`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/pulls/comments/{commentId}/reactions/{emoji}`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -13824,7 +13824,7 @@ curl --request DELETE \
 
 ### Update pull request thread
 
-`/v1/origin/repos///pulls/threads/`
+`PATCH /v1/origin/repos/{ownerSlug}/{repoName}/pulls/threads/{threadId}`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -13934,7 +13934,7 @@ curl --request PATCH \
 
 ### List pull request commits
 
-`/v1/origin/repos///pulls//commits`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/commits`
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -14085,7 +14085,7 @@ curl --request GET \
 
 ### List pull request files
 
-`/v1/origin/repos///pulls//files`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/files`
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -14186,7 +14186,7 @@ curl --request GET \
 
 ### List pull request labels
 
-`/v1/origin/repos///pulls//labels`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/labels`
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -14251,7 +14251,7 @@ curl --request GET \
 
 ### Set pull request labels
 
-`/v1/origin/repos///pulls//labels`
+`PUT /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/labels`
 
 **Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -14320,7 +14320,7 @@ curl --request PUT \
 
 ### Add pull request labels
 
-`/v1/origin/repos///pulls//labels`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/labels`
 
 **Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -14389,7 +14389,7 @@ curl --request POST \
 
 ### Remove all pull request labels
 
-`/v1/origin/repos///pulls//labels`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/labels`
 
 **Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -14427,7 +14427,7 @@ curl --request DELETE \
 
 ### Remove pull request label
 
-`/v1/origin/repos///pulls//labels/`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/labels/{labelName}`
 
 **Scope:** `repository:pull_requests:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -14480,7 +14480,7 @@ curl --request DELETE \
 
 ### Merge pull request
 
-`/v1/origin/repos///pulls//merge`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/merge`
 
 **Scope:** `repository:contents:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -14850,7 +14850,7 @@ curl --request POST \
 
 ### Prepare pull request merge ref
 
-`/v1/origin/repos///pulls//merge_ref`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/merge_ref`
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -14927,7 +14927,7 @@ curl --request POST \
 
 ### Get pull request mergeability
 
-`/v1/origin/repos///pulls//mergeability`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/mergeability`
 
 **Scope:** `repository:pull_requests:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -15232,7 +15232,7 @@ curl --request GET \
 
 ### List pull request requested reviewers
 
-`/v1/origin/repos///pulls//requested_reviewers`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/requested_reviewers`
 
 **Scope:** `repository:pull_requests:reviews:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -15339,7 +15339,7 @@ curl --request GET \
 
 ### Request pull request reviewers
 
-`/v1/origin/repos///pulls//requested_reviewers`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/requested_reviewers`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -15484,7 +15484,7 @@ curl --request POST \
 
 ### Remove pull request requested reviewers
 
-`/v1/origin/repos///pulls//requested_reviewers`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/requested_reviewers`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -15572,7 +15572,7 @@ curl --request DELETE \
 
 ### List pull request reviews
 
-`/v1/origin/repos///pulls//reviews`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/reviews`
 
 **Scope:** `repository:pull_requests:reviews:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -15845,7 +15845,7 @@ curl --request GET \
 
 ### Create pull request review
 
-`/v1/origin/repos///pulls//reviews`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/reviews`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -16113,7 +16113,7 @@ curl --request POST \
 
 ### Update pull request review
 
-`/v1/origin/repos///pulls//reviews/`
+`PATCH /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/reviews/{reviewId}`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -16325,7 +16325,7 @@ curl --request PATCH \
 
 ### Dismiss pull request review
 
-`/v1/origin/repos///pulls//reviews//dismissals`
+`PUT /v1/origin/repos/{ownerSlug}/{repoName}/pulls/{pullNumber}/reviews/{reviewId}/dismissals`
 
 **Scope:** `repository:pull_requests:reviews:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -16551,7 +16551,7 @@ curl --request PUT \
 
 ### Search pull requests
 
-`/v1/origin/search/pulls`
+`GET /v1/origin/search/pulls`
 
 **Scope:** `repository:pull_requests:read`, `repository:pull_requests:reviews:read`. **Auth:** Grok Build user credential
 
@@ -16679,7 +16679,7 @@ curl --request GET \
 
 ### List rulesets
 
-`/v1/origin/repos///rulesets`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/rulesets`
 
 **Scope:** `repository:rulesets:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -16865,7 +16865,7 @@ curl --request GET \
 
 ### Create ruleset
 
-`/v1/origin/repos///rulesets`
+`POST /v1/origin/repos/{ownerSlug}/{repoName}/rulesets`
 
 **Scope:** `repository:rulesets:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -17156,7 +17156,7 @@ curl --request POST \
 
 ### Get ruleset
 
-`/v1/origin/repos///rulesets/`
+`GET /v1/origin/repos/{ownerSlug}/{repoName}/rulesets/{rulesetId}`
 
 **Scope:** `repository:rulesets:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -17301,7 +17301,7 @@ curl --request GET \
 
 ### Update ruleset
 
-`/v1/origin/repos///rulesets/`
+`PUT /v1/origin/repos/{ownerSlug}/{repoName}/rulesets/{rulesetId}`
 
 **Scope:** `repository:rulesets:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -17596,7 +17596,7 @@ curl --request PUT \
 
 ### Delete ruleset
 
-`/v1/origin/repos///rulesets/`
+`DELETE /v1/origin/repos/{ownerSlug}/{repoName}/rulesets/{rulesetId}`
 
 **Scope:** `repository:rulesets:write`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -17642,7 +17642,7 @@ Listing accepts installation and user tokens. Adding and removing authorities an
 
 ### List SSH certificate authorities
 
-`/v1/origin/namespaces//ssh-certificate-authorities`
+`GET /v1/origin/namespaces/{namespaceSlug}/ssh-certificate-authorities`
 
 **Scope:** `namespace:settings:read`. **Auth:** Installation token, Installation user token, Grok Build user credential
 
@@ -17714,7 +17714,7 @@ curl --request GET \
 
 ### Add SSH certificate authority
 
-`/v1/origin/namespaces//ssh-certificate-authorities`
+`POST /v1/origin/namespaces/{namespaceSlug}/ssh-certificate-authorities`
 
 **Scope:** `namespace:settings:write`. **Auth:** Grok Build user credential
 
@@ -17792,7 +17792,7 @@ curl --request POST \
 
 ### Delete SSH certificate authority
 
-`/v1/origin/namespaces//ssh-certificate-authorities/`
+`DELETE /v1/origin/namespaces/{namespaceSlug}/ssh-certificate-authorities/{certificateAuthorityId}`
 
 **Scope:** `namespace:settings:write`. **Auth:** Grok Build user credential
 
@@ -17828,7 +17828,7 @@ curl --request DELETE \
 
 ### Set SSH certificate requirement
 
-`/v1/origin/namespaces//ssh-certificate-authorities:setRequirement`
+`POST /v1/origin/namespaces/{namespaceSlug}/ssh-certificate-authorities:setRequirement`
 
 **Scope:** `namespace:settings:write`. **Auth:** Grok Build user credential
 
@@ -18076,7 +18076,7 @@ Each event's [envelope](#delivery-envelope) carries the event's payload object i
 
 ### Repository created
 
-`repository.created`
+**Event:** `repository.created`
 
 #### Payload fields
 
@@ -18190,7 +18190,7 @@ Web URL for this repository on Grok Build.
 
 ### Repository deleted
 
-`repository.deleted`
+**Event:** `repository.deleted`
 
 #### Payload fields
 
@@ -18241,7 +18241,7 @@ When the repository was deleted. RFC 3339 timestamp.
 
 ### Repository push
 
-`repository.pushed`
+**Event:** `repository.pushed`
 
 One atomic push, which may update several refs. There is no commits array; each ref update carries best-effort tip metadata only.
 
@@ -18457,7 +18457,7 @@ Number of ref updates in the atomic push. ref\_updates may be shorter when the p
 
 ### Repository metadata updated
 
-`repository.metadata.updated`
+**Event:** `repository.metadata.updated`
 
 Carries the full repository snapshot with no delta and no updating actor. Compare successive snapshots or refetch the repository to see what changed.
 
@@ -18574,7 +18574,7 @@ Web URL for this repository on Grok Build.
 
 ### Repository renamed
 
-`repository.renamed`
+**Event:** `repository.renamed`
 
 A repository's name changed within its owner namespace. The previous name keeps resolving to this repository for git and API requests, and web links to it redirect to the new name. No other repository can take the previous name; this repository can rename back to it.
 
@@ -18706,7 +18706,7 @@ When the rename committed. RFC 3339 timestamp.
 
 ### Repository transferred
 
-`repository.transferred`
+**Event:** `repository.transferred`
 
 A repository moved to another owner namespace. Requests that name the previous owner and name keep reaching this repository for as long as the previous name stays reserved for it.
 
@@ -18859,8 +18859,7 @@ When the move committed. RFC 3339 timestamp.
 
 ### Repository label events
 
-`repository.label.created`
-`repository.label.deleted`
+**Events:** `repository.label.created`, `repository.label.deleted`
 
 A repository label definition was created or deleted. Assignments to pull requests arrive as `pull_request.label.added` and `.removed`.
 
@@ -19002,7 +19001,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
 
 ### Repository label updated
 
-`repository.label.updated`
+**Event:** `repository.label.updated`
 
 A repository label definition was updated.
 
@@ -19164,16 +19163,7 @@ Six-character hex color without a leading `#`.
 
 ### Pull request events
 
-`pull_request.created`
-`pull_request.published`
-`pull_request.unpublished`
-`pull_request.reopened`
-`pull_request.closed`
-`pull_request.merged`
-`pull_request.metadata.updated`
-`pull_request.head_ref.pushed`
-`pull_request.base_ref.updated`
-`pull_request.stack_parent.updated`
+**Events:** `pull_request.created`, `pull_request.published`, `pull_request.unpublished`, `pull_request.reopened`, `pull_request.closed`, `pull_request.merged`, `pull_request.metadata.updated`, `pull_request.head_ref.pushed`, `pull_request.base_ref.updated`, `pull_request.stack_parent.updated`
 
 A pull request lifecycle change. The lifecycle action is the envelope's `event.type`; there is no separate action field. `pull_request.base_ref.updated` is delivered when the pull request is retargeted onto a different base branch, not when its base branch advances.
 
@@ -19522,7 +19512,7 @@ Tip commit SHA of this side at the change's latest version. For `base` this is t
 
 ### Pull request commandeered
 
-`pull_request.commandeered`
+**Event:** `pull_request.commandeered`
 
 Authorship transfer. The snapshot author is the new author.
 
@@ -19933,7 +19923,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
 
 ### Pull request auto merge enabled
 
-`pull_request.merge_when_ready.enabled`
+**Event:** `pull_request.merge_when_ready.enabled`
 
 Auto-merge ("merge when ready") armed on a pull request. The merge itself is `pull_request.merged`, and processing retries never emit; turning it off is `pull_request.merge_when_ready.disabled`.
 
@@ -20093,7 +20083,7 @@ Commit message body chosen when auto-merge was enabled, under the same rules as 
 
 ### Pull request auto merge disabled
 
-`pull_request.merge_when_ready.disabled`
+**Event:** `pull_request.merge_when_ready.disabled`
 
 Auto-merge ("merge when ready") cleared from a pull request without landing it. A pull request that auto-merge landed emits `pull_request.merged` instead.
 
@@ -20234,8 +20224,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
 
 ### Pull request label events
 
-`pull_request.label.added`
-`pull_request.label.removed`
+**Events:** `pull_request.label.added`, `pull_request.label.removed`
 
 A change to the pull request's assigned labels. Read the current set with `ListPullRequestLabels`.
 
@@ -20391,7 +20380,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
 
 ### Pull request comment
 
-`pull_request.comment.created`
+**Event:** `pull_request.comment.created`
 
 A comment created on a pull request. Comments filed with a review are delivered when the review submits, one event per comment.
 
@@ -20694,8 +20683,7 @@ The emoji, such as `✅`, exactly as it was placed.
 
 ### Pull request comment reaction events
 
-`pull_request.comment.reaction.added`
-`pull_request.comment.reaction.removed`
+**Events:** `pull_request.comment.reaction.added`, `pull_request.comment.reaction.removed`
 
 A reaction added to or removed from a pull request comment. The envelope's `event.type` carries the action. Only a change is delivered: placing a reaction the reactor already holds on the comment, or removing one the reactor does not hold, delivers nothing.
 
@@ -20865,8 +20853,7 @@ The emoji, such as `✅`, exactly as it was placed.
 
 ### Pull request review events
 
-`pull_request.review.submitted`
-`pull_request.review.dismissed`
+**Events:** `pull_request.review.submitted`, `pull_request.review.dismissed`
 
 #### Payload fields
 
@@ -21127,9 +21114,7 @@ Reason recorded with the dismissal. Reviews retired automatically because their 
 
 ### Pull request reviewer events
 
-`pull_request.reviewer.added`
-`pull_request.reviewer.removed`
-`pull_request.reviewer.rerequested`
+**Events:** `pull_request.reviewer.added`, `pull_request.reviewer.removed`, `pull_request.reviewer.rerequested`
 
 A change to the pull request's requested reviewers. Read the current pending set with `ListPullRequestRequestedReviewers`.
 
@@ -21341,9 +21326,7 @@ When the review request was created. RFC 3339 timestamp.
 
 ### Check run events
 
-`repository.check_run.created`
-`repository.check_run.updated`
-`repository.check_run.completed`
+**Events:** `repository.check_run.created`, `repository.check_run.updated`, `repository.check_run.completed`
 
 Committed snapshot for an Origin check-run lifecycle event.
 
@@ -21840,7 +21823,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
 
 ### Check run rerequested
 
-`repository.check_run.rerequested`
+**Event:** `repository.check_run.rerequested`
 
 repository.check\_run.rerequested webhook payload, delivered only to the app that owns the check run. Answer by posting a fresh run for the same head SHA and key—a new run (new external\_id) or an update of the re-requested run. The stamped run reads `status: rerequested` (its conclusion and timings are the superseded result) until the answering post clears `rerequested_at`. Each accepted re-request emits one event, and a run may be re-requested again once answered, so dedupe redeliveries on the event id alone; `check_run.rerequested_at` carries the outstanding stamp. The payload carries no pull request context (check runs attach to `(repository, sha)`): a consumer that needs the pull request resolves it from `check_run.sha` via its own head mapping, or `ListPullRequests` filtered to the head branch it built.
 
@@ -22345,7 +22328,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
 
 ### Check run annotations
 
-`repository.check_run.annotations.created`
+**Event:** `repository.check_run.annotations.created`
 
 One `CreateCheckRunAnnotations` request appended annotations to a check run (`repository.check_run.annotations.created`). Annotations are append-only (never edited or removed individually), so `.created` is their whole lifecycle, and one request is one event. `check_run` is a reference, not a snapshot: read `GetCheckRun` for the run's status, conclusion, and output. `annotations` is in request order and may be shorter than `annotations_count` when Origin capped the list to keep the body deliverable; page the rest with `ListCheckRunAnnotations`. Like the other check-run webhooks the payload carries no pull request context: resolve the pull request from `sha`.
 
@@ -22509,7 +22492,7 @@ When the batch was appended. RFC 3339 timestamp.
 
 ### Installation created
 
-`installation.created`
+**Event:** `installation.created`
 
 #### Payload fields
 
@@ -22690,7 +22673,7 @@ The app's registered display name, never empty when present. Omitted when the ap
 
 ### Installation updated
 
-`installation.updated`
+**Event:** `installation.updated`
 
 #### Payload fields
 
@@ -22871,7 +22854,7 @@ The app's registered display name, never empty when present. Omitted when the ap
 
 ### Installation suspended
 
-`installation.suspended`
+**Event:** `installation.suspended`
 
 #### Payload fields
 
@@ -23052,7 +23035,7 @@ The app's registered display name, never empty when present. Omitted when the ap
 
 ### Installation unsuspended
 
-`installation.unsuspended`
+**Event:** `installation.unsuspended`
 
 #### Payload fields
 
@@ -23232,7 +23215,7 @@ The app's registered display name, never empty when present. Omitted when the ap
 
 ### Installation deleted
 
-`installation.deleted`
+**Event:** `installation.deleted`
 
 #### Payload fields
 

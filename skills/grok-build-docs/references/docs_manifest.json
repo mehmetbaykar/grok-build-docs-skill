@@ -835,8 +835,8 @@
       "title": "Grok Build API overview"
     },
     "api__origin.md": {
-      "hash": "9d893db886e82c8a9a8dc9c9afa107b6f22f4457ec68d95d75aceb69d1c59922",
-      "last_updated": "2026-12-29T15:20:13+00:00",
+      "hash": "db9e959be5748724e64c0cc773793cf361d1a9a8aeb9b35e91d36b6bdbda8a1a",
+      "last_updated": "2026-12-30T22:52:45+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin",
       "path": "/build/agents-window/api/origin",
       "section": "agents-window",
@@ -895,8 +895,8 @@
       "title": "Origin MCP tool reference"
     },
     "api__origin__migrations.md": {
-      "hash": "119dbb4f4acc12cab0b6d659f601050c986792f6930035f854e4e824321d487c",
-      "last_updated": "2026-12-09T23:30:42+00:00",
+      "hash": "0cacdc9f1eb85db449f526701de32f7d32dc48abca411029c43792155b28405a",
+      "last_updated": "2026-12-30T22:52:50+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/migrations",
       "path": "/build/agents-window/api/origin/migrations",
       "section": "agents-window",
@@ -915,8 +915,8 @@
       "title": "PR routing & approval"
     },
     "bugbot.md": {
-      "hash": "87221dff3d222d7f9a0ac2d7ee4665871795094b339c724e0d56080000407bee",
-      "last_updated": "2026-12-10T23:35:04+00:00",
+      "hash": "528b80ebaab7ec4dbafc9b5780fd78c21a3262ab6d083586625c2a6baa547423",
+      "last_updated": "2026-12-30T22:52:51+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/bugbot",
       "path": "/build/agents-window/bugbot",
       "section": "agents-window",
@@ -3885,8 +3885,8 @@
       "title": "Agents Window subagents"
     },
     "vulnerability-remediation.md": {
-      "hash": "7eddd2a28cac51d4642012f2b0a007f02e322d1e9cd1d50d9895688fa549ebb6",
-      "last_updated": "2026-12-17T03:21:33+00:00",
+      "hash": "bf8cf6a3cfae3a0bdaf05d4e2041a77fd4e3a468a8dc85a6ca1dadb2be292035",
+      "last_updated": "2026-12-30T22:54:11+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/vulnerability-remediation",
       "path": "/build/agents-window/vulnerability-remediation",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-30T18:23:18+00:00",
+  "last_updated": "2026-12-30T22:54:18+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
