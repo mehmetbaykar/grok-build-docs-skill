@@ -2385,8 +2385,8 @@
       "title": "How does Grok Build Router choose a model?"
     },
     "help__models-and-usage__grok-4-5.md": {
-      "hash": "faeeef771d216085e929da3c1eeedf6d7b5e42f4d2008d730e45b97f70c8c1f9",
-      "last_updated": "2026-12-09T23:31:28+00:00",
+      "hash": "ec2936600459b972148a662d67cc9749675165877e701fb3ea4beef4a33d6593",
+      "last_updated": "2026-12-30T03:22:18+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-5",
       "path": "/build/agents-window/help/models-and-usage/grok-4-5",
       "section": "agents-window",
@@ -2395,8 +2395,8 @@
       "title": "When should I use Grok 4.5?"
     },
     "help__models-and-usage__grok-4-6.md": {
-      "hash": "1da1880f68f3421eba6c406de97a9e790c6bb99d886738938345063b0a89e86a",
-      "last_updated": "2026-12-09T23:31:29+00:00",
+      "hash": "2a325fe9ad14a5bca60542e7dd37da39699f9e9558cac94fd0a8b0820ffae17a",
+      "last_updated": "2026-12-30T03:22:18+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-6",
       "path": "/build/agents-window/help/models-and-usage/grok-4-6",
       "section": "agents-window",
@@ -2405,8 +2405,8 @@
       "title": "When should I use Grok 4.6?"
     },
     "help__models-and-usage__grok-4-7.md": {
-      "hash": "e9d3f782c3aa5e7804e1c184c59b27bc4e6107d6533c95e62eabf7386cbd5db8",
-      "last_updated": "2026-12-09T23:31:29+00:00",
+      "hash": "30223a6380f563efec1db51cfca1584b84aa02051d8a107cc1f6428c3cb3c2fb",
+      "last_updated": "2026-12-30T03:22:18+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/models-and-usage/grok-4-7",
       "path": "/build/agents-window/help/models-and-usage/grok-4-7",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-29T21:21:43+00:00",
+  "last_updated": "2026-12-30T03:23:11+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

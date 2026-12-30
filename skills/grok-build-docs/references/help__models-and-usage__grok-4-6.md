@@ -62,7 +62,7 @@ No. Composer remains available for everyday coding speed and cost; Grok 4.6 is t
 
 Enterprise team admins manage model access at [grok.com/dashboard/workspace-settings](https://grok.com/dashboard/workspace-settings?section=models). See [model and integration management](https://docs.grok.com/build/agents-window/enterprise/model-and-integration-management) for details.
 
-If first-party models or Grok / SpaceXSI models are blocked for your team, an admin must enable them before members can use Grok 4.6.
+If some or all SpaceX models are blocked for your team, an admin may need to enable Grok 4.6 before members can use it.
 
 Grok 4.6 is served under the Grok Build vendor catalog, so teams that previously blocked the xAI provider can still enable 4.6.
 

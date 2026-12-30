@@ -53,7 +53,7 @@ No. Composer remains Grok Build's fast, cost-efficient model for everyday coding
 
 ## What happens to other Grok models?
 
-Older Grok models are deprecated when Grok 4.5 launches. Enterprise teams that previously blocked SpaceXSI or Composer models need to enable Grok 4.5 before members can use it.
+Older Grok models are deprecated when Grok 4.5 launches. Enterprise teams that previously blocked the xAI provider or all SpaceX models need to enable Grok 4.5 before members can use it.
 
 Enterprise team admins manage model access at [grok.com/dashboard/workspace-settings](https://grok.com/dashboard/workspace-settings?section=models). See [model and integration management](https://docs.grok.com/build/agents-window/enterprise/model-and-integration-management) for details.
 
