@@ -436,13 +436,14 @@ Each object in `teamMemberSpend` contains:
 * `hardLimitOverrideDollars` (number) - Current custom hard spending limit override in dollars for this user (`0` means no override)
 * `monthlyLimitDollars` (number | null) - Current monthly spending limit in dollars set for this user, or `null` if no limit is set
 * `effectivePerUserLimitDollars` (number) - Currently enforced per-user spending limit in dollars, derived from `monthlyLimitDollars` and `hardLimitOverrideDollars`
+* `temporarySpendLimitExpiresAtMs` (number | undefined) - Unix epoch timestamp in milliseconds when the member's active temporary spend limit expires and their [previous limit](#temporary-spend-limits) is restored. Omitted when the member has no active temporary spend limit.
 
 > [!NOTE]
 >
 > Historical and custom windows change how several fields behave:
 >
 > * Live rate-limiter percentage fields (`autoPercentUsed`, `apiPercentUsed`, `totalPercentUsed`, `includedPercentUsed`) are omitted on historical and custom windows.
-> * Member limit fields (`hardLimitOverrideDollars`, `monthlyLimitDollars`, `effectivePerUserLimitDollars`, and `limitedUsersCount`) reflect current live settings, not historical snapshots.
+> * Member limit fields (`hardLimitOverrideDollars`, `monthlyLimitDollars`, `effectivePerUserLimitDollars`, `temporarySpendLimitExpiresAtMs`, and `limitedUsersCount`) reflect current live settings, not historical snapshots.
 > * Custom `[startDate, endDate)` windows include legacy Enterprise shared credit-grant spend on mid-month slices as well as month-aligned windows.
 
 > [!NOTE]
@@ -478,7 +479,8 @@ curl -X POST https://api.cursor.com/teams/spend \
       "role": "member",
       "hardLimitOverrideDollars": 100,
       "monthlyLimitDollars": 200,
-      "effectivePerUserLimitDollars": 100
+      "effectivePerUserLimitDollars": 100,
+      "temporarySpendLimitExpiresAtMs": 1811808000000
     },
     {
       "userId": "user_kljUvI0ASZORvSEXf9hV0ydcso",
@@ -1025,6 +1027,33 @@ To update up to 100 members per request, use [Set User Spend Limits in Bulk (Pre
 
 `spendLimitDollars` (number | null, required): Spending limit in dollars (integer only, no decimals). Set to `null` to remove the limit.
 
+`temporarySpendLimitExpiresAtMs` (number | null, optional): Unix epoch timestamp in milliseconds when a temporary spend limit expires and the member's [previous limit](#temporary-spend-limits) is restored.
+
+Accepted values:
+
+* Integer timestamp - Must be strictly in the future and at most 366 days from now, and requires a non-null `spendLimitDollars`. Sets or reschedules a temporary spend limit.
+* `null` - Clears any active temporary spend limit, cancels its scheduled revert, and saves `spendLimitDollars` as the permanent limit.
+* Omitted - Saves `spendLimitDollars` as a permanent limit when no temporary spend limit is active. When the member has an active temporary spend limit, omitting this field succeeds only if `spendLimitDollars` equals the current temporary cap (leaving the active temporary limit and scheduled revert unchanged); otherwise the request returns `400` (`"This member has an active temporary spend limit. Send a new end date, or null to clear it and cancel the scheduled revert."`).
+
+#### Temporary spend limits
+
+When a temporary spend limit expires, the member gets back their previous limit. That's the individual limit they had before the temporary limit started, even if you've since changed the temporary amount or end date. If they had no individual limit, they go back to having none, and any group limit or team default in effect at that time applies.
+
+The spend limit endpoints and [`POST /teams/spend`](#get-spending-data) don't return the previous limit. If you'll need it, record it before you set the temporary limit.
+
+A request with a valid timestamp still returns `400` when:
+
+* `spendLimitDollars` equals the member's individual limit from before the temporary limit, or wouldn't change how much they can spend without it. For example, it equals the group limit or team default they inherit. To return to that amount before an active temporary limit expires, send `null` for `temporarySpendLimitExpiresAtMs`.
+* `spendLimitDollars` is below a Team directory group or Organization Group limit that overrides individual limits.
+* A Team directory group or Organization Group limit that overrides individual limits is soft or unlimited.
+* The team doesn't enforce the type of member limit this endpoint sets. For example, on-demand usage is off for a team without pooled usage, or the endpoint sets a monthly limit for a team that enforces only on-demand limits.
+
+#### Response fields
+
+* `outcome` (string) - `"success"` or `"error"`
+* `message` (string) - Summary of the applied change or error reason
+* `temporarySpendLimitExpiresAtMs` (number | undefined) - Echoes the requested expiration timestamp in Unix epoch milliseconds when a non-null `temporarySpendLimitExpiresAtMs` was sent. Omitted when `temporarySpendLimitExpiresAtMs` is `null` or omitted in the request.
+
 > [!NOTE]
 >
 > * **Availability**: Enterprise only
@@ -1049,6 +1078,32 @@ curl -X POST https://api.cursor.com/teams/user-spend-limit \
 {
   "outcome": "success",
   "message": "Spend limit set to $100 for user developer@company.com"
+}
+```
+
+**Temporary spend limit example:**
+
+```bash
+# Expire 7 days from now
+EXPIRES_AT_MS=$(( ($(date +%s) + 7 * 24 * 60 * 60) * 1000 ))
+
+curl -X POST https://api.cursor.com/teams/user-spend-limit \
+  -u YOUR_API_KEY: \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userEmail": "developer@company.com",
+    "spendLimitDollars": 250,
+    "temporarySpendLimitExpiresAtMs": '"$EXPIRES_AT_MS"'
+  }'
+```
+
+**Successful response:**
+
+```json
+{
+  "outcome": "success",
+  "message": "Spend limit set to $250 for user developer@company.com",
+  "temporarySpendLimitExpiresAtMs": 1811808000000
 }
 ```
 
@@ -1077,23 +1132,27 @@ Set spending limits for up to 100 team members in one request. Rate limited to 2
 
 * `userEmail` (string) - Email address of the team member
 * `spendLimitDollars` (number | null) - Integer spending limit in dollars. Set to `null` to remove the limit.
+* `temporarySpendLimitExpiresAtMs` (number | null, optional) - Unix epoch timestamp in milliseconds for a temporary spend limit. Uses the same validation (future integer within 366 days, non-null `spendLimitDollars`, and the [other refusal cases](#temporary-spend-limits)), `null` clearing behavior, and omitted-field protection on active temporary limits as [`POST /teams/user-spend-limit`](#set-user-spend-limit).
 
 #### Response fields
 
 * `requestedCount` (number) - Number of updates in the request
-* `updatedCount` (number) - Number of limits that changed
-* `unchangedCount` (number) - Number of limits already set to the requested value
+* `updatedCount` (number) - Number of limits that changed. Includes updates that keep the same amount but move the end date or clear it with `null`.
+* `unchangedCount` (number) - Number of limits already set to the requested value and, if sent, the requested end date
 * `failedCount` (number) - Number of updates Grok Build could not apply
-* `results` (array) - Results in request order. Each result includes `userEmail` and a status of `updated`, `unchanged`, or `failed`. Failed results also include an `error` message.
+* `results` (array) - Results in request order. Each result includes `userEmail` and a status of `updated`, `unchanged`, or `failed`. Failed results also include an `error` message. Per-item entries don't echo `temporarySpendLimitExpiresAtMs`.
 
 > [!NOTE]
 >
 > * **Availability**: Enterprise only. The bulk endpoint is rolling out; teams that are not yet enabled receive a `403` response
 > * A missing team member produces a `failed` result without blocking other updates
-> * Invalid request fields, duplicate emails, or more than 100 updates return a `400` response without applying any updates
-> * Repeating a successful update returns `unchanged` and does not create another audit event
+> * Invalid request fields, temporary spend limit validation errors (such as omitting `temporarySpendLimitExpiresAtMs` when changing an active temporary limit), duplicate emails, or more than 100 updates return a `400` response without applying any updates. If one member's temporary limit is refused for any of the [refusal cases](#temporary-spend-limits), the whole request fails and the error message doesn't name that member.
+> * Repeating a successful update returns `unchanged` and does not create another audit event. For a temporary limit, this holds only before its end date. After that, repeating it returns `400` for the whole request.
 
 ```bash
+# Expire 7 days from now
+EXPIRES_AT_MS=$(( ($(date +%s) + 7 * 24 * 60 * 60) * 1000 ))
+
 curl -X POST https://api.cursor.com/teams/user-spend-limits \
   -u YOUR_API_KEY: \
   -H "Content-Type: application/json" \
@@ -1101,11 +1160,13 @@ curl -X POST https://api.cursor.com/teams/user-spend-limits \
     "updates": [
       {
         "userEmail": "developer@company.com",
-        "spendLimitDollars": 100
+        "spendLimitDollars": 250,
+        "temporarySpendLimitExpiresAtMs": '"$EXPIRES_AT_MS"'
       },
       {
         "userEmail": "contractor@company.com",
-        "spendLimitDollars": null
+        "spendLimitDollars": null,
+        "temporarySpendLimitExpiresAtMs": null
       },
       {
         "userEmail": "former-employee@company.com",

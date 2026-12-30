@@ -45,8 +45,8 @@
       "title": "Request-based pricing (legacy)"
     },
     "account__teams__admin-api.md": {
-      "hash": "75be95f0bc4618b8584a1a4f9228005a35aef65b2f898aa1e5dbf8c57cec3c9f",
-      "last_updated": "2026-12-23T18:21:54+00:00",
+      "hash": "febb4ab97bed4d72dbd0511afcd60829e884ca2a0a8f52575d84daddbf93558d",
+      "last_updated": "2026-12-30T18:20:51+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/account/teams/admin-api",
       "path": "/build/agents-window/account/teams/admin-api",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-30T03:23:11+00:00",
+  "last_updated": "2026-12-30T18:23:18+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
