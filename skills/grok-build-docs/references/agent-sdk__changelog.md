@@ -8,6 +8,37 @@ path: /build/agents-window/agent-sdk/changelog
 
 # Changelog
 
+## 0.8.9 (2026-12-30)
+
+### Minimum versions
+
+* `@grok/agent-sdk` requires Node.js 22.14 or newer (23.6 or newer on Node 23). Before, it required Node.js 22.13. See [Prerequisites](https://docs.grok.com/build/agents-window/agent-sdk/quickstart#prerequisites).
+
+### Behavior changes
+
+* `agent-sdk run` and `agent-sdk eval` hide routine runtime logs and tool timing logs. For a passed case, `eval` also leaves out `t.log` lines and passed assertions, except scored ones. In a terminal, a local `eval` prints one progress line per finished case. If your scripts read any of this output, pass `--verbose` to bring it back. `console.log` output from your agent now goes to stderr, with or without `--verbose`. `--json`, JUnit, and artifact output keep every result. See [Run evals](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#run-evals).
+* Browser sign-in with `agent-sdk login` creates a personal `grok_` API key that expires after 90 days. Run `agent-sdk login` again when it expires. The key holds the `cli:session` and `agent:*` scopes. Its default name ends with the sign-in time, and a `--key-name` already in use on your account fails. Before, sign-in created a `crsr_` key with no expiry date. A key from an earlier sign-in keeps working until you revoke it. See [Manage credentials](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#manage-credentials).
+* The Slack channel gives the agent earlier thread messages as escaped text, one line per message, under a label that marks them as untrusted. A message in the thread can no longer pose as another author or as the current request. If your code parses the `<slack_thread>` or `<slack_thread_delta>` block, update it for the one-line format.
+* The SDK tells the agent that no user is watching and to finish the task on its own in these sessions: every HTTP session on Grok Build hosting, including playground chats; sessions your code starts with `ctx.send("http", ...)`; MCP sessions; and eval sessions. Before, all of them heard that a user was watching. Requests to the HTTP API of a local or self-hosted server keep that earlier prompt.
+
+### New
+
+* On Grok Build hosting, three new failure reasons explain why a run never started. `queue_timeout` means work waited 30 minutes in the deployment's concurrency queue, and a dropped schedule, custom route request, or session start now appears as a failed session. `usage_limit` means the workspace is out of credits or reached a usage limit, and `unpaid_invoice` means it has an unpaid invoice. The playground labels these runs **Timed out in queue**, **Out of credits**, and **Unpaid invoice**, and explains what to do when you open one or when a new chat can't start. These changes are on the server and need no SDK upgrade. See [Failure reasons](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results#failure-reasons) and [Concurrent sessions](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits#concurrent-sessions).
+* The CLI shows why a hosted session failed when hosting names a reason. `agent-sdk session list --prod` adds the code, as in `failed (queue_timeout)`, and `agent-sdk session get <sessionId> --prod` prints the code with an explanation. `agent-sdk session create --wait` reports the reason when a start fails. To see `queue_timeout` there, set `--timeout-ms` above 30 minutes. See [Inspect a session](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#inspect-a-session).
+* `agent-sdk deploy` names the credential it uses. With `--json`, an accepted deploy reports it as `credentialSource`. When `CURSOR_API_KEY` or `CURSOR_API_KEY_FILE` overrides a different key in `CURSOR_SERVICE_ACCOUNT_KEY`, `deploy` prints a warning and continues. [Deploy from CI](https://docs.grok.com/build/agents-window/agent-sdk/deployment#deploy-from-ci) shows how to deploy with a team service account from GitHub Actions.
+* The session that `send` or `getSession` returns has a `stop` method. `await session.stop?.()` cancels the session's running turn, clears the work queued behind it, and resolves once the turn settles. For example, a tool can start a background session with `ctx.send` and cancel it later. On Grok Build hosting, the session that `send` returns in a channel handler has no `stop`, because that turn starts after the handler finishes. See [Tool context](https://docs.grok.com/build/agents-window/agent-sdk/reference/tools#tool-context).
+* `@grok/agent-sdk/extensions/cursor-cloud-agents` exports `findCloudAgentLaunch(ctx, agentId)`, which looks up a cloud agent you launched without starting one. It also finds an agent whose launch returned an error. Its `state` is `found`, `missing` when the extension has no record of that ID, or `unconfirmed` when the agent may exist but isn't visible. After `unconfirmed`, retry the launch with the same `agentId` to avoid starting a second agent. `launchCloudAgent` accepts `metadata`, a map of strings stored on the cloud agent. When a retry returns an existing agent, the result has `reused: true` with that agent's `existingName` and `existingMetadata`. See [Read a result from your code](https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents#read-a-result-from-your-code).
+
+### Fixes
+
+* Hosted v2 deployments can use `cursorAccount` MCP connections again. On 0.8.8, every request to those connections failed with `unauthorized`. Redeploy your agent on this release to get the fix. See [Grok Build account MCP connection](https://docs.grok.com/build/agents-window/agent-sdk/reference/connections#grok-build-account-mcp-connection).
+* When the SDK skips an `optional` connection with `advertiseTools: true` because it can't list the connection's tools, it logs a warning with the connection name and the error. Before, it skipped the connection silently. See [Advertise tools](https://docs.grok.com/build/agents-window/agent-sdk/reference/connections#advertise-tools).
+* `agent-sdk info` prints the details of a single agent, including its egress hosts and secret names. Each extension line also lists the connections, channels, schedules, and other contributions the extension adds. Before, `info` printed one line for the agent. `--json` output is unchanged. See [Inspect a project](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#inspect-a-project).
+* `agent-sdk run --json`, `agent-sdk eval --json`, and `agent-sdk tool call --json` keep log lines out of stdout, so stdout holds one JSON document. Before, runtime logs and `console.log` output from your agent could break JSON parsing.
+* On Grok Build hosting, a new chat in the playground waits while it's queued behind the concurrency limit. Before, the playground gave up after 3 minutes with `Create failed: null`. The change is on the server and needs no SDK upgrade.
+* `cancelCloudAgent` cancels a cloud agent whose launch created the agent and then returned an error. Before, the cancel failed.
+* `@grok/agent-sdk` uses `js-yaml` 4.3.3, which fixes a denial of service in YAML parsing.
+
 ## 0.8.8 (2026-12-28)
 
 ### Behavior changes

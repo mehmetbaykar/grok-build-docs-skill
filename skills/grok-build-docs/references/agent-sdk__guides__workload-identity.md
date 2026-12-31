@@ -235,6 +235,8 @@ Deployed agents do not need a static `CURSOR_API_KEY` secret to call Grok Build 
 * On a hosted pod, the client uses the Grok Build API key that Grok Build hosting binds to the pod. When the pod has no bound key, or Grok Build turns on pod tokens for the deployment, the client mints a deployment OIDC token for the built-in `https://cursor.com/agent-sdk/token-exchange` audience and exchanges it at `POST /v0/agent-sdk/federated-token` for a short-lived, deployment-scoped bearer token. You do not need to add that audience to `hosting.oidc.audiences`.
 * In local development (no pod identity socket), `getClient()` falls back to `options.apiKey`, `CURSOR_API_KEY`, `CURSOR_API_KEY_FILE`, `CURSOR_SERVICE_ACCOUNT_KEY`, `agent-sdk login`, or `Cursor.auth.login()` stored credentials.
 
+The optional `scopes` field on `POST /v0/agent-sdk/federated-token` narrows the minted token to a subset of the deployment's approved permissions. A session exchanged from that token keeps only the token's scopes. A token narrowed to `cli:session` can open a session, but that session cannot make calls that need agent access unless the token also holds `cloud-agents:*`.
+
 ### Use `getClient` for Grok Build API calls
 
 ```typescript

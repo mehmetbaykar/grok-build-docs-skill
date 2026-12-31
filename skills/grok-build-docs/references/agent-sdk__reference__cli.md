@@ -8,7 +8,7 @@ path: /build/agents-window/agent-sdk/reference/cli
 
 # Agent SDK CLI
 
-The CLI needs Node 22.13 or newer. Run `agent-sdk <command> --help` to see
+The CLI needs Node.js 22.14 or newer (23.6 or newer on Node 23). Run `agent-sdk <command> --help` to see
 every flag for that command.
 
 ```text
@@ -187,7 +187,8 @@ agent-sdk run [--dir <path>] [--message <text>]...
   [--messages-file <path>] [--url <baseUrl>]
   [--session <id>] [--continuation-token <token>]
   [--trace <file> | --no-trace] [--json]
-  [--timeout-ms <n>] [--no-stream] [--slug <slug>] [--dry-run]
+  [--timeout-ms <n>] [--no-stream] [--verbose]
+  [--slug <slug>] [--dry-run]
 ```
 
 Repeat `--message` for a multi-turn run. `run` prints the compact trajectory,
@@ -217,7 +218,10 @@ agent-sdk session list [--url <baseUrl> | --prod] [--since <duration|instant>]
 
 `--limit` sets the page size, 20 by default and at most 100. With `--prod`,
 it lists the most recently active hosted sessions, and `--since` reads back
-to a cutoff such as `24h` or an ISO-8601 instant.
+to a cutoff such as `24h` or an ISO-8601 instant. A failed session shows its
+[failure reason](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results#failure-reasons) when hosting names one,
+as in `failed (queue_timeout)` for a session that waited too long under the
+[concurrent session limit](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits#concurrent-sessions).
 `--view cost` works only against a running server.
 
 ### Inspect a session
@@ -238,6 +242,10 @@ agent-sdk session list --prod
 agent-sdk session get <sessionId> --prod --slug <slug> --view events
 ```
 
+The default view of `session get --prod` also prints the
+[failure reason](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results#failure-reasons) of a failed session when
+hosting names one.
+
 ### Start a hosted session
 
 ```text
@@ -249,7 +257,11 @@ agent-sdk session create --message <text> [--session <ses_...>]
 `session create` sends one `--message` to the hosted deployment. Without
 `--wait`, it exits `0` once the deployment accepts the turn, before a new
 session has an ID. `--wait` polls until the session starts. It exits `3` when
-`--timeout-ms` passes first and `1` when the delivery is skipped or fails.
+`--timeout-ms` passes first and `1` when the delivery is skipped or fails. When
+hosting names a reason for the failure, the error shows it, such as
+`queue_timeout` after the start waited 30 minutes for a free slot under the
+deployment's [concurrent session limit](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits#concurrent-sessions). Set
+`--timeout-ms` above 30 minutes to wait for that outcome.
 
 `--session` continues a session that `session create` started. `--read-only`
 stubs write tools, and `--as-of` freezes the session's clock at an ISO-8601
@@ -424,7 +436,7 @@ agent-sdk deploy [--dir <path>] [--slug <slug> | --all] [--team <id>]
   [--cursor-events-repo <repo>]... [--no-wait] [--json]
 ```
 
-Deploying needs a team with agent hosting turned on, and a team service-account key with agent access can deploy. The CLI infers `--repo`, `--ref`, and `--path` from the current checkout, and the repository must use HTTPS.
+Deploying needs a team with agent hosting turned on, and a team service-account key can deploy as [Deploy from CI](https://docs.grok.com/build/agents-window/agent-sdk/deployment#deploy-from-ci) shows. The CLI infers `--repo`, `--ref`, and `--path` from the current checkout, and the repository must use HTTPS.
 
 `deploy` deploys one agent. On a folder of several agents, pass `--slug` to
 pick one. `--all`, or picking several agents, prints one
@@ -442,6 +454,12 @@ you pass `--no-wait`. The first deploy of a slug can print an alias token
 once. Slugs use lowercase letters, digits, `_`, and `-`, start with a letter
 or digit, and have at most 64 characters. See [Deployment](https://docs.grok.com/build/agents-window/agent-sdk/deployment)
 for egress hosts and the alias token.
+
+`deploy` names the credential it uses. With `--json`, the result of an
+accepted deploy reports it as [`credentialSource`](#environment-variables). When
+`CURSOR_API_KEY` or `CURSOR_API_KEY_FILE` takes precedence over a different
+key in `CURSOR_SERVICE_ACCOUNT_KEY`, `deploy` prints a warning on stderr in
+both modes and continues.
 
 ### Inspect deployments
 
@@ -722,9 +740,17 @@ for channel setup.
 
 ## Environment variables
 
-The CLI tries `--api-key`, `CURSOR_API_KEY`, `CURSOR_API_KEY_FILE`,
-`CURSOR_SERVICE_ACCOUNT_KEY`, then the stored `agent-sdk login` credential, in
-that order.
+The CLI uses the first credential it finds, in this order. `whoami --json`
+and `deploy --json` report which one as `credentialSource`. The value names
+the source, so a service-account key stored in `CURSOR_API_KEY` reports `env`.
+
+| Credential | `credentialSource` |
+| - | - |
+| `--api-key` | `option` |
+| `CURSOR_API_KEY` | `env` |
+| `CURSOR_API_KEY_FILE` | `file` |
+| `CURSOR_SERVICE_ACCOUNT_KEY` | `service-account` |
+| Stored `agent-sdk login` credential | `login` |
 
 | Variable | Contract |
 | - | - |

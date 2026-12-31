@@ -34,7 +34,7 @@ then tell me what passed.
 
 ## Prerequisites
 
-You need Node 22.13 or newer and a Grok Build login for model turns:
+You need Node.js 22.14 or newer (23.6 or newer on Node 23) and a Grok Build login for model turns:
 
 ```bash
 npm install -g @grok/agent-sdk

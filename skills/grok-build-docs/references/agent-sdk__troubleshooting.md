@@ -28,7 +28,7 @@ Start with three checks:
 
 | What you see | What to do |
 | - | - |
-| Reads and greps keep failing with `NGHTTP2_FRAME_SIZE_ERROR` | Run the agent under Node 22.13 or newer, never Bun. |
+| Reads and greps keep failing with `NGHTTP2_FRAME_SIZE_ERROR` | Run the agent under Node.js 22.14 or newer (23.6 or newer on Node 23), never Bun. |
 | `Semantic search has been removed. Use Grep.` | Delete `search` from a custom `fs`, drop `SearchQuery` and `SearchResult`, and remove `SemanticSearch` or `semSearch` from `tools` and `bot/tools/`. |
 | The turn reports a missing API key | Set `CURSOR_API_KEY`, `CURSOR_API_KEY_FILE`, or `CURSOR_SERVICE_ACCOUNT_KEY`, or run `agent-sdk login`. |
 | Login works but the model host rejects the key | Point `CURSOR_API_BASE_URL` and `CURSOR_BACKEND_URL` at the same API host. |
@@ -53,11 +53,14 @@ Start with three checks:
 | What you see | What to do |
 | - | - |
 | `validate` or `deploy` reports `architecture "v2" requires a named secret` | Replace the literal or getter with a [named secret](https://docs.grok.com/build/agents-window/agent-sdk/deployment#add-egress-and-secrets), and set its value with `agent-sdk secret set <slug> NAME`. |
+| `deploy` uses the wrong credential or warns that another key takes precedence over `CURSOR_SERVICE_ACCOUNT_KEY` | Run `agent-sdk whoami --json` in the same environment to see the [active credential](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#environment-variables). To deploy as a service account, follow [Deploy from CI](https://docs.grok.com/build/agents-window/agent-sdk/deployment#deploy-from-ci). |
 | Local changes don't appear after deploy | `deploy` builds the pushed ref, so commit and push your changes, then deploy again. |
 | The deployment never reaches `running` | Run `agent-sdk deployment get <slug>`, and fix the error it reports. |
 | A secret or egress change has no effect | Confirm the name with `secret list`, check that the `hosting` block is on the pushed ref, and redeploy. |
 | A hosted schedule doesn't fire | Check that the deployment is running and that the schedule is in `bot/schedules/` on the deployed ref. |
 | The startup log shows `requires CURSOR_API_KEY` | This is expected. See [Startup runs before secrets are available](https://docs.grok.com/build/agents-window/agent-sdk/deployment#startup-runs-before-secrets-are-available). |
+| Hosted requests or schedules start late or fail with `queue_timeout` | The deployment is at its [concurrent session limit](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits#concurrent-sessions). Spread the work out, or contact support to raise the limit. |
+| A custom route's `202` has no `sessionId` | Send the alias token to the `/v1/agent-sdk/...` alias URL. See the [hosted route limits](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results#limits). |
 | A custom route returns `429` | Wait for the time in `Retry-After`, then send it again. |
 | A custom route answers `202`, but from the second request with the same `continuationToken` the turn never runs and the session is `failed` | Send the same `X-BDK-Session-Key` on every request that reuses the token. See [Keep one hosted session per thread](https://docs.grok.com/build/agents-window/agent-sdk/guides/webhooks#keep-one-hosted-session-per-thread). |
 

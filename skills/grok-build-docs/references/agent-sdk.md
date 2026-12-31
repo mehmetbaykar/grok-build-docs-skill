@@ -29,7 +29,7 @@ Set up my first Agent SDK project.
 Read https://docs.grok.com/build/agents-window/agent-sdk.md. Add .md to any page under
 https://docs.grok.com/build/agents-window/agent-sdk/ to read it as Markdown.
 
-1. Check that Node is 22.13 or newer, then run:
+1. Check that you have Node.js 22.14 or newer (23.6 or newer on Node 23), then run:
    npm install --global @grok/agent-sdk
 2. Follow the agent-sdk-create-agent skill at
    "$(npm root -g)/@grok/agent-sdk/skills/create-agent/SKILL.md".

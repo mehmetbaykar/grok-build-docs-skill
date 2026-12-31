@@ -165,8 +165,8 @@
       "title": "Update access"
     },
     "agent-sdk.md": {
-      "hash": "f426a446e22dce4f7bcdd4b5df59279dd3847403d917e319e50b6ab2eee356f4",
-      "last_updated": "2026-12-10T23:34:40+00:00",
+      "hash": "a4f3874fd3c7c99ce79d7fd422f57cf8c89c91cf64d77fbe98e2ed3d5e053961",
+      "last_updated": "2026-12-31T18:20:36+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk",
       "path": "/build/agents-window/agent-sdk",
       "section": "agents-window",
@@ -185,8 +185,8 @@
       "title": "Build with a coding agent"
     },
     "agent-sdk__changelog.md": {
-      "hash": "5b1ea1bf5c7b5ad4b195fd2d3f30f0eb3346949f4dea603ed39b1fafaeb68435",
-      "last_updated": "2026-12-28T21:19:19+00:00",
+      "hash": "b056b34989fd2d15da7dc6edf226f3fe0daec146f71fc5f82fa51a8b2633c27d",
+      "last_updated": "2026-12-31T18:20:37+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
       "path": "/build/agents-window/agent-sdk/changelog",
       "section": "agents-window",
@@ -195,8 +195,8 @@
       "title": "Changelog"
     },
     "agent-sdk__deployment.md": {
-      "hash": "a33abfb895f707ee74b23ea95297a1f7f621b824aa5b0e9b9a55c9c2b49bcc67",
-      "last_updated": "2026-12-21T15:19:12+00:00",
+      "hash": "6fc05142ef2446be1ba668503d7b5c40bf9787991b5051fe97fe4ac6894e8acd",
+      "last_updated": "2026-12-31T18:20:37+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/deployment",
       "path": "/build/agents-window/agent-sdk/deployment",
       "section": "agents-window",
@@ -395,8 +395,8 @@
       "title": "Webhook agents"
     },
     "agent-sdk__guides__workload-identity.md": {
-      "hash": "e8c5f9adcb47a7d24fe8c276fb4e19165ffb1fa7395d1c0d958f7a6a0dc7c3c4",
-      "last_updated": "2026-12-09T23:30:14+00:00",
+      "hash": "55b6a0a3d2648eae1fd0e63f03da47443a4b3e175872a7ead6efc04171da6528",
+      "last_updated": "2026-12-31T18:20:44+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/guides/workload-identity",
       "path": "/build/agents-window/agent-sdk/guides/workload-identity",
       "section": "agents-window",
@@ -415,8 +415,8 @@
       "title": "Hillclimbing"
     },
     "agent-sdk__quickstart.md": {
-      "hash": "189484db71a7206f05f4190f9ffc960f505659d0fa0824e9dc01f5b209e6d272",
-      "last_updated": "2026-12-09T23:30:15+00:00",
+      "hash": "c8b9f46674b528aa930dfd3fd737e8c27bacb3fb5d623f33a141af9f462ffaa2",
+      "last_updated": "2026-12-31T18:20:44+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/quickstart",
       "path": "/build/agents-window/agent-sdk/quickstart",
       "section": "agents-window",
@@ -435,8 +435,8 @@
       "title": "Access"
     },
     "agent-sdk__reference__agent-config.md": {
-      "hash": "a8cdf2be6825c0d2e6976b212dc4e904492de613be109e5b69ee747b5fe8cd1e",
-      "last_updated": "2026-12-09T23:30:16+00:00",
+      "hash": "d346e138f6c3fa5fdf88bd289e6df7231f7ea2178ea1d35b5055f4cbbaf03c42",
+      "last_updated": "2026-12-31T18:20:45+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config",
       "path": "/build/agents-window/agent-sdk/reference/agent-config",
       "section": "agents-window",
@@ -455,8 +455,8 @@
       "title": "Artifacts"
     },
     "agent-sdk__reference__channels.md": {
-      "hash": "44399a555b03b5aaebbcb327f82dea8a19c420087f94e104203ea500b09c4dba",
-      "last_updated": "2026-12-21T21:19:19+00:00",
+      "hash": "34e467624095afcd49d4d45f4dd0f578b4c412f83d354e7313dfc0d8c32a669d",
+      "last_updated": "2026-12-31T18:20:45+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/channels",
       "path": "/build/agents-window/agent-sdk/reference/channels",
       "section": "agents-window",
@@ -465,8 +465,8 @@
       "title": "Channels"
     },
     "agent-sdk__reference__cli.md": {
-      "hash": "9588db2f0d52de13766722a55276ca69d4494a74e6f83c412ce405f16e70c5cf",
-      "last_updated": "2026-12-28T21:19:31+00:00",
+      "hash": "7577faa05b6e7170ca93bb99d56d0ccccd2c53ddef254e08f67a3565485ae625",
+      "last_updated": "2026-12-31T18:20:46+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/cli",
       "path": "/build/agents-window/agent-sdk/reference/cli",
       "section": "agents-window",
@@ -525,8 +525,8 @@
       "title": "Hooks"
     },
     "agent-sdk__reference__hosted-results.md": {
-      "hash": "86159f63f54db96e27dcc81edc3c172111b4be7c6b91f87a486d518984be6780",
-      "last_updated": "2026-12-21T21:19:23+00:00",
+      "hash": "8cda2373d042225dd4c4a6284f1f6d8e24a15ab34fa6a36d05808366ea963ba6",
+      "last_updated": "2026-12-31T18:20:47+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results",
       "path": "/build/agents-window/agent-sdk/reference/hosted-results",
       "section": "agents-window",
@@ -555,8 +555,8 @@
       "title": "Instructions"
     },
     "agent-sdk__reference__limits.md": {
-      "hash": "5c987e34242f49599ef17f530f516073c7152f76d9908fa178d4dd83926bc310",
-      "last_updated": "2026-12-09T23:30:25+00:00",
+      "hash": "c713cceb4504b59687850aa42345f4ea0098eb9d1b08eb9860150be7874acb1a",
+      "last_updated": "2026-12-31T18:20:48+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/limits",
       "path": "/build/agents-window/agent-sdk/reference/limits",
       "section": "agents-window",
@@ -585,8 +585,8 @@
       "title": "Playground"
     },
     "agent-sdk__reference__project-layout.md": {
-      "hash": "86bd6858f09bf00b5c14dd887dd0098d2424123d324cb4432520269c70feb081",
-      "last_updated": "2026-12-09T23:30:26+00:00",
+      "hash": "5397439f1ada18776ab8e40ed3c11aea7b17ce0bd2ad7d1cf82556701eee2380",
+      "last_updated": "2026-12-31T18:20:49+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/project-layout",
       "path": "/build/agents-window/agent-sdk/reference/project-layout",
       "section": "agents-window",
@@ -595,8 +595,8 @@
       "title": "Project layout"
     },
     "agent-sdk__reference__schedules.md": {
-      "hash": "a152a830098bb78399287d1393a2d4990b59d500c7b0b7a2dad31cca55d6fafd",
-      "last_updated": "2026-12-09T23:30:27+00:00",
+      "hash": "7b25cb0292a0d30abb9d2a9bebfbccc0f9454cd077c7c215b07a007479bf6424",
+      "last_updated": "2026-12-31T18:20:49+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/schedules",
       "path": "/build/agents-window/agent-sdk/reference/schedules",
       "section": "agents-window",
@@ -665,8 +665,8 @@
       "title": "Review and triage templates"
     },
     "agent-sdk__troubleshooting.md": {
-      "hash": "0204d0b4049dafcb83161da5c22bb32ba67843b8c967b209ffff72ad73934b0f",
-      "last_updated": "2026-12-21T21:19:29+00:00",
+      "hash": "20ae42892febbbe9af24562a7e6f4e665dd4cf55c31b07a45ea7f435ddf024b1",
+      "last_updated": "2026-12-31T18:20:52+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/agent-sdk/troubleshooting",
       "path": "/build/agents-window/agent-sdk/troubleshooting",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-31T03:23:21+00:00",
+  "last_updated": "2026-12-31T18:22:46+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

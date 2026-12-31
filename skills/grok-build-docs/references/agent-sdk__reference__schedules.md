@@ -90,6 +90,11 @@ to `receive` and `waitUntil`. Module memory doesn't carry over to the
 next fire, so keep state in `ctx.host.kv` or `ctx.host.files`. Each scheduled time
 starts at most one run, and a stopped deployment skips its fires.
 
+Each fire counts toward the deployment's
+[concurrent session limit](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits#concurrent-sessions) and waits in the
+same queue as its other work. Stagger schedules that would otherwise fire in
+the same minute, so fewer of them wait.
+
 A schedule's name is its path under `bot/schedules/` without the
 extension. On Grok Build hosting, a name has 1 to 100 letters, digits, `.`,
 `_`, `-`, or `/`, and starts with a letter or digit. A deploy can hold

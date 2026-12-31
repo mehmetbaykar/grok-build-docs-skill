@@ -169,6 +169,9 @@ usage from your server, see
 [Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results). To confirm the work
 started, run `agent-sdk session list --prod --slug weather-agent`.
 
+A deployment starts a limited number of sessions at once, and extra work waits
+in a queue. See [Concurrent sessions](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits#concurrent-sessions).
+
 ### Protect the alias token
 
 The first deploy prints the alias token once. If it leaks or you lose it, run `agent-sdk deployment rotate-token weather-agent`. Output from `deployment --json` can include access headers, so guard it the same way.
@@ -182,6 +185,50 @@ Push the new ref and deploy the same slug. Each redeploy replaces the
 watched repositories, so pass every `--cursor-events-repo` value again, or
 the deployment watches only its GitHub source repository. Run
 `agent-sdk deployment get weather-agent` to check a rollout.
+
+## Deploy from CI
+
+Deploy from CI with a team service account, which belongs to your team and
+keeps working when people leave. Ask a team admin to create a
+[service account](https://docs.grok.com/build/agents-window/account/enterprise/service-accounts)
+with an API key that has the **Run Cloud Agents** permission and access to
+the agent's repository. For a repository on Origin, restrict the key to
+specific repositories and include that one.
+
+Store the key as a CI secret. In GitHub Actions, add these steps after
+checkout and Node.js setup:
+
+```yaml
+- name: Install dependencies
+  run: |
+    npm install
+    npm install --global @grok/agent-sdk
+
+- name: Deploy weather-agent
+  env:
+    CURSOR_SERVICE_ACCOUNT_KEY: ${{ secrets.CURSOR_SERVICE_ACCOUNT_KEY }}
+    CURSOR_API_KEY_FILE: /dev/null
+  run: |
+    set -o pipefail
+    unset CURSOR_API_KEY
+    agent-sdk whoami --json | jq -e '.credentialSource == "service-account"'
+    agent-sdk deploy --slug weather-agent --ref "$GITHUB_SHA" --json |
+      jq 'del(.aliasToken)'
+```
+
+`deploy` loads your project, so install its dependencies first. Keep the key
+out of that step, where install scripts could read it.
+
+`CURSOR_API_KEY` and `CURSOR_API_KEY_FILE`
+[take precedence](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli#environment-variables) over
+`CURSOR_SERVICE_ACCOUNT_KEY`, so the deploy step clears both and stops unless
+the CLI uses the service account key.
+
+`del(.aliasToken)` keeps the [alias token](#protect-the-alias-token) from a
+first deploy out of your CI logs, and `pipefail` makes a failed deploy fail
+the step. Afterward, an [Owner](https://docs.grok.com/build/agents-window/agent-sdk/reference/access) signs in with their own
+account to rotate the token and set the agent's secrets, since both need
+Owner access.
 
 ## Keep state across replacements
 
@@ -199,7 +246,7 @@ expected.
 
 ## Self-host securely
 
-Run Agent SDK under Node 22.13 or newer, never Bun. One process can serve
+Run Agent SDK under Node.js 22.14 or newer (23.6 or newer on Node 23), never Bun. One process can serve
 every agent under a directory:
 
 ```bash

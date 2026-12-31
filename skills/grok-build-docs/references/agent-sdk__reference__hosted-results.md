@@ -245,6 +245,13 @@ curl -sS "$AGENT_ALIAS_URL/sessions/$SESSION_ID/events" \
 | Code | Meaning |
 | - | - |
 | `continuation_token_in_use` | The route's handler passed `send` a `continuationToken` that another session already holds. Send the requests with one [`X-BDK-Session-Key`](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels#hosted-session-keys) to run them in one session |
+| `queue_timeout` | The session waited 30 minutes for a free slot under the deployment's [concurrent session limit](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits#concurrent-sessions) and never started. Send the request again later |
+| `usage_limit` | Hosting didn't start the run because the workspace is out of credits or reached a usage limit. Add credits or raise the limit, then send the request again |
+| `unpaid_invoice` | Hosting didn't start the run because the workspace has an unpaid invoice. Pay the invoice, then send the request again |
+
+`agent-sdk session list --prod` and `agent-sdk session get <sessionId> --prod`
+show the same reasons, also for sessions this route doesn't cover, such as
+schedules.
 
 ## Share one session between requests
 
@@ -337,6 +344,7 @@ on every later read. Don't wait for it to return to `0`.
 | Limit | What happens |
 | - | - |
 | The request doesn't carry the alias token | The `202` has no `sessionId` or `followUrl`. That includes routes admitted by `sharedSecretAuth()`, `hmacSignatureAuth()`, or `publicEndpoint()` |
+| The request goes to a legacy URL with `/engine/` after the application ID | The `202` has no `sessionId` or `followUrl`, even with the alias token. Switch to `/v1/agent-sdk/:applicationId/channels/:channel/...` with the same application ID. Keep `/<slug>` before `/channels/` in a multi-agent deploy |
 | The deployment still runs with the removed [`persistent`](https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config) setting | The `202` has no `sessionId` or `followUrl`. Delete the setting and deploy again |
 | The session came from a prebuilt channel, the HTTP API, or a schedule | The read answers `404`. It covers sessions that custom channel routes started |
 

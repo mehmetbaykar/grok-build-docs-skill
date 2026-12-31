@@ -56,6 +56,9 @@ When the request carries the alias token, the `202` names the session the
 request runs in, and the caller can read that session's events with the same
 token. See [Hosted route results](https://docs.grok.com/build/agents-window/agent-sdk/reference/hosted-results).
 
+An accepted request that needs new compute waits in a queue while the
+deployment is at its [concurrent session limit](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits#concurrent-sessions).
+
 A handler can also deliver results through [`events`](#events) handlers, a
 callback to the sender, or a tool the turn calls. Local `serve` returns the
 handler's response, so return `new Response(null, { status: 202 })` to match

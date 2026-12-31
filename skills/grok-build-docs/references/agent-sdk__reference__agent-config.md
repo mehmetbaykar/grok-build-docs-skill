@@ -36,7 +36,7 @@ export default defineAgent({
 | `instructions` | string | Inline instructions for subagents and generated configs. Prefer `instructions.md`. |
 | `local` | `{ cwd?, workspaceDir?, sandbox? }` | Defaults for a local run. See [Local options](#local-options). |
 | `hosting` | `{ egressDomains?, secretNames?, oidc? }` | The egress allowlist, expected secret names, and [OIDC token audiences](https://docs.grok.com/build/agents-window/agent-sdk/guides/workload-identity) that `agent-sdk deploy` reads. Mounted [extensions](https://docs.grok.com/build/agents-window/agent-sdk/reference/extensions#build-an-extension) add their own egress hosts and secrets. |
-| `concurrency` | `{ maxRunningTurns? }` | Agent-wide limit on concurrent turns. See [Concurrency](#concurrency). |
+| `concurrency` | `{ maxRunningTurns? }` | Limit on concurrent turns in one process. See [Concurrency](#concurrency). |
 | `builtinTools` | `{ reminders? }` | Opt-in tools that Agent SDK provides. See [Built-in tools](#built-in-tools). |
 | `tools` | `ToolName[]` | Allowlist of built-in tools. Omit it for the full standard toolset. See [Harness tools](#harness-tools). |
 | `fs` | `FileSystem` or `(ctx) => FileSystem` | Custom file tree for the session. `root` is the deprecated name. See [Custom filesystem](#custom-filesystem). |
@@ -198,7 +198,7 @@ delete and what to use instead.
 
 ## Concurrency
 
-`concurrency.maxRunningTurns` caps how many model turns run at once across the agent's sessions. It takes a positive integer up to 200. Omit it for no limit.
+`concurrency.maxRunningTurns` caps how many model turns run at once inside one process, across that process's sessions. It takes a positive integer up to 200. Omit it for no limit inside the process.
 
 When every slot is busy, a new turn queues in arrival order instead of failing. The stream records a `turn.queued` event with the queue
 position, `GET /v1/sessions` reports `queued: true`, and the turn starts as
@@ -212,6 +212,8 @@ export default defineAgent({
   concurrency: { maxRunningTurns: 3 },
 });
 ```
+
+On Grok Build hosting, each new session gets its own process, so this setting leaves the number of concurrent sessions in a deployment unchanged. Hosting applies its own [concurrent session limit](https://docs.grok.com/build/agents-window/agent-sdk/reference/limits#concurrent-sessions) whether or not you set `maxRunningTurns`.
 
 ## Built-in tools
 

@@ -73,7 +73,7 @@ loads existing projects rooted at `agent/`.
 ```text
 agent-sdk validate --dir .    # diagnostics, non-zero exit on errors
 agent-sdk info --dir .        # discovered surface
-agent-sdk info --dir . --json # same shape as GET /v1/info
+agent-sdk info --dir . --json # { agents: [...] }; each entry adds slug to the GET /v1/info body
 ```
 
 `serve` refuses to start on errors. Warnings do not block startup. When `info` omits a tool or channel, the file is in the wrong directory or has the wrong extension.
