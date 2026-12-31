@@ -33,8 +33,8 @@ Request IDs are only meaningful within Grok Build's backend. They're lookup keys
 
 ## How do I find my request ID?
 
-1. Open the relevant conversation in the Chat sidebar
-2. Click the context menu ("..." menu)
+1. Open the relevant conversation
+2. Right-click the message you want to report
 3. Select **Copy Request ID**
 4. Share this ID in the forum or email
 

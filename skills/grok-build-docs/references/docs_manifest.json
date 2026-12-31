@@ -2485,8 +2485,8 @@
       "title": "SSO and authentication"
     },
     "help__troubleshooting__agent-issues.md": {
-      "hash": "5524f869f0064f0fcdd29c40686517a4505cc09f3d01a9ebd7505fe7884b860b",
-      "last_updated": "2026-12-10T23:35:49+00:00",
+      "hash": "8a5a14cb47287d66feffb5dcc2018def52ff9384aa9ccf5d34a59e0a47cf3bdc",
+      "last_updated": "2026-12-31T03:22:28+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/agent-issues",
       "path": "/build/agents-window/help/troubleshooting/agent-issues",
       "section": "agents-window",
@@ -2545,8 +2545,8 @@
       "title": "Performance"
     },
     "help__troubleshooting__reporting-bugs.md": {
-      "hash": "8e4778ff63c49ef47b4469e1c732911075ae7f50a5e2258956122037721b21b0",
-      "last_updated": "2026-12-10T23:35:51+00:00",
+      "hash": "038505c4f84812cf01f35e3a47428f95c392cc22867b984608b1c1e6d95f5f6c",
+      "last_updated": "2026-12-31T03:22:29+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/help/troubleshooting/reporting-bugs",
       "path": "/build/agents-window/help/troubleshooting/reporting-bugs",
       "section": "agents-window",
@@ -3920,7 +3920,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-30T22:54:18+00:00",
+  "last_updated": "2026-12-31T03:23:21+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

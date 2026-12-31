@@ -72,7 +72,7 @@ On managed or enterprise machines, endpoint security software (antivirus, EDR) i
 
 ## How do I report a bad agent response?
 
-1. Click the **...** menu at the bottom of the response and select **Copy Request ID**.
+1. Right-click the response and select **Copy Request ID**.
 2. Post to [the community forum](https://forum.cursor.com/) with the request ID, steps to reproduce, and your system info (found in **Grok Build > About Grok Build** on macOS or **Help > About** on Windows/Linux).
 
 ## Related
