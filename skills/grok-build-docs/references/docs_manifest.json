@@ -6,12 +6,12 @@
     "fetch_tool_version": "3.0",
     "pages_excluded": 0,
     "pages_failed": 0,
-    "pages_fetched_successfully": 389,
+    "pages_fetched_successfully": 390,
     "pages_skipped": 0,
     "pages_stale": 0,
     "raw_fallback_pages": 0,
     "stale_pages": [],
-    "total_pages_discovered": 389
+    "total_pages_discovered": 390
   },
   "files": {
     "account__organizations__organization-admin-api.md": {
@@ -1005,8 +1005,8 @@
       "title": "Webhooks"
     },
     "cloud-agent__apps.md": {
-      "hash": "57a349100f824ecc77d06f1c5b6a414047e0f193db4823c3446531145a765335",
-      "last_updated": "2026-12-09T23:30:45+00:00",
+      "hash": "2988f52aa114d83eb1bfc6c4935815900a6d273ef7ff914dac3a12055c4f2aaf",
+      "last_updated": "2026-12-31T21:19:40+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/cloud-agent/apps",
       "path": "/build/agents-window/cloud-agent/apps",
       "section": "agents-window",
@@ -2875,8 +2875,8 @@
       "title": "MCP install links"
     },
     "models-and-pricing.md": {
-      "hash": "839c886b79ab96700e500c22573d7a38be76047000f9f32e15f7c1f67e62f249",
-      "last_updated": "2026-12-21T21:20:59+00:00",
+      "hash": "77de760b0949faf5f708f902a7b62d063f19493b4b6397c0d8dc95b536438794",
+      "last_updated": "2026-12-31T21:20:34+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "path": "/build/agents-window/models-and-pricing",
       "section": "agents-window",
@@ -3244,6 +3244,16 @@
       "status": "live",
       "title": "Grok 4.7"
     },
+    "models__grok-5-beta.md": {
+      "hash": "8ccd9ecd18e3df57c70cc349ce4aa7fdb2299c557ee4cc49d602e4b8e4117d94",
+      "last_updated": "2026-12-31T21:20:46+00:00",
+      "original_url": "https://docs.grok.com/build/agents-window/models/grok-5-beta",
+      "path": "/build/agents-window/models/grok-5-beta",
+      "section": "agents-window",
+      "source_url": "https://docs.grok.com/build/agents-window/models/grok-5-beta",
+      "status": "live",
+      "title": "Grok 5 Beta"
+    },
     "models__muse-ember-1-1.md": {
       "hash": "695dedcd36ddb1bbbb5df18f3bf577e393d688a1b3833d66a03e2aee217735db",
       "last_updated": "2026-12-10T23:36:12+00:00",
@@ -3575,8 +3585,8 @@
       "title": "Settings"
     },
     "overview.md": {
-      "hash": "2f4b5ac5a11043eddc76494c4c83af332095ef0685030fb7153a11e6dd4d79fe",
-      "last_updated": "2026-12-11T18:28:13+00:00",
+      "hash": "2ff0bbdb4e8e21608d4a9f004ae9347280bbdcc8274a2606d290c2ab17ee576d",
+      "last_updated": "2026-12-31T21:21:16+00:00",
       "original_url": "https://docs.grok.com/build/overview",
       "path": "/build/overview",
       "section": "terminal",
@@ -3920,7 +3930,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-31T18:22:46+00:00",
+  "last_updated": "2026-12-31T21:21:17+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

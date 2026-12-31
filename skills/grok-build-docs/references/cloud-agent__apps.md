@@ -42,7 +42,7 @@ To give a published app one of your saved secrets, open the app's **Secrets** se
 | Team | You and your entire Grok Build team, signed in to Grok Build |
 | Public | Anyone with the link |
 
-Public sharing is disabled by default for Teams and Enterprise. A team admin can turn it on in the [Apps dashboard](https://grok.com/dashboard/shared-resources/apps).
+Public sharing is on by default for Teams and off by default for Enterprise. A team admin can turn it on or off in the [Apps dashboard](https://grok.com/dashboard/shared-resources/apps).
 
 To change who can open an app, use the **Access** section on the app's page in the Apps dashboard. Pick a visibility under **Who can access**, then click **Add people or groups** and give each person or group a role:
 
@@ -92,13 +92,47 @@ On top of these, an AI security review reads the app's files and blocks serious 
 
 Team admins can also:
 
-* Turn Apps on or off for the team.
+* [Turn Apps on or off](#turn-off-app-publishing) for the team.
 * Allow or disallow public apps. Disallowing them moves existing public apps back to team visibility.
 * Allow or disallow API keys opening apps.
 * Approve publishes the review blocked, except for malicious code, hardcoded secrets, or exposed credentials.
 * On Enterprise plans, set an app retention period of 60 to 365 days under **Data retention**. Apps with no activity for that long are unpublished, and the owner is emailed 30 days before. An unpublished app's secrets and database can't be recovered.
 
 Changes to these settings are recorded in the team's audit log.
+
+## Turn off app publishing
+
+Apps is on by default for most teams, including most Enterprise teams. Team admins and organization admins can turn it off:
+
+1. **Open the Apps dashboard**
+
+   Go to the [Apps dashboard](https://grok.com/dashboard/shared-resources/apps) and scroll to **Danger zone**. Only admins see this section.
+
+2. **Turn off the setting**
+
+   Turn off **Enable Apps for your team**.
+
+While the setting is off, nobody on the team can publish a new app or publish changes to one of the team's existing apps. This covers Grok Build and Grok Bot on desktop, web, and mobile.
+
+The setting applies to one team. If your organization has several teams, turn it off in each one. It doesn't cover apps that people published from a personal account.
+
+### Take down apps that are already live
+
+Apps that are already live stay online after you turn the setting off, and keep their databases, files, and secrets. To take them down, unpublish each one. An app's owner can unpublish it, and team admins can unpublish any app on the team, including while the setting is off.
+
+1. **Find the team's apps**
+
+   In the [Apps dashboard](https://grok.com/dashboard/shared-resources/apps), set the filter to **Team** to list every app on the team.
+
+2. **Unpublish each app**
+
+   Open the menu on the app's row, select **Unpublish**, and confirm.
+
+Unpublishing takes the app offline. Its database and uploaded files are deleted after 7 days. The app's source code stays in its repository, and secrets saved in the [Apps dashboard](https://grok.com/dashboard/shared-resources/apps/security/secrets) stay there until someone deletes them.
+
+### Check that publishing is off
+
+In the Apps dashboard, check that **Enable Apps for your team** is off and that the **Team** list is empty. On Enterprise plans, the [audit log](https://grok.com/dashboard/audit-logs) also records the change as a [`team_settings` event](https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring#team-settings-and-integrations) with `setting_name` set to `apps_enabled` and `new_value` set to `false`.
 
 ## Availability
 

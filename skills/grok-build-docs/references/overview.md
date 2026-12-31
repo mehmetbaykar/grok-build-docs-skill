@@ -70,7 +70,7 @@ In a session, `/usage` shows your credit usage.
 * [Agent Dashboard](https://docs.grok.com/build/features/dashboard) — Sessions grouped by state, with prompts answered inline from the number keys.
 * [Plugins and MCP](https://docs.grok.com/build/features/skills-plugins-marketplaces) — Add an MCP server with one command, and its tools sit beside the built-in ones.
 
-In depth: [CLI reference](https://docs.grok.com/build/cli/reference) · [Headless and scripting](https://docs.grok.com/build/cli/headless-scripting) · [MCP servers](https://docs.grok.com/build/features/mcp-servers) · [Custom models](https://docs.grok.com/build/settings/reference#modelid) · [Enterprise deployments](https://docs.grok.com/build/enterprise) · [Grok 4.7 on the API](https://docs.grok.com/developers/grok-4-7#using-the-api) · [Grok Bot](https://docs.grok.com/grok-bot/overview)
+In depth: [CLI reference](https://docs.grok.com/build/cli/reference) · [Headless and scripting](https://docs.grok.com/build/cli/headless-scripting) · [MCP servers](https://docs.grok.com/build/features/mcp-servers) · [Custom models](https://docs.grok.com/build/settings/reference#modelid) · [Enterprise deployments](https://docs.grok.com/build/enterprise) · [Grok 4.7 on the API](https://docs.grok.com/developers/models/grok-4.7) · [Grok Bot](https://docs.grok.com/grok-bot/overview)
 
 ## Run headlessly
 

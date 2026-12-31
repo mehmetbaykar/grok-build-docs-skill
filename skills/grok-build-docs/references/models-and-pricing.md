@@ -46,6 +46,10 @@ Different models draw from the pool at different rates. Your remaining usage and
 
 The pool covers Grok 4.7, Grok 4.6, Grok 4.5, and Composer 2.5. On Teams and Enterprise plans, [Grok Build Router](https://docs.grok.com/build/agents-window/cursor-router) picks among included models and third-party models for each Balance or Intelligence request based on your optimization mode; a third-party route bills as [third-party usage](#third-party-models).
 
+> [!NOTE]
+>
+> [Grok 5 Beta](https://docs.grok.com/build/agents-window/models/grok-5-beta) has limited beta availability. Only accounts with beta access can use it. For those accounts, the pool covers it too.
+
 * Composer 2.5 (SpaceXSI): input $0.5/M, cache write -, cache read $0.2/M, output $2.5/M
 
 * Composer 2.5 (Fast) (SpaceXSI): input $3/M, cache write -, cache read $0.5/M, output $15/M
@@ -65,6 +69,14 @@ The pool covers Grok 4.7, Grok 4.6, Grok 4.5, and Composer 2.5. On Teams and Ent
 * Grok 4.7 500k (SpaceXSI): input $4/M, cache write -, cache read $1/M, output $12/M
 
 * Grok 4.7 500k (Fast) (SpaceXSI): input $6/M, cache write -, cache read $1.5/M, output $18/M
+
+* Grok 5 Beta (SpaceXSI): input $1/M, cache write -, cache read $0.1/M, output $3/M
+
+* Grok 5 Beta 576k (SpaceXSI): input $2/M, cache write -, cache read $0.2/M, output $6/M
+
+* Grok 5 Beta, Grok 5 Beta 576k: Promotional pricing: rates include a 50% discount during the beta period
+
+* Grok 5 Beta, Grok 5 Beta 576k: Long context (>256k input tokens) is billed at 2x standard rates, up to 576k
 
 These rates apply when you buy additional usage beyond the weekly pool.
 
