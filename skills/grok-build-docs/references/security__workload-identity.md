@@ -55,9 +55,11 @@ Before you start, you need a Grok Build [Enterprise plan](https://docs.grok.com/
 
 3. **Name the issuer and subject**
 
-   Enter the **Issuer**, the URL of the system that signs your tokens, and the **Subject**, the name inside the token, such as the service account it belongs to. Grok Build matches both exactly, with no wildcards. On Kubernetes, `kubectl get --raw /.well-known/openid-configuration` shows the issuer, and the subject is `system:serviceaccount:NAMESPACE:SERVICE_ACCOUNT_NAME`.
+   Enter the **Issuer**, the URL of the system that signs your tokens, and the **Subject**, the name inside the token, such as the service account it belongs to. Grok Build matches both exactly, with no wildcards. Copy the issuer exactly, including a final `/`: AKS issuer URLs end in one. On Kubernetes, `kubectl get --raw /.well-known/openid-configuration` shows the issuer, and the subject is `system:serviceaccount:NAMESPACE:SERVICE_ACCOUNT_NAME`.
 
    The issuer must be an `https` URL on a public DNS name, with a lowercase host and no port, credentials, query, or fragment. Grok Build reads the issuer's signing keys through its OpenID discovery document at `/.well-known/openid-configuration`. That document must name the same issuer, and its `jwks_uri` must be an `https` URL on the issuer's host. Grok Build must be able to reach both URLs from the internet, without redirects.
+
+   Saving checks only the issuer's form. Grok Build reads the discovery document when the controller signs in, so a mistyped issuer saves without an error and sign-in is refused. An **All pools, any repository** identity can't be edited, so to fix its issuer, delete the identity and add it again.
 
    On a self-managed Kubernetes cluster, set a public issuer URL. The default, `https://kubernetes.default.svc.cluster.local`, is refused.
 
@@ -104,11 +106,21 @@ cursor-agent worker controller \
   --pool my-pool
 ```
 
+With an **All pools, any repository** identity, pass `--all-pools` in place of `--pool`:
+
+```bash
+cursor-agent worker controller \
+  --spawn ./spawn.sh \
+  --identity-token-file /var/run/secrets/tokens/cursor \
+  --team-id YOUR_TEAM_ID \
+  --all-pools
+```
+
 `--team-id` is the **Team ID** row under **Team profile** in [Team settings](https://grok.com/dashboard/workspace-settings), not **Grok team ID**. Pass the flags that match the identity:
 
 * **One pool, specific repositories.** `--pool` and `--repository`. A controller takes one repository, so run one controller for each.
 * **One pool, any repository.** `--pool`.
-* **All pools, any repository.** `--all-pools`.
+* **All pools, any repository.** `--all-pools`. A sign-in with `--pool` names a pool, so it doesn't match this identity and fails with `401`.
 
 A trusted identity can't be combined with `--api-key` or `--warm-idle`.
 
@@ -139,6 +151,8 @@ spec:
 With this Pod, the subject is `system:serviceaccount:NAMESPACE:cursor-controller`.
 
 Each token signs in once. If the controller's container restarts in the same Pod, sign-in fails with `401` until Kubernetes writes a new token. Delete the Pod to get one at once.
+
+If the file still holds the token the controller signed in with, the controller exits when its pool-controller token expires, at most 1 hour after sign-in, and a restart on the same file is refused. A token you copy to the file by hand or create with one run of `kubectl create token` is never replaced, and neither is a token mounted with `subPath`, so use a projected volume as in the example.
 
 ### Exchange a token yourself
 

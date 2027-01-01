@@ -3835,8 +3835,8 @@
       "title": "Trusted issuer token exchange"
     },
     "security__workload-identity.md": {
-      "hash": "74b44ef2a8a61f56c11028d49ef88447123bf31908d97997ebb56c83865f6ec5",
-      "last_updated": "2026-12-29T18:24:14+00:00",
+      "hash": "4add945ca4a7d1f13bd071c56230f167ee2b67d54435f8c03477158971c62ba6",
+      "last_updated": "2027-01-01T21:20:33+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/workload-identity",
       "path": "/build/agents-window/security/workload-identity",
       "section": "agents-window",
@@ -3930,7 +3930,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2027-01-01T00:42:28+00:00",
+  "last_updated": "2027-01-01T21:20:43+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",
