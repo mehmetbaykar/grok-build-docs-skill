@@ -2875,8 +2875,8 @@
       "title": "MCP install links"
     },
     "models-and-pricing.md": {
-      "hash": "77de760b0949faf5f708f902a7b62d063f19493b4b6397c0d8dc95b536438794",
-      "last_updated": "2026-12-31T21:20:34+00:00",
+      "hash": "80416111f114798c0c4416f635538b48a67638228d0799b62d4da3fa0f280e15",
+      "last_updated": "2027-01-01T00:41:47+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "path": "/build/agents-window/models-and-pricing",
       "section": "agents-window",
@@ -3045,8 +3045,8 @@
       "title": "Gemini 3.5 Flash Lite"
     },
     "models__gemini-3-8-flash.md": {
-      "hash": "1da9838598f8d514c291fe8a87b7ea2561ea459e224b6c5bb602a2db1ad60319",
-      "last_updated": "2026-12-09T23:31:51+00:00",
+      "hash": "0d3fea933e78e1a8a08b6735297cd2001fdaf426701cc0fb938dc082277a1173",
+      "last_updated": "2027-01-01T00:41:52+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/models/gemini-3-8-flash",
       "path": "/build/agents-window/models/gemini-3-8-flash",
       "section": "agents-window",
@@ -3930,7 +3930,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2026-12-31T21:21:17+00:00",
+  "last_updated": "2027-01-01T00:42:28+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

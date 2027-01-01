@@ -102,7 +102,7 @@ All prices are per million tokens:
 
 * Gemini 3.1 Pro (Google): input $2/M, cache write -, cache read $0.2/M, output $12/M
 
-* Gemini 3.8 Flash (Google): input $0.75/M, cache write -, cache read $0.075/M, output $3.75/M
+* Gemini 3.8 Flash (Google): input $1.5/M, cache write -, cache read $0.15/M, output $7.5/M
 
 * Gemini 4 Argon (Google): input $4/M, cache write -, cache read $0.2/M, output $20/M
 
