@@ -681,7 +681,7 @@ Read one Origin-hosted pull request through a single view: summary, files, commi
 
 * `pageSize` defaults to 30 and is at most 100.
 * Pass the previous response's `nextPageToken` as `pageToken` to read the next page.
-* `view` is one of `summary`, `files`, `commits`, `reviews`, `comments`, `stack`, `threads`, `timeline`.
+* `view` is one of `summary`, `files`, `commits`, `reviews`, `comments`, `threads`, `timeline`.
 * `threadIds` takes at most 20 items.
 * Long `patch` output is returned in chunks.
 * A line range covers at most 500 lines.
@@ -697,7 +697,6 @@ Set `view` to choose what comes back:
 | `commits` | `commits` (paged) |
 | `reviews` | `reviews` (paged), `id`, `body`, `verdict`, `author`, `authorDisplayName`, `authorHandle`, `authorPerformedVia`, `authorPerformedViaDisplayName`, `submittedAt` |
 | `comments` | `comments` (paged), `id`, `body`, `threadId`, `author`, `authorDisplayName`, `authorHandle`, `authorPerformedVia`, `authorPerformedViaDisplayName`, `createdAt`, `updatedAt`, `url`, `reactions` (at most 100) |
-| `stack` (not yet public) | `parent`, `children` (paged), `mergePrefix`, `convergence` |
 | `threads` | `threads` (paged) |
 | `timeline` | `events` (paged), `id`, `eventType`, `createdAt`, `actor`, `actorDisplayName`, `actorHandle`, `actorPerformedVia`, `actorPerformedViaDisplayName`, `subject`, `subjectDisplayName`, `subjectHandle`, `subjectPerformedVia`, `subjectPerformedViaDisplayName`, `subjectGroup`, `labelName`, `labelColor`, `previousTitle`, `newTitle`, `previousBaseRef`, `newBaseRef`, `baseRefName`, `previousBaseSha`, `newBaseSha`, `previousHeadSha`, `newHeadSha`, `headRefName`, `reviewId`, `dismissalMessage`, `relatedPullRequest`, `satisfierGates`, `rulesetBypasses`, `autoMergeDisabledReason` |
 

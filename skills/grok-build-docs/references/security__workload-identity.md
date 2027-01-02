@@ -152,7 +152,7 @@ With this Pod, the subject is `system:serviceaccount:NAMESPACE:cursor-controller
 
 Each token signs in once. If the controller's container restarts in the same Pod, sign-in fails with `401` until Kubernetes writes a new token. Delete the Pod to get one at once.
 
-If the file still holds the token the controller signed in with, the controller exits when its pool-controller token expires, at most 1 hour after sign-in, and a restart on the same file is refused. A token you copy to the file by hand or create with one run of `kubectl create token` is never replaced, and neither is a token mounted with `subPath`, so use a projected volume as in the example.
+If the file still holds the token the controller signed in with, the controller stops serving the pool when its pool-controller token expires, at most 1 hour after sign-in. The process can keep running, and a restart on the same file is refused. A token you copy to the file by hand or create with one run of `kubectl create token` is never replaced, and neither is a token mounted with `subPath`, so use a projected volume as in the example.
 
 ### Exchange a token yourself
 

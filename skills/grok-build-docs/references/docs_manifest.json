@@ -835,8 +835,8 @@
       "title": "Grok Build API overview"
     },
     "api__origin.md": {
-      "hash": "db9e959be5748724e64c0cc773793cf361d1a9a8aeb9b35e91d36b6bdbda8a1a",
-      "last_updated": "2026-12-30T22:52:45+00:00",
+      "hash": "bbef7b9adf1b94b925bb269fb1d24c8da720d6636b1e3074991a0640e4459457",
+      "last_updated": "2027-01-02T00:34:16+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin",
       "path": "/build/agents-window/api/origin",
       "section": "agents-window",
@@ -855,8 +855,8 @@
       "title": "Acting on behalf of users"
     },
     "api__origin__changelog.md": {
-      "hash": "7707369aef37d59c317347bf88120307f2b46019636d60221e91482f06014f68",
-      "last_updated": "2026-12-29T15:20:14+00:00",
+      "hash": "5d2b5a01422385325e90ddb03a466a08df8587a10a9627403931d8e875b09487",
+      "last_updated": "2027-01-02T00:34:17+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/changelog",
       "path": "/build/agents-window/api/origin/changelog",
       "section": "agents-window",
@@ -885,8 +885,8 @@
       "title": "Origin MCP"
     },
     "api__origin__mcp__tools.md": {
-      "hash": "a7513440bfec13a16e1ae6a6267e71264e0aea1a6c877a9e6a473ffbe610e5f3",
-      "last_updated": "2026-12-29T15:20:14+00:00",
+      "hash": "7cdc2b2ee6c07e6fe6346b2d182913d003955793bd0aff1bdce9472b75fc169f",
+      "last_updated": "2027-01-02T00:34:18+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/mcp/tools",
       "path": "/build/agents-window/api/origin/mcp/tools",
       "section": "agents-window",
@@ -895,8 +895,8 @@
       "title": "Origin MCP tool reference"
     },
     "api__origin__migrations.md": {
-      "hash": "0cacdc9f1eb85db449f526701de32f7d32dc48abca411029c43792155b28405a",
-      "last_updated": "2026-12-30T22:52:50+00:00",
+      "hash": "92c6fa89fc2cb05296db570338bc88c3798c7ba757ee1606eb7e1bcff59b26e7",
+      "last_updated": "2027-01-02T00:34:18+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/api/origin/migrations",
       "path": "/build/agents-window/api/origin/migrations",
       "section": "agents-window",
@@ -3835,8 +3835,8 @@
       "title": "Trusted issuer token exchange"
     },
     "security__workload-identity.md": {
-      "hash": "4add945ca4a7d1f13bd071c56230f167ee2b67d54435f8c03477158971c62ba6",
-      "last_updated": "2027-01-01T21:20:33+00:00",
+      "hash": "54a51b5c3afab2ad7ed5d314a4d23db6cd6c790df21b12a640513e7bc0811bb4",
+      "last_updated": "2027-01-02T00:36:04+00:00",
       "original_url": "https://docs.grok.com/build/agents-window/security/workload-identity",
       "path": "/build/agents-window/security/workload-identity",
       "section": "agents-window",
@@ -3930,7 +3930,7 @@
       "/build/*"
     ]
   },
-  "last_updated": "2027-01-01T21:20:43+00:00",
+  "last_updated": "2027-01-02T00:36:14+00:00",
   "skipped": [],
   "source": {
     "base_url": "https://docs.grok.com",

@@ -79,7 +79,7 @@ curl --request POST \
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "fullName": "acme/rocket",
     "webUrl": "https://cursor.com/codebase/acme/rocket",
@@ -118,7 +118,7 @@ curl --request POST \
 
 **Scope:** `repository:mirror:delete`. **Auth:** Grok Build user credential
 
-Permanently disconnects a mirrored repository from its upstream source. The repository keeps its current contents and becomes a native repository, and syncing stops in both directions. Origin keeps the mirror's deploy key but doesn't use it while the repository is detached. The response body is empty.
+Permanently disconnects a mirrored repository from its upstream source. The repository keeps its current contents and becomes a native repository, and syncing stops in both directions. The response body is empty.
 
 Before it detaches an `inbound` repository, Origin stops the mirror and waits up to 2 minutes for its last fetch from GitHub, so a fetch already underway can't overwrite pushes made after the detach. If that fetch fails, or Origin can't resolve the repository's GitHub remote, the request returns `FailedPrecondition` (HTTP 400). Other failures, such as a timeout, return an error such as `Unavailable` (HTTP 503) or `DeadlineExceeded` (HTTP 408). In each case the repository stays mirrored; fix the cause and retry. When the GitHub App installation is gone or suspended, or the GitHub repository no longer exists, Origin detaches without a last fetch.
 
@@ -295,7 +295,7 @@ curl --request GET \
   "lastJob": {
     "id": "rmt_01k2ja2000e0080000000000m3",
     "transition": "initial_to_inbound",
-    "status": "failed-rolled-back",
+    "status": "failed_rolled_back",
     "phase": "completed",
     "attemptCount": 1,
     "startedAt": "2026-08-01T10:00:00Z",

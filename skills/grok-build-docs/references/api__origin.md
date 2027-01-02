@@ -862,7 +862,7 @@ curl --request GET \
 {
   "installations": [
     {
-      "id": "inst_01k2ja2000e0080000000000b2",
+      "id": "i_01k2ja2000e0080000000000b2",
       "appId": "app_01k2ja2000e0080000000000a1",
       "target": {
         "slug": "acme",
@@ -977,7 +977,7 @@ curl --request GET \
 
 ```json
 {
-  "id": "inst_01k2ja2000e0080000000000b2",
+  "id": "i_01k2ja2000e0080000000000b2",
   "appId": "app_01k2ja2000e0080000000000a1",
   "target": {
     "slug": "acme",
@@ -1000,7 +1000,7 @@ curl --request GET \
 
 **Auth:** App JWT
 
-Deletes an installation that belongs to the authenticated app and prevents new installation tokens from being minted. Already-issued short-lived tokens may remain valid until they expire (at most 15 minutes). The response body is empty.
+Deletes an installation that belongs to the authenticated app and prevents new installation tokens from being minted. Installation access tokens and installation user tokens already issued for it are invalidated before they expire. The response body is empty.
 
 #### Path parameters
 
@@ -1073,7 +1073,7 @@ curl --request POST \
     "repository:pull_requests:read"
   ],
   "repositoryIds": [
-    "repo_01k2ja2000e0080000000000q4"
+    "r_01k2ja2000e0080000000000q4"
   ]
 }'
 ```
@@ -1144,7 +1144,7 @@ curl --request POST \
     "repository:pull_requests:reviews:write"
   ],
   "repositoryIds": [
-    "repo_01k2ja2000e0080000000000q4"
+    "r_01k2ja2000e0080000000000q4"
   ]
 }'
 ```
@@ -1280,7 +1280,7 @@ curl --request GET \
 {
   "repositories": [
     {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "fullName": "acme/rocket",
       "webUrl": "https://cursor.com/codebase/acme/rocket",
@@ -1434,7 +1434,7 @@ curl --request GET \
 {
   "repositories": [
     {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "fullName": "acme/rocket",
       "webUrl": "https://cursor.com/codebase/acme/rocket",
@@ -1600,7 +1600,7 @@ curl --request GET \
         "type": "pull_request.created"
       },
       "installation": {
-        "id": "inst_01k2ja2000e0080000000000b2",
+        "id": "i_01k2ja2000e0080000000000b2",
         "target": {
           "slug": "acme",
           "id": "ns_01k2ja2000e0080000000000p3",
@@ -2377,8 +2377,8 @@ curl --request POST \
   --header 'Content-Type: application/json' \
   --data '{
   "repoIds": [
-    "repo_01k2ja2000e0080000000000q4",
-    "repo_01k2ja2000e0080000000000q5"
+    "r_01k2ja2000e0080000000000q4",
+    "r_01k2ja2000e0080000000000q5"
   ]
 }'
 ```
@@ -2387,7 +2387,7 @@ curl --request POST \
 
 ```json
 {
-  "id": "inst_01k2ja2000e0080000000000b2",
+  "id": "i_01k2ja2000e0080000000000b2",
   "appId": "app_01k2ja2000e0080000000000a1",
   "target": {
     "slug": "acme",
@@ -2664,7 +2664,7 @@ curl --request GET \
 {
   "repositories": [
     {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "fullName": "acme/rocket",
       "webUrl": "https://cursor.com/codebase/acme/rocket",
@@ -2799,7 +2799,7 @@ curl --request GET \
 
 ```json
 {
-  "id": "repo_01k2ja2000e0080000000000q4",
+  "id": "r_01k2ja2000e0080000000000q4",
   "name": "rocket",
   "fullName": "acme/rocket",
   "webUrl": "https://cursor.com/codebase/acme/rocket",
@@ -2968,7 +2968,7 @@ curl --request PATCH \
 
 ```json
 {
-  "id": "repo_01k2ja2000e0080000000000q4",
+  "id": "r_01k2ja2000e0080000000000q4",
   "name": "rocket",
   "fullName": "acme/rocket",
   "webUrl": "https://cursor.com/codebase/acme/rocket",
@@ -3126,7 +3126,7 @@ curl --request POST \
 
 ```json
 {
-  "id": "repo_01k2ja2000e0080000000000q4",
+  "id": "r_01k2ja2000e0080000000000q4",
   "name": "rocket",
   "fullName": "acme/rocket",
   "webUrl": "https://cursor.com/codebase/acme/rocket",
@@ -3373,7 +3373,7 @@ curl --request GET \
 {
   "invites": [
     {
-      "id": "inv_01k2ja2000e0080000000000v1",
+      "id": "ori_01k2ja2000e0080000000000v1",
       "repository": {
         "name": "rocket",
         "owner": {
@@ -3382,7 +3382,8 @@ curl --request GET \
         }
       },
       "inviter": {
-        "id": "user_01k2ja2000e0080000000000c3"
+        "id": "user_01k2ja2000e0080000000000c3",
+        "email": ""
       },
       "permission": "write",
       "createdAt": "2026-08-01T09:30:00Z",
@@ -3470,7 +3471,7 @@ curl --request GET \
   "repositories": [
     {
       "repository": {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "jane",
@@ -3634,11 +3635,11 @@ See [Transition repo mirror](https://docs.grok.com/build/agents-window/api/origi
 
 **Scope:** `repository:checks:write`. **Auth:** Installation token
 
-Upserts a check suite + check run using an installation access token with `repository:checks:write`. The write is attributed to the app that owns the authenticated installation. A repeated call with the same `(repo, head_sha, suite.key, check.key)` updates the existing check run in place rather than creating a duplicate.
+Upserts a check suite + check run using an installation access token with `repository:checks:write`. The write is attributed to the app that owns the authenticated installation. A repeated call with the same `headSha` and `baseSha`, and the same `key` and `externalId` for both `checkSuite` and `checkRun`, updates the existing check run in place rather than creating a duplicate.
 
 The endpoint atomically resolves or creates the suite attempt and upserts one run attempt. `externalUpdatedAt` orders updates to the same run identity; stale retries cannot overwrite newer state, and a `cancelled` completion cannot replace a stored passing result; see [Ordering writes](#ordering-writes). A post that is ignored as stale, and a post that repeats the stored values, both still return `200` with the stored suite and run, so read `outcome` to tell `ignored_stale` and `unchanged` apart from `created` and `updated`. `updatedAt` does not move for either, so it cannot distinguish them.
 
-Within a suite, the current attempt for a run `key` is the run with the newest `externalUpdatedAt`, breaking ties by `createdAt` and then by `id`, newest first. Each `(actor, key, externalId)` reported against a commit is one suite attempt, and the current attempt per `(actor, key)` is the one whose runs carry the newest `externalUpdatedAt`, with a suite that has no runs ranking by its own `createdAt`. A run is current for its commit only while its suite is the commit's current attempt, so a run posted under an older suite `externalId` stays hidden from the commit-scoped listings while another attempt of that suite has newer activity. At both levels, a cancelled attempt does not displace a passing one; [Attempts and the current attempt](#attempts-and-the-current-attempt) has the rule. Superseded attempts stay readable by id.
+Within a suite, the current attempt for a run `key` is the run with the newest `externalUpdatedAt`, breaking ties by `createdAt` and then by `id`, newest first. Each `(actor, key, externalId, baseSha)` reported against a commit is one suite attempt, and the current attempt per `(actor, key)` is the one whose runs carry the newest `externalUpdatedAt`, with a suite that has no runs ranking by its own `createdAt`. A run is current for its commit only while its suite is the commit's current attempt, so a run posted under an older suite `externalId` stays hidden from the commit-scoped listings while another attempt of that suite has newer activity. At both levels, a cancelled attempt does not displace a passing one; [Attempts and the current attempt](#attempts-and-the-current-attempt) has the rule. Superseded attempts stay readable by id.
 
 `deadlineAt` records an optional deadline on the run. Origin stores it and returns it on reads until the run reaches `completed`. A deadline more than 24 hours in the future is rejected with `InvalidArgument` (HTTP 400) rather than clamped.
 
@@ -4093,7 +4094,7 @@ curl --request POST \
   "checkSuite": {
     "id": "crg_01k2ja2000e0080000000000h8",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -4118,7 +4119,7 @@ curl --request POST \
   "checkRun": {
     "id": "cr_01k2ja2000e0080000000000g7",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -4628,7 +4629,7 @@ curl --request POST \
   "checkSuite": {
     "id": "crg_01k2ja2000e0080000000000h8",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -4654,7 +4655,7 @@ curl --request POST \
     {
       "id": "cr_01k2ja2000e0080000000000g7",
       "repository": {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
@@ -4695,7 +4696,7 @@ curl --request POST \
       "checkRun": {
         "id": "cr_01k2ja2000e0080000000000g7",
         "repository": {
-          "id": "repo_01k2ja2000e0080000000000q4",
+          "id": "r_01k2ja2000e0080000000000q4",
           "name": "rocket",
           "owner": {
             "slug": "acme",
@@ -4948,7 +4949,7 @@ curl --request GET \
 {
   "id": "cr_01k2ja2000e0080000000000g7",
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -5124,7 +5125,7 @@ curl --request GET \
 
 **Scope:** `repository:checks:write`. **Auth:** Installation token
 
-Appends between 1 and 25 annotations to a check run in a single atomic batch.
+Appends between 1 and 25 annotations to a check run in a single atomic batch. Only the app that reported the check run can annotate it; other callers receive `PermissionDenied` (HTTP 403).
 
 A check run holds at most 100 annotations. A batch that would take it past that limit is rejected with `ResourceExhausted` (HTTP 429) and nothing is written; a batch outside the 1 to 25 range is rejected with `InvalidArgument` (HTTP 400). The operation is append-only and is not idempotent, so retrying after an ambiguous transport failure can append duplicates and consume capacity. Identical content is allowed.
 
@@ -5530,7 +5531,7 @@ curl --request POST \
 {
   "id": "cr_01k2ja2000e0080000000000g7",
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -5726,7 +5727,7 @@ curl --request GET \
 {
   "id": "crg_01k2ja2000e0080000000000h8",
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -5982,7 +5983,7 @@ curl --request GET \
     {
       "id": "cr_01k2ja2000e0080000000000g7",
       "repository": {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
@@ -6263,7 +6264,7 @@ curl --request GET \
     {
       "id": "cr_01k2ja2000e0080000000000g7",
       "repository": {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
@@ -6474,7 +6475,7 @@ curl --request GET \
     {
       "id": "crg_01k2ja2000e0080000000000h8",
       "repository": {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
@@ -8666,7 +8667,7 @@ curl --request GET \
     }
   ],
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -8927,7 +8928,7 @@ Opaque cursor from a previous response's `next_page_token`. Empty for the first 
 
 `grants` array
 
-Grants on this page. Admin grants come first; within each run, grants are ordered by principal kind (groups, owning-team admins, owning-team members, users) and then by id. A grant whose user, group, or owning team no longer exists is omitted, so a page can hold fewer than `pageSize` grants.
+Grants on this page. A grant whose user, group, or owning team no longer exists is omitted, so a page can hold fewer than `pageSize` grants.
 
 `grants[].user` object
 
@@ -9783,7 +9784,7 @@ curl --request GET \
     }
   ],
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -10541,7 +10542,7 @@ curl --request GET \
           "id": "pr_01k2ja2000e0080000000000d3",
           "number": "16",
           "repository": {
-            "id": "repo_01k2ja2000e0080000000000q4",
+            "id": "r_01k2ja2000e0080000000000q4",
             "name": "rocket",
             "owner": {
               "slug": "acme",
@@ -10881,7 +10882,7 @@ curl --request GET \
       "id": "pr_01k2ja2000e0080000000000d3",
       "number": "16",
       "repository": {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
@@ -11025,7 +11026,7 @@ curl --request POST \
               "id": "pr_01k2ja2000e0080000000000d3",
               "number": "16",
               "repository": {
-                "id": "repo_01k2ja2000e0080000000000q4",
+                "id": "r_01k2ja2000e0080000000000q4",
                 "name": "rocket",
                 "owner": {
                   "slug": "acme",
@@ -11090,7 +11091,7 @@ curl --request POST \
               "id": "pr_01k2ja2000e0080000000000d3",
               "number": "16",
               "repository": {
-                "id": "repo_01k2ja2000e0080000000000q4",
+                "id": "r_01k2ja2000e0080000000000q4",
                 "name": "rocket",
                 "owner": {
                   "slug": "acme",
@@ -12984,7 +12985,7 @@ curl --request GET \
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -13221,7 +13222,7 @@ curl --request GET \
 
 Deletes a pull request comment by its stable Origin id. The response body is empty.
 
-The comment's author can always delete it. Any other caller must hold write access to the repository, which `repository:contents:write` grants, and otherwise receives `PermissionDenied` (HTTP 403). Deleting the last comment of a thread removes the thread; deleting any other comment, the thread opener included, leaves the thread and its remaining comments in place. Thread resolution is not a gate. Reactions to the comment and its edit history are removed with it.
+The comment's author can always delete it. Any other caller must hold write access to the repository, which `repository:contents:write` grants, and otherwise receives `PermissionDenied` (HTTP 403). A service account and a caller using an installation user token can delete only their own comments. Deleting the last comment of a thread removes the thread; deleting any other comment, the thread opener included, leaves the thread and its remaining comments in place. Thread resolution is not a gate. Reactions to the comment and its edit history are removed with it.
 
 An unknown id, an already-deleted comment, and a comment in another repository all return `404`. A malformed id returns `InvalidArgument` (HTTP 400).
 
@@ -15141,7 +15142,7 @@ curl --request GET \
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000a1",
+      "id": "r_01k2ja2000e0080000000000a1",
       "name": "launch-control",
       "owner": {
         "slug": "acme",
@@ -15156,7 +15157,7 @@ curl --request GET \
         "id": "pr_01k2ja2000e0080000000000d4",
         "number": "17",
         "repository": {
-          "id": "repo_01k2ja2000e0080000000000a1",
+          "id": "r_01k2ja2000e0080000000000a1",
           "name": "launch-control",
           "owner": {
             "slug": "acme",
@@ -15176,7 +15177,7 @@ curl --request GET \
         "id": "pr_01k2ja2000e0080000000000d4",
         "number": "17",
         "repository": {
-          "id": "repo_01k2ja2000e0080000000000a1",
+          "id": "r_01k2ja2000e0080000000000a1",
           "name": "launch-control",
           "owner": {
             "slug": "acme",
@@ -15214,7 +15215,7 @@ curl --request GET \
       "id": "pr_01k2ja2000e0080000000000d4",
       "number": "17",
       "repository": {
-        "id": "repo_01k2ja2000e0080000000000a1",
+        "id": "r_01k2ja2000e0080000000000a1",
         "name": "launch-control",
         "owner": {
           "slug": "acme",
@@ -15831,7 +15832,7 @@ curl --request GET \
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -16852,7 +16853,7 @@ curl --request GET \
     }
   ],
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -18171,7 +18172,7 @@ Web URL for this repository on Grok Build.
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "fullName": "acme/rocket",
     "webUrl": "https://cursor.com/codebase/acme/rocket",
@@ -18227,7 +18228,7 @@ When the repository was deleted. RFC 3339 timestamp.
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -18412,7 +18413,7 @@ Number of ref updates in the atomic push. ref\_updates may be shorter when the p
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -18554,7 +18555,7 @@ Web URL for this repository on Grok Build.
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "fullName": "acme/rocket",
     "webUrl": "https://cursor.com/codebase/acme/rocket",
@@ -18685,7 +18686,7 @@ When the rename committed. RFC 3339 timestamp.
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "launchpad",
     "owner": {
       "slug": "acme",
@@ -18833,7 +18834,7 @@ When the move committed. RFC 3339 timestamp.
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "launchpad",
     "owner": {
       "slug": "orbit",
@@ -18982,7 +18983,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
     "description": "Something isn't working"
   },
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -19138,7 +19139,7 @@ Six-character hex color without a leading `#`.
     "description": "Something isn't working"
   },
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -19481,7 +19482,7 @@ Tip commit SHA of this side at the change's latest version. For `base` this is t
         "id": "pr_01k2ja2000e0080000000000d3",
         "number": "16",
         "repository": {
-          "id": "repo_01k2ja2000e0080000000000q4",
+          "id": "r_01k2ja2000e0080000000000q4",
           "name": "rocket",
           "owner": {
             "slug": "acme",
@@ -19499,7 +19500,7 @@ Tip commit SHA of this side at the change's latest version. For `base` this is t
     }
   },
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -19886,7 +19887,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
         "id": "pr_01k2ja2000e0080000000000d3",
         "number": "16",
         "repository": {
-          "id": "repo_01k2ja2000e0080000000000q4",
+          "id": "r_01k2ja2000e0080000000000q4",
           "name": "rocket",
           "owner": {
             "slug": "acme",
@@ -19904,7 +19905,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
     }
   },
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -20059,7 +20060,7 @@ Commit message body chosen when auto-merge was enabled, under the same rules as 
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -20203,7 +20204,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -20354,7 +20355,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -20642,7 +20643,7 @@ The emoji, such as `✅`, exactly as it was placed.
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -20823,7 +20824,7 @@ The emoji, such as `✅`, exactly as it was placed.
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -21083,7 +21084,7 @@ Reason recorded with the dismissal. Reviews retired automatically because their 
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -21304,7 +21305,7 @@ When the review request was created. RFC 3339 timestamp.
     "id": "pr_01k2ja2000e0080000000000d4",
     "number": "17",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -21747,7 +21748,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -21758,7 +21759,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
   "checkSuite": {
     "id": "crg_01k2ja2000e0080000000000h8",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -21783,7 +21784,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
   "checkRun": {
     "id": "cr_01k2ja2000e0080000000000g7",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -22244,7 +22245,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -22255,7 +22256,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
   "checkSuite": {
     "id": "crg_01k2ja2000e0080000000000h8",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -22280,7 +22281,7 @@ The product name Grok Build shows for the account, such as a Grok bot's name; ne
   "checkRun": {
     "id": "cr_01k2ja2000e0080000000000g7",
     "repository": {
-      "id": "repo_01k2ja2000e0080000000000q4",
+      "id": "r_01k2ja2000e0080000000000q4",
       "name": "rocket",
       "owner": {
         "slug": "acme",
@@ -22439,7 +22440,7 @@ When the batch was appended. RFC 3339 timestamp.
 ```json
 {
   "repository": {
-    "id": "repo_01k2ja2000e0080000000000q4",
+    "id": "r_01k2ja2000e0080000000000q4",
     "name": "rocket",
     "owner": {
       "slug": "acme",
@@ -22633,7 +22634,7 @@ The app's registered display name, never empty when present. Omitted when the ap
 ```json
 {
   "installation": {
-    "id": "inst_01k2ja2000e0080000000000b2",
+    "id": "i_01k2ja2000e0080000000000b2",
     "appId": "app_01k2ja2000e0080000000000a1",
     "target": {
       "slug": "acme",
@@ -22643,7 +22644,7 @@ The app's registered display name, never empty when present. Omitted when the ap
     "repoSelectionMode": "selected",
     "repositories": [
       {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
@@ -22814,7 +22815,7 @@ The app's registered display name, never empty when present. Omitted when the ap
 ```json
 {
   "installation": {
-    "id": "inst_01k2ja2000e0080000000000b2",
+    "id": "i_01k2ja2000e0080000000000b2",
     "appId": "app_01k2ja2000e0080000000000a1",
     "target": {
       "slug": "acme",
@@ -22824,7 +22825,7 @@ The app's registered display name, never empty when present. Omitted when the ap
     "repoSelectionMode": "selected",
     "repositories": [
       {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
@@ -22995,7 +22996,7 @@ The app's registered display name, never empty when present. Omitted when the ap
 ```json
 {
   "installation": {
-    "id": "inst_01k2ja2000e0080000000000b2",
+    "id": "i_01k2ja2000e0080000000000b2",
     "appId": "app_01k2ja2000e0080000000000a1",
     "target": {
       "slug": "acme",
@@ -23005,7 +23006,7 @@ The app's registered display name, never empty when present. Omitted when the ap
     "repoSelectionMode": "selected",
     "repositories": [
       {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
@@ -23176,7 +23177,7 @@ The app's registered display name, never empty when present. Omitted when the ap
 ```json
 {
   "installation": {
-    "id": "inst_01k2ja2000e0080000000000b2",
+    "id": "i_01k2ja2000e0080000000000b2",
     "appId": "app_01k2ja2000e0080000000000a1",
     "target": {
       "slug": "acme",
@@ -23186,7 +23187,7 @@ The app's registered display name, never empty when present. Omitted when the ap
     "repoSelectionMode": "selected",
     "repositories": [
       {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
@@ -23356,7 +23357,7 @@ The app's registered display name, never empty when present. Omitted when the ap
 ```json
 {
   "installation": {
-    "id": "inst_01k2ja2000e0080000000000b2",
+    "id": "i_01k2ja2000e0080000000000b2",
     "appId": "app_01k2ja2000e0080000000000a1",
     "target": {
       "slug": "acme",
@@ -23366,7 +23367,7 @@ The app's registered display name, never empty when present. Omitted when the ap
     "repoSelectionMode": "selected",
     "repositories": [
       {
-        "id": "repo_01k2ja2000e0080000000000q4",
+        "id": "r_01k2ja2000e0080000000000q4",
         "name": "rocket",
         "owner": {
           "slug": "acme",
